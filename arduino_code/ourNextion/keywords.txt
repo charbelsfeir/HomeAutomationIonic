@@ -1,0 +1,4 @@
+ourNextion		KEYWORD1
+sendData		KEYWORD2
+receive		KEYWORD2
+sendCommand	KEYWORD2

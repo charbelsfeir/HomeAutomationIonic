@@ -1,0 +1,26 @@
+<html>
+
+<head>
+
+</head>
+
+<body>
+    <script>
+        var ws = new WebSocket("ws://192.168.16.108:8080/")
+        ws.onopen = function (e) {
+            ws.send("hello");
+        }
+        ws.onmessage = function (e) {
+            // ws.send("hey whatsup?");
+            console.log(e.data);
+        }
+        ws.onerror = function (e) {
+            console.log(e);
+        }
+        setInterval(function(){
+            ws.send("2");
+        }, 1000);
+    </script>
+</body>
+
+</html>

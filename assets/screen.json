@@ -1,0 +1,134 @@
+{
+    "elts": {
+        "datetime": [
+            {
+                "name": "time",
+                "page": "times",
+                "type": "txt"
+            },
+            {
+                "name": "date",
+                "page": "dates",
+                "type": "txt"
+            }
+        ],
+        "temphumid": [
+            {
+                "name": "temperature",
+                "page": "n0",
+                "type": "val"
+            },
+            {
+                "name": "humidity",
+                "page": "n1",
+                "type": "val"
+            },
+            {
+                "name": "heatertemp",
+                "page": "n5",
+                "type": "val"
+            }
+        ],
+        "waterlevel": {
+            "level":{
+                "name": "level",
+                "page": "n120",
+                "type": "val"
+            },
+            "label":{
+                "name": "label",
+                "page": "j0",
+                "type": "val"
+            }
+        },
+        "voltamper": {
+            "amper":{
+                "page": "n3",
+                "type": "txt"
+            },
+            "voltage":{
+                "page": "n2",
+                "type": "val"
+            },
+            "watt":{
+                "page": "n4",
+                "type": "val"
+            }
+        },
+        "powerlabel":[
+            {
+                "name":"AC9",
+                "page":"n7",
+                "type":"txt"
+            },
+            {
+                "name":"AC12",
+                "page":"n8",
+                "type":"txt"
+            },
+            {
+                "name":"HE",
+                "page":"n10",
+                "type":"txt"
+            },
+            {
+                "name":"HM",
+                "page":"n9",
+                "type":"txt"
+            },
+            {
+                "name":"LR",
+                "page":"n13",
+                "type":"txt"
+            },
+            {
+                "name":"Beds",
+                "page":"n14",
+                "type":"txt"
+            },
+            {
+                "name":"Kitchen",
+                "page":"n15",
+                "type":"txt"
+            },
+            {
+                "name":"Washer",
+                "page":"n11",
+                "type":"txt"
+            },
+            {
+                "name":"Refrigerator",
+                "page":"n12",
+                "type":"txt"
+            }
+        ]
+    },
+    "power":
+    {
+        "motor":
+            {
+                "page":"Moteur",
+                "type":"pic",
+                "val": 15,
+                "wave_file_on":"EjaLM.wav",
+                "wave_file_off":"Ra7LM.wav"
+            }
+        ,
+        "edl":
+            {
+                "page":"Moteur",
+                "type":"pic",
+                "val": 14,
+                "wave_file_on":"EjitLD.wav",
+                "wave_file_off":"Ra7itLD.wav"
+            }
+        ,
+        "nopower":
+            {
+                "page":"Moteur",
+                "type":"pic",
+                "val": 21
+            }
+        
+    }
+}

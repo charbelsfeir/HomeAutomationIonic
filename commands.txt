@@ -1,0 +1,12 @@
+T.3.on.20:S#
+T.3.on.20:M#
+A.2.on.12:00#
+
+heater limit
+c55.
+
+edl limit
+E16.0!
+
+motor limit
+M10.1!

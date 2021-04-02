@@ -1,0 +1,323 @@
+{
+    "appliances": [
+        {
+            "name": "AC9",
+            "out_pin": 31,
+            "in_pin": 55,
+            "out_screen": "n8",
+            "page": "bt1",
+            "wave_file": "Ta2AC9.wav",
+            "reset_motor": false,
+            "reset_edl": false,
+            "disabledOnMotor": true,
+            "timer":{
+                "on":{
+                    "status": false,
+                    "unit": "",
+                    "time": 0
+                },
+                "off":{
+                    "status":false,
+                    "unit":"",
+                    "time":0
+                }  
+            },
+            "alarm":{
+                "on":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                },
+                "off":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                }
+            }
+        },
+        {
+            "name": "AC12",
+            "out_pin": 30,
+            "in_pin": 54,
+            "out_screen": "n7",
+            "page": "bt0",
+            "wave_file": "Ta2AC12.wav",
+            "reset_motor": false,
+            "reset_edl": false,
+            "disabledOnMotor": true,
+            "timer":{
+                "on":{
+                    "status": false,
+                    "unit": "",
+                    "time": 0
+                },
+                "off":{
+                    "status":false,
+                    "unit":"",
+                    "time":0
+                }  
+            },
+            "alarm":{
+                "on":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                },
+                "off":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                }
+            }
+        },
+        {
+            "name": "HeaterEDL",
+            "out_pin": 32,
+            "in_pin": 56,
+            "out_screen": "n10",
+            "page": "bt2",
+            "wave_file": "Ta2HD.wav",
+            "reset_motor": false,
+            "reset_edl": false,
+            "disabledOnMotor": true,
+            "timer":{
+                "on":{
+                    "status": false,
+                    "unit": "",
+                    "time": 0
+                },
+                "off":{
+                    "status":false,
+                    "unit":"",
+                    "time":0
+                }  
+            },
+            "alarm":{
+                "on":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                },
+                "off":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                }
+            }
+        },
+        {
+            "name": "HeaterMotor",
+            "out_pin": 33,
+            "in_pin": 57,
+            "out_screen": "n9",
+            "page": "bt3",
+            "wave_file": "Ta2HM.wav",
+            "reset_motor": false,
+            "reset_edl": false,
+            "disabledOnMotor": false,
+            "timer":{
+                "on":{
+                    "status": false,
+                    "unit": "",
+                    "time": 0
+                },
+                "off":{
+                    "status":false,
+                    "unit":"",
+                    "time":0
+                }  
+            },
+            "alarm":{
+                "on":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                },
+                "off":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                }
+            }
+        },
+        {
+            "name": "LivingRoom",
+            "out_pin": 34,
+            "in_pin": 58,
+            "out_screen": "n13",
+            "page": "bt4",
+            "wave_file": "Ta2LR.wav",
+            "reset_motor": true,
+            "reset_edl": true,
+            "disabledOnMotor": false,
+            "timer":{
+                "on":{
+                    "status": false,
+                    "unit": "",
+                    "time": 0
+                },
+                "off":{
+                    "status":false,
+                    "unit":"",
+                    "time":0
+                }  
+            },
+            "alarm":{
+                "on":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                },
+                "off":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                }
+            }
+        },
+        {
+            "name": "Beds",
+            "out_pin": 35,
+            "in_pin": 59,
+            "out_screen": "n14",
+            "page": "bt5",
+            "wave_file": "Ta2Beds.wav",
+            "reset_motor": true,
+            "reset_edl": true,
+            "disabledOnMotor": false,
+            "timer":{
+                "on":{
+                    "status": false,
+                    "unit": "",
+                    "time": 0
+                },
+                "off":{
+                    "status":false,
+                    "unit":"",
+                    "time":0
+                }  
+            },
+            "alarm":{
+                "on":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                },
+                "off":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                }
+            }
+        },
+        {
+            "name": "Kitchen",
+            "out_pin": 36,
+            "in_pin": 60,
+            "out_screen": "n15",
+            "page": "bt6",
+            "wave_file": "Ta2Kit.wav",
+            "reset_motor": true,
+            "reset_edl": true,
+            "disabledOnMotor": false,
+            "timer":{
+                "on":{
+                    "status": false,
+                    "unit": "",
+                    "time": 0
+                },
+                "off":{
+                    "status":false,
+                    "unit":"",
+                    "time":0
+                }  
+            },
+            "alarm":{
+                "on":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                },
+                "off":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                }
+            }
+        },
+        {
+            "name": "Washer",
+            "out_pin": 37,
+            "in_pin": 61,
+            "out_screen": "n11",
+            "page": "bt7",
+            "wave_file": "Ta2WM.wav",
+            "reset_motor": false,
+            "reset_edl": true,
+            "disabledOnMotor": false,
+            "timer":{
+                "on":{
+                    "status": false,
+                    "unit": "",
+                    "time": 0
+                },
+                "off":{
+                    "status":false,
+                    "unit":"",
+                    "time":0
+                }  
+            },
+            "alarm":{
+                "on":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                },
+                "off":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                }
+            }
+        },
+        {
+            "name": "Refrigerator",
+            "out_pin": 38,
+            "in_pin": 62,
+            "out_screen": "n12",
+            "page": "bt8",
+            "wave_file": "Ta2LRef.wav",
+            "reset_motor": true,
+            "reset_edl": true,
+            "disabledOnMotor": false,
+            "timer":{
+                "on":{
+                    "status": false,
+                    "unit": "",
+                    "time": 0
+                },
+                "off":{
+                    "status":false,
+                    "unit":"",
+                    "time":0
+                }  
+            },
+            "alarm":{
+                "on":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                },
+                "off":{
+                    "status": false,
+                    "hour": -1,
+                    "minute": -1
+                }
+            }
+        }
+    ],
+    "wifi":
+    {
+        
+    }
+}
