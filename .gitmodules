@@ -1,0 +1,3 @@
+[submodule "HomeAutomation_Flutter"]
+	path = HomeAutomation_Flutter
+	url = https://github.com/charbelsfeir/HomeAutomation_Flutter.git
