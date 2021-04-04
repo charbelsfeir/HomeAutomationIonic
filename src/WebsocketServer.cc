@@ -23,8 +23,8 @@ namespace HomeAutomation
         WebsocketServer::callbackNotificationFunction = callbackNotificationFunction;
         _appliances = appliances;
         _wifiAppliances = wifiAppliances;
-        init_websocket();
-        // std::thread(WebsocketServer::init_websocket).detach();
+        // init_websocket();
+        std::thread(WebsocketServer::init_websocket).detach();
     }
 
     void WebsocketServer::init_websocket()

@@ -595,3 +595,314 @@
    INFO  [04/03/2021 19:10:40] Configuration File Loaded!
    INFO  [04/03/2021 19:12:39] Application Started
    INFO  [04/03/2021 19:12:39] Configuration File Loaded!
+   INFO  [04/03/2021 20:14:49] Application Started
+   INFO  [04/03/2021 20:14:49] Configuration File Loaded!
+   INFO  [04/03/2021 20:19:51] Application Started
+   INFO  [04/03/2021 20:19:51] Configuration File Loaded!
+   INFO  [04/03/2021 20:32:51] Application Started
+   INFO  [04/03/2021 20:32:51] Configuration File Loaded!
+   INFO  [04/03/2021 20:42:21] Application Started
+   INFO  [04/03/2021 20:42:21] Configuration File Loaded!
+   INFO  [04/03/2021 20:43:30] Application Started
+   INFO  [04/03/2021 20:43:30] Configuration File Loaded!
+   INFO  [04/03/2021 20:44:40] Application Started
+   INFO  [04/03/2021 20:44:40] Configuration File Loaded!
+   INFO  [04/03/2021 20:46:25] Application Started
+   INFO  [04/03/2021 20:46:25] Configuration File Loaded!
+   INFO  [04/03/2021 20:46:25] Websocket is running!
+   INFO  [04/03/2021 20:46:26] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 20:46:26] Initializing Server
+   INFO  [04/03/2021 20:46:26] Server Is Listening On Port 9000
+   INFO  [04/03/2021 20:46:26] Running Main Loop
+ WARNING [04/03/2021 20:46:53] Shutting Down!
+   INFO  [04/03/2021 20:46:58] Application Started
+   INFO  [04/03/2021 20:46:58] Configuration File Loaded!
+   INFO  [04/03/2021 20:46:58] Websocket is running!
+   INFO  [04/03/2021 20:46:59] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 20:46:59] Initializing Server
+   INFO  [04/03/2021 20:46:59] Server Is Listening On Port 9000
+   INFO  [04/03/2021 20:46:59] Running Main Loop
+ WARNING [04/03/2021 20:47:29] Shutting Down!
+   INFO  [04/03/2021 20:47:44] Application Started
+   INFO  [04/03/2021 20:47:44] Configuration File Loaded!
+   INFO  [04/03/2021 20:47:44] Websocket is running!
+   INFO  [04/03/2021 20:47:45] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 20:47:45] Initializing Server
+   INFO  [04/03/2021 20:47:45] Server Is Listening On Port 9000
+   INFO  [04/03/2021 20:47:45] Running Main Loop
+ WARNING [04/03/2021 20:48:22] Shutting Down!
+   INFO  [04/03/2021 20:48:51] Application Started
+   INFO  [04/03/2021 20:48:51] Configuration File Loaded!
+   INFO  [04/03/2021 20:48:51] Websocket is running!
+   INFO  [04/03/2021 20:48:52] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 20:48:52] Initializing Server
+   INFO  [04/03/2021 20:48:52] Server Is Listening On Port 9000
+   INFO  [04/03/2021 20:48:52] Running Main Loop
+ WARNING [04/03/2021 20:49:05] Shutting Down!
+   INFO  [04/03/2021 20:50:51] Application Started
+   INFO  [04/03/2021 20:50:51] Configuration File Loaded!
+   INFO  [04/03/2021 20:50:51] Websocket is running!
+   INFO  [04/03/2021 20:50:52] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 20:50:52] Initializing Server
+   INFO  [04/03/2021 20:50:52] Server Is Listening On Port 9000
+   INFO  [04/03/2021 20:50:52] Running Main Loop
+ WARNING [04/03/2021 20:50:52] Power Electricity Now Is Motor
+ WARNING [04/03/2021 20:50:52] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 20:51:22] Timer or Alarm Turned On Refrigerator
+ WARNING [04/03/2021 20:52:23] Shutting Down!
+   INFO  [04/03/2021 20:52:30] Application Started
+   INFO  [04/03/2021 20:52:30] Configuration File Loaded!
+   INFO  [04/03/2021 20:52:30] Websocket is running!
+   INFO  [04/03/2021 20:52:31] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 20:52:31] Initializing Server
+   INFO  [04/03/2021 20:52:31] Server Is Listening On Port 9000
+   INFO  [04/03/2021 20:52:31] Running Main Loop
+ WARNING [04/03/2021 20:52:32] Power Electricity Now Is Motor
+ WARNING [04/03/2021 20:52:32] Timer To Turn On Refrigerator Was Set For 30 Secs
+   INFO  [04/03/2021 20:52:53] Application Started
+   INFO  [04/03/2021 20:52:53] Configuration File Loaded!
+   INFO  [04/03/2021 20:52:53] Websocket is running!
+   INFO  [04/03/2021 20:52:54] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 20:52:54] Initializing Server
+   INFO  [04/03/2021 20:52:54] Server Is Listening On Port 9000
+   INFO  [04/03/2021 20:52:54] Running Main Loop
+ WARNING [04/03/2021 20:52:55] Power Electricity Now Is Motor
+ WARNING [04/03/2021 20:52:55] Timer To Turn On Refrigerator Was Set For 30 Secs
+   INFO  [04/03/2021 20:56:46] Application Started
+   INFO  [04/03/2021 20:56:46] Configuration File Loaded!
+   INFO  [04/03/2021 20:56:46] Websocket is running!
+   INFO  [04/03/2021 20:56:47] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 20:56:47] Initializing Server
+   INFO  [04/03/2021 20:56:47] Server Is Listening On Port 9000
+   INFO  [04/03/2021 20:56:47] Running Main Loop
+ WARNING [04/03/2021 20:56:48] Power Electricity Now Is Motor
+ WARNING [04/03/2021 20:56:48] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 20:57:18] Timer or Alarm Turned On Refrigerator
+ WARNING [04/03/2021 20:57:23] Shutting Down!
+   INFO  [04/03/2021 20:57:57] Application Started
+   INFO  [04/03/2021 20:57:57] Configuration File Loaded!
+   INFO  [04/03/2021 20:57:57] Websocket is running!
+   INFO  [04/03/2021 20:57:58] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 20:57:58] Initializing Server
+   INFO  [04/03/2021 20:57:58] Server Is Listening On Port 9000
+   INFO  [04/03/2021 20:57:58] Running Main Loop
+ WARNING [04/03/2021 20:57:58] Power Electricity Now Is Motor
+ WARNING [04/03/2021 20:57:58] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 20:58:27] Shutting Down!
+   INFO  [04/03/2021 21:00:40] Application Started
+   INFO  [04/03/2021 21:00:40] Configuration File Loaded!
+   INFO  [04/03/2021 21:00:40] Websocket is running!
+   INFO  [04/03/2021 21:00:41] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:00:41] Initializing Server
+   INFO  [04/03/2021 21:00:41] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:00:41] Running Main Loop
+ WARNING [04/03/2021 21:00:42] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:00:42] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:00:57] Shutting Down!
+   INFO  [04/03/2021 21:01:11] Application Started
+   INFO  [04/03/2021 21:01:11] Configuration File Loaded!
+   INFO  [04/03/2021 21:01:11] Websocket is running!
+   INFO  [04/03/2021 21:01:12] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:01:12] Initializing Server
+   INFO  [04/03/2021 21:01:12] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:01:12] Running Main Loop
+ WARNING [04/03/2021 21:01:12] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:01:12] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:01:42] Timer or Alarm Turned On Refrigerator
+ WARNING [04/03/2021 21:01:59] Shutting Down!
+   INFO  [04/03/2021 21:02:01] Application Started
+   INFO  [04/03/2021 21:02:01] Configuration File Loaded!
+   INFO  [04/03/2021 21:02:01] Websocket is running!
+   INFO  [04/03/2021 21:02:02] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:02:02] Initializing Server
+   INFO  [04/03/2021 21:02:02] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:02:02] Running Main Loop
+ WARNING [04/03/2021 21:02:02] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:02:02] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:02:32] Timer or Alarm Turned On Refrigerator
+ WARNING [04/03/2021 21:03:26] Shutting Down!
+   INFO  [04/03/2021 21:03:58] Application Started
+   INFO  [04/03/2021 21:03:58] Configuration File Loaded!
+   INFO  [04/03/2021 21:03:58] Websocket is running!
+   INFO  [04/03/2021 21:03:59] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:03:59] Initializing Server
+   INFO  [04/03/2021 21:03:59] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:03:59] Running Main Loop
+ WARNING [04/03/2021 21:04:00] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:04:00] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:04:27] Shutting Down!
+   INFO  [04/03/2021 21:04:28] Application Started
+   INFO  [04/03/2021 21:04:28] Configuration File Loaded!
+   INFO  [04/03/2021 21:04:28] Websocket is running!
+   INFO  [04/03/2021 21:04:29] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:04:29] Initializing Server
+   INFO  [04/03/2021 21:04:29] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:04:29] Running Main Loop
+ WARNING [04/03/2021 21:04:30] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:04:30] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:05:00] Timer or Alarm Turned On Refrigerator
+ WARNING [04/03/2021 21:05:29] Shutting Down!
+   INFO  [04/03/2021 21:06:26] Application Started
+   INFO  [04/03/2021 21:06:26] Configuration File Loaded!
+   INFO  [04/03/2021 21:06:26] Websocket is running!
+   INFO  [04/03/2021 21:06:27] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:06:27] Initializing Server
+   INFO  [04/03/2021 21:06:27] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:06:27] Running Main Loop
+ WARNING [04/03/2021 21:06:27] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:06:27] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:06:41] Shutting Down!
+   INFO  [04/03/2021 21:07:06] Application Started
+   INFO  [04/03/2021 21:07:06] Configuration File Loaded!
+   INFO  [04/03/2021 21:07:06] Websocket is running!
+   INFO  [04/03/2021 21:07:07] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:07:07] Initializing Server
+   INFO  [04/03/2021 21:07:07] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:07:07] Running Main Loop
+ WARNING [04/03/2021 21:07:08] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:07:08] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:07:34] Shutting Down!
+   INFO  [04/03/2021 21:24:02] Application Started
+   INFO  [04/03/2021 21:24:02] Configuration File Loaded!
+   INFO  [04/03/2021 21:24:02] Websocket is running!
+   INFO  [04/03/2021 21:24:03] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:24:03] Initializing Server
+   INFO  [04/03/2021 21:24:03] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:24:03] Running Main Loop
+ WARNING [04/03/2021 21:24:04] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:24:04] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:24:20] Shutting Down!
+   INFO  [04/03/2021 21:24:35] Application Started
+   INFO  [04/03/2021 21:24:35] Configuration File Loaded!
+   INFO  [04/03/2021 21:24:35] Websocket is running!
+   INFO  [04/03/2021 21:24:36] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:24:36] Initializing Server
+   INFO  [04/03/2021 21:24:36] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:24:36] Running Main Loop
+ WARNING [04/03/2021 21:24:37] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:24:37] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:24:54] Shutting Down!
+   INFO  [04/03/2021 21:25:56] Application Started
+   INFO  [04/03/2021 21:25:56] Configuration File Loaded!
+   INFO  [04/03/2021 21:25:56] Websocket is running!
+   INFO  [04/03/2021 21:25:57] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:25:57] Initializing Server
+   INFO  [04/03/2021 21:25:57] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:25:57] Running Main Loop
+ WARNING [04/03/2021 21:25:58] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:25:58] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:26:28] Timer or Alarm Turned On Refrigerator
+ WARNING [04/03/2021 21:26:40] Shutting Down!
+   INFO  [04/03/2021 21:27:07] Application Started
+   INFO  [04/03/2021 21:27:07] Configuration File Loaded!
+   INFO  [04/03/2021 21:27:07] Websocket is running!
+   INFO  [04/03/2021 21:27:08] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:27:08] Initializing Server
+   INFO  [04/03/2021 21:27:08] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:27:08] Running Main Loop
+ WARNING [04/03/2021 21:27:09] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:27:09] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:27:39] Timer or Alarm Turned On Refrigerator
+ WARNING [04/03/2021 21:28:26] Shutting Down!
+   INFO  [04/03/2021 21:32:36] Application Started
+   INFO  [04/03/2021 21:32:36] Configuration File Loaded!
+   INFO  [04/03/2021 21:32:36] Websocket is running!
+   INFO  [04/03/2021 21:32:37] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:32:37] Initializing Server
+   INFO  [04/03/2021 21:32:37] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:32:37] Running Main Loop
+ WARNING [04/03/2021 21:32:38] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:32:38] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:32:46] Shutting Down!
+   INFO  [04/03/2021 21:35:19] Application Started
+   INFO  [04/03/2021 21:35:19] Configuration File Loaded!
+   INFO  [04/03/2021 21:35:19] Websocket is running!
+   INFO  [04/03/2021 21:35:20] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:35:20] Initializing Server
+   INFO  [04/03/2021 21:35:20] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:35:20] Running Main Loop
+ WARNING [04/03/2021 21:35:22] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:35:22] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:35:52] Timer or Alarm Turned On Refrigerator
+ WARNING [04/03/2021 21:37:23] Shutting Down!
+   INFO  [04/03/2021 21:53:02] Application Started
+   INFO  [04/03/2021 21:53:02] Configuration File Loaded!
+   INFO  [04/03/2021 21:53:02] Websocket is running!
+   INFO  [04/03/2021 21:53:03] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:53:03] Initializing Server
+   INFO  [04/03/2021 21:53:03] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:53:03] Running Main Loop
+ WARNING [04/03/2021 21:53:04] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:53:04] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:53:34] Timer or Alarm Turned On Refrigerator
+ WARNING [04/03/2021 21:54:37] Shutting Down!
+   INFO  [04/03/2021 21:55:44] Application Started
+   INFO  [04/03/2021 21:55:44] Configuration File Loaded!
+   INFO  [04/03/2021 21:55:44] Websocket is running!
+   INFO  [04/03/2021 21:55:45] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:55:45] Initializing Server
+   INFO  [04/03/2021 21:55:45] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:55:45] Running Main Loop
+ WARNING [04/03/2021 21:55:45] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:55:45] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 21:56:15] Timer or Alarm Turned On Refrigerator
+ WARNING [04/03/2021 21:57:11] Shutting Down!
+   INFO  [04/03/2021 21:59:33] Application Started
+   INFO  [04/03/2021 21:59:33] Configuration File Loaded!
+   INFO  [04/03/2021 21:59:33] Websocket is running!
+   INFO  [04/03/2021 21:59:34] Running Arduino Getter Data Thread...
+ WARNING [04/03/2021 21:59:34] Initializing Server
+   INFO  [04/03/2021 21:59:34] Server Is Listening On Port 9000
+   INFO  [04/03/2021 21:59:34] Running Main Loop
+ WARNING [04/03/2021 21:59:34] Power Electricity Now Is Motor
+ WARNING [04/03/2021 21:59:34] Timer To Turn On Refrigerator Was Set For 30 Secs
+ WARNING [04/03/2021 22:00:04] Timer or Alarm Turned On Refrigerator
+ WARNING [04/03/2021 22:09:59] Heater Temperature Was Reached
+ WARNING [04/03/2021 22:10:03] Limit Reached POWER_STATUS[MOTOR], Washer Was Turned Off
+ WARNING [04/03/2021 22:10:03] Heater Temperature Was Reached
+ WARNING [04/03/2021 22:10:32] Limit Reached POWER_STATUS[MOTOR], Washer Was Turned Off
+ WARNING [04/03/2021 22:10:32] Heater Temperature Was Reached
+ WARNING [04/03/2021 22:10:59] Heater Temperature Was Reached
+ WARNING [04/03/2021 22:11:05] Heater Temperature Was Reached
+ WARNING [04/03/2021 22:11:10] Heater Temperature Was Reached
+   INFO  [04/03/2021 22:11:27] Updating Heater Limit To 70
+ WARNING [04/03/2021 22:11:34] Limit Reached POWER_STATUS[MOTOR], Washer Was Turned Off
+   INFO  [04/03/2021 22:12:15] Updating Motor Limit To 90.1
+ WARNING [04/03/2021 22:12:23] Limit Reached POWER_STATUS[MOTOR], Washer Was Turned Off
+ WARNING [04/03/2021 22:12:33] Limit Reached POWER_STATUS[MOTOR], Washer Was Turned Off
+ WARNING [04/03/2021 22:23:43] Limit Reached POWER_STATUS[MOTOR], Washer Was Turned Off
+ WARNING [04/03/2021 22:25:49] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:28:04] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:42:07] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:42:45] Motor Power Was Cut
+ WARNING [04/03/2021 22:42:49] Power Electricity Now Is EDL
+ WARNING [04/03/2021 22:42:51] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:42:52] Limit Reached POWER_STATUS[MOTOR], Refrigerator Was Turned Off
+ WARNING [04/03/2021 22:42:53] EDL Power Was Cut
+ WARNING [04/03/2021 22:42:54] Power Electricity Now Is EDL
+ WARNING [04/03/2021 22:43:03] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:43:04] Limit Reached POWER_STATUS[MOTOR], Refrigerator Was Turned Off
+   INFO  [04/03/2021 22:43:19] Updating EDL Limit To 95.1
+ WARNING [04/03/2021 22:43:33] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:43:43] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:43:47] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:44:07] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:44:08] Limit Reached POWER_STATUS[MOTOR], Refrigerator Was Turned Off
+ WARNING [04/03/2021 22:44:17] Limit Reached POWER_STATUS[MOTOR], Beds Was Turned Off
+ WARNING [04/03/2021 22:44:18] Limit Reached POWER_STATUS[MOTOR], Refrigerator Was Turned Off
+ WARNING [04/03/2021 22:44:19] Limit Reached POWER_STATUS[MOTOR], Refrigerator Was Turned Off
+ WARNING [04/03/2021 22:44:20] Limit Reached POWER_STATUS[MOTOR], Washer Was Turned Off
+ WARNING [04/03/2021 22:44:42] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+   INFO  [04/03/2021 22:45:12] Updating EDL Limit To 99.9
+ WARNING [04/03/2021 22:45:17] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:45:21] Limit Reached POWER_STATUS[MOTOR], LivingRoom Was Turned Off
+ WARNING [04/03/2021 22:45:25] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:45:26] Limit Reached POWER_STATUS[MOTOR], Refrigerator Was Turned Off
+ WARNING [04/03/2021 22:46:08] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:46:12] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:46:30] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:46:31] Limit Reached POWER_STATUS[MOTOR], Refrigerator Was Turned Off
+ WARNING [04/03/2021 22:46:36] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 22:46:37] Limit Reached POWER_STATUS[MOTOR], Refrigerator Was Turned Off
+ WARNING [04/03/2021 22:48:00] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [04/03/2021 23:34:49] Shutting Down!

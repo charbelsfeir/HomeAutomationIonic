@@ -95,6 +95,7 @@ namespace HomeAutomation
 
     void Appliance::updateScreenData()
     {
+        // std::cout << "Updating screen" << std::endl;
         screen.sendMessage(this->screenOutput, "txt", this->status == true?this->amps:0.0f);
         screen.sendMessage(this->screenBtn, "val", this->status == true ? 1 : 0);
     }

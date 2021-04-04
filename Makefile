@@ -8,7 +8,7 @@ HEADERDIR="$(shell pwd)/include"
 BOOST_HEADERS=$(addprefix -I, $(wildcard ./boost/libs/*/include))
 # WEBSOCKETCPP_HEADERS=$(addprefix -I, $(wildcard /usr/local/include/))
 # NLOHMANN_HEADERS=$(addprefix -I, $(wildcard ./json/include))
-INCLUDES= -I/usr/local/include -I$(HEADERDIR) -I./boost/ -I./boost/lib $(BOOST_HEADERS) $(NLOHMANN_HEADERS)
+INCLUDES= -I/usr/local/include -I/usr/include -I$(HEADERDIR) -I./boost/ -I./boost/lib $(BOOST_HEADERS) $(NLOHMANN_HEADERS)
 SRCS = $(wildcard src/*.cc)
 OBJS=$(SRCS:.cc=.o)
 # HEADERS:=$(shell find $(HEADERDIR) -name '*.hpp')

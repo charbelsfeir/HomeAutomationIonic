@@ -6,13 +6,13 @@ namespace HomeAutomation
     {
     }
 
-    Serial::Serial(std::string port, uint32_t baudrate)
+    Serial::Serial(std::string port, int baudrate)
     {
         this->port = port;
         this->baudrate = baudrate;
     }
 
-    uint32_t Serial::openDevice()
+    int Serial::openDevice()
     {
         this->fd = open(this->port.c_str(), O_RDWR | O_NONBLOCK | O_NOCTTY);
         struct termios options;
@@ -38,8 +38,19 @@ namespace HomeAutomation
         default:
             return -1;
         }
-        cfsetispeed(&options, speed);
-        cfsetospeed(&options, speed);
+        std::cout << "Baudrate " << speed << std::endl;
+        cfsetispeed(&options, this->baudrate);
+        cfsetospeed(&options, this->baudrate);
+        // cfsetispeed(&options, speed);
+        // cfsetospeed(&options, speed);
+        // ioctl(this->fd, TCSETS2, &options);
+        tcflush(this->fd, TCIFLUSH);
+        if (tcsetattr(this->fd, TCSANOW, &options) != 0)
+        {
+            std::cout << "Error setting serial port configuration" << std::endl;
+            //printf("Error %i from tcsetattr: %s\n", errno, strerror(errno));
+            return 0;
+        }
         return 1;
     }
 
@@ -121,7 +132,7 @@ namespace HomeAutomation
                 idx++;
             }
         }
-        resultMessage[idx]='\0';
+        resultMessage[idx] = '\0';
         // std::cout << "Arduino " << resultMessage << std::endl;
 
         return strdup(resultMessage);

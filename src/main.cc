@@ -423,6 +423,7 @@ void motorPower(json config)
     if (totAmps > motorLimit)
     {
         float max = 0.0f;
+        std::cout << "Wakeup" << std::endl;
         screen.wakeup();
         int idx = 0, applianceIdx, wifiApplianceIdx = -1;
         for (auto appliance : appliances)
@@ -671,10 +672,11 @@ void getArduinoData(Arduino *_arduino, Screen *_screen, std::vector<Appliance> *
         char *str = _arduino->readMessage();
         if (strlen(str) > 0)
         {
-            // std::cout << "Arduino data " << str << std::endl;
             std::string msg(str);
             if (msg == "wakeup")
             {
+                std::cout << "Wakeup" << std::endl;
+
                 _screen->wakeup();
             }
             else if (msg.rfind("amps:", 0) == 0)
@@ -969,23 +971,24 @@ std::string getIPAddress()
 
 void applianceWebsocketCallback(std::string msg, server *ws_, std::vector<Appliance> *appliances_, std::vector<WifiAppliance> *wifiAppliances_, websocketpp::connection_hdl hdl, websocketpp::frame::opcode::value opcode, std::string path)
 {
-    std::cout << "Appliance server " << msg << std::endl;
+    // std::cout << "Appliance server " << msg << std::endl;
     if (msg.rfind("Connected:", 0) == 0)
     {
         msg = msg.substr(10);
         std::cout << "Connected " << msg << std::endl;
         int id = stoi(msg.substr(1));
         bool alreadyExists = false;
-        for (auto wfAppliance : wifiAppliances)
+        // for (auto wfAppliance : &wifiAppliances_)
+        for (int i = 0; i < wifiAppliances_->size(); i++)
         {
-            if (wfAppliance.getId() == id)
+            if (wifiAppliances_->at(i).getId() == id)
                 alreadyExists = true;
         }
         if (!alreadyExists)
         {
             WifiAppliance wifiAppliance(id, msg);
-            wifiAppliances.insert(wifiAppliances.begin(), wifiAppliance);
-            sort(wifiAppliances.begin(), wifiAppliances.end(), compareIds);
+            wifiAppliances_->insert(wifiAppliances_->begin(), wifiAppliance);
+            sort(wifiAppliances_->begin(), wifiAppliances_->end(), compareIds);
         }
     }
     else if (msg.rfind("{", 0) == 0)
@@ -995,7 +998,7 @@ void applianceWebsocketCallback(std::string msg, server *ws_, std::vector<Applia
             json ws_msg = json::parse(msg);
             std::string str = ws_msg["wifi_number"].get<std::string>().substr(1);
             int id = std::atoi(str.c_str());
-            wifiAppliances.at(id).setAmpVal(ws_msg["amps"].get<float>());
+            wifiAppliances_->at(id).setAmpVal(ws_msg["amps"].get<float>());
         }
         catch (const std::exception &e)
         {
@@ -1004,19 +1007,73 @@ void applianceWebsocketCallback(std::string msg, server *ws_, std::vector<Applia
     }
 }
 
-void notificationWebsocketCallback(std::string msg, server *ws_, std::vector<Appliance> *appliances_, std::vector<WifiAppliance> *wifiAppliances_, websocketpp::connection_hdl hdl, websocketpp::frame::opcode::value opcode, std::string path)
-{
-    std::cout << "Notification server " << msg << std::endl;
-}
-
 void mobileControlwebsocketCallback(std::string msg, server *ws_, std::vector<Appliance> *appliances_, std::vector<WifiAppliance> *wifiAppliances_, websocketpp::connection_hdl hdl, websocketpp::frame::opcode::value opcode, std::string path)
 {
-    std::cout << "Mobile control server " << msg << std::endl;
+    // std::cout << "Mobile control server " << msg << std::endl;
+    try
+    {
+        json request = json::parse(msg);
+        std::string request_name = request["name"].get<std::string>();
+        if (request_name == "all")
+        {
+
+            json response; // = json::object();
+            json appliancesConf = json::array();
+            // for(auto appliance: &appliances_){
+            for (int i = 0; i < appliances_->size(); i++)
+            {
+                appliancesConf.push_back(json({{"name", appliances_->at(i).getName()}, {"state", appliances_->at(i).getStatus()}, {"amps", appliances_->at(i).getAmp()}}));
+            }
+            // for(auto wifiappliance: &wifiAppliances_){
+            for (int i = 0; i < wifiAppliances_->size(); i++)
+            {
+                appliancesConf.push_back(json({{"name", wifiAppliances_->at(i).getName()}, {"state", wifiAppliances_->at(i).getStatus()}, {"amps", wifiAppliances_->at(i).getAmp()}}));
+            }
+            response["appliances"] = appliancesConf;
+            response["totalamps"] = getTotalAmps();
+            response["heatertemp"] = heaterTemp;
+            response["housetemp"] = houseTemp;
+            ws_->send(hdl, response.dump(), websocketpp::frame::opcode::text);
+        }
+        else if (request_name == "specific")
+        {
+            bool foundAppliance = false;
+            for (int i = 0; i < appliances_->size(); i++)
+            {
+                if (appliances_->at(i).getName() == request["appliance_name"])
+                {
+                    request["state"].get<bool>() == true ? appliances_->at(i).turnOn() : appliances_->at(i).turnOff();
+                    foundAppliance = true;
+                    break;
+                }
+            }
+            if (!foundAppliance)
+            {
+                for (int i = 0; i < wifiAppliances_->size(); i++)
+                {
+                    if (wifiAppliances_->at(i).getName() == request["appliance_name"])
+                    {
+                        request["state"].get<bool>() == true ? wifiAppliances_->at(i).turnOn() : wifiAppliances_->at(i).turnOff();
+                        // foundAppliance = true;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    catch (const std::exception &e)
+    {
+    }
 }
 
-void (*WebsocketServer::callbackApplianceFunction)(std::string, server *, std::vector<Appliance> *, std::vector<WifiAppliance>*, websocketpp::connection_hdl, websocketpp::frame::opcode::value, std::string);
-void (*WebsocketServer::callbackOnOffFunction)(std::string, server *, std::vector<Appliance> *, std::vector<WifiAppliance>*, websocketpp::connection_hdl, websocketpp::frame::opcode::value, std::string);
-void (*WebsocketServer::callbackNotificationFunction)(std::string, server *, std::vector<Appliance> *, std::vector<WifiAppliance>*, websocketpp::connection_hdl, websocketpp::frame::opcode::value, std::string);
+void notificationWebsocketCallback(std::string msg, server *ws_, std::vector<Appliance> *appliances_, std::vector<WifiAppliance> *wifiAppliances_, websocketpp::connection_hdl hdl, websocketpp::frame::opcode::value opcode, std::string path)
+{
+    // std::cout << "Notification server " << msg << std::endl;
+}
+
+void (*WebsocketServer::callbackApplianceFunction)(std::string, server *, std::vector<Appliance> *, std::vector<WifiAppliance> *, websocketpp::connection_hdl, websocketpp::frame::opcode::value, std::string);
+void (*WebsocketServer::callbackOnOffFunction)(std::string, server *, std::vector<Appliance> *, std::vector<WifiAppliance> *, websocketpp::connection_hdl, websocketpp::frame::opcode::value, std::string);
+void (*WebsocketServer::callbackNotificationFunction)(std::string, server *, std::vector<Appliance> *, std::vector<WifiAppliance> *, websocketpp::connection_hdl, websocketpp::frame::opcode::value, std::string);
 // void (*WebsocketServer::onoff_callback)(std::string, server *, std::vector<Appliance> *, std::vector<WifiAppliance>*, websocketpp::connection_hdl, websocketpp::frame::opcode::value);
 int main()
 {

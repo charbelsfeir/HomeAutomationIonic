@@ -6,23 +6,22 @@
 
 <body>
     <script>
-        var ws_1 = new WebSocket("ws://192.168.16.110:8080/")
-        ws_1.onopen = function (e) {
-            ws_1.send("hello");
-        }
-        ws_1.onmessage = function (e) {
-            // ws.send("hey whatsup?");
-            console.log(e.data);
-        }
-        ws_1.onerror = function (e) {
-            console.log(e);
-        }
-        setInterval(function(){
-            ws_1.send("2");
-        }, 1000);
-        var ws_2 = new WebSocket("ws://192.168.16.110:8081/")
+        // var ws_1 = new WebSocket("ws://192.168.16.110:8080/")    // wireless appliances websocket
+        // ws_1.onopen = function (e) {
+        //     ws_1.send("hello");
+        // }
+        // ws_1.onmessage = function (e) {
+        //     console.log(e.data);
+        // }
+        // ws_1.onerror = function (e) {
+        //     console.log(e);
+        // }
+        // setInterval(function(){
+        //     ws_1.send("2");
+        // }, 1000);
+        var ws_2 = new WebSocket("ws://192.168.16.110:8081/") // mobile on off websocket
         ws_2.onopen = function (e) {
-            ws_2.send("hello");
+            // ws_2.send("hello");
         }
         ws_2.onmessage = function (e) {
             // ws.send("hey whatsup?");
@@ -32,23 +31,31 @@
             console.log(e);
         }
         setInterval(function(){
-            ws_2.send("2");
+            ws_2.send('{"name":"all"}');
         }, 1000);
-
-        var ws_3 = new WebSocket("ws://192.168.16.110:8082/")
-        ws_3.onopen = function (e) {
-            ws_2.send("hello");
-        }
-        ws_3.onmessage = function (e) {
-            // ws.send("hey whatsup?");
-            console.log(e.data);
-        }
-        ws_3.onerror = function (e) {
-            console.log(e);
-        }
+        var state = false;
         setInterval(function(){
-            ws_3.send("2");
-        }, 1000);
+            ws_2.send('{"name":"specific", "state": '+state+', "appliance_name":"AC9"}');
+            if(state === true)
+            state = false;
+            else
+            state=true;
+        }, 2000);
+
+        // var ws_3 = new WebSocket("ws://192.168.16.110:8082/") // notification websocket
+        // ws_3.onopen = function (e) {
+        //     ws_2.send("hello");
+        // }
+        // ws_3.onmessage = function (e) {
+        //     // ws.send("hey whatsup?");
+        //     console.log(e.data);
+        // }
+        // ws_3.onerror = function (e) {
+        //     console.log(e);
+        // }
+        // setInterval(function(){
+        //     ws_3.send("2");
+        // }, 1000);
     </script>
 </body>
 
