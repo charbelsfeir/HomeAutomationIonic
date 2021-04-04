@@ -1,10 +1,10 @@
+// #pragma once
 #include <nlohmann/json.hpp>
 #include <fstream>
 #include <thread>
 #include <screen.hpp>
 #include <arduino.hpp>
 #include <appliance.hpp>
-#include <wifiappliance.hpp>
 #include <appliancetimer.hpp>
 #include <iostream>
 #include <string>
@@ -25,6 +25,7 @@
 #include <boost/asio/strand.hpp>
 #include <WebsocketServer.hpp>
 #include <websocketpp/server.hpp>
+#include <wifiappliance.hpp>
 #include <sys/socket.h> //socket
 #include <netinet/in.h> //sockaddr_in
 #include <arpa/inet.h>
@@ -943,67 +944,6 @@ bool compareIds(WifiAppliance wifiAppliance0, WifiAppliance wifiAppliance1)
     return wifiAppliance0.getId() < wifiAppliance1.getId();
 }
 
-void websocketCallback(std::string msg, server *ws_, std::vector<Appliance> *appliances_, websocketpp::connection_hdl hdl, websocketpp::frame::opcode::value opcode)
-{
-    // if (msg.length() > 0)
-    //     std::cout << "Message " << msg << std::endl;
-
-    if (msg.rfind("Connected:", 0) == 0)
-    {
-        msg = msg.substr(10);
-        std::cout << "Connected " << msg << std::endl;
-        int id = stoi(msg.substr(1));
-        bool alreadyExists = false;
-        for (auto wfAppliance : wifiAppliances)
-        {
-            if (wfAppliance.getId() == id)
-                alreadyExists = true;
-        }
-        if (!alreadyExists)
-        {
-            WifiAppliance wifiAppliance(id, ws_, hdl);
-            wifiAppliances.insert(wifiAppliances.begin(), wifiAppliance);
-            sort(wifiAppliances.begin(), wifiAppliances.end(), compareIds);
-        }
-    }
-    // else if (msg == "2")
-    // {
-    //     std::cout << "Received Heartbeat" << std::endl;
-    //     ws_->send(hdl, "3", websocketpp::frame::opcode::text);
-    // }
-    else if (msg.rfind("{", 0) == 0)
-    {
-        try
-        {
-            json ws_msg = json::parse(msg);
-            std::string str = ws_msg["wifi_number"].get<std::string>().substr(1);
-            int id = std::atoi(str.c_str());
-            wifiAppliances.at(id).setAmpVal(ws_msg["amps"].get<float>());
-            // std::cout << ws_msg << std::endl;
-        }
-        catch (const std::exception &e)
-        {
-            std::cerr << e.what() << '\n';
-        }
-
-        // std::cout << ws_msg["amps"] << std::endl;
-        // std::cout << "Turning on off" << std::endl;
-        // if (!status)
-        //     ws_->send(hdl, "IO:20:ON", websocketpp::frame::opcode::text);
-        // else
-        //     ws_->send(hdl, "IO:20:OFF", websocketpp::frame::opcode::text);
-        // status = !status;
-    }
-    /*else{
-        std::cout << "Turning on off" << std::endl;
-        if(!status)
-        ws_->send(hdl, "IO:ON", websocketpp::frame::opcode::text);
-        else
-        ws_->send(hdl, "IO:OFF", websocketpp::frame::opcode::text);
-        status = !status;
-    }*/
-}
-
 std::string getIPAddress()
 {
     const char *google_dns_server = "8.8.8.8";
@@ -1024,14 +964,60 @@ std::string getIPAddress()
 
     char buffer[100];
     const char *p = inet_ntop(AF_INET, &name.sin_addr, buffer, 100);
-    // Free memory
-    // freeifaddrs(interfaces);
     return std::string(buffer);
 }
 
-// typedef server::message_ptr;
-// void WebsocketServer::on_message(server *s, websocketpp::connection_hdl hdl, message_ptr msg);
-void (*WebsocketServer::callback)(std::string, server *, std::vector<Appliance> *, websocketpp::connection_hdl, websocketpp::frame::opcode::value);
+void applianceWebsocketCallback(std::string msg, server *ws_, std::vector<Appliance> *appliances_, std::vector<WifiAppliance> *wifiAppliances_, websocketpp::connection_hdl hdl, websocketpp::frame::opcode::value opcode, std::string path)
+{
+    std::cout << "Appliance server " << msg << std::endl;
+    if (msg.rfind("Connected:", 0) == 0)
+    {
+        msg = msg.substr(10);
+        std::cout << "Connected " << msg << std::endl;
+        int id = stoi(msg.substr(1));
+        bool alreadyExists = false;
+        for (auto wfAppliance : wifiAppliances)
+        {
+            if (wfAppliance.getId() == id)
+                alreadyExists = true;
+        }
+        if (!alreadyExists)
+        {
+            WifiAppliance wifiAppliance(id, msg);
+            wifiAppliances.insert(wifiAppliances.begin(), wifiAppliance);
+            sort(wifiAppliances.begin(), wifiAppliances.end(), compareIds);
+        }
+    }
+    else if (msg.rfind("{", 0) == 0)
+    {
+        try
+        {
+            json ws_msg = json::parse(msg);
+            std::string str = ws_msg["wifi_number"].get<std::string>().substr(1);
+            int id = std::atoi(str.c_str());
+            wifiAppliances.at(id).setAmpVal(ws_msg["amps"].get<float>());
+        }
+        catch (const std::exception &e)
+        {
+            std::cerr << e.what() << '\n';
+        }
+    }
+}
+
+void notificationWebsocketCallback(std::string msg, server *ws_, std::vector<Appliance> *appliances_, std::vector<WifiAppliance> *wifiAppliances_, websocketpp::connection_hdl hdl, websocketpp::frame::opcode::value opcode, std::string path)
+{
+    std::cout << "Notification server " << msg << std::endl;
+}
+
+void mobileControlwebsocketCallback(std::string msg, server *ws_, std::vector<Appliance> *appliances_, std::vector<WifiAppliance> *wifiAppliances_, websocketpp::connection_hdl hdl, websocketpp::frame::opcode::value opcode, std::string path)
+{
+    std::cout << "Mobile control server " << msg << std::endl;
+}
+
+void (*WebsocketServer::callbackApplianceFunction)(std::string, server *, std::vector<Appliance> *, std::vector<WifiAppliance>*, websocketpp::connection_hdl, websocketpp::frame::opcode::value, std::string);
+void (*WebsocketServer::callbackOnOffFunction)(std::string, server *, std::vector<Appliance> *, std::vector<WifiAppliance>*, websocketpp::connection_hdl, websocketpp::frame::opcode::value, std::string);
+void (*WebsocketServer::callbackNotificationFunction)(std::string, server *, std::vector<Appliance> *, std::vector<WifiAppliance>*, websocketpp::connection_hdl, websocketpp::frame::opcode::value, std::string);
+// void (*WebsocketServer::onoff_callback)(std::string, server *, std::vector<Appliance> *, std::vector<WifiAppliance>*, websocketpp::connection_hdl, websocketpp::frame::opcode::value);
 int main()
 {
     std::string ipAddress = getIPAddress();
@@ -1040,9 +1026,8 @@ int main()
     writeLog("Application Started\n", INFO);
     loadConfigFiles();
     writeLog("Configuration File Loaded!\n", INFO);
-    WebsocketServer websocketServer(8080, &websocketCallback, &appliances);
-    // std::thread(&websocketServer.init_websocket).detach();
-    // std::thread(run_websocket, "192.168.16.111", 8080, 2, &appliances, &websocketCallback).detach();
+    WebsocketServer applianceWebsocketServer(8080, &applianceWebsocketCallback, &mobileControlwebsocketCallback, &notificationWebsocketCallback, &appliances, &wifiAppliances);
+    std::cout << "appliance websocket running" << std::endl;
     writeLog("Websocket is running!\n", INFO);
     std::this_thread::sleep_for(std::chrono::milliseconds(950));
     std::thread arduinoData(getArduinoData, &arduino, &screen, &appliances);

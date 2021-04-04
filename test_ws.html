@@ -6,19 +6,48 @@
 
 <body>
     <script>
-        var ws = new WebSocket("ws://192.168.16.108:8080/")
-        ws.onopen = function (e) {
-            ws.send("hello");
+        var ws_1 = new WebSocket("ws://192.168.16.110:8080/")
+        ws_1.onopen = function (e) {
+            ws_1.send("hello");
         }
-        ws.onmessage = function (e) {
+        ws_1.onmessage = function (e) {
             // ws.send("hey whatsup?");
             console.log(e.data);
         }
-        ws.onerror = function (e) {
+        ws_1.onerror = function (e) {
             console.log(e);
         }
         setInterval(function(){
-            ws.send("2");
+            ws_1.send("2");
+        }, 1000);
+        var ws_2 = new WebSocket("ws://192.168.16.110:8081/")
+        ws_2.onopen = function (e) {
+            ws_2.send("hello");
+        }
+        ws_2.onmessage = function (e) {
+            // ws.send("hey whatsup?");
+            console.log(e.data);
+        }
+        ws_2.onerror = function (e) {
+            console.log(e);
+        }
+        setInterval(function(){
+            ws_2.send("2");
+        }, 1000);
+
+        var ws_3 = new WebSocket("ws://192.168.16.110:8082/")
+        ws_3.onopen = function (e) {
+            ws_2.send("hello");
+        }
+        ws_3.onmessage = function (e) {
+            // ws.send("hey whatsup?");
+            console.log(e.data);
+        }
+        ws_3.onerror = function (e) {
+            console.log(e);
+        }
+        setInterval(function(){
+            ws_3.send("2");
         }, 1000);
     </script>
 </body>

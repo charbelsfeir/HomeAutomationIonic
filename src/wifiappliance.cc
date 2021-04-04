@@ -2,17 +2,24 @@
 
 namespace HomeAutomation
 {
-    WifiAppliance::WifiAppliance(int id, server *ws_, websocketpp::connection_hdl hdl)
+    WifiAppliance::WifiAppliance(){}
+
+    WifiAppliance::WifiAppliance(int id, std::string name){
+        this->id = id;
+        this->name = name;
+    }
+
+    /*WifiAppliance::WifiAppliance(int id, server *ws_, websocketpp::connection_hdl hdl)
     {
         this->ws_ = ws_;
         this->id = id;
         this->hdl = hdl;
         std::cout << "Wifi " << this->id << " is connected" << std::endl;
-    }
+    }*/
 
     int WifiAppliance::getId() { return this->id; }
 
-    WifiAppliance::WifiAppliance(std::string name, std::string waveFile, bool onResetMotor, bool onResetEdl, bool disabledOnMotor, Screen screen, ApplianceTimer applianceTimer)
+    WifiAppliance::WifiAppliance(int id, std::string name, std::string waveFile, bool onResetMotor, bool onResetEdl, bool disabledOnMotor, Screen screen, ApplianceTimer applianceTimer)
     {
         this->id = id;
         this->name = name;
@@ -67,7 +74,7 @@ namespace HomeAutomation
         std::stringstream ss;
         this->amps = 0.0f;
         ss << "IO:" << std::setw(2) << this->id << ":OFF";
-        this->ws_->send(this->hdl, (std::string)ss.str(), websocketpp::frame::opcode::text);
+        // this->ws_->send(this->hdl, (std::string)ss.str(), websocketpp::frame::opcode::text);
         // this->ws_->write(boost::asio::buffer(ss.str()));
     }
 
@@ -78,7 +85,7 @@ namespace HomeAutomation
         ss << "IO:" << std::setw(2) << this->id << ":ON";
         // message_ptr msg_tr;
 
-        this->ws_->send(this->hdl, (std::string)ss.str(), websocketpp::frame::opcode::text);
+        // this->ws_->send(this->hdl, (std::string)ss.str(), websocketpp::frame::opcode::text);
         // this->ws_->write(boost::asio::buffer(ss.str()));
     }
 

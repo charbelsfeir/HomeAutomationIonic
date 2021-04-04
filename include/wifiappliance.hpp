@@ -1,25 +1,29 @@
 #pragma once
-#include <boost/beast/core.hpp>
-#include <boost/beast/websocket.hpp>
-#include <boost/asio/dispatch.hpp>
-#include <boost/asio/strand.hpp>
+// #include <boost/beast/core.hpp>
+// #include <boost/beast/websocket.hpp>
+// #include <boost/asio/dispatch.hpp>
+// #include <boost/asio/strand.hpp>
+#include <iomanip>
 #include <iostream>
 #include <screen.hpp>
 #include <appliancetimer.hpp>
-#include <websocketpp/server.hpp>
-#include <WebsocketServer.hpp>
-#include <appliance.hpp>
+// #include <websocketpp/config/asio_no_tls.hpp>
+// #include <websocketpp/server.hpp>
+// #include <WebsocketServer.hpp>
+// #include <appliance.hpp>
 
-namespace beast = boost::beast;         // from <boost/beast.hpp>
-namespace websocket = beast::websocket; // from <boost/beast/websocket.hpp>
+// namespace beast = boost::beast;         // from <boost/beast.hpp>
+// namespace websocket = beast::websocket; // from <boost/beast/websocket.hpp>
 namespace HomeAutomation
 {
-
+    // typedef websocketpp::server<websocketpp::config::asio> server;
     class WifiAppliance
     {
     public:
-        WifiAppliance(int id, server *ws_, websocketpp::connection_hdl hdl);
-        WifiAppliance(std::string name, std::string waveFile, bool onResetMotor, bool onResetEdl, bool disabledOnMotor, Screen screen, ApplianceTimer applianceTimer);
+        WifiAppliance();
+        // WifiAppliance(int id, server *ws_, websocketpp::connection_hdl hdl);
+        WifiAppliance(int id, std::string name);
+        WifiAppliance(int id, std::string name, std::string waveFile, bool onResetMotor, bool onResetEdl, bool disabledOnMotor, Screen screen, ApplianceTimer applianceTimer);
         bool isConnected();
         float getAmp();
         bool getStatus();
@@ -49,7 +53,7 @@ namespace HomeAutomation
         std::string screenOutput;
         std::string waveFile;
         ApplianceTimer applianceTimer;
-        server *ws_;
-        websocketpp::connection_hdl hdl;
+        // server *ws_;
+        // websocketpp::connection_hdl hdl;
     };
 } // namespace HomeAutomation
