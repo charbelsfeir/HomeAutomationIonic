@@ -57,7 +57,7 @@ float motorLimit = 100.0f;
 float edlLimit = 60.0f;
 bool isChecked = false;
 std::vector<Appliance> appliances;
-std::string powerSrcStr = "";
+std::string powerSrcStr = "nopower";
 uint8_t powerSrc = NOPOWER;
 uint8_t lastPowerSource = powerSrc;
 json appliancesConfig, screenConfig;
@@ -1033,6 +1033,7 @@ void mobileControlwebsocketCallback(std::string msg, server *ws_, std::vector<Ap
             response["totalamps"] = getTotalAmps();
             response["heatertemp"] = heaterTemp;
             response["housetemp"] = houseTemp;
+            response["powersource"] = powerSrcStr;
             ws_->send(hdl, response.dump(), websocketpp::frame::opcode::text);
         }
         else if (request_name == "specific")

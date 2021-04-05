@@ -906,3 +906,34 @@
  WARNING [04/03/2021 22:46:37] Limit Reached POWER_STATUS[MOTOR], Refrigerator Was Turned Off
  WARNING [04/03/2021 22:48:00] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
  WARNING [04/03/2021 23:34:49] Shutting Down!
+   INFO  [05/03/2021 14:08:40] Application Started
+   INFO  [05/03/2021 14:08:40] Configuration File Loaded!
+   INFO  [05/03/2021 14:08:40] Websocket is running!
+   INFO  [05/03/2021 14:08:41] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 14:08:41] Initializing Server
+   INFO  [05/03/2021 14:08:41] Server Is Listening On Port 9000
+   INFO  [05/03/2021 14:08:41] Running Main Loop
+ WARNING [05/03/2021 14:57:21] Shutting Down!
+   INFO  [05/03/2021 14:57:55] Application Started
+   INFO  [05/03/2021 14:57:55] Configuration File Loaded!
+   INFO  [05/03/2021 14:57:55] Websocket is running!
+   INFO  [05/03/2021 14:57:56] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 14:57:56] Initializing Server
+   INFO  [05/03/2021 14:57:56] Server Is Listening On Port 9000
+   INFO  [05/03/2021 14:57:56] Running Main Loop
+ WARNING [05/03/2021 14:58:44] Shutting Down!
+   INFO  [05/03/2021 14:59:19] Application Started
+   INFO  [05/03/2021 14:59:19] Configuration File Loaded!
+   INFO  [05/03/2021 14:59:19] Websocket is running!
+   INFO  [05/03/2021 14:59:20] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 14:59:20] Initializing Server
+   INFO  [05/03/2021 14:59:20] Server Is Listening On Port 9000
+   INFO  [05/03/2021 14:59:20] Running Main Loop
+ WARNING [05/03/2021 15:04:04] Shutting Down!
+   INFO  [05/03/2021 15:06:25] Application Started
+   INFO  [05/03/2021 15:06:25] Configuration File Loaded!
+   INFO  [05/03/2021 15:06:25] Websocket is running!
+   INFO  [05/03/2021 15:06:26] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 15:06:26] Initializing Server
+   INFO  [05/03/2021 15:06:26] Server Is Listening On Port 9000
+   INFO  [05/03/2021 15:06:26] Running Main Loop
