@@ -43,7 +43,7 @@ namespace HomeAutomation
         cfsetospeed(&options, this->baudrate);
         // cfsetispeed(&options, speed);
         // cfsetospeed(&options, speed);
-        // ioctl(this->fd, TCSETS2, &options);
+        ioctl(this->fd, TCSETS, &options);
         tcflush(this->fd, TCIFLUSH);
         if (tcsetattr(this->fd, TCSANOW, &options) != 0)
         {

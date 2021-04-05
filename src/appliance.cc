@@ -78,7 +78,8 @@ namespace HomeAutomation
         this->status = false;
         std::stringstream ss;
         this->amps = 0.0f;
-        // std::cout << "Pin " << this->name << " OFF" << &this->status << std::endl;
+        std::cout << "Pin " << this->name << " OFF " << &this->status << std::endl;
+        std::cout << "Status ref " << this->name << " OFF " << &this->status << std::endl;
         ss << "IO:" << this->outPin << ":OFF\n";
         arduino.sendMessage(ss.str());
     }
@@ -88,7 +89,8 @@ namespace HomeAutomation
         this->status = true;
         std::stringstream ss;
         ss << "IO:" << this->outPin << ":ON\n";
-        // std::cout << "Pin " << this->name << " ON" << &this->status << std::endl;
+        std::cout << "Pin " << this->name << " ON " << this->status << std::endl;
+        std::cout << "Status ref " << this->name << " ON" << &this->status << std::endl;
         // std::cout << "Turning on " << ss.str() << std::endl;
         arduino.sendMessage(ss.str());
     }

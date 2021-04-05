@@ -1069,7 +1069,7 @@ void mobileControlwebsocketCallback(std::string msg, server *ws_, std::vector<Ap
 
 void notificationWebsocketCallback(std::string msg, server *ws_, std::vector<Appliance> *appliances_, std::vector<WifiAppliance> *wifiAppliances_, websocketpp::connection_hdl hdl, websocketpp::frame::opcode::value opcode, std::string path)
 {
-    // std::cout << "Notification server " << msg << std::endl;
+    // while(true);
 }
 
 void (*WebsocketServer::callbackApplianceFunction)(std::string, server *, std::vector<Appliance> *, std::vector<WifiAppliance> *, websocketpp::connection_hdl, websocketpp::frame::opcode::value, std::string);

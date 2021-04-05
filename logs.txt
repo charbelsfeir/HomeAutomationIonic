@@ -937,3 +937,161 @@
  WARNING [05/03/2021 15:06:26] Initializing Server
    INFO  [05/03/2021 15:06:26] Server Is Listening On Port 9000
    INFO  [05/03/2021 15:06:26] Running Main Loop
+ WARNING [05/03/2021 15:50:25] Shutting Down!
+   INFO  [05/03/2021 16:11:38] Application Started
+   INFO  [05/03/2021 16:11:38] Configuration File Loaded!
+   INFO  [05/03/2021 16:11:38] Websocket is running!
+   INFO  [05/03/2021 16:11:39] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 16:11:39] Initializing Server
+   INFO  [05/03/2021 16:11:39] Server Is Listening On Port 9000
+   INFO  [05/03/2021 16:11:39] Running Main Loop
+ WARNING [05/03/2021 16:12:26] Shutting Down!
+   INFO  [05/03/2021 16:12:29] Application Started
+   INFO  [05/03/2021 16:12:29] Configuration File Loaded!
+   INFO  [05/03/2021 16:12:29] Websocket is running!
+   INFO  [05/03/2021 16:12:30] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 16:12:30] Initializing Server
+   INFO  [05/03/2021 16:12:30] Server Is Listening On Port 9000
+   INFO  [05/03/2021 16:12:30] Running Main Loop
+ WARNING [05/03/2021 16:12:41] Shutting Down!
+   INFO  [05/03/2021 16:13:22] Application Started
+   INFO  [05/03/2021 16:13:22] Configuration File Loaded!
+   INFO  [05/03/2021 16:13:22] Websocket is running!
+   INFO  [05/03/2021 16:13:23] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 16:13:23] Initializing Server
+   INFO  [05/03/2021 16:13:23] Server Is Listening On Port 9000
+   INFO  [05/03/2021 16:13:23] Running Main Loop
+ WARNING [05/03/2021 16:13:27] Shutting Down!
+   INFO  [05/03/2021 16:16:07] Application Started
+   INFO  [05/03/2021 16:16:07] Configuration File Loaded!
+   INFO  [05/03/2021 16:16:07] Websocket is running!
+   INFO  [05/03/2021 16:16:08] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 16:16:08] Initializing Server
+   INFO  [05/03/2021 16:16:08] Server Is Listening On Port 9000
+   INFO  [05/03/2021 16:16:08] Running Main Loop
+ WARNING [05/03/2021 16:16:08] Power Electricity Now Is EDL
+ WARNING [05/03/2021 16:16:11] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [05/03/2021 16:16:12] Limit Reached POWER_STATUS[MOTOR], Washer Was Turned Off
+   INFO  [05/03/2021 16:20:23] Updating EDL Limit To 99.9
+ WARNING [05/03/2021 16:20:56] EDL Power Was Cut
+ WARNING [05/03/2021 16:20:57] Power Electricity Now Is EDL
+ WARNING [05/03/2021 16:20:58] EDL Power Was Cut
+ WARNING [05/03/2021 16:23:57] Shutting Down!
+   INFO  [05/03/2021 16:23:59] Application Started
+   INFO  [05/03/2021 16:23:59] Configuration File Loaded!
+   INFO  [05/03/2021 16:23:59] Websocket is running!
+   INFO  [05/03/2021 16:24:00] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 16:24:00] Initializing Server
+   INFO  [05/03/2021 16:24:00] Server Is Listening On Port 9000
+   INFO  [05/03/2021 16:24:00] Running Main Loop
+ WARNING [05/03/2021 16:24:01] Power Electricity Now Is EDL
+ WARNING [05/03/2021 16:24:04] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [05/03/2021 16:24:05] Limit Reached POWER_STATUS[MOTOR], Washer Was Turned Off
+ WARNING [05/03/2021 16:24:13] EDL Power Was Cut
+ WARNING [05/03/2021 16:24:16] Power Electricity Now Is Motor
+ WARNING [05/03/2021 16:24:16] Timer To Turn On Refrigerator Was Set For 30 Secs
+   INFO  [05/03/2021 16:24:30] Updating EDL Limit To 99.9
+   INFO  [05/03/2021 16:24:44] Updating Motor Limit To 99.9
+ WARNING [05/03/2021 16:24:46] Timer or Alarm Turned On Refrigerator
+ WARNING [05/03/2021 16:24:58] Heater Temperature Was Reached
+   INFO  [05/03/2021 16:25:22] Updating Heater Limit To 80
+ WARNING [05/03/2021 16:26:41] Motor Power Was Cut
+ WARNING [05/03/2021 16:26:46] Power Electricity Now Is EDL
+   INFO  [05/03/2021 16:36:08] Application Started
+   INFO  [05/03/2021 16:36:08] Configuration File Loaded!
+   INFO  [05/03/2021 16:36:08] Websocket is running!
+   INFO  [05/03/2021 16:36:09] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 16:36:09] Initializing Server
+   INFO  [05/03/2021 16:36:09] Server Is Listening On Port 9000
+   INFO  [05/03/2021 16:36:09] Running Main Loop
+ WARNING [05/03/2021 16:36:09] Power Electricity Now Is EDL
+ WARNING [05/03/2021 16:36:12] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [05/03/2021 16:36:15] Limit Reached POWER_STATUS[MOTOR], Beds Was Turned Off
+   INFO  [05/03/2021 16:36:52] Application Started
+   INFO  [05/03/2021 16:36:52] Configuration File Loaded!
+   INFO  [05/03/2021 16:36:52] Websocket is running!
+   INFO  [05/03/2021 16:36:53] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 16:36:53] Initializing Server
+   INFO  [05/03/2021 16:36:53] Server Is Listening On Port 9000
+   INFO  [05/03/2021 16:36:53] Running Main Loop
+ WARNING [05/03/2021 16:36:53] Power Electricity Now Is EDL
+ WARNING [05/03/2021 16:36:55] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [05/03/2021 16:36:58] Limit Reached POWER_STATUS[MOTOR], Beds Was Turned Off
+   INFO  [05/03/2021 16:39:26] Updating EDL Limit To 99.9
+ WARNING [05/03/2021 16:40:41] Heater Temperature Was Reached
+ WARNING [05/03/2021 16:41:27] Heater Temperature Was Reached
+ WARNING [05/03/2021 16:42:49] Shutting Down!
+   INFO  [05/03/2021 16:43:50] Application Started
+   INFO  [05/03/2021 16:43:50] Configuration File Loaded!
+   INFO  [05/03/2021 16:43:50] Websocket is running!
+   INFO  [05/03/2021 16:43:51] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 16:43:51] Initializing Server
+   INFO  [05/03/2021 16:43:51] Server Is Listening On Port 9000
+   INFO  [05/03/2021 16:43:51] Running Main Loop
+ WARNING [05/03/2021 16:43:51] Power Electricity Now Is EDL
+ WARNING [05/03/2021 16:43:54] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [05/03/2021 16:43:55] Limit Reached POWER_STATUS[MOTOR], Washer Was Turned Off
+ WARNING [05/03/2021 16:48:46] Shutting Down!
+   INFO  [05/03/2021 16:49:12] Application Started
+   INFO  [05/03/2021 16:49:12] Configuration File Loaded!
+   INFO  [05/03/2021 16:49:12] Websocket is running!
+   INFO  [05/03/2021 16:49:13] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 16:49:13] Initializing Server
+   INFO  [05/03/2021 16:49:13] Server Is Listening On Port 9000
+   INFO  [05/03/2021 16:49:13] Running Main Loop
+ WARNING [05/03/2021 16:49:14] Power Electricity Now Is EDL
+   INFO  [05/03/2021 16:49:19] Application Started
+   INFO  [05/03/2021 16:49:19] Configuration File Loaded!
+   INFO  [05/03/2021 16:49:19] Websocket is running!
+   INFO  [05/03/2021 16:49:20] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 16:49:20] Initializing Server
+   INFO  [05/03/2021 16:49:20] Server Is Listening On Port 9000
+   INFO  [05/03/2021 16:49:20] Running Main Loop
+ WARNING [05/03/2021 16:49:20] Power Electricity Now Is EDL
+ WARNING [05/03/2021 16:49:23] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [05/03/2021 16:49:24] Limit Reached POWER_STATUS[MOTOR], Beds Was Turned Off
+   INFO  [05/03/2021 16:50:28] Application Started
+   INFO  [05/03/2021 16:50:28] Configuration File Loaded!
+   INFO  [05/03/2021 16:50:28] Websocket is running!
+   INFO  [05/03/2021 16:50:29] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 16:50:29] Initializing Server
+   INFO  [05/03/2021 16:50:29] Server Is Listening On Port 9000
+   INFO  [05/03/2021 16:50:29] Running Main Loop
+ WARNING [05/03/2021 16:50:29] Power Electricity Now Is EDL
+ WARNING [05/03/2021 16:50:31] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [05/03/2021 16:50:34] Limit Reached POWER_STATUS[MOTOR], Beds Was Turned Off
+   INFO  [05/03/2021 16:51:14] Application Started
+   INFO  [05/03/2021 16:51:14] Configuration File Loaded!
+   INFO  [05/03/2021 16:51:14] Websocket is running!
+   INFO  [05/03/2021 16:51:15] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 16:51:15] Initializing Server
+   INFO  [05/03/2021 16:51:15] Server Is Listening On Port 9000
+   INFO  [05/03/2021 16:51:15] Running Main Loop
+ WARNING [05/03/2021 16:51:16] Power Electricity Now Is EDL
+ WARNING [05/03/2021 16:51:18] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [05/03/2021 16:51:19] Limit Reached POWER_STATUS[MOTOR], Washer Was Turned Off
+ WARNING [05/03/2021 16:53:20] Shutting Down!
+   INFO  [05/03/2021 16:53:47] Application Started
+   INFO  [05/03/2021 16:53:47] Configuration File Loaded!
+   INFO  [05/03/2021 16:53:47] Websocket is running!
+   INFO  [05/03/2021 16:53:48] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 16:53:48] Initializing Server
+   INFO  [05/03/2021 16:53:48] Server Is Listening On Port 9000
+   INFO  [05/03/2021 16:53:48] Running Main Loop
+ WARNING [05/03/2021 16:53:48] Power Electricity Now Is EDL
+ WARNING [05/03/2021 16:53:51] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [05/03/2021 16:53:52] Limit Reached POWER_STATUS[MOTOR], Washer Was Turned Off
+ WARNING [05/03/2021 16:57:31] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [05/03/2021 16:57:33] Limit Reached POWER_STATUS[MOTOR], Beds Was Turned Off
+   INFO  [05/03/2021 16:58:01] Updating EDL Limit To 99.9
+   INFO  [05/03/2021 16:58:18] Updating Heater Limit To 80
+   INFO  [05/03/2021 17:28:52] Application Started
+   INFO  [05/03/2021 17:28:52] Configuration File Loaded!
+   INFO  [05/03/2021 17:28:52] Websocket is running!
+   INFO  [05/03/2021 17:28:53] Running Arduino Getter Data Thread...
+ WARNING [05/03/2021 17:28:53] Initializing Server
+   INFO  [05/03/2021 17:28:53] Server Is Listening On Port 9000
+   INFO  [05/03/2021 17:28:53] Running Main Loop
+ WARNING [05/03/2021 17:28:53] Power Electricity Now Is EDL
+ WARNING [05/03/2021 17:28:54] Limit Reached POWER_STATUS[MOTOR], Kitchen Was Turned Off
+ WARNING [05/03/2021 17:28:55] Limit Reached POWER_STATUS[MOTOR], Washer Was Turned Off
