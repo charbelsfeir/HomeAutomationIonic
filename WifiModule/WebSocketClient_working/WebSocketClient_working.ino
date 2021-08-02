@@ -12,6 +12,7 @@
 #include <ArduinoJson.h>
 #include <WebSocketsClient.h>
 #include <WiFiUdp.h>
+#include <ESP_EEPROM.h>
 #include <Hash.h>
 
 ESP8266WiFiMulti WiFiMulti;
@@ -92,10 +93,48 @@ void webSocketEvent(WStype_t type, uint8_t *payload, size_t length)
 	}
 }
 
+String readEEPROM()
+{
+	int eeprom_address = 0;
+	char eeprom_char;
+	EEPROM.get(eeprom_address, eeprom_char);
+	bool gotSsid = false;
+	if (eeprom_char == 'S')
+	{
+		String ssid = "", pass = "";
+		for (int i = 1; i < 50; i++)
+		{
+			EEPROM.get(i, eeprom_char);
+			if (!gotSsid)
+			{
+				if (eeprom_char == 'P')
+				{
+					eeprom_address = i + 1;
+					gotSsid = true;
+					continue;
+				}
+			}
+			else
+			{
+			}
+			// else if (eeprom_char == '.') {}
+		}
+	}
+}
+
 void setup()
 {
 	USE_SERIAL.begin(115200);
-
+	// EEPROM Saved SSID & PASS
+	// [S]ssid_name[P]password.
+	EEPROM.begin(50);
+	char first_letter_eeprom;
+	EEPROM.get(0, first_letter_eeprom);
+	if (first_letter_eeprom == 'S')
+	{
+		Serial.println("Configured!");
+		//configured_wireless_appliance = true;
+	}
 	for (uint8_t t = 4; t > 0; t--)
 	{
 		delay(1000);
@@ -138,6 +177,24 @@ void loop()
 	}
 }
 
+void saveDataToEEPROM(const char *ssid, const char *pass)
+{
+	int eeprom_address = 0;
+	EEPROM.put(eeprom_address, 'S');
+	for (int i = 1; i < strlen(ssid); i++)
+	{
+		EEPROM.put(i, ssid[i]);
+		eeprom_address = i;
+	}
+	EEPROM.put(eeprom_address, 'P');
+	++eeprom_address;
+	for (int i = 0; i < strlen(pass); i++)
+	{
+		EEPROM.put(eeprom_address + i, pass[i]);
+	}
+	EEPROM.commit();
+}
+
 void WirelessApplianceConfigured()
 {
 	if (toPing)
@@ -174,21 +231,13 @@ String RemoveDoubleQuotes(char string[])
 	int i;
 	for (i = 0; i < strlen(string); i++)
 	{
-		// Serial.print((int)string[i]);
-		// Serial.print(" ");Serial.println(string[i]);
 		if ((string[i] >= 'a' && string[i] <= 'z') || (string[i] >= 'A' && string[i] <= 'Z') || string[i] == '{' || string[i] == '}' || (int)string[i] == '"' || string[i] == ':' || string[i] == ',')
 		{
-			// if(string[i] == 226)
-			// new_string += '"';
-			// else
 			new_string += string[i];
-			// Serial.println(string[i]);
 		}
 	}
 	if (new_string.endsWith("\""))
 		new_string = new_string.substring(0, new_string.length() - 1);
-	// Serial.println(new_string);
-	// new_string[i] = '\0';
 	return new_string;
 }
 
@@ -204,11 +253,8 @@ void WirelessApplianceNotConfigured()
 		{
 			packetBuffer[len] = 0;
 		}
-		// String new_packet = RemoveDoubleQuotes(packetBuffer);
 		Serial.println(packetBuffer);
-		auto error =  deserializeJson(jsonBuffer, packetBuffer);
-		
-		//JsonObject &root = jsonBuffer.parseObject(packetBuffer);
+		auto error = deserializeJson(jsonBuffer, packetBuffer);
 		if (!error)
 		{
 			Serial.println("deserialization succeeded");
@@ -228,9 +274,11 @@ void WirelessApplianceNotConfigured()
 				Serial.println(ssid);
 				Serial.print("password ");
 				Serial.println(pass);
+				saveDataToEEPROM(ssid, pass);
 			}
 		}
-		else{
+		else
+		{
 			Serial.println(error.c_str());
 		}
 		Serial.print("From ");
