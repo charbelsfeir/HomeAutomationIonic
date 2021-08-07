@@ -19,7 +19,7 @@
         // setInterval(function(){
         //     ws_1.send("2");
         // }, 1000);
-        var ws_2 = new WebSocket("ws://192.168.16.110:8081/") // mobile on off websocket
+        var ws_2 = new WebSocket("ws://localhost:8000/") // mobile on off websocket
         ws_2.onopen = function (e) {
             // ws_2.send("hello");
         }
@@ -30,17 +30,17 @@
         ws_2.onerror = function (e) {
             console.log(e);
         }
-        setInterval(function(){
-            ws_2.send('{"name":"all"}');
+        setInterval(function () {
+            ws_2.send('{"type":"heartbeat"}');
         }, 1000);
-        var state = false;
-        setInterval(function(){
-            ws_2.send('{"name":"specific", "state": '+state+', "appliance_name":"AC9"}');
-            if(state === true)
-            state = false;
+        /*var state = false;
+        setInterval(function () {
+            ws_2.send('{"name":"specific", "state": ' + state + ', "appliance_name":"AC9"}');
+            if (state === true)
+                state = false;
             else
-            state=true;
-        }, 2000);
+                state = true;
+        }, 2000);*/
 
         // var ws_3 = new WebSocket("ws://192.168.16.110:8082/") // notification websocket
         // ws_3.onopen = function (e) {

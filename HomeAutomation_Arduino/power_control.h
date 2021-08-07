@@ -323,6 +323,18 @@ void turnOffAll()
     }
 }
 
+void defaultMotorPinOff()
+{
+    for (int pinNumber = Relay_AC2; pinNumber <= Relay_water_heater2; pinNumber++)
+    {
+        appliances_pins_status[pinNumber - 30] = OFF;
+        digitalWrite(pinNumber, OFF);
+    }
+    appliances_pins_status[Relay_wm - 30] = OFF;
+    digitalWrite(Relay_wm, OFF);
+    turnOnOff();
+}
+
 void controlPower()
 {
     if (relayDown == true)
@@ -408,6 +420,7 @@ void controlPower()
             {
                 NANO_SERIAL.print("Ra7itLD.wav!");
                 Serial.println("Ra7it el Dawle");
+                defaultMotorPinOff();
                 delay(5);
                 // alert2Message = "alert:2:1";
                 // runs();
@@ -418,6 +431,7 @@ void controlPower()
             {
                 NANO_SERIAL.print("Ra7LM.wav!");
                 Serial.println("Ra7 l Moteur");
+                defaultMotorPinOff();
                 delay(5);
                 // alert2Message = "alert:2:2";
                 // runs();

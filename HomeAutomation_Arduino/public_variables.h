@@ -140,6 +140,7 @@ void checkDayPowerMotor(float limit);
 float getDaySolarPower();
 float getDayEdlMotorPower();
 void turnSolarOffAll();
+void defaultMotorPinOff();
 //		NEXTION Library
 void hidePins(int pin);
 void showPins(int pin);
