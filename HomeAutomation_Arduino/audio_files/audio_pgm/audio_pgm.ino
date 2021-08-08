@@ -35,7 +35,7 @@ void loop()
     String filename = "";
     while ((c = Serial.read()) != '!')
     {
-      if (c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z' || c == '.')
+      if (c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z' || c == '.' || c >= '0' && c <= '9')
         filename += c;
     }
     if (filename != "")
