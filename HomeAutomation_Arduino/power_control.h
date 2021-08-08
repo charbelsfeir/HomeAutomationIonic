@@ -365,15 +365,6 @@ void controlPower()
                 NANO_SERIAL.print("EjitLD.wav!");
                 Serial.println("Ejit el dawle");
                 delay(5);
-                /*Serial3.print("#sw!At_"+TIME+"-#");
-      Serial3.print("#sw!"+DATE+"_#");
-      Serial3.write("#sw!Ejit Al Dawle\n#");
-      Serial3.print("#S!EjitLD.wav!#");*/
-                // alert2Message = "alert:2:3";
-                // runs();
-                // serialToUno.sendMessageToUno("10",READING);
-                //serialToUno.sendMessageToUno("EjitLD.wav!",READING);
-                // delay(5);
             }
             if (lastPowerSource == STATUS_NOELEC || lastPowerSource == STATUS_MOTOR)
             {
@@ -393,16 +384,14 @@ void controlPower()
             {
                 Serial.println("Eja el moteur");
                 NANO_SERIAL.print("EjaLM.wav!");
-                // alert2Message = "alert:2:4";
-                // runs();
-                // serialToUno.sendMessageToUno("11",READING);
-                //serialToUno.sendMessageToUno("EjaLM.wav!",READING);
+                defaultMotorPinOff();
                 delay(5);
             }
             if (lastPowerSource == STATUS_NOELEC)
             {
                 lastPowerSource = STATUS_MOTOR;
                 isToReadPower = false;
+                defaultMotorPinOff();
                 onStatusSwitch(0);
             }
             lastPowerSource = STATUS_MOTOR;
@@ -454,24 +443,23 @@ void controlPower()
 
 void defaultEdlOn() //DEFAULT ON
 {
-    int j = 4;
     //        HIGH means ON
-    for (int i = 34; i <= 38; i++)
+    for (int pinNumber = Relay_lr_bath2; pinNumber <= Relay_ref; pinNumber++)
     {
-        appliances_pins_status[j] = 1;
-        j++;
-        digitalWrite(i, HIGH);
+        appliances_pins_status[pinNumber - 30] = 1;
+        digitalWrite(pinNumber, HIGH);
     }
+    turnOnOff();
 }
 
 void defaultMotorOn()
 {
-    int j = 4;
-    for (int i = 34; i <= 36; i++)
+    for (int pinNumber = Relay_lr_bath2; pinNumber <= Relay_ref; pinNumber++)
     {
-        appliances_pins_status[j] = 1;
-        j++;
-        // digitalWrite(i,HIGH);
+        if (pinNumber == Relay_wm)
+            continue;
+        appliances_pins_status[pinNumber - 30] = 1;
+        digitalWrite(pinNumber, HIGH);
     }
     turnOnOff();
 }
