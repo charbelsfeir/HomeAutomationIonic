@@ -444,6 +444,8 @@ void controlPower()
 void defaultEdlOn() //DEFAULT ON
 {
     //        HIGH means ON
+    appliances_pins_status[Relay_AC2 - 30] = 1;
+    digitalWrite(Relay_AC2, HIGH);
     for (int pinNumber = Relay_lr_bath2; pinNumber <= Relay_ref; pinNumber++)
     {
         appliances_pins_status[pinNumber - 30] = 1;

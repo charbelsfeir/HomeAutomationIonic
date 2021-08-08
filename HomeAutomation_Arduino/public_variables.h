@@ -50,7 +50,7 @@ long startTimePowerControl = 0, startTimeDayEdlMotorPower = 0, startTimeSolarPow
 
 float limitAmp_Motor = 10, limitAmp_EDL = 16, limitAmp_Solar = 10;
 
-char disabledMotorButtons[3][4] = {"bt0", "bt1", "bt2"};
+char disabledMotorButtons[2][4] = {"bt1", "bt2"};
 char screenAppliancesState[9][4] = {"bt0", "bt1", "bt2", "bt3", "bt4", "bt5", "bt6", "bt7", "bt8"};
 char screenTextBoxes[9][4] = {"n7", "n8", "n10", "n9", "n13", "n14", "n15", "n11", "n12"};
 char applianceTones[9][13] = {"Ta2AC9.wav!", "Ta2AC12.wav!", "Ta2HD.wav!", "Ta2HM.wav!", "Ta2LR.wav!", "Ta2Beds.wav!", "Ta2Kit.wav!", "Ta2WM.wav!", "Ta2LRef.wav!"};
