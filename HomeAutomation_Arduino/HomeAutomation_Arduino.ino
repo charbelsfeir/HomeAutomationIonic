@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <Wire.h>
 #include <splitFunction.h>
 #include "public_variables.h"
 #include "temp_humi.h"
@@ -10,14 +11,16 @@
 void setup()
 {
   Serial.begin(115200);
+  Wire.begin();
   NEXTION_SERIAL.begin(115200);
   // NEXTION_SERIAL.setTimeout(250);
   ESP_SERIAL.begin(115200);
   // ESP_SERIAL.setTimeout(1500);
-  NANO_SERIAL.begin(115200);
+  // NANO_SERIAL.begin(115200);
   // NANO_SERIAL.setTimeout(1500);
 
   myRTC.updateTime();
+  // heartbeatTime = myRTC.seconds * 60 + myRTC.minutes * 60 + myRTC.hours;
   String TIME = String(myRTC.hours) + ":" + String(myRTC.minutes) + ":" + String(myRTC.seconds);
   String DATE = String(myRTC.dayofmonth) + "/" + String(myRTC.month) + "/" + String(myRTC.year);
   delay(5);
@@ -44,10 +47,14 @@ void loop()
   turnOnOff();
   checkAlarms();
   checkTimers();
-  /*if (Serial.available())
-  {
-    char c = Serial.read();
-    NANO_SERIAL.print(c);
-    Serial.print(c);
-  }*/
+  // if (!isToSendHeartbeat)
+  // {
+  //   heartbeatTime = true;
+  // }
+  // if (myRTC.seconds * 60 + myRTC.minutes * 60 + myRTC.hours - heartbeatTime > 2)
+  // {
+  //   Serial.println("Sent to Nano heartbeat");
+  //   heartbeatTime = myRTC.seconds * 60 + myRTC.minutes * 60 + myRTC.hours;
+  //   sendMessageToNano("#Heartbeat!");
+  // }
 }

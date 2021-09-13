@@ -6,7 +6,7 @@
 
 #define NEXTION_SERIAL Serial1
 #define ESP_SERIAL Serial2
-#define NANO_SERIAL Serial3
+// #define NANO_SERIAL Serial3
 
 #define STATUS_MOTOR 0
 #define STATUS_EDL 1
@@ -14,7 +14,6 @@
 
 #define HEATER_OFF 0
 #define HEATER_ON 1
-
 #include <ourNextion.h>
 #include "WaterLevel.h"
 #include <MeasurementTools.h>
@@ -28,7 +27,8 @@ Ammeter myAmmeter;
 
 bool standbyButtonPressed = false, firstTime = true, relayDown = false, isDataSentToScreen = false, currentDisplay = true, night = true, IR_Sensor_Status = false;
 bool isToReadPower = false, isToReadSolarPower = false, isToReadEdlMotorPower = false;
-bool lastSolarStatus = false;
+bool lastSolarStatus = false, isToSendHeartbeat = false, isLastPowerSourceNoElec = true;
+bool isBatteriesRechargingAt6 = false;
 
 byte heaterEdlLastStatus = HEATER_OFF, heaterMotorLastStatus = HEATER_OFF;
 byte appliances_pins_status[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -45,7 +45,7 @@ int pinsPoweredOff[10] = {0};
 
 int clientsConnected = 0;
 
-long currentTime = 0;
+long currentTime = 0, heartbeatTime = 0;
 long startTimePowerControl = 0, startTimeDayEdlMotorPower = 0, startTimeSolarPower = 0;
 
 float limitAmp_Motor = 10, limitAmp_EDL = 16, limitAmp_Solar = 10;
@@ -155,4 +155,13 @@ int getHeaterTemp();
 int getTankLevel();
 void checkHeaterTemperature();
 void sendTempHum();
+
+void sendMessageToNano(String message)
+{
+    Wire.beginTransmission(0x08);
+    for (int idx = 0; idx < message.length(); idx++)
+        Wire.write(message[idx]);
+    Wire.endTransmission();
+}
+
 #endif

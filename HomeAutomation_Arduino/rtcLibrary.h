@@ -70,7 +70,7 @@ void translateTimerMessage(String strToSplit, char seperator)
   STRING string1(s[string.getLength() - 1]);
   String *s1 = string1.split(':');
   for (int i = 0; i < string.getLength() - 2; i++)
-    adjustTimers(s[i].toInt(), s[string.getLength() - 2], s1[0].toInt(), s1[1]);
+    adjustTimers(s[i].toInt() - 1, s[string.getLength() - 2], s1[0].toInt(), s1[1]);
 }
 void checkTimers()
 {
@@ -119,7 +119,7 @@ void checkAlarms()
 void adjustAlarm(String pin, String state, String Hour, String Minute)
 {
   myRTC.updateTime();
-  int pinNumber = pin.toInt();
+  int pinNumber = pin.toInt() - 1;
   myRTC.alarms[pinNumber].setAlarm(Hour.toInt(), Minute.toInt());
   if (state == "on")
     myRTC.alarms[pinNumber].turnOn();

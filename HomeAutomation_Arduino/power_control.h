@@ -27,12 +27,12 @@ void turnOffOverloadedPin(int pin, float amp)
         nextion.sendCommand("vis over,1");
         nextion.sendData("over", "txt", "Over Load");
         nextion.sendCommand("vis p0,1");
-        Serial.print(pinNumber);
+        Serial.println(pinNumber);
         digitalWrite(pinNumber, LOW);
         appliances_pins_status[pinNumber - 30] = 0;
         pinsPoweredOff[0] = pinsPoweredOff[0] + 1;
         pinsPoweredOff[pinsPoweredOff[0]] = pinNumber;
-        if (pinNumber - 30 == 3 || pinNumber - 30 == 4)
+        if (pinNumber == Relay_water_heater1 || pinNumber == Relay_water_heater2)
         {
             heaterEdlLastStatus = HEATER_OFF;
             heaterMotorLastStatus = HEATER_OFF;
@@ -41,14 +41,17 @@ void turnOffOverloadedPin(int pin, float amp)
         {
             if (i != pinNumber)
             {
-                hidePins(i - 29);
+                hidePins(i - 30);
             }
         }
         for (int i = 1; i <= pinsPoweredOff[0]; i++)
         {
-            showPins(pinsPoweredOff[i] - 29);
+            showPins(pinsPoweredOff[i] - 30);
         }
-        NANO_SERIAL.print(applianceTones[pinNumber - 30]);
+        Serial.print("Pin ");
+        Serial.print(pinNumber);
+        Serial.println(" reached the limit");
+        sendMessageToNano(applianceTones[pinNumber - 30]);
     }
     turnOnOff();
 }
@@ -87,7 +90,7 @@ void dayTimeMode()
         nextion.sendData("Moteur", "pic", 14);
         if (lastPowerSource != STATUS_EDL)
         {
-            NANO_SERIAL.print("EjitLD.wav!");
+            sendMessageToNano("EjitLD.wav!");
             Serial.println("Ejit l dawle");
             defaultSolarEdlOn();
             isToReadPower = false;
@@ -101,7 +104,7 @@ void dayTimeMode()
         nextion.sendData("Moteur", "pic", 15);
         if (lastPowerSource != STATUS_MOTOR)
         {
-            NANO_SERIAL.print("EjaLM.wav!");
+            sendMessageToNano("EjaLM.wav!");
             Serial.println("Eja el moteur");
             // Let nano speak
             defaultSolarMotorOn();
@@ -126,13 +129,13 @@ void dayTimeMode()
             Serial.println("Ra7it l dawle");
             // Let nano speak
 
-            NANO_SERIAL.print("Ra7itLD.wav!");
+            sendMessageToNano("Ra7itLD.wav!");
         }
         else if (lastPowerSource == STATUS_MOTOR)
         {
             Serial.println("Ra7 el moteur");
             // Let nano speak
-            NANO_SERIAL.print("Ra7LM.wav!");
+            sendMessageToNano("Ra7LM.wav!");
         }
         delay(5);
         lastPowerSource = STATUS_NOELEC;
@@ -343,16 +346,7 @@ void controlPower()
         nextion.sendData("over", "txt", "Over Load");
         nextion.sendCommand("vis p0,1");
     }
-    /*if (digitalRead(Solar_In_Pin) == LOW)
-    {
-        dayTimeMode();
-        if (!lastSolarStatus)
-        {
-            lastSolarStatus = true;
-            defaultSolarOn();
-        }
-    }
-    else*/
+
     {
         lastSolarStatus = false;
         // LOW means On                  &&              HIGH means Off
@@ -362,7 +356,7 @@ void controlPower()
             nextion.sendData("Moteur", "pic", 14);
             if (lastPowerSource != STATUS_EDL)
             {
-                NANO_SERIAL.print("EjitLD.wav!");
+                sendMessageToNano("EjitLD.wav!");
                 Serial.println("Ejit el dawle");
                 delay(5);
             }
@@ -371,7 +365,7 @@ void controlPower()
                 defaultEdlOn();
                 isToReadPower = false;
             }
-
+            isLastPowerSourceNoElec = false;
             lastPowerSource = STATUS_EDL;
             checkPowerEDL(limitAmp_EDL);
         }
@@ -383,7 +377,7 @@ void controlPower()
             if (lastPowerSource != STATUS_MOTOR)
             {
                 Serial.println("Eja el moteur");
-                NANO_SERIAL.print("EjaLM.wav!");
+                sendMessageToNano("EjaLM.wav!");
                 defaultMotorPinOff();
                 delay(5);
             }
@@ -394,6 +388,7 @@ void controlPower()
                 defaultMotorPinOff();
                 onStatusSwitch(0);
             }
+            isLastPowerSourceNoElec = false;
             lastPowerSource = STATUS_MOTOR;
             checkPowerMotor(limitAmp_Motor);
         }
@@ -402,31 +397,31 @@ void controlPower()
         else if (digitalRead(Edl_In_Pin) == LOW && digitalRead(Motor_In_Pin) == LOW)
         {
             checkPowerMotor(limitAmp_Motor);
+            isLastPowerSourceNoElec = false;
         }
         else if (multimeter.getVoltage() > 0)
         {
             if (lastPowerSource == STATUS_EDL)
             {
-                NANO_SERIAL.print("Ra7itLD.wav!");
+                sendMessageToNano("Ra7itLD.wav!");
                 Serial.println("Ra7it el Dawle");
                 defaultMotorPinOff();
                 delay(5);
-                // alert2Message = "alert:2:1";
-                // runs();
-                // serialToUno.sendMessageToUno("12",READING);
-                //serialToUno.sendMessageToUno("Ra7itLD.wav!",READING);
             }
             else if (lastPowerSource == STATUS_MOTOR)
             {
-                NANO_SERIAL.print("Ra7LM.wav!");
+                sendMessageToNano("Ra7LM.wav!");
                 Serial.println("Ra7 l Moteur");
                 defaultMotorPinOff();
                 delay(5);
-                // alert2Message = "alert:2:2";
-                // runs();
-                // serialToUno.sendMessageToUno("13",READING);
-                //serialToUno.sendMessageToUno("Ra7LM.wav!",READING);
             }
+
+            if (!isLastPowerSourceNoElec)
+            {
+                defaultMotorPinOff();
+                delay(5);
+            }
+            isLastPowerSourceNoElec = true;
             delay(5);
             lastPowerSource = STATUS_NOELEC;
             nextion.sendData("Moteur", "pic", 21);
@@ -502,6 +497,16 @@ void checkPowerMotor(float limit)
     }
 
     UpdateTime();
+    if (!isBatteriesRechargingAt6 && myRTC.hours == 18 && myRTC.minutes == 0 && myRTC.seconds == 0)
+    {
+        appliances_pins_status[0] = 1;
+        digitalWrite(Relay_AC2, HIGH);
+        isBatteriesRechargingAt6 = true;
+    }
+    else if (myRTC.seconds != 0)
+    {
+        isBatteriesRechargingAt6 = false;
+    }
     if (multimeter.getTotalPower() >= limit)
     {
         if (!isToReadPower)
@@ -510,7 +515,7 @@ void checkPowerMotor(float limit)
             startTimePowerControl = myRTC.seconds * 60 + myRTC.minutes * 60 + myRTC.hours;
             for (int i = 0; i < 4; i++)
             {
-                if (digitalRead(translateAtoD(multimeter.motorPowers[i])) == LOW)
+                if (multimeter.ammeters[translateAtoD(multimeter.motorPowers[i]) - 30].state == OFF)
                 {
                     continue;
                 }
@@ -526,7 +531,9 @@ void checkPowerMotor(float limit)
             }
             if (maxPowerPin != 0)
             {
-                turnOffOverloadedPin(maxPowerPin, maxPowerVal);
+                Serial.println(maxPowerPin - A0);
+                if (multimeter.ammeters[maxPowerPin - A0].state == ON)
+                    turnOffOverloadedPin(maxPowerPin, maxPowerVal);
             }
         }
         else if (currentTime - startTimePowerControl >= 3)
@@ -541,7 +548,12 @@ void checkPowerMotor(float limit)
                     maxPowerVal = powerVal;
                 }
             }
-            turnOffOverloadedPin(maxPowerPin, maxPowerVal);
+            if (maxPowerPin != 0)
+            {
+                Serial.println(maxPowerPin - A0);
+                if (multimeter.ammeters[maxPowerPin - A0].state == ON)
+                    turnOffOverloadedPin(maxPowerPin, maxPowerVal);
+            }
         }
     }
 }
@@ -561,25 +573,28 @@ void checkPowerEDL(float limit)
         {
             isToReadPower = true;
             startTimePowerControl = myRTC.seconds * 60 + myRTC.minutes * 60 + myRTC.hours;
-            for (int i = 0; i < 4; i++)
+            for (int i = 1; i < 7; i++)
             {
-                if (digitalRead(translateAtoD(multimeter.motorPowers[i])) == LOW)
+                if (multimeter.ammeters[i].state == OFF)
                 {
                     continue;
                 }
-                else
+                float powerVal = multimeter.ammeters[translateAtoD(multimeter.motorPowers[i]) - 30].getPinPower();
+                if (powerVal > maxPowerVal)
                 {
-                    float powerVal = multimeter.ammeters[translateAtoD(multimeter.motorPowers[i]) - 30].getPinPower();
-                    if (powerVal > maxPowerVal)
-                    {
-                        maxPowerPin = multimeter.ammeters[i].getPin();
-                        maxPowerVal = powerVal;
-                    }
+                    maxPowerPin = multimeter.ammeters[i].getPin();
+                    maxPowerVal = powerVal;
                 }
             }
             if (maxPowerPin != 0)
             {
-                turnOffOverloadedPin(maxPowerPin, maxPowerVal);
+                Serial.print(maxPowerPin);
+                Serial.print("\t");
+                Serial.print(A0);
+                Serial.print("\t");
+                Serial.println(maxPowerPin - A0);
+                if (multimeter.ammeters[maxPowerPin - A0].state == ON)
+                    turnOffOverloadedPin(maxPowerPin, maxPowerVal);
             }
         }
         else if (currentTime - startTimePowerControl >= 3)
@@ -594,7 +609,16 @@ void checkPowerEDL(float limit)
                     maxPowerVal = powerVal;
                 }
             }
-            turnOffOverloadedPin(maxPowerPin, maxPowerVal);
+            if (maxPowerPin != 0)
+            {
+                Serial.print(maxPowerPin);
+                Serial.print("\t");
+                Serial.print(A0);
+                Serial.print("\t");
+                Serial.println(maxPowerPin - A0);
+                if (multimeter.ammeters[maxPowerPin - A0].state == ON)
+                    turnOffOverloadedPin(maxPowerPin, maxPowerVal);
+            }
         }
     }
 }
@@ -663,11 +687,12 @@ void turnOnOverloadedPins()
             //multimeter.ammeters[pinsPoweredOff[i]-30].state=ON;
             //digitalWrite(pinsPoweredOff[i],HIGH);
             appliances_pins_status[pinsPoweredOff[i] - 30] = 1;
+
             turnOnOff();
-            pinsPoweredOff[0] -= 1;
         }
+        pinsPoweredOff[0] -= 1;
     }
-    for (int i = 1; i <= 9; i++)
+    for (int i = 0; i < 9; i++)
     {
         showPins(i);
     }
