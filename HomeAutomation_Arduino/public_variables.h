@@ -29,6 +29,7 @@ bool standbyButtonPressed = false, firstTime = true, relayDown = false, isDataSe
 bool isToReadPower = false, isToReadSolarPower = false, isToReadEdlMotorPower = false;
 bool lastSolarStatus = false, isToSendHeartbeat = false, isLastPowerSourceNoElec = true;
 bool isBatteriesRechargingAt6 = false;
+bool isSomethingWrong = false, isSomethingToWrite = false, isFirstTimeToPrint = true;
 
 byte heaterEdlLastStatus = HEATER_OFF, heaterMotorLastStatus = HEATER_OFF;
 byte appliances_pins_status[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -54,6 +55,8 @@ char disabledMotorButtons[2][4] = {"bt1", "bt2"};
 char screenAppliancesState[9][4] = {"bt0", "bt1", "bt2", "bt3", "bt4", "bt5", "bt6", "bt7", "bt8"};
 char screenTextBoxes[9][4] = {"n7", "n8", "n10", "n9", "n13", "n14", "n15", "n11", "n12"};
 char applianceTones[9][13] = {"Ta2AC9.wav!", "Ta2AC12.wav!", "Ta2HD.wav!", "Ta2HM.wav!", "Ta2LR.wav!", "Ta2Beds.wav!", "Ta2Kit.wav!", "Ta2WM.wav!", "Ta2LRef.wav!"};
+const char lcdMessages[13][12] = {"AC9", "AC12", "HD", "HM", "LR", "Kit", "WM", "Ref", "Motor", "Dawle", "Motor", "Dawle", "WaterLvl"};
+char lcdMessageToPrint[12];
 
 #define ISPRESSED digitalRead(standByButton)
 #define NOTPRESSED !digitalRead(standByButton)
@@ -164,4 +167,6 @@ void sendMessageToNano(String message)
     Wire.endTransmission();
 }
 
+void printString(String msg, int color, int cur, int len);
+void printInPlace(char *msg, int color, int cur);
 #endif

@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <Wire.h>
+#include <string.h>
 #include <splitFunction.h>
 #include "public_variables.h"
 #include "temp_humi.h"
@@ -7,6 +8,9 @@
 #include "WaterLevel.h"
 #include "nextion.h"
 #include "rtcLibrary.h"
+#include "led_lcd.h"
+
+long lastTimeMsgPrinted;
 
 void setup()
 {
@@ -15,9 +19,10 @@ void setup()
   NEXTION_SERIAL.begin(115200);
   // NEXTION_SERIAL.setTimeout(250);
   ESP_SERIAL.begin(115200);
-  // ESP_SERIAL.setTimeout(1500);
-  // NANO_SERIAL.begin(115200);
-  // NANO_SERIAL.setTimeout(1500);
+  matrix.begin();
+  //  matrix.setTextWrap(false);
+  matrix.setBrightness(15);
+  matrix.setTextColor(colors[0]);
 
   myRTC.updateTime();
   // heartbeatTime = myRTC.seconds * 60 + myRTC.minutes * 60 + myRTC.hours;
@@ -34,6 +39,7 @@ void setup()
   nextion.sendCommand("vis n6,0");
   nextion.sendCommand("vis n16,0");
   createAmmeters(50.1);
+  lastTimeMsgPrinted = millis();
 }
 
 void loop()
@@ -47,6 +53,20 @@ void loop()
   turnOnOff();
   checkAlarms();
   checkTimers();
+  if (isFirstTimeToPrint && isSomethingToWrite)
+  {
+    isFirstTimeToPrint = false;
+    lastTimeMsgPrinted = millis();
+  }
+  if (isSomethingToWrite && millis() - lastTimeMsgPrinted > 5000)
+  {
+    isSomethingToWrite = false;
+    isSomethingWrong = false;
+    isFirstTimeToPrint = true;
+    strcmp(lcdMessages, "");
+  }
+  printInPlace(lcdMessageToPrint, colors[0], 4);
+
   // if (!isToSendHeartbeat)
   // {
   //   heartbeatTime = true;

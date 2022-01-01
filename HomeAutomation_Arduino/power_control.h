@@ -51,6 +51,10 @@ void turnOffOverloadedPin(int pin, float amp)
         Serial.print("Pin ");
         Serial.print(pinNumber);
         Serial.println(" reached the limit");
+        isSomethingToWrite = true;
+        isSomethingWrong = true;
+        strcmp(lcdMessageToPrint, lcdMessages[pinNumber - 30]);
+
         sendMessageToNano(applianceTones[pinNumber - 30]);
     }
     turnOnOff();
@@ -357,6 +361,10 @@ void controlPower()
             if (lastPowerSource != STATUS_EDL)
             {
                 sendMessageToNano("EjitLD.wav!");
+                isSomethingToWrite = true;
+                isSomethingWrong = false;
+                strcmp(lcdMessageToPrint, lcdMessages[9]);
+
                 Serial.println("Ejit el dawle");
                 delay(5);
             }
@@ -378,6 +386,10 @@ void controlPower()
             {
                 Serial.println("Eja el moteur");
                 sendMessageToNano("EjaLM.wav!");
+                isSomethingToWrite = true;
+                isSomethingWrong = false;
+                strcmp(lcdMessageToPrint, lcdMessages[8]);
+
                 defaultMotorPinOff();
                 delay(5);
             }
@@ -385,6 +397,7 @@ void controlPower()
             {
                 lastPowerSource = STATUS_MOTOR;
                 isToReadPower = false;
+
                 defaultMotorPinOff();
                 onStatusSwitch(0);
             }
@@ -405,6 +418,10 @@ void controlPower()
             {
                 sendMessageToNano("Ra7itLD.wav!");
                 Serial.println("Ra7it el Dawle");
+                isSomethingToWrite = true;
+                isSomethingWrong = true;
+                strcmp(lcdMessageToPrint, lcdMessages[11]);
+
                 defaultMotorPinOff();
                 delay(5);
             }
@@ -412,6 +429,9 @@ void controlPower()
             {
                 sendMessageToNano("Ra7LM.wav!");
                 Serial.println("Ra7 l Moteur");
+                isSomethingToWrite = true;
+                isSomethingWrong = true;
+                strcmp(lcdMessageToPrint, lcdMessages[10]);
                 defaultMotorPinOff();
                 delay(5);
             }

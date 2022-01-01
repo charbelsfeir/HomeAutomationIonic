@@ -116,44 +116,4 @@ void runs()
     }
   }
 }
-/*void runs()
-{
-  while(Serial3.available())
-  {
-    char c;
-    String received="";
-    if((char)Serial3.read()=='%')
-    {
-      STRING s(received);
-      while((c=(char)Serial3.read())!='%')
-      {
-        if((c>='a' && c<='z') || (c>='A' && c<='Z') || (c>='!' && c<='>'))
-         received+=c;
-      }
-      if(received=="reqTemp" || s.contain("Temp") || s.contain("req"))
-      {
-        Serial3.print("%#h."+String(heaterTemperature)+".H."+String(houseTemperature)+".#%");
-      }
-      else if(received=="reqStats")
-      {
-        String x="!";
-        for(int i=1,j=0;i<10;i++,j++)
-        {
-              x+="@."+String(j)+'.'+String(T[i])+'.'+'#';
-        }
-        x+="!";
-        Serial3.print("%"+x+"%");
-      }
-      else if(s.startWith("ONOFF"))
-      {
-        String *string=s.split('.');
-        if(string[2]=="on")
-          T[string[1].toInt()]=1;
-        else if(string[2]=="off")
-          T[string[1].toInt()]=0;
-        turnOnOff();
-      }
-    }
-  }
-}*/
 #endif
