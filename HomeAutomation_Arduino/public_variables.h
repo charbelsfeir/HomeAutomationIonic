@@ -14,6 +14,8 @@
 
 #define HEATER_OFF 0
 #define HEATER_ON 1
+#define BLINKING_TIME 500
+#define BUZZER_TIME 100
 #include <ourNextion.h>
 #include "WaterLevel.h"
 #include <MeasurementTools.h>
@@ -29,14 +31,14 @@ bool standbyButtonPressed = false, firstTime = true, relayDown = false, isDataSe
 bool isToReadPower = false, isToReadSolarPower = false, isToReadEdlMotorPower = false;
 bool lastSolarStatus = false, isToSendHeartbeat = false, isLastPowerSourceNoElec = true;
 bool isBatteriesRechargingAt6 = false;
-bool isSomethingWrong = false, isSomethingToWrite = false, isFirstTimeToPrint = true;
+bool isSomethingWrong = false, isSomethingToWrite = false, isFirstTimeToPrint = true, isBlinking = false, isFirstTimeBlinking = false, isBuzzerOn = false;
 
 byte heaterEdlLastStatus = HEATER_OFF, heaterMotorLastStatus = HEATER_OFF;
 byte appliances_pins_status[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 const int Relay_AC2 = 30, Relay_AC3 = 31, Relay_water_heater1 = 32, Relay_water_heater2 = 33, Relay_lr_bath2 = 34, Relay_beds_bath1 = 35, Relay_k = 36, Relay_wm = 37, Relay_ref = 38;
 const int Amp_AC2 = A0, Amp_AC3 = A1, Amp_water_heater1 = A2, Amp_water_heater2 = A3, Amp_lr_bath2 = A4, Amp_beds_bath1 = A5, Amp_k = A6, Amp_wm = A7, Amp_ref = A8;
-int Edl_In_Pin = 28, Motor_In_Pin = 29, Solar_In_Pin = 2, standByButton = 43;
+int Edl_In_Pin = 28, Motor_In_Pin = 29, Solar_In_Pin = 2, standByButton = 43, buzzerPin = 46;
 int voltageLevelIn = A9;
 int heaterTempPin = A10;
 int heaterTempLimit = 50;
@@ -49,7 +51,7 @@ int clientsConnected = 0;
 long currentTime = 0, heartbeatTime = 0;
 long startTimePowerControl = 0, startTimeDayEdlMotorPower = 0, startTimeSolarPower = 0;
 
-float limitAmp_Motor = 10, limitAmp_EDL = 16, limitAmp_Solar = 10;
+float limitAmp_Motor = 10, limitAmp_EDL = 16.0, limitAmp_Solar = 10;
 
 char disabledMotorButtons[2][4] = {"bt1", "bt2"};
 char screenAppliancesState[9][4] = {"bt0", "bt1", "bt2", "bt3", "bt4", "bt5", "bt6", "bt7", "bt8"};
@@ -167,6 +169,6 @@ void sendMessageToNano(String message)
     Wire.endTransmission();
 }
 
-void printString(String msg, int color, int cur, int len);
+void printString(char *msg, int color, int cur, int len);
 void printInPlace(char *msg, int color, int cur);
 #endif

@@ -50,12 +50,14 @@ void turnOffOverloadedPin(int pin, float amp)
         }
         Serial.print("Pin ");
         Serial.print(pinNumber);
-        Serial.println(" reached the limit");
+        Serial.print(" reached the limit");
+        Serial.print("\t");
+        Serial.println(amp);
         isSomethingToWrite = true;
         isSomethingWrong = true;
-        strcmp(lcdMessageToPrint, lcdMessages[pinNumber - 30]);
+        strcpy(lcdMessageToPrint, lcdMessages[pinNumber - 30]);
 
-        sendMessageToNano(applianceTones[pinNumber - 30]);
+        //sendMessageToNano(applianceTones[pinNumber - 30]);
     }
     turnOnOff();
 }
@@ -94,7 +96,7 @@ void dayTimeMode()
         nextion.sendData("Moteur", "pic", 14);
         if (lastPowerSource != STATUS_EDL)
         {
-            sendMessageToNano("EjitLD.wav!");
+            //sendMessageToNano("EjitLD.wav!");
             Serial.println("Ejit l dawle");
             defaultSolarEdlOn();
             isToReadPower = false;
@@ -108,7 +110,7 @@ void dayTimeMode()
         nextion.sendData("Moteur", "pic", 15);
         if (lastPowerSource != STATUS_MOTOR)
         {
-            sendMessageToNano("EjaLM.wav!");
+            //sendMessageToNano("EjaLM.wav!");
             Serial.println("Eja el moteur");
             // Let nano speak
             defaultSolarMotorOn();
@@ -133,13 +135,13 @@ void dayTimeMode()
             Serial.println("Ra7it l dawle");
             // Let nano speak
 
-            sendMessageToNano("Ra7itLD.wav!");
+            //sendMessageToNano("Ra7itLD.wav!");
         }
         else if (lastPowerSource == STATUS_MOTOR)
         {
             Serial.println("Ra7 el moteur");
             // Let nano speak
-            sendMessageToNano("Ra7LM.wav!");
+            //sendMessageToNano("Ra7LM.wav!");
         }
         delay(5);
         lastPowerSource = STATUS_NOELEC;
@@ -360,10 +362,10 @@ void controlPower()
             nextion.sendData("Moteur", "pic", 14);
             if (lastPowerSource != STATUS_EDL)
             {
-                sendMessageToNano("EjitLD.wav!");
+                //sendMessageToNano("EjitLD.wav!");
                 isSomethingToWrite = true;
                 isSomethingWrong = false;
-                strcmp(lcdMessageToPrint, lcdMessages[9]);
+                strcpy(lcdMessageToPrint, lcdMessages[9]);
 
                 Serial.println("Ejit el dawle");
                 delay(5);
@@ -385,10 +387,10 @@ void controlPower()
             if (lastPowerSource != STATUS_MOTOR)
             {
                 Serial.println("Eja el moteur");
-                sendMessageToNano("EjaLM.wav!");
+                //sendMessageToNano("EjaLM.wav!");
                 isSomethingToWrite = true;
                 isSomethingWrong = false;
-                strcmp(lcdMessageToPrint, lcdMessages[8]);
+                strcpy(lcdMessageToPrint, lcdMessages[8]);
 
                 defaultMotorPinOff();
                 delay(5);
@@ -416,22 +418,22 @@ void controlPower()
         {
             if (lastPowerSource == STATUS_EDL)
             {
-                sendMessageToNano("Ra7itLD.wav!");
+                //sendMessageToNano("Ra7itLD.wav!");
                 Serial.println("Ra7it el Dawle");
                 isSomethingToWrite = true;
                 isSomethingWrong = true;
-                strcmp(lcdMessageToPrint, lcdMessages[11]);
+                strcpy(lcdMessageToPrint, lcdMessages[11]);
 
                 defaultMotorPinOff();
                 delay(5);
             }
             else if (lastPowerSource == STATUS_MOTOR)
             {
-                sendMessageToNano("Ra7LM.wav!");
+                //sendMessageToNano("Ra7LM.wav!");
                 Serial.println("Ra7 l Moteur");
                 isSomethingToWrite = true;
                 isSomethingWrong = true;
-                strcmp(lcdMessageToPrint, lcdMessages[10]);
+                strcpy(lcdMessageToPrint, lcdMessages[10]);
                 defaultMotorPinOff();
                 delay(5);
             }
@@ -589,6 +591,7 @@ void checkPowerEDL(float limit)
     UpdateTime();
     if (multimeter.getTotalPower() >= limit)
     {
+        Serial.println("Here " + String(limit));
         if (!isToReadPower)
         {
             isToReadPower = true;
@@ -612,7 +615,9 @@ void checkPowerEDL(float limit)
                 Serial.print("\t");
                 Serial.print(A0);
                 Serial.print("\t");
-                Serial.println(maxPowerPin - A0);
+                Serial.print(maxPowerPin - A0);
+                Serial.print("\t");
+                Serial.println(maxPowerVal);
                 if (multimeter.ammeters[maxPowerPin - A0].state == ON)
                     turnOffOverloadedPin(maxPowerPin, maxPowerVal);
             }

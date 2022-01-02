@@ -15,33 +15,56 @@ Adafruit_NeoMatrix matrix = Adafruit_NeoMatrix(32, 8, LCD_PIN,
                                                NEO_RGB + NEO_KHZ800);
 const uint16_t colors[] = {
     matrix.Color(255, 0, 0), matrix.Color(0, 255, 0), matrix.Color(0, 0, 255), matrix.Color(0, 0, 0)};
-const MATRIX_WIDTH = matrix.width();
+int MATRIX_WIDTH = matrix.width();
 
-void printString(String msg, int color, int cur, int len)
+void printString(char *msg, int color, int cur, int len)
 {
+    //if(isBlinking)
+    //{
     matrix.setTextColor(colors[color]);
-    while (--cur > -len)
-    {
-        matrix.fillScreen(0);
-        matrix.setCursor(cur, 0);
-        matrix.print(msg.c_str());
-        matrix.show();
-        delay(20); //charactere speed
-    }
+    //while (--cur > -len)
+    //{
+    matrix.fillScreen(0);
+    matrix.setCursor(cur, 0);
+    matrix.print(msg);
+    matrix.show();
+    // }
+    //else{
+    //matrix.fillScreen(0);
+    // matrix.show();
+    //}
+    // delay(20); //charactere speed
+    //}
 }
 
 void printInPlace(char *msg, int color, int cur)
 {
     if (isSomethingToWrite)
     {
-        if (isSomethingWrong)
-            matrix.setTextColor(colors[0]);
+        if (isBlinking)
+        {
+            if (isSomethingWrong)
+            {
+                matrix.setTextColor(matrix.Color(0, 255, 0));
+                Serial.print(msg);
+                Serial.print("\t");
+                Serial.println(isSomethingWrong);
+            }
+            else
+                matrix.setTextColor(matrix.Color(255, 0, 0));
+            matrix.fillScreen(0);
+            matrix.setCursor(cur, 0);
+            matrix.print(msg);
+            matrix.show();
+            //       digitalWrite(buzzerPin, HIGH);
+        }
         else
-            matrix.setTextColor(colors[1]);
-        matrix.fillScreen(0);
-        matrix.setCursor(cur, 0);
-        matrix.print(msg);
-        matrix.show();
+        {
+            matrix.fillScreen(0);
+            matrix.show();
+            //          digitalWrite(buzzerPin, LOW);
+        }
+        //isBlinking=!isBlinking;
     }
 
     //delay(20);
