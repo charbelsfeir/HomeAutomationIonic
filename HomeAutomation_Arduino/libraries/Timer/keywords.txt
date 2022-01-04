@@ -1,0 +1,6 @@
+Timer		KEYWORD1
+setTimer	KEYWORD2
+timerReached	KEYWORD2
+timerOnOFF	KEYWORD2
+turnOn		KEYWORD2
+turnOff		KEYWORD2

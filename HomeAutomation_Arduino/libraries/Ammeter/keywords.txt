@@ -1,0 +1,5 @@
+Ammeter		KEYWORD1
+init		KEYWORD2
+calibrate	KEYWORD2
+getPinPower	KEYWORD2
+getPin		KEYWORD2

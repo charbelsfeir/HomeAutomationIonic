@@ -1,0 +1,8 @@
+MeasurementTools	KEYWORD1
+getTotalPower		KEYWORD2
+getSpecificPower	KEYWORD2
+getVoltage		KEYWORD2
+getWatt			KEYWORD2
+motorPowers		LITERAL1
+restrictedRelays	LITERAL1
+pinPriority		LITERAL1

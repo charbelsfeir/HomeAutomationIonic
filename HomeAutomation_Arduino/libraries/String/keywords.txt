@@ -1,0 +1,4 @@
+splitFunction	KEYWORD1
+STRING		KEYWORD1
+split		KEYWORD2
+contain		KEYWORD2

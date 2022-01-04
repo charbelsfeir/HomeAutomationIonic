@@ -1,0 +1,1 @@
+xcopy .\libraries %USERPROFILE%\Documents\libraries

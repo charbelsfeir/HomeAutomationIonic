@@ -1,0 +1,5 @@
+alarm		KEYWORD1
+setAlarm	KEYWORD2
+alarmReached	KEYWORD2
+turnOn		KEYWORD2
+turnOff		KEYWORD2

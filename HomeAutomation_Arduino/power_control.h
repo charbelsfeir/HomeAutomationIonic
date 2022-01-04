@@ -59,7 +59,7 @@ void turnOffOverloadedPin(int pin, float amp)
 
         //sendMessageToNano(applianceTones[pinNumber - 30]);
     }
-    turnOnOff();
+    //turnOnOff();
 }
 
 void defaultSolarOn()
@@ -341,7 +341,7 @@ void defaultMotorPinOff()
     }
     appliances_pins_status[Relay_wm - 30] = OFF;
     digitalWrite(Relay_wm, OFF);
-    turnOnOff();
+    //turnOnOff();
 }
 
 void controlPower()
@@ -468,7 +468,7 @@ void defaultEdlOn() //DEFAULT ON
         appliances_pins_status[pinNumber - 30] = 1;
         digitalWrite(pinNumber, HIGH);
     }
-    turnOnOff();
+    //turnOnOff();
 }
 
 void defaultMotorOn()
@@ -480,7 +480,7 @@ void defaultMotorOn()
         appliances_pins_status[pinNumber - 30] = 1;
         digitalWrite(pinNumber, HIGH);
     }
-    turnOnOff();
+    //turnOnOff();
 }
 
 void onStatusSwitch(int tm)
@@ -492,7 +492,7 @@ void onStatusSwitch(int tm)
     controlPower();
     myRTC.updateTime();
     appliances_pins_status[8] = 1;
-    turnOnOff();
+    //turnOnOff();
 }
 
 void disableOutput()
@@ -648,7 +648,7 @@ void checkPowerEDL(float limit)
     }
 }
 
-void turnOnOff()
+void //turnOnOff()
 {
     for (int k = 0; k <= 8; k++)
     {
@@ -713,7 +713,7 @@ void turnOnOverloadedPins()
             //digitalWrite(pinsPoweredOff[i],HIGH);
             appliances_pins_status[pinsPoweredOff[i] - 30] = 1;
 
-            turnOnOff();
+            //turnOnOff();
         }
         pinsPoweredOff[0] -= 1;
     }
