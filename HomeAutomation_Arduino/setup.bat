@@ -1,1 +1,1 @@
-xcopy /E /I libraries %USERPROFILE%\Documents\libraries
+xcopy /E /I libraries %USERPROFILE%\Documents\Arduino\libraries
