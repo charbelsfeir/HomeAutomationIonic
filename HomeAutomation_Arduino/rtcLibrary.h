@@ -140,7 +140,7 @@ void translateAlarmMessage(String str, char seperator)
 void UpdateTime()
 {
   myRTC.updateTime();
-  currentTime = myRTC.seconds * 60 + myRTC.minutes * 60 + myRTC.hours;
+  currentTime = myRTC.seconds + myRTC.minutes * 60 + myRTC.hours * 3600;
 }
 #endif
 //						Other FUNCTIONS
