@@ -62,256 +62,257 @@ void turnOffOverloadedPin(int pin, float amp)
     //turnOnOff();
 }
 
-void defaultSolarOn()
-{
-    for (int pinNumber = Relay_lr_bath2; pinNumber <= Relay_ref; pinNumber++)
-    {
-        if (pinNumber == Relay_wm)
-            continue;
-        appliances_pins_status[pinNumber - 30] = ON;
-        digitalWrite(pinNumber, HIGH);
-        String str = "tsw " + String(screenAppliancesState[pinNumber - 30]) + ",1";
-        nextion.sendCommand(str);
-    }
-}
+//void defaultSolarOn()
+//{
+//    for (int pinNumber = Relay_lr_bath2; pinNumber <= Relay_ref; pinNumber++)
+//    {
+//        if (pinNumber == Relay_wm)
+//            continue;
+//        appliances_pins_status[pinNumber - 30] = ON;
+//        digitalWrite(pinNumber, HIGH);
+//        String str = "tsw " + String(screenAppliancesState[pinNumber - 30]) + ",1";
+//        nextion.sendCommand(str);
+//    }
+//}
+//
+//void defaultSolarEdlOn()
+//{
+//    appliances_pins_status[Relay_wm - 30] = ON;
+//    digitalWrite(Relay_wm, HIGH);
+//}
+//
+//void defaultSolarMotorOn()
+//{
+//    appliances_pins_status[Relay_wm - 30] = OFF;
+//    digitalWrite(Relay_wm, LOW);
+//}
+//
+//void dayTimeMode()
+//{
+//    // Serial.println("Solar mode");
+//    checkDayPowerSolar(limitAmp_Solar);
+//    if (digitalRead(Edl_In_Pin) == LOW && digitalRead(Motor_In_Pin) == HIGH) // EDL STATUS
+//    {
+//        nextion.sendData("Moteur", "pic", 14);
+//        if (lastPowerSource != STATUS_EDL)
+//        {
+//            //sendMessageToNano("EjitLD.wav!");
+//            Serial.println("Ejit l dawle");
+//            defaultSolarEdlOn();
+//            isToReadPower = false;
+//        }
+//
+//        lastPowerSource = STATUS_EDL;
+//        checkDayPowerEDL(limitAmp_EDL);
+//    }
+//    else if (digitalRead(Edl_In_Pin) == HIGH && digitalRead(Motor_In_Pin) == LOW) // MOTOR STATUS
+//    {
+//        nextion.sendData("Moteur", "pic", 15);
+//        if (lastPowerSource != STATUS_MOTOR)
+//        {
+//            //sendMessageToNano("EjaLM.wav!");
+//            Serial.println("Eja el moteur");
+//            // Let nano speak
+//            defaultSolarMotorOn();
+//            delay(5);
+//        }
+//        if (lastPowerSource == STATUS_NOELEC)
+//        {
+//            isToReadPower = false;
+//            onStatusSwitch(0);
+//        }
+//        lastPowerSource = STATUS_MOTOR;
+//        checkDayPowerMotor(limitAmp_Motor);
+//    }
+//    else if (digitalRead(Edl_In_Pin) == LOW && digitalRead(Motor_In_Pin) == LOW)
+//    {
+//        checkDayPowerMotor(limitAmp_Motor);
+//    }
+//    else
+//    {
+//        if (lastPowerSource == STATUS_EDL)
+//        {
+//            Serial.println("Ra7it l dawle");
+//            // Let nano speak
+//
+//            //sendMessageToNano("Ra7itLD.wav!");
+//        }
+//        else if (lastPowerSource == STATUS_MOTOR)
+//        {
+//            Serial.println("Ra7 el moteur");
+//            // Let nano speak
+//            //sendMessageToNano("Ra7LM.wav!");
+//        }
+//        delay(5);
+//        lastPowerSource = STATUS_NOELEC;
+//        nextion.sendData("Moteur", "pic", 21);
+//        turnSolarOffAll();
+//    }
+//}
 
-void defaultSolarEdlOn()
-{
-    appliances_pins_status[Relay_wm - 30] = ON;
-    digitalWrite(Relay_wm, HIGH);
-}
+//float getDayEdlMotorPower()
+//{
+//    float amps = 0;
+//    for (int idx = 0; idx <= 4; idx++)
+//    {
+//        amps += multimeter.ammeters[idx].getPinPower();
+//    }
+//    return amps;
+//}
+//
+//float getDaySolarPower()
+//{
+//    float amps = 0;
+//    for (int idx = 5; idx < 9; idx++)
+//    {
+//        if (Relay_wm - 30 == idx)
+//            continue;
+//        amps += multimeter.ammeters[idx].getPinPower();
+//    }
+//    return amps;
+//}
 
-void defaultSolarMotorOn()
-{
-    appliances_pins_status[Relay_wm - 30] = OFF;
-    digitalWrite(Relay_wm, LOW);
-}
+//void checkDayPowerSolar(float limit)
+//{
+//    for (int i = 5; i < 9; i++)
+//    {
+//        String str = "tsw " + String(screenAppliancesState[i]) + ",1";
+//        nextion.sendCommand(str);
+//    }
+//    int maxPowerPin = 0;
+//    float maxPowerVal = 0;
+//    UpdateTime();
+//    if (getDaySolarPower() > limit)
+//    {
+//        if (!isToReadEdlMotorPower)
+//        {
+//            isToReadEdlMotorPower = true;
+//            startTimeDayEdlMotorPower = myRTC.seconds * 60 + myRTC.minutes * 60 + myRTC.hours;
+//        }
+//        else if (currentTime - startTimeDayEdlMotorPower >= 3)
+//        {
+//            isToReadEdlMotorPower = false;
+//            for (int idx = 5; idx < 9; idx++)
+//            {
+//                if (Relay_wm - 30 == idx)
+//                    continue;
+//                if (multimeter.ammeters[idx].state)
+//                {
+//                    float powerVal = multimeter.ammeters[translateAtoD(multimeter.motorPowers[idx]) - 30].getPinPower();
+//                    if (powerVal > maxPowerVal)
+//                    {
+//                        maxPowerPin = multimeter.ammeters[idx].getPin();
+//                        maxPowerVal = powerVal;
+//                    }
+//                }
+//            }
+//        }
+//    }
+//}
 
-void dayTimeMode()
-{
-    // Serial.println("Solar mode");
-    checkDayPowerSolar(limitAmp_Solar);
-    if (digitalRead(Edl_In_Pin) == LOW && digitalRead(Motor_In_Pin) == HIGH) // EDL STATUS
-    {
-        nextion.sendData("Moteur", "pic", 14);
-        if (lastPowerSource != STATUS_EDL)
-        {
-            //sendMessageToNano("EjitLD.wav!");
-            Serial.println("Ejit l dawle");
-            defaultSolarEdlOn();
-            isToReadPower = false;
-        }
+//void checkDayPowerEDL(float limit)
+//{
+//    for (int i = 0; i < 4; i++)
+//    {
+//        String str = "tsw " + String(screenAppliancesState[i]) + ",1";
+//        nextion.sendCommand(str);
+//    }
+//    int maxPowerPin = 0;
+//    float maxPowerVal = 0;
+//    UpdateTime();
+//    if (getDayEdlMotorPower() > limit)
+//    {
+//        if (!isToReadEdlMotorPower)
+//        {
+//            isToReadEdlMotorPower = true;
+//            startTimeDayEdlMotorPower = myRTC.seconds * 60 + myRTC.minutes * 60 + myRTC.hours;
+//        }
+//        else if (currentTime - startTimeDayEdlMotorPower >= 3)
+//        {
+//            isToReadEdlMotorPower = false;
+//            for (int idx = 0; idx <= 4; idx++)
+//            {
+//                if (multimeter.ammeters[idx].state)
+//                {
+//                    float powerVal = multimeter.ammeters[translateAtoD(multimeter.motorPowers[idx]) - 30].getPinPower();
+//                    if (powerVal > maxPowerVal)
+//                    {
+//                        maxPowerPin = multimeter.ammeters[idx].getPin();
+//                        maxPowerVal = powerVal;
+//                    }
+//                }
+//            }
+//            float washerCurrent = multimeter.ammeters[Relay_wm - 30].getPinPower();
+//            if (washerCurrent > maxPowerVal)
+//            {
+//                maxPowerPin = multimeter.ammeters[Relay_wm - 30].getPin();
+//                maxPowerVal = washerCurrent;
+//                turnOffOverloadedPin(maxPowerPin, maxPowerVal);
+//            }
+//            else if (maxPowerPin != 0)
+//            {
+//                turnOffOverloadedPin(maxPowerPin, maxPowerVal);
+//            }
+//        }
+//    }
+//}
 
-        lastPowerSource = STATUS_EDL;
-        checkDayPowerEDL(limitAmp_EDL);
-    }
-    else if (digitalRead(Edl_In_Pin) == HIGH && digitalRead(Motor_In_Pin) == LOW) // MOTOR STATUS
-    {
-        nextion.sendData("Moteur", "pic", 15);
-        if (lastPowerSource != STATUS_MOTOR)
-        {
-            //sendMessageToNano("EjaLM.wav!");
-            Serial.println("Eja el moteur");
-            // Let nano speak
-            defaultSolarMotorOn();
-            delay(5);
-        }
-        if (lastPowerSource == STATUS_NOELEC)
-        {
-            isToReadPower = false;
-            onStatusSwitch(0);
-        }
-        lastPowerSource = STATUS_MOTOR;
-        checkDayPowerMotor(limitAmp_Motor);
-    }
-    else if (digitalRead(Edl_In_Pin) == LOW && digitalRead(Motor_In_Pin) == LOW)
-    {
-        checkDayPowerMotor(limitAmp_Motor);
-    }
-    else
-    {
-        if (lastPowerSource == STATUS_EDL)
-        {
-            Serial.println("Ra7it l dawle");
-            // Let nano speak
-
-            //sendMessageToNano("Ra7itLD.wav!");
-        }
-        else if (lastPowerSource == STATUS_MOTOR)
-        {
-            Serial.println("Ra7 el moteur");
-            // Let nano speak
-            //sendMessageToNano("Ra7LM.wav!");
-        }
-        delay(5);
-        lastPowerSource = STATUS_NOELEC;
-        nextion.sendData("Moteur", "pic", 21);
-        turnSolarOffAll();
-    }
-}
-
-float getDayEdlMotorPower()
-{
-    float amps = 0;
-    for (int idx = 0; idx <= 4; idx++)
-    {
-        amps += multimeter.ammeters[idx].getPinPower();
-    }
-    return amps;
-}
-
-float getDaySolarPower()
-{
-    float amps = 0;
-    for (int idx = 5; idx < 9; idx++)
-    {
-        if (Relay_wm - 30 == idx)
-            continue;
-        amps += multimeter.ammeters[idx].getPinPower();
-    }
-    return amps;
-}
-
-void checkDayPowerSolar(float limit)
-{
-    for (int i = 5; i < 9; i++)
-    {
-        String str = "tsw " + String(screenAppliancesState[i]) + ",1";
-        nextion.sendCommand(str);
-    }
-    int maxPowerPin = 0;
-    float maxPowerVal = 0;
-    UpdateTime();
-    if (getDaySolarPower() > limit)
-    {
-        if (!isToReadEdlMotorPower)
-        {
-            isToReadEdlMotorPower = true;
-            startTimeDayEdlMotorPower = myRTC.seconds * 60 + myRTC.minutes * 60 + myRTC.hours;
-        }
-        else if (currentTime - startTimeDayEdlMotorPower >= 3)
-        {
-            isToReadEdlMotorPower = false;
-            for (int idx = 5; idx < 9; idx++)
-            {
-                if (Relay_wm - 30 == idx)
-                    continue;
-                if (multimeter.ammeters[idx].state)
-                {
-                    float powerVal = multimeter.ammeters[translateAtoD(multimeter.motorPowers[idx]) - 30].getPinPower();
-                    if (powerVal > maxPowerVal)
-                    {
-                        maxPowerPin = multimeter.ammeters[idx].getPin();
-                        maxPowerVal = powerVal;
-                    }
-                }
-            }
-        }
-    }
-}
-
-void checkDayPowerEDL(float limit)
-{
-    for (int i = 0; i < 4; i++)
-    {
-        String str = "tsw " + String(screenAppliancesState[i]) + ",1";
-        nextion.sendCommand(str);
-    }
-    int maxPowerPin = 0;
-    float maxPowerVal = 0;
-    UpdateTime();
-    if (getDayEdlMotorPower() > limit)
-    {
-        if (!isToReadEdlMotorPower)
-        {
-            isToReadEdlMotorPower = true;
-            startTimeDayEdlMotorPower = myRTC.seconds * 60 + myRTC.minutes * 60 + myRTC.hours;
-        }
-        else if (currentTime - startTimeDayEdlMotorPower >= 3)
-        {
-            isToReadEdlMotorPower = false;
-            for (int idx = 0; idx <= 4; idx++)
-            {
-                if (multimeter.ammeters[idx].state)
-                {
-                    float powerVal = multimeter.ammeters[translateAtoD(multimeter.motorPowers[idx]) - 30].getPinPower();
-                    if (powerVal > maxPowerVal)
-                    {
-                        maxPowerPin = multimeter.ammeters[idx].getPin();
-                        maxPowerVal = powerVal;
-                    }
-                }
-            }
-            float washerCurrent = multimeter.ammeters[Relay_wm - 30].getPinPower();
-            if (washerCurrent > maxPowerVal)
-            {
-                maxPowerPin = multimeter.ammeters[Relay_wm - 30].getPin();
-                maxPowerVal = washerCurrent;
-                turnOffOverloadedPin(maxPowerPin, maxPowerVal);
-            }
-            else if (maxPowerPin != 0)
-            {
-                turnOffOverloadedPin(maxPowerPin, maxPowerVal);
-            }
-        }
-    }
-}
-
-void checkDayPowerMotor(float limit)
-{
-    for (int i = 0; i < 2; i++)
-    {
-        String str = "tsw " + String(disabledMotorButtons[i]) + ",0";
-        nextion.sendCommand(str);
-    }
-    for (int i = 2; i <= 4; i++)
-    {
-        String str = "tsw " + String(screenAppliancesState[i]) + ",1";
-        nextion.sendCommand(str);
-    }
-    int maxPowerPin = 0;
-    float maxPowerVal = 0;
-    UpdateTime();
-    if (getDayEdlMotorPower() > limit)
-    {
-        if (!isToReadEdlMotorPower)
-        {
-            isToReadEdlMotorPower = true;
-            startTimeDayEdlMotorPower = myRTC.seconds * 60 + myRTC.minutes * 60 + myRTC.hours;
-        }
-        else if (currentTime - startTimeDayEdlMotorPower >= 3)
-        {
-            isToReadEdlMotorPower = false;
-            for (int idx = 0; idx <= 4; idx++)
-            {
-                if (multimeter.ammeters[idx].state)
-                {
-                    float powerVal = multimeter.ammeters[translateAtoD(multimeter.motorPowers[idx]) - 30].getPinPower();
-                    if (powerVal > maxPowerVal)
-                    {
-                        maxPowerPin = multimeter.ammeters[idx].getPin();
-                        maxPowerVal = powerVal;
-                    }
-                }
-            }
-            float washerCurrent = multimeter.ammeters[Relay_wm - 30].getPinPower();
-            if (washerCurrent > maxPowerVal)
-            {
-                maxPowerPin = multimeter.ammeters[Relay_wm - 30].getPin();
-                maxPowerVal = washerCurrent;
-                turnOffOverloadedPin(maxPowerPin, maxPowerVal);
-            }
-            else if (maxPowerPin != 0)
-            {
-                turnOffOverloadedPin(maxPowerPin, maxPowerVal);
-            }
-        }
-    }
-}
+//void checkDayPowerMotor(float limit)
+//{
+//    for (int i = 0; i < 2; i++)
+//    {
+//        String str = "tsw " + String(disabledMotorButtons[i]) + ",0";
+//        nextion.sendCommand(str);
+//    }
+//    for (int i = 2; i <= 4; i++)
+//    {
+//        String str = "tsw " + String(screenAppliancesState[i]) + ",1";
+//        nextion.sendCommand(str);
+//    }
+//    int maxPowerPin = 0;
+//    float maxPowerVal = 0;
+//    UpdateTime();
+//    if (getDayEdlMotorPower() > limit)
+//    {
+//        if (!isToReadEdlMotorPower)
+//        {
+//            isToReadEdlMotorPower = true;
+//            startTimeDayEdlMotorPower = myRTC.seconds * 60 + myRTC.minutes * 60 + myRTC.hours;
+//        }
+//        else if (currentTime - startTimeDayEdlMotorPower >= 3)
+//        {
+//            isToReadEdlMotorPower = false;
+//            for (int idx = 0; idx <= 4; idx++)
+//            {
+//                if (multimeter.ammeters[idx].state)
+//                {
+//                    float powerVal = multimeter.ammeters[translateAtoD(multimeter.motorPowers[idx]) - 30].getPinPower();
+//                    if (powerVal > maxPowerVal)
+//                    {
+//                        maxPowerPin = multimeter.ammeters[idx].getPin();
+//                        maxPowerVal = powerVal;
+//                    }
+//                }
+//            }
+//            float washerCurrent = multimeter.ammeters[Relay_wm - 30].getPinPower();
+//            if (washerCurrent > maxPowerVal)
+//            {
+//                maxPowerPin = multimeter.ammeters[Relay_wm - 30].getPin();
+//                maxPowerVal = washerCurrent;
+//                turnOffOverloadedPin(maxPowerPin, maxPowerVal);
+//            }
+//            else if (maxPowerPin != 0)
+//            {
+//                turnOffOverloadedPin(maxPowerPin, maxPowerVal);
+//            }
+//        }
+//    }
+//}
 
 void turnSolarOffAll()
 {
     int j = 0;
+    Serial.println("Solar off all");
     //        LOW means OFF
     for (int i = Relay_AC2; i <= Relay_water_heater2; i++)
     {
@@ -325,6 +326,7 @@ void turnSolarOffAll()
 
 void turnOffAll()
 {
+    Serial.println("Off all");
     for (int pinNumber = Relay_AC2; pinNumber <= Relay_ref; pinNumber++)
     {
         appliances_pins_status[pinNumber - 30] = OFF;
@@ -334,6 +336,7 @@ void turnOffAll()
 
 void defaultMotorPinOff()
 {
+    Serial.println("Default motor pin off");
     for (int pinNumber = Relay_AC2; pinNumber <= Relay_water_heater2; pinNumber++)
     {
         appliances_pins_status[pinNumber - 30] = OFF;
@@ -346,6 +349,7 @@ void defaultMotorPinOff()
 
 void controlPower()
 {
+    //  Serial.println("Controling power");
     if (relayDown == true)
     {
         nextion.sendCommand("vis over,1");
@@ -531,10 +535,12 @@ void checkPowerMotor(float limit)
     }
     if (multimeter.getTotalPower() >= limit)
     {
+        Serial.print("Current is: ");
+        Serial.println(multimeter.getTotalPower());
         if (!isToReadPower)
         {
             isToReadPower = true;
-            startTimePowerControl = myRTC.seconds * 60 + myRTC.minutes * 60 + myRTC.hours;
+            startTimePowerControl = myRTC.seconds + myRTC.minutes * 60 + myRTC.hours * 3600;
             for (int i = 0; i < 4; i++)
             {
                 if (multimeter.ammeters[translateAtoD(multimeter.motorPowers[i]) - 30].state == OFF)
@@ -544,6 +550,10 @@ void checkPowerMotor(float limit)
                 else
                 {
                     float powerVal = multimeter.ammeters[translateAtoD(multimeter.motorPowers[i]) - 30].getPinPower();
+                    Serial.print("Pin ");
+                    Serial.print(translateAtoD(multimeter.motorPowers[i]));
+                    Serial.print("\t");
+                    Serial.println(powerVal);
                     if (powerVal > maxPowerVal)
                     {
                         maxPowerPin = multimeter.motorPowers[i];
@@ -648,11 +658,12 @@ void checkPowerEDL(float limit)
     }
 }
 
-void //turnOnOff()
+void turnOnOff()
 {
     for (int k = 0; k <= 8; k++)
     {
         nextion.sendData(screenAppliancesState[k], "val", appliances_pins_status[k]);
+
         if (appliances_pins_status[k] == 0)
         {
             digitalWrite(30 + k, LOW);

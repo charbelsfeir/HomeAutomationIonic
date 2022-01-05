@@ -46,9 +46,6 @@ void printInPlace(char *msg, int color, int cur)
             if (isSomethingWrong)
             {
                 matrix.setTextColor(matrix.Color(0, 255, 0));
-                Serial.print(msg);
-                Serial.print("\t");
-                Serial.println(isSomethingWrong);
             }
             else
                 matrix.setTextColor(matrix.Color(255, 0, 0));

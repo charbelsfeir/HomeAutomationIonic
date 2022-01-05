@@ -10,7 +10,7 @@
 #include "rtcLibrary.h"
 #include "led_lcd.h"
 
-long lastTimeMsgPrinted, blinkingTime, buzzerTime, currentMillis;
+//long lastTimeMsgPrinted, currentMillis;
 
 void setup()
 {
@@ -41,14 +41,15 @@ void setup()
   nextion.sendCommand("vis n6,0");
   nextion.sendCommand("vis n16,0");
   createAmmeters(50.1);
-  lastTimeMsgPrinted = millis();
+  //  lastTimeMsgPrinted = millis();
   isBlinking = true;
-  blinkingTime = millis();
+  //  blinkingTime = millis();
 }
 
 void loop()
 {
   // Serial.println("Loop is working");
+
   myRTC.updateTime();
   controlPower();
   dataSentToNextion();
@@ -63,41 +64,28 @@ void loop()
     isBlinking = true;
     blinkingTime = millis();
     }*/
-  currentMillis = millis();
+  //    currentMillis = millis();
   if (isSomethingToWrite)
   {
+
     if (!isBuzzerOn)
     {
-      buzzerTime = currentMillis;
+      buzzerTime = myRTC.seconds + myRTC.minutes * 60 + myRTC.hours * 3600;
       isBuzzerOn = true;
       digitalWrite(buzzerPin, HIGH);
     }
-    else if (isBuzzerOn && currentMillis - buzzerTime > BUZZER_TIME)
+    else if (isBuzzerOn && myRTC.seconds + myRTC.minutes * 60 + myRTC.hours * 3600 - buzzerTime > BUZZER_TIME)
     {
       digitalWrite(buzzerPin, LOW);
     }
-    if (isBlinking && currentMillis - blinkingTime > BLINKING_TIME)
-    {
-      isBlinking = false;
-      blinkingTime = currentMillis;
-      Serial.println("LCD OFF");
-    }
-    else if (!isBlinking && currentMillis - blinkingTime > BLINKING_TIME - 50)
-    {
-      isBlinking = true;
-      blinkingTime = currentMillis;
-      Serial.println("LCD ON");
-      //isFirstTimeBlinking = true;
-    }
-    printInPlace(lcdMessageToPrint, 0, 1);
   }
 
   if (isFirstTimeToPrint && isSomethingToWrite)
   {
     isFirstTimeToPrint = false;
-    lastTimeMsgPrinted = currentMillis;
+    heartbeatTime = myRTC.seconds + myRTC.minutes * 60 + myRTC.hours * 3600;
   }
-  if (isSomethingToWrite && currentMillis - lastTimeMsgPrinted > 5000)
+  if (isSomethingToWrite && myRTC.seconds + myRTC.minutes * 60 + myRTC.hours * 3600 - heartbeatTime > 5)
   {
     isSomethingToWrite = false;
     isSomethingWrong = false;
@@ -112,10 +100,11 @@ void loop()
     isBuzzerOn = false;
     //Serial.println(lcdMessageToPrint);
   }
-  //  else {
-  //    printInPlace(lcdMessageToPrint, 0, 1);
-  //    // Serial.println("Here");
-  //  }
+  else
+  {
+    printInPlace(lcdMessageToPrint, 0, 1);
+    // Serial.println("Here");
+  }
   // if (!isToSendHeartbeat)
   // {
   //   heartbeatTime = true;

@@ -15,7 +15,7 @@
 #define HEATER_OFF 0
 #define HEATER_ON 1
 #define BLINKING_TIME 500
-#define BUZZER_TIME 100
+#define BUZZER_TIME 2
 #include <ourNextion.h>
 #include "WaterLevel.h"
 #include <MeasurementTools.h>
@@ -41,23 +41,23 @@ const int Amp_AC2 = A0, Amp_AC3 = A1, Amp_water_heater1 = A2, Amp_water_heater2 
 int Edl_In_Pin = 28, Motor_In_Pin = 29, Solar_In_Pin = 2, standByButton = 43, buzzerPin = 46;
 int voltageLevelIn = A9;
 int heaterTempPin = A10;
-int heaterTempLimit = 50;
+int heaterTempLimit = 60;
 int lastPowerSource = STATUS_NOELEC;
 int currentHeaterTemp = 0, currentHouseTemp = 0;
 int pinsPoweredOff[10] = {0};
 
 int clientsConnected = 0;
 
-long currentTime = 0, heartbeatTime = 0;
-long startTimePowerControl = 0, startTimeDayEdlMotorPower = 0, startTimeSolarPower = 0;
+long currentTime = 0, heartbeatTime = 0, buzzerTime;
+long startTimePowerControl = 0; //, startTimeDayEdlMotorPower = 0, startTimeSolarPower = 0;
 
-float limitAmp_Motor = 10, limitAmp_EDL = 16.0, limitAmp_Solar = 10;
+float limitAmp_Motor = 10.0, limitAmp_EDL = 16.0, limitAmp_Solar = 10;
 
 char disabledMotorButtons[2][4] = {"bt1", "bt2"};
 char screenAppliancesState[9][4] = {"bt0", "bt1", "bt2", "bt3", "bt4", "bt5", "bt6", "bt7", "bt8"};
 char screenTextBoxes[9][4] = {"n7", "n8", "n10", "n9", "n13", "n14", "n15", "n11", "n12"};
 char applianceTones[9][13] = {"Ta2AC9.wav!", "Ta2AC12.wav!", "Ta2HD.wav!", "Ta2HM.wav!", "Ta2LR.wav!", "Ta2Beds.wav!", "Ta2Kit.wav!", "Ta2WM.wav!", "Ta2LRef.wav!"};
-const char lcdMessages[13][12] = {"AC9", "AC12", "HD", "HM", "LR", "Kit", "WM", "Ref", "Motor", "Dawle", "Motor", "Dawle", "WaterLvl"};
+const char lcdMessages[14][12] = {"AC9", "AC12", "HeatD", "HeatM", "LiviR", "Beds", "Kit", "Washer", "Ref", "Motor", "Dawle", "Motor", "Dawle", "WaterLvl"};
 char lcdMessageToPrint[12];
 
 #define ISPRESSED digitalRead(standByButton)
