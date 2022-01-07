@@ -107,7 +107,7 @@ void controlPower()
                 //sendMessageToNano("EjitLD.wav!");
                 isSomethingToWrite = true;
                 isSomethingWrong = false;
-                strcpy(lcdMessageToPrint, lcdMessages[9]);
+                strcpy(lcdMessageToPrint, lcdMessages[10]);
 
                 Serial.println("Ejit el dawle");
                 delay(5);
@@ -132,7 +132,7 @@ void controlPower()
                 //sendMessageToNano("EjaLM.wav!");
                 isSomethingToWrite = true;
                 isSomethingWrong = false;
-                strcpy(lcdMessageToPrint, lcdMessages[8]);
+                strcpy(lcdMessageToPrint, lcdMessages[9]);
 
                 defaultMotorPinOff();
                 delay(5);
@@ -164,7 +164,7 @@ void controlPower()
                 Serial.println("Ra7it el Dawle");
                 isSomethingToWrite = true;
                 isSomethingWrong = true;
-                strcpy(lcdMessageToPrint, lcdMessages[11]);
+                strcpy(lcdMessageToPrint, lcdMessages[10]);
 
                 defaultMotorPinOff();
                 delay(5);
@@ -175,7 +175,7 @@ void controlPower()
                 Serial.println("Ra7 l Moteur");
                 isSomethingToWrite = true;
                 isSomethingWrong = true;
-                strcpy(lcdMessageToPrint, lcdMessages[10]);
+                strcpy(lcdMessageToPrint, lcdMessages[9]);
                 defaultMotorPinOff();
                 delay(5);
             }
@@ -261,7 +261,7 @@ void checkPowerMotor(float limit)
     }
 
     UpdateTime();
-    if (!isBatteriesRechargingAt6 && myRTC.hours == 18 && myRTC.minutes == 0 && myRTC.seconds == 0)
+    /*if (!isBatteriesRechargingAt6 && myRTC.hours == 18 && myRTC.minutes == 0 && myRTC.seconds == 0)
     {
         appliances_pins_status[0] = 1;
         digitalWrite(Relay_AC2, HIGH);
@@ -270,7 +270,7 @@ void checkPowerMotor(float limit)
     else if (myRTC.seconds != 0)
     {
         isBatteriesRechargingAt6 = false;
-    }
+    }*/
     if (multimeter.getTotalPower() >= limit)
     {
         Serial.print("Current is: ");
