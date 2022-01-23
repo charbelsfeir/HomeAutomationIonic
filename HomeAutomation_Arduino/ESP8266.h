@@ -71,18 +71,19 @@ void runs()
           appliances_pins_status[string[1].toInt() - 1] = 0;
           turnOnOff();
         }
-        /*String x = "!";
-        x += "@.";
+        String x = "@";
         x += (lastPowerSource == STATUS_MOTOR) ? "M" : (lastPowerSource == STATUS_EDL) ? "E"
                                                                                        : "N";
-        x += ".#";
+        x += "#";
         for (int i = 0; i < 9; i++)
         {
-          x += "@." + String(i) + '.' + String(appliances_pins_status[i]) + '.' + '#';
+          x += String(i) + '.' + String(appliances_pins_status[i]) + '.' + '#';
         }
+        x += String(multimeter.getTotalPower()) + "#";
+        x += "#h." + String(currentHeaterTemp) + ".H." + String(currentHouseTemp) + ".#";
         x += "!";
         Serial.print(x);
-        Serial2.print(x.c_str());*/
+        Serial2.print(x.c_str());
       }
       else if (received = "reqNotifitcation" || s.contain("reqN") || s.contain("qNoti") || s.contain("fica") || s.contain("cation"))
       {
