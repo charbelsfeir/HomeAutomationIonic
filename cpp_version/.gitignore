@@ -1,0 +1,4 @@
+.idea/*
+__pycache__/*
+.vscode/*
+WifiModule/WebSocketClient_working/.vscode

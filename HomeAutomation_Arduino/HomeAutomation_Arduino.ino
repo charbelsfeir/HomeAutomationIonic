@@ -10,7 +10,7 @@
 #include "rtcLibrary.h"
 #include "led_lcd.h"
 
-//long lastTimeMsgPrinted, currentMillis;
+// long lastTimeMsgPrinted, currentMillis;
 
 void setup()
 {
@@ -98,7 +98,7 @@ void loop()
     printString(lcdMessageToPrint, 2, 0, 0);
     isSomethingWrong = false;
     isBuzzerOn = false;
-    //Serial.println(lcdMessageToPrint);
+    // Serial.println(lcdMessageToPrint);
   }
   else
   {
