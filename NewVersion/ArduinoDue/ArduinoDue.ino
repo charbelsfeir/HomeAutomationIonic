@@ -62,7 +62,7 @@ void sendData()
     content += "\"Washer\":" + String(multimeter.ammeters[7].getPinPower()) + ",";
     content += "\"Refrigerator\":" + String(multimeter.ammeters[8].getPinPower()) + "},";
     content += "\"HouseTemp\":" + String(houseTemp) + ",";
-    content += "\"HouseTemp\":" + String(heaterTemp) + ",";
+    content += "\"HeaterTemp\":" + String(heaterTemp) + ",";
     content += "\"WaterLevel\":" + String(tankLevel) + ",";
     content += "\"ElecState\":" + String(elecState) + "}@";
     Serial2.println(content);
