@@ -1,0 +1,342 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{F303543E-34D8-4911-94B8-A8969B95479B}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Home</RootNamespace>
+    <AssemblyName>Home</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>
+    </StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Alarm.cs" />
+    <Compile Include="Astro.cs" />
+    <Compile Include="Condition.cs" />
+    <Compile Include="ControlP.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ControlP.Designer.cs">
+      <DependentUpon>ControlP.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Current.cs" />
+    <Compile Include="Day.cs" />
+    <Compile Include="Device.cs" />
+    <Compile Include="Displayform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Displayform.Designer.cs">
+      <DependentUpon>Displayform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Detailform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Detailform.Designer.cs">
+      <DependentUpon>Detailform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Area.cs" />
+    <Compile Include="Editdevices.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Editdevices.Designer.cs">
+      <DependentUpon>Editdevices.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Editlabel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Editlabel.Designer.cs">
+      <DependentUpon>Editlabel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forecast.cs" />
+    <Compile Include="Forecastday.cs" />
+    <Compile Include="Exitlogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Exitlogin.Designer.cs">
+      <DependentUpon>Exitlogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ArduinoReceivedMessage.cs" />
+    <Compile Include="Productinfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Productinfo.Designer.cs">
+      <DependentUpon>Productinfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Repositories\Implementations\ArduinoCommunication.cs" />
+    <Compile Include="Weatherform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Weatherform.Designer.cs">
+      <DependentUpon>Weatherform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Hour.cs" />
+    <Compile Include="Location.cs" />
+    <Compile Include="LoginClass.cs" />
+    <Compile Include="Logsgraph.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Logsgraph.Designer.cs">
+      <DependentUpon>Logsgraph.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Logsrow.cs" />
+    <Compile Include="Mainform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mainform.Designer.cs">
+      <DependentUpon>Mainform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Login.Designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Mode.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Repositories\ApplianceRepo.cs" />
+    <Compile Include="Settings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Settings.Designer.cs">
+      <DependentUpon>Settings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Timer.cs" />
+    <Compile Include="Root.cs" />
+    <EmbeddedResource Include="ControlP.resx">
+      <DependentUpon>ControlP.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Displayform.resx">
+      <DependentUpon>Displayform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Detailform.resx">
+      <DependentUpon>Detailform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Editdevices.resx">
+      <DependentUpon>Editdevices.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Editlabel.resx">
+      <DependentUpon>Editlabel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Exitlogin.resx">
+      <DependentUpon>Exitlogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Productinfo.resx">
+      <DependentUpon>Productinfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Weatherform.resx">
+      <DependentUpon>Weatherform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Logsgraph.resx">
+      <DependentUpon>Logsgraph.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mainform.resx">
+      <DependentUpon>Mainform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Settings.resx">
+      <DependentUpon>Settings.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Pictures\" />
+    <Folder Include="Repositories\Interfaces\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\cameratwo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\controlpanel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\delete.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\display.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\edit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\edl.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\exit_76x7.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Exper.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logimage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logout.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logs.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\motor.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\noelec.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\off50x23.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\on50x28%282%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\refresh_76x76.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\settings.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\solar3.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\stop.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\start.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\cameratwo1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\no_solar.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\cameratwo2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\raindrop.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\raindrop1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Updated_Disj_Off.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Updated_Disj_On.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Exper300.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Exper3001.jpg" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

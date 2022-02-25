@@ -1,0 +1,64 @@
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\bin\x64\Debug\Home.exe.config
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\bin\x64\Debug\Home.exe
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\bin\x64\Debug\Home.pdb
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\bin\x64\Debug\Newtonsoft.Json.dll
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\bin\x64\Debug\Newtonsoft.Json.xml
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.ControlP.resources
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.Displayform.resources
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.detailform.resources
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.Editlabel.resources
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.logsform.resources
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.Mainform.resources
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.Login.resources
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.Properties.Resources.resources
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.Settings.resources
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.csproj.GenerateResource.cache
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.csproj.CoreCompileInputs.cache
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.csproj.CopyComplete
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.exe
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.pdb
+C:\Users\Jadro\Documents\New folder (2)\Home\Home\obj\x64\Debug\Home.csprojAssemblyReference.cache
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\bin\x64\Debug\Home.exe.config
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\bin\x64\Debug\Home.exe
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\bin\x64\Debug\Home.pdb
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\bin\x64\Debug\Newtonsoft.Json.dll
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\bin\x64\Debug\Newtonsoft.Json.xml
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.csprojAssemblyReference.cache
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.ControlP.resources
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.Displayform.resources
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.detailform.resources
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.Editlabel.resources
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.logsform.resources
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.Mainform.resources
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.Login.resources
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.Properties.Resources.resources
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.Settings.resources
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.csproj.GenerateResource.cache
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.csproj.CoreCompileInputs.cache
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.csproj.CopyComplete
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.exe
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.pdb
+\\AUTOMATION\sheard\Home automation 1.0\Home\bin\x64\Debug\Home.exe.config
+\\AUTOMATION\sheard\Home automation 1.0\Home\bin\x64\Debug\Home.exe
+\\AUTOMATION\sheard\Home automation 1.0\Home\bin\x64\Debug\Home.pdb
+\\AUTOMATION\sheard\Home automation 1.0\Home\bin\x64\Debug\Newtonsoft.Json.dll
+\\AUTOMATION\sheard\Home automation 1.0\Home\bin\x64\Debug\Newtonsoft.Json.xml
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.ControlP.resources
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.Displayform.resources
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.detailform.resources
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.Editlabel.resources
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.logsform.resources
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.Mainform.resources
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.Login.resources
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.Properties.Resources.resources
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.Settings.resources
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.csproj.GenerateResource.cache
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.csproj.CoreCompileInputs.cache
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.csproj.CopyComplete
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.exe
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.pdb
+\\AUTOMATION\sheard\Home automation 1.0\Home\obj\x64\Debug\Home.csprojAssemblyReference.cache
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.Weatherform.resources
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.Editdevices.resources
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.Exitlogin.resources
+C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\Home.Productinfo.resources

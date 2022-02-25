@@ -1,0 +1,1054 @@
+﻿namespace Home
+{
+    partial class logsform
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.dataGridView2 = new System.Windows.Forms.DataGridView();
+            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Status = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.label3 = new System.Windows.Forms.Label();
+            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.logspage = new System.Windows.Forms.TabPage();
+            this.graphpage = new System.Windows.Forms.TabPage();
+            this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.keyboard = new System.Windows.Forms.TabPage();
+            this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.label10 = new System.Windows.Forms.Label();
+            this.one = new System.Windows.Forms.Label();
+            this.slash = new System.Windows.Forms.Label();
+            this.two = new System.Windows.Forms.Label();
+            this.eight = new System.Windows.Forms.Label();
+            this.nine = new System.Windows.Forms.Label();
+            this.am = new System.Windows.Forms.Label();
+            this.four = new System.Windows.Forms.Label();
+            this.seven = new System.Windows.Forms.Label();
+            this.zero = new System.Windows.Forms.Label();
+            this.pm = new System.Windows.Forms.Label();
+            this.five = new System.Windows.Forms.Label();
+            this.three = new System.Windows.Forms.Label();
+            this.six = new System.Windows.Forms.Label();
+            this.enter = new System.Windows.Forms.Label();
+            this.dot = new System.Windows.Forms.Label();
+            this.doubledot = new System.Windows.Forms.Label();
+            this.reporttab = new System.Windows.Forms.TabPage();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.label4 = new System.Windows.Forms.Label();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.colorcombobox = new System.Windows.Forms.TextBox();
+            this.button2 = new System.Windows.Forms.Button();
+            this.label11 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.nametextbox = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label12 = new System.Windows.Forms.Label();
+            this.comboBox2 = new System.Windows.Forms.ComboBox();
+            this.label6 = new System.Windows.Forms.Label();
+            this.comboBox1 = new System.Windows.Forms.ComboBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.cancellog = new System.Windows.Forms.Button();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.Error1 = new System.Windows.Forms.Label();
+            this.button1 = new System.Windows.Forms.Button();
+            this.comboBox4 = new System.Windows.Forms.ComboBox();
+            this.label8 = new System.Windows.Forms.Label();
+            this.startime = new System.Windows.Forms.RichTextBox();
+            this.endtime = new System.Windows.Forms.RichTextBox();
+            this.timebox = new System.Windows.Forms.CheckBox();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
+            this.tabControl1.SuspendLayout();
+            this.logspage.SuspendLayout();
+            this.graphpage.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
+            this.keyboard.SuspendLayout();
+            this.groupBox3.SuspendLayout();
+            this.reporttab.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.groupBox1.SuspendLayout();
+            this.groupBox2.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(6, 67);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(45, 21);
+            this.label1.TabIndex = 59;
+            this.label1.Text = "Start";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(6, 100);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(40, 21);
+            this.label2.TabIndex = 60;
+            this.label2.Text = "End";
+            // 
+            // dataGridView2
+            // 
+            this.dataGridView2.AllowUserToAddRows = false;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridView2.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView2.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.Column1,
+            this.Column2,
+            this.Column3,
+            this.Column4,
+            this.Status});
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridView2.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dataGridView2.Location = new System.Drawing.Point(6, 6);
+            this.dataGridView2.Name = "dataGridView2";
+            this.dataGridView2.ReadOnly = true;
+            this.dataGridView2.RowHeadersVisible = false;
+            this.dataGridView2.RowHeadersWidth = 71;
+            this.dataGridView2.RowTemplate.ReadOnly = true;
+            this.dataGridView2.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.dataGridView2.Size = new System.Drawing.Size(542, 370);
+            this.dataGridView2.TabIndex = 61;
+            this.dataGridView2.Visible = false;
+            this.dataGridView2.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DataGridView2_CellContentClick);
+            // 
+            // Column1
+            // 
+            this.Column1.Frozen = true;
+            this.Column1.HeaderText = "DateTime";
+            this.Column1.MinimumWidth = 15;
+            this.Column1.Name = "Column1";
+            this.Column1.ReadOnly = true;
+            this.Column1.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.Column1.Width = 120;
+            // 
+            // Column2
+            // 
+            this.Column2.Frozen = true;
+            this.Column2.HeaderText = "Name";
+            this.Column2.MinimumWidth = 10;
+            this.Column2.Name = "Column2";
+            this.Column2.ReadOnly = true;
+            this.Column2.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            // 
+            // Column3
+            // 
+            this.Column3.Frozen = true;
+            this.Column3.HeaderText = "Action";
+            this.Column3.MinimumWidth = 10;
+            this.Column3.Name = "Column3";
+            this.Column3.ReadOnly = true;
+            this.Column3.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.Column3.Width = 120;
+            // 
+            // Column4
+            // 
+            this.Column4.Frozen = true;
+            this.Column4.HeaderText = "Value";
+            this.Column4.MinimumWidth = 10;
+            this.Column4.Name = "Column4";
+            this.Column4.ReadOnly = true;
+            this.Column4.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.Column4.Width = 110;
+            // 
+            // Status
+            // 
+            this.Status.Frozen = true;
+            this.Status.HeaderText = "Status";
+            this.Status.MinimumWidth = 10;
+            this.Status.Name = "Status";
+            this.Status.ReadOnly = true;
+            this.Status.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.Status.Width = 90;
+            // 
+            // label3
+            // 
+            this.label3.BackColor = System.Drawing.Color.RosyBrown;
+            this.label3.Font = new System.Drawing.Font("Times New Roman", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(21, 5);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(272, 31);
+            this.label3.TabIndex = 62;
+            this.label3.Text = "Start";
+            // 
+            // tabControl1
+            // 
+            this.tabControl1.Controls.Add(this.logspage);
+            this.tabControl1.Controls.Add(this.graphpage);
+            this.tabControl1.Controls.Add(this.keyboard);
+            this.tabControl1.Controls.Add(this.reporttab);
+            this.tabControl1.Location = new System.Drawing.Point(347, 39);
+            this.tabControl1.Name = "tabControl1";
+            this.tabControl1.SelectedIndex = 0;
+            this.tabControl1.Size = new System.Drawing.Size(561, 408);
+            this.tabControl1.TabIndex = 63;
+            // 
+            // logspage
+            // 
+            this.logspage.Controls.Add(this.dataGridView2);
+            this.logspage.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.logspage.Location = new System.Drawing.Point(4, 22);
+            this.logspage.Name = "logspage";
+            this.logspage.Padding = new System.Windows.Forms.Padding(3);
+            this.logspage.Size = new System.Drawing.Size(553, 382);
+            this.logspage.TabIndex = 0;
+            this.logspage.Text = "Logs";
+            this.logspage.UseVisualStyleBackColor = true;
+            this.logspage.Click += new System.EventHandler(this.TabPage1_Click);
+            // 
+            // graphpage
+            // 
+            this.graphpage.Controls.Add(this.chart1);
+            this.graphpage.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.graphpage.Location = new System.Drawing.Point(4, 22);
+            this.graphpage.Name = "graphpage";
+            this.graphpage.Padding = new System.Windows.Forms.Padding(3);
+            this.graphpage.Size = new System.Drawing.Size(553, 382);
+            this.graphpage.TabIndex = 1;
+            this.graphpage.Text = "Graph";
+            this.graphpage.UseVisualStyleBackColor = true;
+            this.graphpage.Click += new System.EventHandler(this.TabPage2_Click);
+            // 
+            // chart1
+            // 
+            chartArea1.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea1);
+            this.chart1.Dock = System.Windows.Forms.DockStyle.Fill;
+            legend1.Name = "Legend1";
+            this.chart1.Legends.Add(legend1);
+            this.chart1.Location = new System.Drawing.Point(3, 3);
+            this.chart1.Name = "chart1";
+            this.chart1.Size = new System.Drawing.Size(547, 376);
+            this.chart1.TabIndex = 0;
+            this.chart1.Text = "chart1";
+            this.chart1.Click += new System.EventHandler(this.Chart1_Click);
+            // 
+            // keyboard
+            // 
+            this.keyboard.Controls.Add(this.groupBox3);
+            this.keyboard.Location = new System.Drawing.Point(4, 22);
+            this.keyboard.Name = "keyboard";
+            this.keyboard.Padding = new System.Windows.Forms.Padding(3);
+            this.keyboard.Size = new System.Drawing.Size(553, 382);
+            this.keyboard.TabIndex = 2;
+            this.keyboard.Text = "Keyboard";
+            this.keyboard.UseVisualStyleBackColor = true;
+            this.keyboard.Click += new System.EventHandler(this.TabPage1_Click_1);
+            // 
+            // groupBox3
+            // 
+            this.groupBox3.Controls.Add(this.label10);
+            this.groupBox3.Controls.Add(this.one);
+            this.groupBox3.Controls.Add(this.slash);
+            this.groupBox3.Controls.Add(this.two);
+            this.groupBox3.Controls.Add(this.eight);
+            this.groupBox3.Controls.Add(this.nine);
+            this.groupBox3.Controls.Add(this.am);
+            this.groupBox3.Controls.Add(this.four);
+            this.groupBox3.Controls.Add(this.seven);
+            this.groupBox3.Controls.Add(this.zero);
+            this.groupBox3.Controls.Add(this.pm);
+            this.groupBox3.Controls.Add(this.five);
+            this.groupBox3.Controls.Add(this.three);
+            this.groupBox3.Controls.Add(this.six);
+            this.groupBox3.Controls.Add(this.enter);
+            this.groupBox3.Controls.Add(this.dot);
+            this.groupBox3.Controls.Add(this.doubledot);
+            this.groupBox3.Location = new System.Drawing.Point(111, 86);
+            this.groupBox3.Name = "groupBox3";
+            this.groupBox3.Size = new System.Drawing.Size(271, 210);
+            this.groupBox3.TabIndex = 80;
+            this.groupBox3.TabStop = false;
+            this.groupBox3.Visible = false;
+            // 
+            // label10
+            // 
+            this.label10.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.label10.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.label10.Location = new System.Drawing.Point(214, 156);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(46, 43);
+            this.label10.TabIndex = 79;
+            this.label10.Text = ">";
+            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label10.Click += new System.EventHandler(this.Label10_Click);
+            // 
+            // one
+            // 
+            this.one.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.one.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.one.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.one.Location = new System.Drawing.Point(6, 10);
+            this.one.Name = "one";
+            this.one.Size = new System.Drawing.Size(46, 43);
+            this.one.TabIndex = 63;
+            this.one.Text = "1";
+            this.one.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.one.Click += new System.EventHandler(this.One_Click);
+            // 
+            // slash
+            // 
+            this.slash.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.slash.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.slash.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.slash.Location = new System.Drawing.Point(6, 156);
+            this.slash.Name = "slash";
+            this.slash.Size = new System.Drawing.Size(46, 43);
+            this.slash.TabIndex = 78;
+            this.slash.Text = "/";
+            this.slash.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.slash.Click += new System.EventHandler(this.Slash_Click);
+            // 
+            // two
+            // 
+            this.two.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.two.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.two.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.two.Location = new System.Drawing.Point(58, 10);
+            this.two.Name = "two";
+            this.two.Size = new System.Drawing.Size(46, 43);
+            this.two.TabIndex = 64;
+            this.two.Text = "2";
+            this.two.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.two.Click += new System.EventHandler(this.Two_Click);
+            // 
+            // eight
+            // 
+            this.eight.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.eight.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.eight.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.eight.Location = new System.Drawing.Point(58, 108);
+            this.eight.Name = "eight";
+            this.eight.Size = new System.Drawing.Size(46, 43);
+            this.eight.TabIndex = 70;
+            this.eight.Text = "8";
+            this.eight.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.eight.Click += new System.EventHandler(this.Eight_Click);
+            // 
+            // nine
+            // 
+            this.nine.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.nine.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.nine.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.nine.Location = new System.Drawing.Point(110, 108);
+            this.nine.Name = "nine";
+            this.nine.Size = new System.Drawing.Size(46, 43);
+            this.nine.TabIndex = 71;
+            this.nine.Text = "9";
+            this.nine.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.nine.Click += new System.EventHandler(this.Nine_Click);
+            // 
+            // am
+            // 
+            this.am.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.am.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.am.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.am.Location = new System.Drawing.Point(162, 108);
+            this.am.Name = "am";
+            this.am.Size = new System.Drawing.Size(98, 43);
+            this.am.TabIndex = 77;
+            this.am.Text = "AM";
+            this.am.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.am.Click += new System.EventHandler(this.Am_Click);
+            // 
+            // four
+            // 
+            this.four.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.four.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.four.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.four.Location = new System.Drawing.Point(6, 59);
+            this.four.Name = "four";
+            this.four.Size = new System.Drawing.Size(46, 43);
+            this.four.TabIndex = 66;
+            this.four.Text = "4";
+            this.four.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.four.Click += new System.EventHandler(this.Four_Click);
+            // 
+            // seven
+            // 
+            this.seven.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.seven.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.seven.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.seven.Location = new System.Drawing.Point(6, 108);
+            this.seven.Name = "seven";
+            this.seven.Size = new System.Drawing.Size(46, 43);
+            this.seven.TabIndex = 69;
+            this.seven.Text = "7";
+            this.seven.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.seven.Click += new System.EventHandler(this.Seven_Click);
+            // 
+            // zero
+            // 
+            this.zero.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.zero.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.zero.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.zero.Location = new System.Drawing.Point(58, 156);
+            this.zero.Name = "zero";
+            this.zero.Size = new System.Drawing.Size(46, 43);
+            this.zero.TabIndex = 72;
+            this.zero.Text = "0";
+            this.zero.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.zero.Click += new System.EventHandler(this.Zero_Click);
+            // 
+            // pm
+            // 
+            this.pm.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.pm.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pm.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.pm.Location = new System.Drawing.Point(162, 59);
+            this.pm.Name = "pm";
+            this.pm.Size = new System.Drawing.Size(98, 43);
+            this.pm.TabIndex = 76;
+            this.pm.Text = "PM";
+            this.pm.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.pm.Click += new System.EventHandler(this.Pm_Click);
+            // 
+            // five
+            // 
+            this.five.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.five.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.five.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.five.Location = new System.Drawing.Point(58, 59);
+            this.five.Name = "five";
+            this.five.Size = new System.Drawing.Size(46, 43);
+            this.five.TabIndex = 67;
+            this.five.Text = "5";
+            this.five.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.five.Click += new System.EventHandler(this.Five_Click);
+            // 
+            // three
+            // 
+            this.three.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.three.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.three.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.three.Location = new System.Drawing.Point(110, 10);
+            this.three.Name = "three";
+            this.three.Size = new System.Drawing.Size(46, 43);
+            this.three.TabIndex = 65;
+            this.three.Text = "3";
+            this.three.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.three.Click += new System.EventHandler(this.Three_Click);
+            // 
+            // six
+            // 
+            this.six.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.six.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.six.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.six.Location = new System.Drawing.Point(110, 59);
+            this.six.Name = "six";
+            this.six.Size = new System.Drawing.Size(46, 43);
+            this.six.TabIndex = 68;
+            this.six.Text = "6";
+            this.six.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.six.Click += new System.EventHandler(this.Six_Click);
+            // 
+            // enter
+            // 
+            this.enter.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.enter.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.enter.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.enter.Location = new System.Drawing.Point(162, 10);
+            this.enter.Name = "enter";
+            this.enter.Size = new System.Drawing.Size(98, 43);
+            this.enter.TabIndex = 75;
+            this.enter.Text = "Enter";
+            this.enter.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.enter.Click += new System.EventHandler(this.Enter_Click);
+            // 
+            // dot
+            // 
+            this.dot.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.dot.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dot.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.dot.Location = new System.Drawing.Point(162, 156);
+            this.dot.Name = "dot";
+            this.dot.Size = new System.Drawing.Size(46, 43);
+            this.dot.TabIndex = 73;
+            this.dot.Text = "<";
+            this.dot.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.dot.Click += new System.EventHandler(this.Dot_Click);
+            // 
+            // doubledot
+            // 
+            this.doubledot.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.doubledot.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.doubledot.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.doubledot.Location = new System.Drawing.Point(110, 156);
+            this.doubledot.Name = "doubledot";
+            this.doubledot.Size = new System.Drawing.Size(46, 43);
+            this.doubledot.TabIndex = 74;
+            this.doubledot.Text = ":";
+            this.doubledot.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.doubledot.Click += new System.EventHandler(this.Doubledot_Click);
+            // 
+            // reporttab
+            // 
+            this.reporttab.Controls.Add(this.dataGridView1);
+            this.reporttab.Location = new System.Drawing.Point(4, 22);
+            this.reporttab.Name = "reporttab";
+            this.reporttab.Padding = new System.Windows.Forms.Padding(3);
+            this.reporttab.Size = new System.Drawing.Size(553, 382);
+            this.reporttab.TabIndex = 3;
+            this.reporttab.Text = "Report";
+            this.reporttab.UseVisualStyleBackColor = true;
+            // 
+            // dataGridView1
+            // 
+            this.dataGridView1.AllowUserToAddRows = false;
+            this.dataGridView1.AllowUserToResizeColumns = false;
+            this.dataGridView1.AllowUserToResizeRows = false;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dataGridViewTextBoxColumn1,
+            this.dataGridViewTextBoxColumn2,
+            this.dataGridViewTextBoxColumn3,
+            this.dataGridViewTextBoxColumn4,
+            this.dataGridViewTextBoxColumn5,
+            this.dataGridViewTextBoxColumn6,
+            this.dataGridViewTextBoxColumn7});
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridView1.DefaultCellStyle = dataGridViewCellStyle4;
+            this.dataGridView1.Location = new System.Drawing.Point(5, 6);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.ReadOnly = true;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridView1.RowHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            this.dataGridView1.RowHeadersVisible = false;
+            this.dataGridView1.RowHeadersWidth = 71;
+            this.dataGridView1.RowTemplate.ReadOnly = true;
+            this.dataGridView1.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.dataGridView1.Size = new System.Drawing.Size(542, 370);
+            this.dataGridView1.TabIndex = 62;
+            this.dataGridView1.Visible = false;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            this.dataGridViewTextBoxColumn1.Frozen = true;
+            this.dataGridViewTextBoxColumn1.HeaderText = "Name";
+            this.dataGridViewTextBoxColumn1.MinimumWidth = 15;
+            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            this.dataGridViewTextBoxColumn1.ReadOnly = true;
+            this.dataGridViewTextBoxColumn1.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridViewTextBoxColumn1.Width = 80;
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            this.dataGridViewTextBoxColumn2.Frozen = true;
+            this.dataGridViewTextBoxColumn2.HeaderText = "Dawle";
+            this.dataGridViewTextBoxColumn2.MinimumWidth = 10;
+            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            this.dataGridViewTextBoxColumn2.ReadOnly = true;
+            this.dataGridViewTextBoxColumn2.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridViewTextBoxColumn2.Width = 70;
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            this.dataGridViewTextBoxColumn3.Frozen = true;
+            this.dataGridViewTextBoxColumn3.HeaderText = "D Startup";
+            this.dataGridViewTextBoxColumn3.MinimumWidth = 10;
+            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            this.dataGridViewTextBoxColumn3.ReadOnly = true;
+            this.dataGridViewTextBoxColumn3.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridViewTextBoxColumn3.Width = 85;
+            // 
+            // dataGridViewTextBoxColumn4
+            // 
+            this.dataGridViewTextBoxColumn4.Frozen = true;
+            this.dataGridViewTextBoxColumn4.HeaderText = "Moteur";
+            this.dataGridViewTextBoxColumn4.MinimumWidth = 10;
+            this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            this.dataGridViewTextBoxColumn4.ReadOnly = true;
+            this.dataGridViewTextBoxColumn4.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridViewTextBoxColumn4.Width = 70;
+            // 
+            // dataGridViewTextBoxColumn5
+            // 
+            this.dataGridViewTextBoxColumn5.Frozen = true;
+            this.dataGridViewTextBoxColumn5.HeaderText = "M Startup";
+            this.dataGridViewTextBoxColumn5.MinimumWidth = 10;
+            this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
+            this.dataGridViewTextBoxColumn5.ReadOnly = true;
+            this.dataGridViewTextBoxColumn5.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridViewTextBoxColumn5.Width = 85;
+            // 
+            // dataGridViewTextBoxColumn6
+            // 
+            this.dataGridViewTextBoxColumn6.HeaderText = "Solar";
+            this.dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
+            this.dataGridViewTextBoxColumn6.ReadOnly = true;
+            this.dataGridViewTextBoxColumn6.Width = 70;
+            // 
+            // dataGridViewTextBoxColumn7
+            // 
+            this.dataGridViewTextBoxColumn7.HeaderText = "S Startup";
+            this.dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
+            this.dataGridViewTextBoxColumn7.ReadOnly = true;
+            this.dataGridViewTextBoxColumn7.Width = 85;
+            // 
+            // label4
+            // 
+            this.label4.BackColor = System.Drawing.Color.RosyBrown;
+            this.label4.Font = new System.Drawing.Font("Times New Roman", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(4, 5);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(901, 31);
+            this.label4.TabIndex = 64;
+            this.label4.Click += new System.EventHandler(this.Label4_Click);
+            // 
+            // groupBox1
+            // 
+            this.groupBox1.Controls.Add(this.colorcombobox);
+            this.groupBox1.Controls.Add(this.button2);
+            this.groupBox1.Controls.Add(this.label11);
+            this.groupBox1.Controls.Add(this.label9);
+            this.groupBox1.Controls.Add(this.nametextbox);
+            this.groupBox1.Controls.Add(this.label7);
+            this.groupBox1.Controls.Add(this.label12);
+            this.groupBox1.Controls.Add(this.comboBox2);
+            this.groupBox1.Controls.Add(this.label6);
+            this.groupBox1.Controls.Add(this.comboBox1);
+            this.groupBox1.Controls.Add(this.label5);
+            this.groupBox1.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox1.Location = new System.Drawing.Point(10, 126);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(217, 197);
+            this.groupBox1.TabIndex = 65;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "Logs";
+            // 
+            // colorcombobox
+            // 
+            this.colorcombobox.Location = new System.Drawing.Point(70, 133);
+            this.colorcombobox.Name = "colorcombobox";
+            this.colorcombobox.Size = new System.Drawing.Size(126, 23);
+            this.colorcombobox.TabIndex = 70;
+            // 
+            // button2
+            // 
+            this.button2.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.button2.FlatAppearance.BorderSize = 0;
+            this.button2.Font = new System.Drawing.Font("Times New Roman", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button2.Location = new System.Drawing.Point(70, 162);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(64, 27);
+            this.button2.TabIndex = 70;
+            this.button2.Text = "Apply";
+            this.button2.UseVisualStyleBackColor = false;
+            this.button2.Click += new System.EventHandler(this.Button2_Click);
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label11.Location = new System.Drawing.Point(6, 133);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(44, 19);
+            this.label11.TabIndex = 69;
+            this.label11.Text = "Color";
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.BackColor = System.Drawing.Color.Transparent;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 7F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.ForeColor = System.Drawing.Color.DarkRed;
+            this.label9.Location = new System.Drawing.Point(72, 43);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(87, 13);
+            this.label9.TabIndex = 71;
+            this.label9.Text = "Select a name";
+            this.label9.Visible = false;
+            this.label9.Click += new System.EventHandler(this.Label9_Click);
+            // 
+            // nametextbox
+            // 
+            this.nametextbox.Location = new System.Drawing.Point(70, 103);
+            this.nametextbox.Name = "nametextbox";
+            this.nametextbox.Size = new System.Drawing.Size(126, 23);
+            this.nametextbox.TabIndex = 68;
+            this.nametextbox.Click += new System.EventHandler(this.nameclicked);
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.BackColor = System.Drawing.Color.Transparent;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 7F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.ForeColor = System.Drawing.Color.DarkRed;
+            this.label7.Location = new System.Drawing.Point(72, 84);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(98, 13);
+            this.label7.TabIndex = 70;
+            this.label7.Text = "Select an action";
+            this.label7.Visible = false;
+            this.label7.Click += new System.EventHandler(this.Label7_Click);
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label12.Location = new System.Drawing.Point(6, 103);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(61, 19);
+            this.label12.TabIndex = 0;
+            this.label12.Text = "C Name";
+            // 
+            // comboBox2
+            // 
+            this.comboBox2.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.comboBox2.FormattingEnabled = true;
+            this.comboBox2.Items.AddRange(new object[] {
+            "Alarm",
+            "Overload",
+            "Timer",
+            "Total Ampere",
+            "Power",
+            "Voltage",
+            "Mode Changed",
+            "Status Changed",
+            "All"});
+            this.comboBox2.Location = new System.Drawing.Point(75, 59);
+            this.comboBox2.Name = "comboBox2";
+            this.comboBox2.Size = new System.Drawing.Size(121, 23);
+            this.comboBox2.TabIndex = 3;
+            this.comboBox2.SelectedIndexChanged += new System.EventHandler(this.ComboBox2_SelectedIndexChanged);
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(6, 62);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(49, 19);
+            this.label6.TabIndex = 2;
+            this.label6.Text = "Action";
+            // 
+            // comboBox1
+            // 
+            this.comboBox1.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.comboBox1.FormattingEnabled = true;
+            this.comboBox1.Location = new System.Drawing.Point(75, 20);
+            this.comboBox1.Name = "comboBox1";
+            this.comboBox1.Size = new System.Drawing.Size(121, 23);
+            this.comboBox1.TabIndex = 1;
+            this.comboBox1.SelectedIndexChanged += new System.EventHandler(this.ComboBox1_SelectedIndexChanged);
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(6, 23);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(46, 19);
+            this.label5.TabIndex = 0;
+            this.label5.Text = "Name";
+            // 
+            // cancellog
+            // 
+            this.cancellog.BackColor = System.Drawing.Color.RosyBrown;
+            this.cancellog.FlatAppearance.BorderSize = 0;
+            this.cancellog.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cancellog.Font = new System.Drawing.Font("Times New Roman", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cancellog.Location = new System.Drawing.Point(257, 420);
+            this.cancellog.Name = "cancellog";
+            this.cancellog.Size = new System.Drawing.Size(63, 27);
+            this.cancellog.TabIndex = 66;
+            this.cancellog.Text = "Exit";
+            this.cancellog.UseVisualStyleBackColor = false;
+            this.cancellog.Click += new System.EventHandler(this.Cancellog_Click);
+            // 
+            // groupBox2
+            // 
+            this.groupBox2.Controls.Add(this.Error1);
+            this.groupBox2.Controls.Add(this.button1);
+            this.groupBox2.Controls.Add(this.comboBox4);
+            this.groupBox2.Controls.Add(this.label8);
+            this.groupBox2.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox2.Location = new System.Drawing.Point(12, 329);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Size = new System.Drawing.Size(217, 98);
+            this.groupBox2.TabIndex = 68;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "Graph";
+            // 
+            // Error1
+            // 
+            this.Error1.AutoSize = true;
+            this.Error1.BackColor = System.Drawing.Color.Transparent;
+            this.Error1.Font = new System.Drawing.Font("Microsoft Sans Serif", 7F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Error1.ForeColor = System.Drawing.Color.DarkRed;
+            this.Error1.Location = new System.Drawing.Point(72, 46);
+            this.Error1.Name = "Error1";
+            this.Error1.Size = new System.Drawing.Size(87, 13);
+            this.Error1.TabIndex = 69;
+            this.Error1.Text = "Select a name";
+            this.Error1.Visible = false;
+            this.Error1.Click += new System.EventHandler(this.Error1_Click);
+            // 
+            // button1
+            // 
+            this.button1.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.button1.FlatAppearance.BorderSize = 0;
+            this.button1.Font = new System.Drawing.Font("Times New Roman", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.Location = new System.Drawing.Point(75, 66);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(64, 27);
+            this.button1.TabIndex = 67;
+            this.button1.Text = "Apply";
+            this.button1.UseVisualStyleBackColor = false;
+            this.button1.Click += new System.EventHandler(this.Button1_Click);
+            // 
+            // comboBox4
+            // 
+            this.comboBox4.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.comboBox4.FormattingEnabled = true;
+            this.comboBox4.Items.AddRange(new object[] {
+            "Invertor",
+            "AC-12",
+            "Heater E",
+            "Heater M",
+            "Living Room",
+            "Bed Room",
+            "Kitchen",
+            "Washer",
+            "Refrigerator",
+            "Heater Temp",
+            "House temp",
+            "Humidity",
+            "Power",
+            "Total Ampere",
+            "Voltage",
+            "Dawle",
+            "Moteur",
+            "Solar"});
+            this.comboBox4.Location = new System.Drawing.Point(75, 20);
+            this.comboBox4.Name = "comboBox4";
+            this.comboBox4.Size = new System.Drawing.Size(121, 23);
+            this.comboBox4.TabIndex = 1;
+            this.comboBox4.SelectedIndexChanged += new System.EventHandler(this.ComboBox4_SelectedIndexChanged);
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Location = new System.Drawing.Point(6, 23);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(46, 19);
+            this.label8.TabIndex = 0;
+            this.label8.Text = "Name";
+            // 
+            // startime
+            // 
+            this.startime.Location = new System.Drawing.Point(57, 67);
+            this.startime.Name = "startime";
+            this.startime.Size = new System.Drawing.Size(149, 21);
+            this.startime.TabIndex = 69;
+            this.startime.Text = "";
+            this.startime.MouseClick += new System.Windows.Forms.MouseEventHandler(this.start);
+            this.startime.TextChanged += new System.EventHandler(this.Startime_TextChanged);
+            // 
+            // endtime
+            // 
+            this.endtime.Location = new System.Drawing.Point(57, 102);
+            this.endtime.Name = "endtime";
+            this.endtime.Size = new System.Drawing.Size(149, 21);
+            this.endtime.TabIndex = 70;
+            this.endtime.Text = "";
+            this.endtime.MouseClick += new System.Windows.Forms.MouseEventHandler(this.stopbox);
+            // 
+            // timebox
+            // 
+            this.timebox.AutoSize = true;
+            this.timebox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.timebox.Location = new System.Drawing.Point(221, 85);
+            this.timebox.Name = "timebox";
+            this.timebox.Size = new System.Drawing.Size(125, 20);
+            this.timebox.TabIndex = 71;
+            this.timebox.Text = "DateTime Search";
+            this.timebox.UseVisualStyleBackColor = true;
+            // 
+            // logsform
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(909, 456);
+            this.ControlBox = false;
+            this.Controls.Add(this.timebox);
+            this.Controls.Add(this.endtime);
+            this.Controls.Add(this.startime);
+            this.Controls.Add(this.groupBox2);
+            this.Controls.Add(this.cancellog);
+            this.Controls.Add(this.groupBox1);
+            this.Controls.Add(this.label3);
+            this.Controls.Add(this.label4);
+            this.Controls.Add(this.tabControl1);
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.label1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "logsform";
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Load += new System.EventHandler(this.Logsform_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
+            this.tabControl1.ResumeLayout(false);
+            this.logspage.ResumeLayout(false);
+            this.graphpage.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
+            this.keyboard.ResumeLayout(false);
+            this.groupBox3.ResumeLayout(false);
+            this.reporttab.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.DataGridView dataGridView2;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.TabControl tabControl1;
+        private System.Windows.Forms.TabPage logspage;
+        private System.Windows.Forms.TabPage graphpage;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.ComboBox comboBox1;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Button cancellog;
+        private System.Windows.Forms.ComboBox comboBox2;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.ComboBox comboBox4;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label Error1;
+        private System.Windows.Forms.RichTextBox startime;
+        private System.Windows.Forms.RichTextBox endtime;
+        private System.Windows.Forms.TabPage keyboard;
+        private System.Windows.Forms.GroupBox groupBox3;
+        private System.Windows.Forms.Label one;
+        private System.Windows.Forms.Label slash;
+        private System.Windows.Forms.Label two;
+        private System.Windows.Forms.Label eight;
+        private System.Windows.Forms.Label nine;
+        private System.Windows.Forms.Label am;
+        private System.Windows.Forms.Label four;
+        private System.Windows.Forms.Label seven;
+        private System.Windows.Forms.Label zero;
+        private System.Windows.Forms.Label pm;
+        private System.Windows.Forms.Label five;
+        private System.Windows.Forms.Label three;
+        private System.Windows.Forms.Label six;
+        private System.Windows.Forms.Label enter;
+        private System.Windows.Forms.Label dot;
+        private System.Windows.Forms.Label doubledot;
+        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Status;
+        private System.Windows.Forms.CheckBox timebox;
+        private System.Windows.Forms.TabPage reporttab;
+        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn7;
+        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.TextBox nametextbox;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.TextBox colorcombobox;
+    }
+}
