@@ -46,7 +46,7 @@ uint8_t ctoi(int charNumber)
 
 void turnPin(uint8_t pin, byte state)
 {
-    digitalWrite(pin, state);
+    digitalWrite(out_pins[pin], state);
 }
 
 void sendData()
@@ -87,16 +87,19 @@ void setup()
         pinMode(out_pins[i], OUTPUT);
         digitalWrite(out_pins[i], LOW);
     }
+    pinMode(EDL_PIN, INPUT_PULLUP);
+    pinMode(MOTOR_PIN, INPUT_PULLUP);
     createAmmeters(50.1);
 }
 
 void loop()
 {
-    if (Serial2.available())
+    while (Serial.available())
     {
-        if ((char)Serial2.read() == '!')
+        if ((char)Serial.read() == '!')
         {
-            while ((c = (char)Serial2.read()) != '@')
+            message_received = "";
+            while ((c = (char)Serial.read()) != '@')
             {
                 message_received += c;
             }
@@ -105,13 +108,13 @@ void loop()
             turnPin(message_fields[0], message_fields[1]);
         }
     }
-    if (!digitalRead(MOTOR_PIN))
-    {
-        elecState = MOTOR_STATE;
-    }
-    else if (!digitalRead(EDL_PIN))
+    if (digitalRead(EDL_PIN) == LOW)
     {
         elecState = EDL_STATE;
+    }
+    else if (digitalRead(MOTOR_PIN) == LOW)
+    {
+        elecState = MOTOR_STATE;
     }
     else
     {
@@ -121,5 +124,5 @@ void loop()
     heaterTemp = getHeaterTemp();
     tankLevel = tank.getWaterLevel();
     sendData();
-    delayMicroseconds(1000);
+    // delayMicroseconds(1000);
 }
