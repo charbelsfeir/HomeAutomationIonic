@@ -22,7 +22,9 @@ namespace Home
         private List<Device> devices = new List<Device>();
         private List<Area> areas = new List<Area>();
         private Area tempArea = new Area();
-        private Mode mode = new Mode();
+        private int lastElecState = -1;
+        private int currentElecState = ElecStates.Solar;
+        private bool isSolarOn = false;
         private LoginClass logged = new LoginClass();
         private Device tempDevice;
         public List<Point> points = new List<Point>();
@@ -40,13 +42,12 @@ namespace Home
         // private string CurrentMode { get; set; }
         public DateTime EventDate { get; private set; }
         public DateTime AlarmDate { get; private set; }
-
         private readonly BackgroundWorker backgroundWorker = new BackgroundWorker();
         private readonly BackgroundWorker backgroundWorkers = new BackgroundWorker();
         private readonly BackgroundWorker updatetime = new BackgroundWorker();
         private readonly BackgroundWorker updateweathercheck = new BackgroundWorker();
         private Process process = new Process();
-        private ArduinoCommunication arduinoCommunication;
+        public ArduinoCommunication arduinoCommunication;
         public Mainform()
         {
             InitializeComponent();
@@ -84,8 +85,8 @@ namespace Home
             updateweathercheck.RunWorkerAsync(weatherparameters);
             ////
             // updatelabel(devices);
-            modeImage(mode);
-            changeimage(mode);
+            //modeImage(elec);
+            //changeimage(mode);
             login(logged);
             weather();
             labelclick(process);
@@ -93,9 +94,9 @@ namespace Home
             processCheck = false;
         }
 
-        private void modeImage(Mode mode)
+        private void modeImage()
         {
-            ApplianceRepo.GetAppliances(devices, mode);
+            //ApplianceRepo.GetAppliances(devices, mode);
             string[] temps = ApplianceRepo.getTemps();
             heatertemp.Text = temps[0];
             housetemp.Text = temps[1];
@@ -122,7 +123,7 @@ namespace Home
         public void ProcessArduinoMessage(string message)
         {
             Debug.WriteLine(message);
-            
+
             if (message.StartsWith("!"))
             {
                 string filtered_message = message.TrimStart('!');
@@ -130,7 +131,8 @@ namespace Home
                 try
                 {
                     ArduinoReceivedMessage receivedMessage = JsonConvert.DeserializeObject<ArduinoReceivedMessage>(filtered_message);
-                    if(receivedMessage.Current.Count==9)
+                    currentElecState = receivedMessage.ElecState;
+                    if (receivedMessage.Current.Count == 9)
                     {
                         int idx = 0;
                         receivedMessage.Current.ForEach(current =>
@@ -239,7 +241,7 @@ namespace Home
                 {
                     drawLabel(dev.area, dev);
                 }
-                ApplianceRepo.GetAppliances(devices, mode);
+                // ApplianceRepo.GetAppliances(devices, mode);
 
             }
             if (File.Exists(@"Login.json"))
@@ -310,7 +312,7 @@ namespace Home
         {
             devices.ForEach(device =>
             {
-                if (mode.CurrentMode == "Dawle")
+                if (currentElecState == ElecStates.Dawle)
                 {
                     if (device.dawleEnable == true)
                     {
@@ -325,7 +327,7 @@ namespace Home
                         device.area.areaLabel.Text = device.name + "\nDisabled";
                     }
                 }
-                else if (mode.CurrentMode == "Moteur")
+                else if (currentElecState == ElecStates.Motor)
                 {
                     if (device.moteurEnable == true)
                     {
@@ -340,7 +342,7 @@ namespace Home
                         device.area.areaLabel.Text = device.name + "\nDisabled";
                     }
                 }
-                else if (mode.CurrentMode == "Solar")
+                else if (currentElecState == ElecStates.Solar)
                 {
                     if (device.solarEnable == true)
                     {
@@ -361,37 +363,83 @@ namespace Home
         {
             area.areaLabel.Click += btn_click;
         }
+
+        private void ProcessEdlState()
+        {
+
+        }
+
+        private void ProcessMotorState()
+        {
+
+        }
+
+        private void ProcessSolarState()
+        {
+
+        }
+
+        private void CheckElecState()
+        {
+            Image solar = global::Home.Properties.Resources.solar3;
+            Image nosolar = global::Home.Properties.Resources.no_solar;
+            if (currentElecState == ElecStates.Dawle)
+            {
+                if (currentElecState != lastElecState)
+                {
+                    changeimage(currentElecState);
+                }
+                if (!devices.ElementAt(0).status)
+                {
+                    label3.Image = nosolar;
+                }
+                else
+                {
+                    label3.Image = solar;
+                }
+                ProcessEdlState();
+            }
+            else if (currentElecState == ElecStates.Motor)
+            {
+                if (currentElecState != lastElecState)
+                {
+                    changeimage(currentElecState);
+
+                }
+                if (!devices.ElementAt(0).status)
+                {
+                    label3.Image = nosolar;
+                }
+                else
+                {
+                    label3.Image = solar;
+                }
+                ProcessMotorState();
+            }
+            else
+            {
+                if (currentElecState != lastElecState)
+                {
+                    changeimage(currentElecState);
+
+                }
+                ProcessSolarState();
+            }
+
+            lastElecState = currentElecState;
+        }
+
         private void DawleStats()
         {
+
             devices.ForEach(device =>
             {
                 if (device.dawleEnable == true)
                 {
                     device.area.areaLabel.Text = device.name;
                     device.area.areaLabel.Enabled = true;
-                    if (device.dawleStartup == true)
-                    {
-                        device.status = true;
-                        labelColor(device);
-                    }
-
-                    else
-                    {
-                        device.status = false;
-                        labelColor(device);
-                    }
-                    if (device.deviceid == 0)
-                    {
-                        if (device.status == true)
-                        {
-                            mode.Solar = false;
-                        }
-                        else if (device.status == false)
-                        {
-                            mode.Solar = true;
-                        }
-                        changeimage(mode);
-                    }
+                    device.status = device.dawleStartup;
+                    labelColor(device);
                 }
                 else
                 {
@@ -402,41 +450,21 @@ namespace Home
                     device.status = false;
                     device.area.areaLabel.Enabled = false;
                 }
+                //arduinoCommunication.sendMessage(Convert.ToString(device.deviceid) + "." + Convert.ToString(device.status ? 1 : 0));
 
             });
+
         }
         private void MoteurStats()
         {
-
             devices.ForEach(device =>
             {
                 if (device.moteurEnable == true)
                 {
                     device.area.areaLabel.Text = device.name;
                     device.area.areaLabel.Enabled = true;
-                    if (device.moteurStartup == true)
-                    {
-                        device.status = true;
-                        labelColor(device);
-                    }
-
-                    else
-                    {
-                        device.status = false;
-                        labelColor(device);
-                    }
-                    if (device.deviceid == 0)
-                    {
-                        if (device.status == true)
-                        {
-                            mode.Solar = false;
-                        }
-                        else if (device.status == false)
-                        {
-                            mode.Solar = true;
-                        }
-                        changeimage(mode);
-                    }
+                    device.status = device.moteurStartup;
+                    labelColor(device);
                 }
                 else
                 {
@@ -447,7 +475,9 @@ namespace Home
                     device.area.areaLabel.Text = device.name + "\nDisabled";
                     device.area.areaLabel.Enabled = false;
                 }
+                //arduinoCommunication.sendMessage(Convert.ToString(device.deviceid) + "." + Convert.ToString(device.status ? 1 : 0));
             });
+
         }
         private void SolarStats()
         {
@@ -460,17 +490,9 @@ namespace Home
                 {
                     device.area.areaLabel.Text = device.name;
                     device.area.areaLabel.Enabled = true;
-                    if (device.solarStartup == true)
-                    {
-                        device.status = true;
-                        labelColor(device);
-                    }
+                    device.status = device.solarStartup;
+                    labelColor(device);
 
-                    else
-                    {
-                        device.status = false;
-                        labelColor(device);
-                    }
                 }
                 else
                 {
@@ -481,141 +503,74 @@ namespace Home
                     device.area.areaLabel.Text = device.name + "\nDisabled";
                     device.area.areaLabel.Enabled = false;
                 }
+                //arduinoCommunication.sendMessage(Convert.ToString(device.deviceid) + "." + Convert.ToString(device.status ? 1 : 0));
             });
         }
-        private void changeimage(Mode mode)
+        private void changeimage(int state)
         {
             Image edl = global::Home.Properties.Resources.edl;
             Image motor = global::Home.Properties.Resources.motor;
             Image solar = global::Home.Properties.Resources.solar3;
             Image nosolar = global::Home.Properties.Resources.no_solar;
             Image noelec = global::Home.Properties.Resources.noelec;
-            if (mode.Dawle == true) // dawle
-            {
-                mode.Moteur = false;
-                if (mode.CurrentMode != "Dawle")
-                {
-                    mode.CurrentMode = "Dawle";
-                    checkModestatus();
-                    DawleStats();
-                    if (rows == null)
-                    {
-                        rows = new List<Logsrow>();
-                    }
-                    rows.Add(new Logsrow()
-                    {
-                        datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                        name = "Mode",
-                        action = "Mode Changed",
-                        value = mode.CurrentMode,
-                        status = ""
-                    });
-                    Save_Rows();
-                    if (mode.Solar == false)
-                    {
-                        label2.Image = edl;
-                        label3.Image = nosolar;
-                    }
-                    else if (mode.Solar == true)
-                    {
-                        label2.Image = edl;
-                        label3.Image = solar;
-                    }
 
-                }
-                else
-                {
-                    mode.CurrentMode = "Dawle";
-                    if (mode.Solar == false)
-                    {
-                        label2.Image = edl;
-                        label3.Image = nosolar;
-                    }
-                    else if (mode.Solar == true)
-                    {
-                        label2.Image = edl;
-                        label3.Image = solar;
-                    }
-                }
-            }
-            else if (mode.Moteur == true)
+            checkModestatus();
+            if (state == ElecStates.Dawle) // dawle
             {
-                mode.Dawle = false;
-                if (mode.CurrentMode != "Moteur")
+                label2.Image = edl;
+                DawleStats();
+                if (rows == null)
                 {
-                    mode.CurrentMode = "Moteur";
-                    checkModestatus();
-                    MoteurStats();
-                    if (rows == null)
-                    {
-                        rows = new List<Logsrow>();
-                    }
-                    rows.Add(new Logsrow()
-                    {
-                        datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                        name = "Mode",
-                        action = "Mode Changed",
-                        value = mode.CurrentMode,
-                        status = ""
-                    });
-                    Save_Rows();
-                    if (mode.Solar == false)
-                    {
-                        label2.Image = motor;
-                        label3.Image = nosolar;
-                    }
-                    else if (mode.Solar == true)
-                    {
-                        label2.Image = motor;
-                        label3.Image = solar;
-                    }
-
+                    rows = new List<Logsrow>();
                 }
-                else
+                rows.Add(new Logsrow()
                 {
-                    mode.CurrentMode = "Moteur";
-                    if (mode.Solar == false)
-                    {
-                        label2.Image = motor;
-                        label3.Image = nosolar;
-                    }
-                    else if (mode.Solar == true)
-                    {
-                        label2.Image = motor;
-                        label3.Image = solar;
-                    }
-                }
+                    datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                    name = "Mode",
+                    action = "Mode Changed",
+                    value = "Dawle",
+                    status = ""
+                });
+                Save_Rows();
 
             }
-            else if (mode.Moteur == false && mode.Dawle == false)
+            else if (state == ElecStates.Motor)
             {
-                if (mode.CurrentMode != "Solar")
+                label2.Image = motor;
+                MoteurStats();
+                if (rows == null)
                 {
-                    mode.CurrentMode = "Solar";
-                    label2.Image = noelec;
-                    label3.Image = solar;
-                    checkModestatus();
-                    SolarStats();
-                    if (rows == null)
-                    {
-                        rows = new List<Logsrow>();
-                    }
-                    rows.Add(new Logsrow()
-                    {
-                        datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                        name = "Mode",
-                        action = "Mode Changed",
-                        value = mode.CurrentMode,
-                        status = ""
-                    });
-                    Save_Rows();
+                    rows = new List<Logsrow>();
                 }
-                else
+                rows.Add(new Logsrow()
                 {
-                    mode.CurrentMode = "Solar";
-                    label2.Image = noelec;
-                    label3.Image = solar;
+                    datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                    name = "Mode",
+                    action = "Mode Changed",
+                    value = "Motor",
+                    status = ""
+                });
+                Save_Rows();
+
+            }
+            else
+            {
+                label2.Image = noelec;
+                label3.Image = solar;
+                SolarStats();
+                if (rows == null)
+                {
+                    rows = new List<Logsrow>();
                 }
+                rows.Add(new Logsrow()
+                {
+                    datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                    name = "Mode",
+                    action = "Mode Changed",
+                    value = "Solar",
+                    status = ""
+                });
+                Save_Rows();
             }
 
         }
@@ -651,6 +606,7 @@ namespace Home
         private void btn_click(object sender, EventArgs e)
         {
             Device dev = this.devices.Where(device => device.area.areaLabel == sender).FirstOrDefault();
+            dev.status = !dev.status;
             arduinoCommunication.sendMessage(Convert.ToString(dev.deviceid) + "." + Convert.ToString(dev.status ? 1 : 0));
             //ApplianceRepo.changeState(dev);
             labelColor(dev);
@@ -662,21 +618,7 @@ namespace Home
             timerHideLabel.Interval = 2000; // 3 seconds.
             timerHideLabel.Tick += TimerHideLabel_Tick;
             timerHideLabel.Start();
-            if (dev.deviceid == 0)
-            {
-                if (mode.Dawle == true || mode.Moteur == true)
-                {
-                    if (dev.status == true)
-                    {
-                        mode.Solar = false;
-                    }
-                    else if (dev.status == false)
-                    {
-                        mode.Solar = true;
-                    }
-                    changeimage(mode);
-                }
-            }
+
             if (rows == null)
             {
                 rows = new List<Logsrow>();
@@ -687,28 +629,28 @@ namespace Home
                 name = dev.name,
                 action = "Status Changed",
                 value = "Device ampere",
-                status = (dev.status ? "On" : "Off") + " " + mode.CurrentMode
+                status = (dev.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
             });
             Save_Rows();
 
         }
         private void labelColor(Device device)
         {
-            if (mode.CurrentMode == "Dawle")
+            if (currentElecState == ElecStates.Dawle)
             {
                 if (device.dawleEnable == true)
                 {
                     device.area.areaLabel.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
                 }
             }
-            else if (mode.CurrentMode == "Moteur")
+            else if (currentElecState == ElecStates.Motor)
             {
                 if (device.moteurEnable == true)
                 {
                     device.area.areaLabel.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
                 }
             }
-            else if (mode.CurrentMode == "Solar")
+            else if (currentElecState == ElecStates.Solar)
             {
                 if (device.solarEnable == true)
                 {
@@ -862,6 +804,7 @@ namespace Home
         private void Updatedatetime(Device device)
         {
             label12.Text = DateTime.Now.ToString();
+            CheckElecState();
             // labelColor(device);
 
 
@@ -919,14 +862,23 @@ namespace Home
         }
         public void startupdate(List<Device> devices)
         {
+            //string messageToSend = "";
             devices.ForEach(device =>
             {
                 if (IsHandleCreated)
                 {
                     Tickupdate(device);
                 }
+                // messageToSend += Convert.ToString(device.status ? 1 : 0);
+                arduinoCommunication.sendMessage(Convert.ToString(device.deviceid) + "." + Convert.ToString(device.status ? 1 : 0));
+                Thread.Sleep(30);
             });
-            Thread.Sleep(2000);
+            if (!arduinoCommunication.isConnected())
+            {
+                arduinoCommunication.openConnection();
+            }
+            //arduinoCommunication.sendMessage(messageToSend);
+           // Thread.Sleep(50);
         }
         public void startWeather(List<Device> devices)
         {
@@ -1026,11 +978,11 @@ namespace Home
         private void Displaybtn_Click(object sender, MouseEventArgs e)
         {
             isEditing = false;
-            Displayform displayform = new Displayform(devices, mode, rows);
+            Displayform displayform = new Displayform(devices, currentElecState, rows, this);
             displayform.ShowDialog();
             //updatelabel(devices);
-            modeImage(mode);
-            changeimage(mode);
+            //modeImage(mode);
+            //changeimage(mode);
         }
 
         private void Settingsbtn_Click(object sender, MouseEventArgs e)
@@ -1039,14 +991,14 @@ namespace Home
             Settings settingsForm = new Settings(devices, logged);
             settingsForm.ShowDialog();
             updatesettings();
-            changeimage(mode);
+            //changeimage(mode);
             //myprocess.Kill();
         }
 
         private void Refreshbtn_Click(object sender, MouseEventArgs e)
         {
-            ApplianceRepo.GetAppliances(devices, mode);
-            modeImage(mode);
+            //ApplianceRepo.GetAppliances(devices, mode);
+            // modeImage(mode);
 
             label12.Text = DateTime.Now.ToString();
         }
@@ -1093,7 +1045,7 @@ namespace Home
         }
         private void Label13_Click(object sender, EventArgs e, Process process)
         {
-            Productinfo displayform = new Productinfo();
+            Settings displayform = new Settings(devices, logged);
             displayform.ShowDialog();
             // logsform displayform = new logsform(devices,rows);
             //displayform.ShowDialog();
@@ -1158,27 +1110,27 @@ namespace Home
 
         private void Label21_Click(object sender, EventArgs e)
         {
-            mode.Dawle = true;
+            /*mode.Dawle = true;
             mode.Moteur = false;
             //  mode.Solar = false;
-            changeimage(mode);
+            changeimage(mode);*/
 
         }
 
         private void Label23_Click(object sender, EventArgs e)
         {
-            mode.Moteur = true;
+            /*mode.Moteur = true;
             mode.Dawle = false;
             // mode.Solar = true;
-            changeimage(mode);
+            changeimage(mode);*/
         }
 
         private void Label24_Click(object sender, EventArgs e)
         {
             // mode.Solar = true;
-            mode.Moteur = false;
-            mode.Dawle = false;
-            changeimage(mode);
+            /* mode.Moteur = false;
+             mode.Dawle = false;
+             changeimage(mode);*/
 
 
         }

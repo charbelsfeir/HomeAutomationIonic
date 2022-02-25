@@ -17,7 +17,7 @@ namespace Home.Repositories
         private static string totalAppliancesCurrent = "";
         private static string houseTemperature = "";
         private static string heaterTemperature = "";
-        public static void GetAppliances(List<Device> devices, Mode mode)
+        public static void GetAppliances(List<Device> devices)
         {
             //List<Appliance> appliances = new List<Appliance>();
             string command = "#reqStats#";
@@ -48,18 +48,6 @@ namespace Home.Repositories
                 //string[] app1 = response.Split('@');
                 //string[] apps1 = app1.ElementAt(1).Split('.');
               
-                if (app[0] == "E")
-                {
-                 
-                    mode.Dawle = true;
-                    
-                    //picture.Image = Properties.Resources.edl;
-                }
-                else if (app[0] == "M")
-                {
-                   mode.Moteur = true;
-                   // picture.Image = Properties.Resources.motor;
-                }
                 //else
                 //{
                   //  mode.Solar = true;

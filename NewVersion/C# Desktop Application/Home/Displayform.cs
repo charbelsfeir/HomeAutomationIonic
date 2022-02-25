@@ -17,17 +17,17 @@ namespace Home
     public partial class Displayform : Form
     {
         private List<Device> devices;
-        public Displayform(List<Device> devices, Mode mode,List<Logsrow>rows)
+        public Displayform(List<Device> devices, int elecState, List<Logsrow> rows, Mainform mainform)
         {
             this.devices = devices;
             InitializeComponent();
             int xLocation = 16;
             label4.Text = DateTime.Now.ToString();
-            string[] temps = ApplianceRepo.getTemps();
-            heatertemp.Text = temps[0];
-            housetemp.Text = temps[1];
-            ampere.Text = ApplianceRepo.getTotalAmps();
-            voltage.Text = ApplianceRepo.getVoltage();
+            //string[] temps = ApplianceRepo.getTemps();
+            //heatertemp.Text = temps[0];
+            //housetemp.Text = temps[1];
+           // ampere.Text = ApplianceRepo.getTotalAmps();
+            //voltage.Text = ApplianceRepo.getVoltage();
             this.devices.ForEach(device =>
             {
                 device.deviceLabel = new Label();
@@ -42,17 +42,17 @@ namespace Home
                 device.deviceLabel.Size = new System.Drawing.Size(85, 30);
                 device.deviceLabel.TabIndex = 67;
                 device.deviceLabel.Text = device.name;
-                
+
                 // new btn
                 device.btnOnOff = new Button();
                 //device.btnOnOff.BackgroundImage = device.status ? global::Home.Properties.Resources.on50x28_2_ : global::Home.Properties.Resources.off50x23;
-                device.btnOnOff.BackgroundImage = device.status ? global::Home.Properties.Resources.Updated_Disj_On: global::Home.Properties.Resources.Updated_Disj_Off;
+                device.btnOnOff.BackgroundImage = device.status ? global::Home.Properties.Resources.Updated_Disj_On : global::Home.Properties.Resources.Updated_Disj_Off;
                 device.btnOnOff.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
                 device.btnOnOff.FlatAppearance.BorderSize = 0;
                 device.btnOnOff.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
                 device.btnOnOff.Location = new System.Drawing.Point(xLocation, 242);
                 device.btnOnOff.Name = device.status ? "On" : "Off";
-               // device.btnOnOff.Size = new System.Drawing.Size(85, 30);
+                // device.btnOnOff.Size = new System.Drawing.Size(85, 30);
                 device.btnOnOff.Size = new System.Drawing.Size(85, 90);
                 device.btnOnOff.TabIndex = 80;
                 device.btnOnOff.UseVisualStyleBackColor = true;
@@ -107,9 +107,9 @@ namespace Home
                 device.form = this;
                 xLocation += 95;
                 device.initDevice();
-                btnClicked(device,mode,rows);
+                btnClicked(device, elecState, rows, mainform);
             });
-            checkmode(mode);
+            checkmode(elecState);
 
         }
         private void BtnOnClick(object sender, EventArgs eventArg)
@@ -126,19 +126,18 @@ namespace Home
         {
 
         }
-        private void checkmode(Mode mode)
+        private void checkmode(int elecState)
         {
-            if (mode.Dawle == true && mode.Moteur == false)
+            if (elecState == ElecStates.Dawle)
             {
                 DawleStats(devices);
             }
-            else if (mode.Moteur == true && mode.Dawle == false)
+            else if (elecState == ElecStates.Motor)
             {
                 MoteurStats(devices);
             }
-            else if (mode.Moteur == false && mode.Dawle == false)
+            else if (elecState == ElecStates.Solar)
             {
-
                 SolarStats(devices);
             }
         }
@@ -196,35 +195,37 @@ namespace Home
                 }
             });
         }
-        private void btnClicked(Device device,Mode mode,List<Logsrow>rows)
+        private void btnClicked(Device device, int elecState, List<Logsrow> rows, Mainform mainform)
         {
-            device.btnOnOff.Click += new EventHandler((sender, e) => BtnOnOff_Click(sender, e,mode,rows)); ;
+            device.btnOnOff.Click += new EventHandler((sender, e) => BtnOnOff_Click(sender, e, elecState, rows, mainform));
         }
 
-        private void BtnOnOff_Click(object sender, EventArgs e,Mode mode,List<Logsrow>rows)
+        private void BtnOnOff_Click(object sender, EventArgs e, int elecState, List<Logsrow> rows, Mainform mainform)
         {
             Device dev = devices.Where(device => device.btnOnOff == sender).FirstOrDefault();
+            dev.status = !dev.status;
+            mainform.arduinoCommunication.sendMessage(Convert.ToString(dev.deviceid) + "." + Convert.ToString(dev.status ? 1 : 0));
             //dev.btnOnOff.BackgroundImage = dev.status ? global::Home.Properties.Resources.on50x28_2_ : global::Home.Properties.Resources.off50x23;
             dev.btnOnOff.BackgroundImage = dev.status ? global::Home.Properties.Resources.Updated_Disj_On : global::Home.Properties.Resources.Updated_Disj_Off;
             dev.area.areaLabel.BackColor = dev.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
-            /* if (rows == null)
-             {
-                 rows = new List<Logsrow>();
-             }
-             rows.Add(new Logsrow()
-             {
-                 datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                 name = dev.name,
-                 action = "Status Changed",
-                 value = "Device ampere",
-                 status = (dev.status ? "On" : "Off") + " " + mode.CurrentMode
-             });*/
-            //Save_Logs(rows);
+            if (rows == null)
+            {
+                rows = new List<Logsrow>();
+            }
+            rows.Add(new Logsrow()
+            {
+                datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                name = dev.name,
+                action = "Status Changed",
+                value = "Device ampere",
+                status = (dev.status ? "On" : "Off") + " " + (elecState == ElecStates.Dawle ? "Dawle" : elecState == ElecStates.Motor ? "Motor" : "Solar")
+            });
+            Save_Logs(rows);
             Save_Devices();
         }
         private void Save_Devices()
         {
-           // var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
+            // var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
             string strResulatJson = JsonConvert.SerializeObject(devices);
             File.WriteAllText(@"AreaInfo.json", strResulatJson);
         }
@@ -233,12 +234,12 @@ namespace Home
             string strResulatJson = JsonConvert.SerializeObject(rows);
             File.WriteAllText(@"LogsRows.json", strResulatJson);
         }
-       // private void BtnOnOff_Click1(object sender, EventArgs e)
+        // private void BtnOnOff_Click1(object sender, EventArgs e)
         //{
-         //   throw new NotImplementedException();
+        //   throw new NotImplementedException();
         //}
 
-       
+
         private void Voltnum_TextChanged(object sender, EventArgs e)
         {
 

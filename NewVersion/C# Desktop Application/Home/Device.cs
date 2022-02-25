@@ -51,8 +51,6 @@ namespace Home
         public Form form { get; set; }
         
 
-        [JsonIgnore]
-     public Mode mode { get; set; }
 
         public Area area { get; set; }
         public bool dawleEnable { get; set; }
@@ -101,8 +99,8 @@ namespace Home
         private void BtnOnOff_Click(object sender, EventArgs e)
         {
             btnclicked = true;
-          //  Debug.WriteLine(name + btnclicked);
-            ApplianceRepo.changeState(this);
+            //  Debug.WriteLine(name + btnclicked);
+            //ApplianceRepo.changeState(this);
         }
         
     }

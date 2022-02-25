@@ -6,12 +6,11 @@ using System.Threading.Tasks;
 
 namespace Home
 {
-    public class Mode
+    public static class ElecStates
     {
-        public  bool Dawle { get; set; }
-        public  bool Moteur { get; set; }
-        public bool Solar { get; set; }
-        public string CurrentMode { get; set; }
+        public const int Dawle = 2;
+        public const int Motor = 1;
+        public const int Solar = 0;
         // public bool loggedin { get; set; }
 
     }
