@@ -51,8 +51,8 @@ void turnPin(uint8_t pin, byte state)
 
 void sendData()
 {
-    String content = "!{\"Current\":{";
-    content += "\"AC9\":" + String(multimeter.ammeters[0].getPinPower()) + ",";
+    String content = "!{\"Current\":[";
+    /*content += "\"AC9\":" + String(multimeter.ammeters[0].getPinPower()) + ",";
     content += "\"AC12\":" + String(multimeter.ammeters[1].getPinPower()) + ",";
     content += "\"HeaterE\":" + String(multimeter.ammeters[2].getPinPower()) + ",";
     content += "\"HeaterM\":" + String(multimeter.ammeters[3].getPinPower()) + ",";
@@ -60,11 +60,20 @@ void sendData()
     content += "\"Beds\":" + String(multimeter.ammeters[5].getPinPower()) + ",";
     content += "\"Kitchen\":" + String(multimeter.ammeters[6].getPinPower()) + ",";
     content += "\"Washer\":" + String(multimeter.ammeters[7].getPinPower()) + ",";
-    content += "\"Refrigerator\":" + String(multimeter.ammeters[8].getPinPower()) + "},";
+    content += "\"Refrigerator\":" + String(multimeter.ammeters[8].getPinPower()) + "},";*/
+    content += String(multimeter.ammeters[0].getPinPower()) + ",";
+    content += String(multimeter.ammeters[1].getPinPower()) + ",";
+    content += String(multimeter.ammeters[2].getPinPower()) + ",";
+    content += String(multimeter.ammeters[3].getPinPower()) + ",";
+    content += String(multimeter.ammeters[4].getPinPower()) + ",";
+    content += String(multimeter.ammeters[5].getPinPower()) + ",";
+    content += String(multimeter.ammeters[6].getPinPower()) + ",";
+    content += String(multimeter.ammeters[7].getPinPower()) + ",";
+    content += String(multimeter.ammeters[8].getPinPower()) + "],";
     content += "\"HouseTemp\":" + String(houseTemp) + ",";
     content += "\"HeaterTemp\":" + String(heaterTemp) + ",";
     content += "\"WaterLevel\":" + String(tankLevel) + ",";
-    content += "\"ElecState\":" + String(elecState) + "}@";
+    content += "\"ElecState\":" + String(elecState) + "}";
     Serial2.println(content);
     Serial.println(content);
 }
