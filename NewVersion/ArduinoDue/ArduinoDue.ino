@@ -46,13 +46,13 @@ uint8_t ctoi(int charNumber)
 
 void turnPin(uint8_t pin, byte state)
 {
-    digitalWrite(pin, state);
+    digitalWrite(out_pins[pin], state);
 }
 
 void sendData()
 {
-    String content = "!{\"Current\":{";
-    content += "\"AC9\":" + String(multimeter.ammeters[0].getPinPower()) + ",";
+    String content = "!{\"Current\":[";
+    /*content += "\"AC9\":" + String(multimeter.ammeters[0].getPinPower()) + ",";
     content += "\"AC12\":" + String(multimeter.ammeters[1].getPinPower()) + ",";
     content += "\"HeaterE\":" + String(multimeter.ammeters[2].getPinPower()) + ",";
     content += "\"HeaterM\":" + String(multimeter.ammeters[3].getPinPower()) + ",";
@@ -60,11 +60,20 @@ void sendData()
     content += "\"Beds\":" + String(multimeter.ammeters[5].getPinPower()) + ",";
     content += "\"Kitchen\":" + String(multimeter.ammeters[6].getPinPower()) + ",";
     content += "\"Washer\":" + String(multimeter.ammeters[7].getPinPower()) + ",";
-    content += "\"Refrigerator\":" + String(multimeter.ammeters[8].getPinPower()) + "},";
+    content += "\"Refrigerator\":" + String(multimeter.ammeters[8].getPinPower()) + "},";*/
+    content += String(multimeter.ammeters[0].getPinPower()) + ",";
+    content += String(multimeter.ammeters[1].getPinPower()) + ",";
+    content += String(multimeter.ammeters[2].getPinPower()) + ",";
+    content += String(multimeter.ammeters[3].getPinPower()) + ",";
+    content += String(multimeter.ammeters[4].getPinPower()) + ",";
+    content += String(multimeter.ammeters[5].getPinPower()) + ",";
+    content += String(multimeter.ammeters[6].getPinPower()) + ",";
+    content += String(multimeter.ammeters[7].getPinPower()) + ",";
+    content += String(multimeter.ammeters[8].getPinPower()) + "],";
     content += "\"HouseTemp\":" + String(houseTemp) + ",";
     content += "\"HeaterTemp\":" + String(heaterTemp) + ",";
     content += "\"WaterLevel\":" + String(tankLevel) + ",";
-    content += "\"ElecState\":" + String(elecState) + "}@";
+    content += "\"ElecState\":" + String(elecState) + "}";
     Serial2.println(content);
     Serial.println(content);
 }
@@ -78,16 +87,19 @@ void setup()
         pinMode(out_pins[i], OUTPUT);
         digitalWrite(out_pins[i], LOW);
     }
+    pinMode(EDL_PIN, INPUT_PULLUP);
+    pinMode(MOTOR_PIN, INPUT_PULLUP);
     createAmmeters(50.1);
 }
 
 void loop()
 {
-    if (Serial2.available())
+    while (Serial.available())
     {
-        if ((char)Serial2.read() == '!')
+        if ((char)Serial.read() == '!')
         {
-            while ((c = (char)Serial2.read()) != '@')
+            message_received = "";
+            while ((c = (char)Serial.read()) != '@')
             {
                 message_received += c;
             }
@@ -96,13 +108,13 @@ void loop()
             turnPin(message_fields[0], message_fields[1]);
         }
     }
-    if (!digitalRead(MOTOR_PIN))
-    {
-        elecState = MOTOR_STATE;
-    }
-    else if (!digitalRead(EDL_PIN))
+    if (digitalRead(EDL_PIN) == LOW)
     {
         elecState = EDL_STATE;
+    }
+    else if (digitalRead(MOTOR_PIN) == LOW)
+    {
+        elecState = MOTOR_STATE;
     }
     else
     {
@@ -112,5 +124,5 @@ void loop()
     heaterTemp = getHeaterTemp();
     tankLevel = tank.getWaterLevel();
     sendData();
-    delayMicroseconds(1000);
+    // delayMicroseconds(1000);
 }
