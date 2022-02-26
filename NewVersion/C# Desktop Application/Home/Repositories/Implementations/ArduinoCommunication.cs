@@ -26,13 +26,19 @@ namespace Home.Repositories.Implementations
             //ProcessMessage callback = Mainform.ProcessArduinoMessage; //new ProcessMessage(Mainform.ProcessArduinoMessage);
             //Mainform.ProcessArduinoMessage(serialPort.ReadLine());
             if (isConnected())
-                this.mainform.ProcessArduinoMessage(serialPort.ReadLine());
+            {
+                string message = serialPort.ReadLine();
+                Task.Run(new Action(() =>
+                {
+                    this.mainform.ProcessArduinoMessage(message);
+                }));
+            }
             timeLastMessageReceived = DateTime.Now;
         }
 
         public void sendMessage(string message)
         {
-            Debug.WriteLine(message);
+            //Debug.WriteLine(message);
             if (isConnected())
                 serialPort.Write("!" + message + "@");
             //else
@@ -44,7 +50,7 @@ namespace Home.Repositories.Implementations
         public void openConnection()
         {
             string[] ports = SerialPort.GetPortNames();
-            if(ports.Length>0)
+            if (ports.Length > 0)
             {
                 serialPort = new SerialPort(ports[0], 115200, Parity.None, 8);
                 try
@@ -58,19 +64,19 @@ namespace Home.Repositories.Implementations
                     serialPort.WriteTimeout = 500;
                     serialPort.Open();
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
 
                 }
             }
-            
+
         }
 
         public bool isConnected()
         {
             if (serialPort == null)
                 return false;
-            if((DateTime.Now-timeLastMessageReceived).Seconds>1)
+            if ((DateTime.Now - timeLastMessageReceived).Seconds > 5)
             {
                 serialPort.Close();
                 openConnection();
