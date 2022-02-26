@@ -23,11 +23,16 @@ namespace Home
             InitializeComponent();
             int xLocation = 16;
             label4.Text = DateTime.Now.ToString();
-            //string[] temps = ApplianceRepo.getTemps();
-            //heatertemp.Text = temps[0];
-            //housetemp.Text = temps[1];
-           // ampere.Text = ApplianceRepo.getTotalAmps();
-            //voltage.Text = ApplianceRepo.getVoltage();
+            if (mainform.receivedMessage != null)
+            {
+                heater.Text = Convert.ToString(mainform.receivedMessage.HeaterTemp);
+                housetemp.Text = Convert.ToString(mainform.receivedMessage.HouseTemp);
+                
+            }
+            moteurlimitnum.Text = Convert.ToString(mainform.config.MotorCurrentLimit);
+            dawlelimitnum.Text = Convert.ToString(mainform.config.EdlCurrentLimit);
+            solarlimit.Text = Convert.ToString(mainform.config.SolarCurrentLimit);
+            heaterlimitnum.Text = Convert.ToString(mainform.config.HeaterTempLimit);
             this.devices.ForEach(device =>
             {
                 device.deviceLabel = new Label();
@@ -222,6 +227,8 @@ namespace Home
             });
             Save_Logs(rows);
             Save_Devices();
+            heater.Text = Convert.ToString(mainform.receivedMessage.HeaterTemp);
+            housetemp.Text = Convert.ToString(mainform.receivedMessage.HouseTemp);
         }
         private void Save_Devices()
         {

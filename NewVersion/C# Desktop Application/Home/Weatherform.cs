@@ -8,6 +8,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -16,9 +17,9 @@ using System.Xml.Linq;
 namespace Home
 {
     public partial class Weatherform : Form
-        
     {
         System.Windows.Forms.Timer timerHideLabel = new System.Windows.Forms.Timer();
+        private HttpClient client = new HttpClient();
 
         public Weatherform()
         {
@@ -27,10 +28,10 @@ namespace Home
             label35.Text = DateTime.Now.ToString();
         }
         
-        private void updateweather()
+        private async void updateweather()
         {
-            string jsonStr = File.ReadAllText(@"Weather.json");
-            Root root = JsonConvert.DeserializeObject<Root>(jsonStr);
+            HttpResponseMessage response = await client.GetAsync("https://api.weatherapi.com/v1/forecast.json?key=8510e874ebb4400db9a203331220102&q=Lebanon&days=6&aqi=no&alerts=no");
+            Root root = JsonConvert.DeserializeObject<Root>(await response.Content.ReadAsStringAsync());
             string resultone;
             string resulttwo;
             string resultthree;
@@ -131,7 +132,7 @@ namespace Home
         }
         private void Refresh_Click(object sender, EventArgs e)
         {
-            using (WebClient webClient = new System.Net.WebClient())
+            /*using (WebClient webClient = new System.Net.WebClient())
             {
                 WebClient n = new WebClient();
                 //var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
@@ -139,7 +140,7 @@ namespace Home
                 string valueOriginal = Convert.ToString(json);
                 File.WriteAllText(@"Weather.json", json);
                 Debug.WriteLine("updated");
-            }
+            }*/
             updateweather();
             weatherupdate.BackColor = Color.LimeGreen;
             timerHideLabel.Interval = 2000; // Five seconds.

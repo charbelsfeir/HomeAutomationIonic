@@ -11,6 +11,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
@@ -19,27 +20,28 @@ namespace Home
 {
     public partial class Mainform : Form
     {
+        public Config config;
         private List<Device> devices = new List<Device>();
         private List<Area> areas = new List<Area>();
         private Area tempArea = new Area();
         private int lastElecState = -1;
         private int currentElecState = ElecStates.Solar;
-        private bool isSolarOn = false;
         private LoginClass logged = new LoginClass();
         private Device tempDevice;
         public List<Point> points = new List<Point>();
+        public ArduinoReceivedMessage receivedMessage;
         private Point mousePosition;
         private bool isEditing = false;
         private bool isClosing = false;
+        private float totalCurrentConsumed = 0.0f;
         private delegate void UpdateCountdownFunc(Device device);
+        private delegate void UpdateSecondaryValuesDelegate(int heaterTemp, int houseTemp, int waterLevel);
         private List<Logsrow> rows = new List<Logsrow>();
-        //private List<Logsrow> rowalls = new List<Logsrow>();
         private UpdateCountdownFunc delgateCountdown;
         private UpdateCountdownFunc delgateCountdownalarm;
         private UpdateCountdownFunc delgateupdatedatetime;
         private UpdateCountdownFunc delegateupdateweather;
         private bool processCheck { get; set; }
-        // private string CurrentMode { get; set; }
         public DateTime EventDate { get; private set; }
         public DateTime AlarmDate { get; private set; }
         private readonly BackgroundWorker backgroundWorker = new BackgroundWorker();
@@ -47,13 +49,13 @@ namespace Home
         private readonly BackgroundWorker updatetime = new BackgroundWorker();
         private readonly BackgroundWorker updateweathercheck = new BackgroundWorker();
         private Process process = new Process();
+        private HttpClient client = new HttpClient();
+        private bool refrigeratorTimerIsUp = false, isRefrigeratorTimerOn = false;
+        private bool isHeaterTempReachedLimit = false;
         public ArduinoCommunication arduinoCommunication;
         public Mainform()
         {
             InitializeComponent();
-            //ApplianceRepo.ip = "192.168.16.150";
-            //ApplianceRepo.port = 9000;
-            //label1.Size = new Size(this.Width, this.Height);
             arduinoCommunication = new ArduinoCommunication(this);
             this.KeyPreview = true;
             this.Height = 1024;
@@ -83,68 +85,115 @@ namespace Home
             updateweathercheck.DoWork += new DoWorkEventHandler(UpdateWeater_BgWorker);
             object[] weatherparameters = new object[] { devices, isClosing };
             updateweathercheck.RunWorkerAsync(weatherparameters);
-            ////
-            // updatelabel(devices);
-            //modeImage(elec);
-            //changeimage(mode);
             login(logged);
             weather();
             labelclick(process);
             cameraclick(process);
             processCheck = false;
+            Load_Configuration();
         }
 
-        private void modeImage()
+
+        private void Load_Configuration()
         {
-            //ApplianceRepo.GetAppliances(devices, mode);
-            string[] temps = ApplianceRepo.getTemps();
-            heatertemp.Text = temps[0];
-            housetemp.Text = temps[1];
-            totalamper.Text = ApplianceRepo.getTotalAmps();
-            voltage.Text = ApplianceRepo.getVoltage();
-            if (ApplianceRepo.getWaterLvl() != "")
+            if (File.Exists(@"Config.json"))
             {
-                int yWaterloc = 520;
-                int yWaterSize = Convert.ToInt16(ApplianceRepo.getWaterLvl());
-                waterlabel.Location = new System.Drawing.Point(10, yWaterloc - yWaterSize - 20);
-                waterlabel.Size = new System.Drawing.Size(243, yWaterSize + 20);
-                waterlevel.Text = "Water: " + Convert.ToString(yWaterSize) + " %";
-                if (yWaterSize <= 25)
-                {
-                    waterlabel.BackColor = Color.Red;
-                }
-                else if (yWaterSize > 25)
-                {
-                    waterlabel.BackColor = Color.Blue;
-                }
+                Debug.WriteLine("Config exists");
+                string configStr = File.ReadAllText(@"Config.json");
+                config = JsonConvert.DeserializeObject<Config>(configStr);
+
+            }
+            else
+            {
+                Debug.WriteLine("Config does not exist");
+                Settings settingsForm = new Settings(devices, logged, config);
+                settingsForm.ShowDialog();
+            }
+        }
+
+        private void UpdateSecondaryValues(int heaterTemp, int houseTemp, int waterLevel)
+        {
+            heatertemp.Text = Convert.ToString(heaterTemp);
+            housetemp.Text = Convert.ToString(houseTemp);
+            int yWaterloc = 530;
+            int yWaterSize = waterLevel;
+            waterlabel.Location = new System.Drawing.Point(11, yWaterloc - yWaterSize - 20);
+            waterlabel.Size = new System.Drawing.Size(240, yWaterSize + 20);
+            watertext.Text = "Water: " + Convert.ToString(waterLevel) + " %";
+            watertext.Visible = true;
+            waterlabel.Visible = true;
+            if (yWaterSize <= 25)
+            {
+                waterlabel.BackColor = Color.Red;
+            }
+            else if (yWaterSize > 25)
+            {
+                waterlabel.BackColor = Color.Blue;
             }
         }
 
         public void ProcessArduinoMessage(string message)
         {
-            Debug.WriteLine(message);
 
             if (message.StartsWith("!"))
             {
                 string filtered_message = message.TrimStart('!');
-                Debug.WriteLine(filtered_message);
+                //Debug.WriteLine(filtered_message);
                 try
                 {
-                    ArduinoReceivedMessage receivedMessage = JsonConvert.DeserializeObject<ArduinoReceivedMessage>(filtered_message);
+                    receivedMessage = JsonConvert.DeserializeObject<ArduinoReceivedMessage>(filtered_message);
                     currentElecState = receivedMessage.ElecState;
-                    if (receivedMessage.Current.Count == 9)
-                    {
-                        int idx = 0;
-                        receivedMessage.Current.ForEach(current =>
-                        {
-                            devices.ElementAt(idx).current = current;
-                        });
-                    }
                 }
-                catch (Exception ex)
+                catch (Exception e)
                 {
-
+                    Debug.WriteLine("Json error " + e.Message);
                 }
+                if (receivedMessage != null && receivedMessage.Current != null && IsHandleCreated)
+                    if (receivedMessage.Current.Count == 9 && devices.Count >= 9)
+                    {
+                        float totalConsumedPowerWithoutInverter = 0.0f;
+                        totalCurrentConsumed = 0.0f;
+                        devices.ForEach(device =>
+                        {
+                            device.current = receivedMessage.Current[device.deviceid];
+                            if (device.deviceid > 3)
+                            {
+                                totalConsumedPowerWithoutInverter += receivedMessage.Current[device.deviceid];
+                            }
+                            else if (device.deviceid > 0)
+                            {
+                                totalCurrentConsumed += receivedMessage.Current[device.deviceid];
+                            }
+                            BeginInvoke(new Action(() =>
+                            {
+                                device.area.labelCurrentValue.Text = receivedMessage.Current[device.deviceid] + " A";
+                            }));
+                            arduinoCommunication.sendMessage(Convert.ToString(device.deviceid) + "." + Convert.ToString(device.status ? 1 : 0));
+                            Thread.Sleep(40);
+                        });
+                        if (devices.ElementAt(0).status)
+                        {
+                            float inverterConsumption = Math.Abs(devices.ElementAt(0).current - totalConsumedPowerWithoutInverter);
+                            totalCurrentConsumed += inverterConsumption + totalConsumedPowerWithoutInverter;
+                            devices.ElementAt(0).current = inverterConsumption;
+                            BeginInvoke(new Action(() =>
+                            {
+                                devices.ElementAt(0).area.labelCurrentValue.Text = Convert.ToString(inverterConsumption) + " A";
+                                labelTotalAmper.Text = Convert.ToString(totalCurrentConsumed);
+                            }));
+                        }
+                        else
+                        {
+                            totalCurrentConsumed += totalConsumedPowerWithoutInverter;
+                            Debug.WriteLine(totalCurrentConsumed + " " + totalConsumedPowerWithoutInverter);
+                            BeginInvoke(new Action(() =>
+                            {
+                                devices.ElementAt(0).area.labelCurrentValue.Text = "0.0 A";
+                                labelTotalAmper.Text = Convert.ToString(totalCurrentConsumed);
+                            }));
+                        }
+                    }
+
             }
 
         }
@@ -264,12 +313,25 @@ namespace Home
             area.areaLabel.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             area.areaLabel.Location = new System.Drawing.Point(area.xMin, area.yMin);
             area.areaLabel.Size = new System.Drawing.Size(area.xMax - area.xMin, area.yMax - area.yMin);
-            this.label1.Controls.Add(area.areaLabel);
             device.area.areaLabel.TextAlign = ContentAlignment.MiddleCenter;
             area.areaCount = areas.Count;
             area.areaLabel.BackColor = System.Drawing.Color.Gray;
-            labelColor(device);
+
             area.areaLabel.Text = device.name;
+            area.labelCurrentValue = new Label();
+            area.labelCurrentValue.AutoSize = true;
+            area.labelCurrentValue.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            area.labelCurrentValue.Font = new System.Drawing.Font("Times New Roman", 14F, FontStyle.Bold);
+            area.labelCurrentValue.ForeColor = Color.Black;
+            area.labelCurrentValue.Location = new System.Drawing.Point((area.xMax + area.xMin) / 2 - 35, (area.yMax + area.yMin) / 2 + 25);
+            //area.labelCurrentValue.Location = new System.Drawing.Point((area.xMax-area.xMin)/2, (area.yMax - area.yMin) / 2+25);
+            area.labelCurrentValue.Text = "0.0 A";
+            area.labelCurrentValue.BackColor = Color.Transparent;
+            area.labelCurrentValue.BringToFront();
+            this.label1.Controls.Add(area.labelCurrentValue);
+            this.label1.Controls.Add(area.areaLabel);
+            labelColor(device);
+            //area.areaLabel.Size = new System.Drawing.Size(area.xMax - area.xMin, area.yMax - area.yMin);
             area.initArea();
             OnoFFlabel(area);
         }
@@ -317,6 +379,8 @@ namespace Home
                     if (device.dawleEnable == true)
                     {
                         device.area.areaLabel.Enabled = true;
+                        device.area.labelCurrentValue.Visible = true;
+                        labelColor(device);
                     }
                     else if (device.dawleEnable == false)
                     {
@@ -332,6 +396,8 @@ namespace Home
                     if (device.moteurEnable == true)
                     {
                         device.area.areaLabel.Enabled = true;
+                        device.area.labelCurrentValue.Visible = true;
+                        labelColor(device);
                     }
                     else if (device.moteurEnable == false)
                     {
@@ -347,6 +413,8 @@ namespace Home
                     if (device.solarEnable == true)
                     {
                         device.area.areaLabel.Enabled = true;
+                        device.area.labelCurrentValue.Visible = true;
+                        labelColor(device);
                     }
                     else if (device.solarEnable == false)
                     {
@@ -366,17 +434,135 @@ namespace Home
 
         private void ProcessEdlState()
         {
-
+            if (totalCurrentConsumed > config.EdlCurrentLimit)
+            {
+                //Debug.WriteLine("Limit Reached");
+                Device deviceToBeTurnedOff = new Device();
+                float maxCurrent = 0.0f;
+                for (int i = 1; i < 9; i++)
+                {
+                    if (devices[i].current > maxCurrent)
+                    {
+                        maxCurrent = devices[i].current;
+                        deviceToBeTurnedOff = devices[i];
+                    }
+                }
+                if (deviceToBeTurnedOff.deviceid == 8 || deviceToBeTurnedOff.deviceid == 1)
+                {
+                    if (isRefrigeratorTimerOn && refrigeratorTimerIsUp)
+                    {
+                        deviceToBeTurnedOff.status = false;
+                        labelColor(deviceToBeTurnedOff);
+                        arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
+                        refrigeratorTimerIsUp = false;
+                    }
+                    else if (!isRefrigeratorTimerOn)
+                    {
+                        isRefrigeratorTimerOn = true;
+                        timerHideLabel.Interval = 3000; // 3 seconds.
+                        timerHideLabel.Tick += TimerTurnoff_Tick;
+                        timerHideLabel.Start();
+                    }
+                }
+                else
+                {
+                    deviceToBeTurnedOff.status = false;
+                    labelColor(deviceToBeTurnedOff);
+                    arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
+                    //refrigeratorTimerIsUp = false;
+                }
+            }
         }
-
+        private void TimerTurnoff_Tick(object sender, EventArgs e)
+        {
+            //devicename.Visible = false;
+            refrigeratorTimerIsUp = true;
+            isRefrigeratorTimerOn = false;
+            timerHideLabel.Stop();
+        }
         private void ProcessMotorState()
         {
-
+            if (totalCurrentConsumed > config.MotorCurrentLimit)
+            {
+                //Debug.WriteLine("Limit Reached");
+                Device deviceToBeTurnedOff = new Device();
+                float maxCurrent = 0.0f;
+                for (int i = 1; i < 9; i++)
+                {
+                    if (devices[i].current > maxCurrent)
+                    {
+                        maxCurrent = devices[i].current;
+                        deviceToBeTurnedOff = devices[i];
+                    }
+                }
+                if (deviceToBeTurnedOff.deviceid == 8 || deviceToBeTurnedOff.deviceid == 1)
+                {
+                    if (isRefrigeratorTimerOn && refrigeratorTimerIsUp)
+                    {
+                        deviceToBeTurnedOff.status = false;
+                        labelColor(deviceToBeTurnedOff);
+                        arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
+                        refrigeratorTimerIsUp = false;
+                    }
+                    else if (!isRefrigeratorTimerOn)
+                    {
+                        isRefrigeratorTimerOn = true;
+                        timerHideLabel.Interval = 3000; // 3 seconds.
+                        timerHideLabel.Tick += TimerTurnoff_Tick;
+                        timerHideLabel.Start();
+                    }
+                }
+                else
+                {
+                    deviceToBeTurnedOff.status = false;
+                    labelColor(deviceToBeTurnedOff);
+                    arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
+                    refrigeratorTimerIsUp = false;
+                }
+            }
         }
 
         private void ProcessSolarState()
         {
+            if (totalCurrentConsumed > config.SolarCurrentLimit)
+            {
+                //Debug.WriteLine("Limit Reached");
+                Device deviceToBeTurnedOff = new Device();
+                float maxCurrent = 0.0f;
+                for (int i = 1; i < 9; i++)
+                {
+                    if (devices[i].current > maxCurrent)
+                    {
+                        maxCurrent = devices[i].current;
+                        deviceToBeTurnedOff = devices[i];
+                    }
+                }
+                if (deviceToBeTurnedOff.deviceid == 8 || deviceToBeTurnedOff.deviceid == 1)
+                {
+                    if (isRefrigeratorTimerOn && refrigeratorTimerIsUp)
+                    {
+                        deviceToBeTurnedOff.status = false;
+                        labelColor(deviceToBeTurnedOff);
+                        arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
+                        refrigeratorTimerIsUp = false;
+                    }
+                    else if (!isRefrigeratorTimerOn)
+                    {
+                        isRefrigeratorTimerOn = true;
+                        timerHideLabel.Interval = 3000; // 3 seconds.
+                        timerHideLabel.Tick += TimerTurnoff_Tick;
+                        timerHideLabel.Start();
+                    }
+                }
+                else
+                {
+                    deviceToBeTurnedOff.status = false;
+                    labelColor(deviceToBeTurnedOff);
 
+                    arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
+                    refrigeratorTimerIsUp = false;
+                }
+            }
         }
 
         private void CheckElecState()
@@ -421,7 +607,6 @@ namespace Home
                 if (currentElecState != lastElecState)
                 {
                     changeimage(currentElecState);
-
                 }
                 ProcessSolarState();
             }
@@ -438,6 +623,7 @@ namespace Home
                 {
                     device.area.areaLabel.Text = device.name;
                     device.area.areaLabel.Enabled = true;
+                    device.area.labelCurrentValue.Visible = true;
                     device.status = device.dawleStartup;
                     labelColor(device);
                 }
@@ -449,8 +635,9 @@ namespace Home
                     device.area.areaLabel.Text = device.name + "\nDisabled";
                     device.status = false;
                     device.area.areaLabel.Enabled = false;
+                    device.area.labelCurrentValue.Visible = false;
+
                 }
-                //arduinoCommunication.sendMessage(Convert.ToString(device.deviceid) + "." + Convert.ToString(device.status ? 1 : 0));
 
             });
 
@@ -463,6 +650,7 @@ namespace Home
                 {
                     device.area.areaLabel.Text = device.name;
                     device.area.areaLabel.Enabled = true;
+                    device.area.labelCurrentValue.Visible = true;
                     device.status = device.moteurStartup;
                     labelColor(device);
                 }
@@ -474,8 +662,8 @@ namespace Home
                     device.status = false;
                     device.area.areaLabel.Text = device.name + "\nDisabled";
                     device.area.areaLabel.Enabled = false;
+                    device.area.labelCurrentValue.Visible = false;
                 }
-                //arduinoCommunication.sendMessage(Convert.ToString(device.deviceid) + "." + Convert.ToString(device.status ? 1 : 0));
             });
 
         }
@@ -490,6 +678,7 @@ namespace Home
                 {
                     device.area.areaLabel.Text = device.name;
                     device.area.areaLabel.Enabled = true;
+                    device.area.labelCurrentValue.Visible = true;
                     device.status = device.solarStartup;
                     labelColor(device);
 
@@ -502,6 +691,8 @@ namespace Home
                     device.status = false;
                     device.area.areaLabel.Text = device.name + "\nDisabled";
                     device.area.areaLabel.Enabled = false;
+                    device.area.labelCurrentValue.Visible = false;
+
                 }
                 //arduinoCommunication.sendMessage(Convert.ToString(device.deviceid) + "." + Convert.ToString(device.status ? 1 : 0));
             });
@@ -641,6 +832,8 @@ namespace Home
                 if (device.dawleEnable == true)
                 {
                     device.area.areaLabel.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                    device.area.labelCurrentValue.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                    //device.area.labelCurrentValue.Visible = true;
                 }
             }
             else if (currentElecState == ElecStates.Motor)
@@ -648,6 +841,9 @@ namespace Home
                 if (device.moteurEnable == true)
                 {
                     device.area.areaLabel.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                    device.area.labelCurrentValue.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                    //device.area.labelCurrentValue.Visible = true;
+
                 }
             }
             else if (currentElecState == ElecStates.Solar)
@@ -655,6 +851,8 @@ namespace Home
                 if (device.solarEnable == true)
                 {
                     device.area.areaLabel.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                    device.area.labelCurrentValue.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                    //-device.area.labelCurrentValue.Visible = true;
                 }
             }
 
@@ -805,37 +1003,10 @@ namespace Home
         {
             label12.Text = DateTime.Now.ToString();
             CheckElecState();
-            // labelColor(device);
-
-
-            //modeImage(mode);
-            //ApplianceRepo.changeState(device);
-            //labelColor(device);
         }
         private void UpdateWeather(Device device)
         {
-            using (WebClient webClient = new System.Net.WebClient())
-            {
-
-                WebClient n = new WebClient();
-                var json = n.DownloadString("https://api.weatherapi.com/v1/forecast.json?key=8510e874ebb4400db9a203331220102&q=Lebanon&days=6&aqi=no&alerts=no");
-                string valueOriginal = Convert.ToString(json);
-                //var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
-                File.WriteAllText(@"Weather.json", json);
-                Debug.WriteLine("updated");
-            }
             weather();
-            /*  string jsonStr = File.ReadAllText(@"Test.json");
-              Root root = JsonConvert.DeserializeObject<Root>(jsonStr);
-              label1.Text = root.location.name;
-              label2.Text = root.location.country;
-              label4.Text = root.current.last_updated;
-              root.forecast.forecastday.ForEach(forecast => {
-                  if (forecast.date != DateTime.Now.ToString())
-                  {
-                      label3.Text = forecast.date;
-                  }
-              });*/
         }
         public void Starttimer(List<Device> devices)
         {
@@ -863,22 +1034,38 @@ namespace Home
         public void startupdate(List<Device> devices)
         {
             //string messageToSend = "";
-            devices.ForEach(device =>
+            if (IsHandleCreated)
             {
-                if (IsHandleCreated)
+                devices.ForEach(device =>
                 {
+
                     Tickupdate(device);
+                    // messageToSend += Convert.ToString(device.status ? 1 : 0);
+                    //Thread.Sleep(30);
+                });
+                if (!arduinoCommunication.isConnected())
+                {
+                    arduinoCommunication.openConnection();
                 }
-                // messageToSend += Convert.ToString(device.status ? 1 : 0);
-                arduinoCommunication.sendMessage(Convert.ToString(device.deviceid) + "." + Convert.ToString(device.status ? 1 : 0));
-                Thread.Sleep(30);
-            });
-            if (!arduinoCommunication.isConnected())
-            {
-                arduinoCommunication.openConnection();
+                if (receivedMessage != null)
+                {
+                    if (InvokeRequired)
+                    {
+                        this.BeginInvoke(new Action(() => UpdateSecondaryValues(receivedMessage.HeaterTemp, receivedMessage.HouseTemp, receivedMessage.WaterLevel)));
+                    }
+                    if (receivedMessage.HeaterTemp >= config.HeaterTempLimit && !isHeaterTempReachedLimit)
+                    {
+                        isHeaterTempReachedLimit = true;
+                        arduinoCommunication.sendMessage("2.0");
+                        arduinoCommunication.sendMessage("3.0");
+                    }
+                    else if (receivedMessage.HeaterTemp < config.HeaterTempLimit)
+                        isHeaterTempReachedLimit = false;
+                }
+
+
+                Thread.Sleep(500);
             }
-            //arduinoCommunication.sendMessage(messageToSend);
-           // Thread.Sleep(50);
         }
         public void startWeather(List<Device> devices)
         {
@@ -980,6 +1167,7 @@ namespace Home
             isEditing = false;
             Displayform displayform = new Displayform(devices, currentElecState, rows, this);
             displayform.ShowDialog();
+            //labelColor(devices)
             //updatelabel(devices);
             //modeImage(mode);
             //changeimage(mode);
@@ -988,7 +1176,7 @@ namespace Home
         private void Settingsbtn_Click(object sender, MouseEventArgs e)
         {
             isEditing = false;
-            Settings settingsForm = new Settings(devices, logged);
+            Settings settingsForm = new Settings(devices, logged, config);
             settingsForm.ShowDialog();
             updatesettings();
             //changeimage(mode);
@@ -1045,7 +1233,7 @@ namespace Home
         }
         private void Label13_Click(object sender, EventArgs e, Process process)
         {
-            Settings displayform = new Settings(devices, logged);
+            Displayform displayform = new Displayform(devices, currentElecState, rows, this);
             displayform.ShowDialog();
             // logsform displayform = new logsform(devices,rows);
             //displayform.ShowDialog();
@@ -1059,19 +1247,16 @@ namespace Home
             SetForegroundWindow(handle);
         }
 
-        private void weather()
+        private async void weather()
         {
-            if (File.Exists(@"Weather.json"))
-            {
-                string jsonStr = File.ReadAllText(@"Weather.json");
-                Root root = JsonConvert.DeserializeObject<Root>(jsonStr);
-                string weatherimage = "https:" + root.current.condition.icon;
-                weatherupdate.Text = root.current.last_updated;
-                humiditynum.Text = Convert.ToString(root.current.humidity);
-                outsidetemp.Text = Convert.ToString(root.current.temp_c);
-                pictureBox1.SizeMode = PictureBoxSizeMode.CenterImage;
-                pictureBox1.ImageLocation = weatherimage;
-            }
+            HttpResponseMessage response = await client.GetAsync("https://api.weatherapi.com/v1/forecast.json?key=8510e874ebb4400db9a203331220102&q=Lebanon&days=6&aqi=no&alerts=no");
+            Root root = JsonConvert.DeserializeObject<Root>(await response.Content.ReadAsStringAsync());
+            string weatherimage = "https:" + root.current.condition.icon;
+            weatherupdate.Text = root.current.last_updated;
+            humiditynum.Text = Convert.ToString(root.current.humidity);
+            outsidetemp.Text = Convert.ToString(root.current.temp_c);
+            pictureBox1.SizeMode = PictureBoxSizeMode.CenterImage;
+            pictureBox1.ImageLocation = weatherimage;
         }
         private void Button1_Click(object sender, EventArgs e, Process process)
         {

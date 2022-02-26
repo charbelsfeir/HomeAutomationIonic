@@ -15,6 +15,8 @@ namespace Home
     {
         [JsonIgnore]
         public Label areaLabel { get; set; }
+        [JsonIgnore]
+        public Label labelCurrentValue { get; set; }
         public int areaCount { get; set; }
 
         //public string Name { get; set; }
