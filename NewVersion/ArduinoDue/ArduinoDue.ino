@@ -47,6 +47,7 @@ uint8_t ctoi(int charNumber)
 void turnPin(uint8_t pin, byte state)
 {
     digitalWrite(out_pins[pin], state);
+    multimeter.ammeters[pin].state = state;
 }
 
 void sendData()
