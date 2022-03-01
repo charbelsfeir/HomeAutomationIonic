@@ -40,7 +40,7 @@
             this.label15 = new System.Windows.Forms.Label();
             this.voltage = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
-            this.totalamper = new System.Windows.Forms.Label();
+            this.labelTotalAmper = new System.Windows.Forms.Label();
             this.power = new System.Windows.Forms.Label();
             this.housetemp = new System.Windows.Forms.Label();
             this.heatertemp = new System.Windows.Forms.Label();
@@ -212,17 +212,17 @@
             this.label14.TabIndex = 79;
             this.label14.Text = "V";
             // 
-            // totalamper
+            // labelTotalAmper
             // 
-            this.totalamper.AutoSize = true;
-            this.totalamper.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.totalamper.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.totalamper.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.totalamper.Location = new System.Drawing.Point(144, 73);
-            this.totalamper.Name = "totalamper";
-            this.totalamper.Size = new System.Drawing.Size(45, 23);
-            this.totalamper.TabIndex = 74;
-            this.totalamper.Text = "23.3";
+            this.labelTotalAmper.AutoSize = true;
+            this.labelTotalAmper.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.labelTotalAmper.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.labelTotalAmper.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.labelTotalAmper.Location = new System.Drawing.Point(144, 73);
+            this.labelTotalAmper.Name = "labelTotalAmper";
+            this.labelTotalAmper.Size = new System.Drawing.Size(45, 23);
+            this.labelTotalAmper.TabIndex = 74;
+            this.labelTotalAmper.Text = "23.3";
             // 
             // power
             // 
@@ -673,7 +673,7 @@
             this.Controls.Add(this.loginbtn);
             this.Controls.Add(this.logsbtn);
             this.Controls.Add(this.voltage);
-            this.Controls.Add(this.totalamper);
+            this.Controls.Add(this.labelTotalAmper);
             this.Controls.Add(this.power);
             this.Controls.Add(this.housetemp);
             this.Controls.Add(this.heatertemp);
@@ -721,7 +721,7 @@
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Label voltage;
         private System.Windows.Forms.Label label14;
-        private System.Windows.Forms.Label totalamper;
+        private System.Windows.Forms.Label labelTotalAmper;
         private System.Windows.Forms.Label power;
         private System.Windows.Forms.Label housetemp;
         private System.Windows.Forms.Label heatertemp;

@@ -16,10 +16,23 @@ namespace Home
 {
     public partial class Settings : Form
     {
-        public Settings(List<Device> devices,LoginClass logged)
+        private Config config;
+        public Settings(List<Device> devices, LoginClass logged, Config config)
         {
             InitializeComponent();
-            label6.Text = "Settings | | " +DateTime.Now.ToString();
+            this.config = config;
+            label6.Text = "Settings | | " + DateTime.Now.ToString();
+            if (config == null)
+            {
+                button2.Enabled = false;
+            }
+            else
+            {
+                solarbox.Text = Convert.ToString(config.SolarCurrentLimit);
+                moteurbox.Text = Convert.ToString(config.MotorCurrentLimit);
+                dawlebox.Text = Convert.ToString(config.EdlCurrentLimit);
+                heatertempbox.Text = Convert.ToString(config.HeaterTempLimit);
+            }
             groupBox3.Visible = true;
             CenterToScreen();
             dawletab(devices);
@@ -32,19 +45,12 @@ namespace Home
             Loginsaveclicked(logged);
             editclicked(devices);
             saveclicked(logged);
-            if (logged.Onstartup == true)
-            {
-                runstartup.Checked = true;
-            }
-            else if (logged.Onstartup == false)
-            {
-                runstartup.Checked = false;
-            }
         }
+
 
         private void Settings_Load(object sender, EventArgs e)
         {
-            
+
         }
         private void updatecheckbox(List<Device> devices)
         {
@@ -179,7 +185,7 @@ namespace Home
 
         private void Savebtn_Click(object sender, EventArgs e, List<Device> devices)
         {
-             devices.ForEach(device =>
+            devices.ForEach(device =>
             {
                 if (device.devicecheckbox.Checked == true)
                 {
@@ -334,11 +340,11 @@ namespace Home
         }
         private void Save_Devices(List<Device> devices)
         {
-          //  var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
+            //  var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
             string strResulatJson = JsonConvert.SerializeObject(devices);
             File.WriteAllText(@"AreaInfo.json", strResulatJson);
         }
-        
+
         private void dawletab(List<Device> devices)
         {
 
@@ -404,7 +410,7 @@ namespace Home
                     int secylocations = secondylocation + 105;
                     device.devicestartup.Location = new System.Drawing.Point(secondxlocation, secylocations);
                 }
-                
+
                 tabControl1.TabPages[0].Controls.Add(device.devicecheckbox);
                 tabControl1.TabPages[0].Controls.Add(device.devicestartup);
             });
@@ -563,57 +569,70 @@ namespace Home
         {
             savelimit.Click += new EventHandler((sender, e) => Savelimit_Click(sender, e, logged));
         }
-        private void Savelimit_Click(object sender, EventArgs e,LoginClass logged)
+        private void Savelimit_Click(object sender, EventArgs e, LoginClass logged)
         {
+            bool isAllConfigEntered = true;
             if (this.dawlebox.Text != "")
             {
-                if (!this.dawlebox.Text.Contains("."))
-                    this.dawlebox.Text += ".0";
-                ApplianceRepo.setEdlLimit(this.dawlebox.Text);
+                this.config.EdlCurrentLimit = (float)Convert.ToDouble(this.dawlebox.Text);
+            }
+            else
+            {
+                isAllConfigEntered = false;
             }
             if (this.moteurbox.Text != "")
             {
-                if (!this.moteurbox.Text.Contains("."))
-                    this.moteurbox.Text += ".0";
-                ApplianceRepo.setMotorLimit(this.moteurbox.Text);
+                this.config.MotorCurrentLimit = (float)Convert.ToDouble(this.moteurbox.Text);
+            }
+            else
+            {
+                isAllConfigEntered = false;
+            }
+            if (this.solarbox.Text != "")
+            {
+                this.config.SolarCurrentLimit = (float)Convert.ToDouble(this.solarbox.Text);
+            }
+            else
+            {
+                isAllConfigEntered = false;
             }
             if (this.heatertempbox.Text != "")
             {
-                ApplianceRepo.setHeaterLimit(this.heatertempbox.Text);
+                this.config.HeaterTempLimit = Convert.ToInt32(this.heatertempbox.Text);
             }
-            if(runstartup.Checked == true)
+            else
             {
-                logged.Onstartup = true;
-                // Microsoft.Win32.RegistryKey key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", true);
-                // key.SetValue("Startup.exe", Application.ExecutablePath);
-                string strResulatJson = JsonConvert.SerializeObject(logged);
-                File.WriteAllText(@"Login.json", strResulatJson);
+                isAllConfigEntered = false;
             }
-            if(runstartup.Checked == false)
+            if (isAllConfigEntered)
             {
-                logged.Onstartup = false;
-               // Microsoft.Win32.RegistryKey key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", true);
-                //key.DeleteValue("Startup.exe", false);
-                //var weatherpath = new FileInfo("test.txt").Directory.FullName;
-                string strResulatJson = JsonConvert.SerializeObject(logged);
-                File.WriteAllText(@"Login.json", strResulatJson);
+                button2.Enabled = true;
+                Dump_Config();
+                label12.Visible = true;
+                label12.Text = "Saved";
+                timerHideLabel.Interval = 2000; // Five seconds.
+                timerHideLabel.Tick += TimerHideLabel_Tick;
+                timerHideLabel.Start();
             }
-            label12.Visible = true;
-            label12.Text = "Saved";
-            timerHideLabel.Interval = 2000; // Five seconds.
-            timerHideLabel.Tick += TimerHideLabel_Tick;
-            timerHideLabel.Start();
+
         }
+
+        private void Dump_Config()
+        {
+            string configStr = JsonConvert.SerializeObject(this.config);
+            File.WriteAllText(@"Config.json", configStr);
+        }
+
         private void Loginsaveclicked(LoginClass logged)
         {
             button1.Click += new EventHandler((sender, e) => Button1_Click(sender, e, logged));
         }
-        private void Button1_Click(object sender, EventArgs e,LoginClass logged)
+        private void Button1_Click(object sender, EventArgs e, LoginClass logged)
         {
-            if(username.Text != "")
+            if (username.Text != "")
             {
                 logged.username = username.Text;
-                if(password.Text != "")
+                if (password.Text != "")
                 {
                     logged.password = password.Text;
                     label12.Visible = true;
@@ -638,7 +657,7 @@ namespace Home
         {
             editdevices.Click += new EventHandler((sender, e) => Editdevices_Click(sender, e, devices));
         }
-        private void Editdevices_Click(object sender, EventArgs e,List<Device>devices)
+        private void Editdevices_Click(object sender, EventArgs e, List<Device> devices)
         {
             Editdevices otherForm = new Editdevices(devices);
             otherForm.ShowDialog();
@@ -665,6 +684,11 @@ namespace Home
         }
 
         private void Button1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Savelimit_Click(object sender, EventArgs e)
         {
 
         }

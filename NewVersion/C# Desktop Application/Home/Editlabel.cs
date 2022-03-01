@@ -18,29 +18,37 @@ namespace Home
         private Area area;
         public Action<Device> deviceToSave;
         public List<Point> points;
+        private int numDevices;
 
-        public Editlabel(Area area)
+        public Editlabel(Area area, int numDevices)
         {
             InitializeComponent();
             this.area = area;
-            label3.Text = "Label ID: " + Convert.ToString(area.areaCount);
+            this.numDevices = numDevices;
+            label3.Text = "Label ID: " + Convert.ToString(numDevices);
             // var labels = tempArea.label;
             //label3.Text = "";
             
         }
 
+        public void setTopic(string topic)
+        {
+            textboxTopic.Text = topic;
+        }
+
         private void Button1_Click(object sender, EventArgs e)
         {
-            if (richTextBox1.TextLength > 0)
+            if (textboxDevName.Text.Length > 0)
             {
-                richTextBox1.SelectAll();
+                //richTextBox1.SelectAll();
                 // Debug.WriteLine(richTextBox1.Text);
                 //Debug.WriteLine(Convert.ToString(areas.Count));
                 //tempArea.label.Name = richTextBox1.Text;
                 Device device = new Device()
                 {
-                    deviceid = area.areaCount,
-                    name = richTextBox1.Text,
+                    deviceid = numDevices,
+                    name = textboxDevName.Text,
+                    topic = textboxTopic.Text.Length>0? textboxTopic.Text:null,
                     status = false,
                     timer = new Timer()
                     {
