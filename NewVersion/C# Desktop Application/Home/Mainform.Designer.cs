@@ -40,12 +40,12 @@
             this.label15 = new System.Windows.Forms.Label();
             this.voltage = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
-            this.labelTotalAmper = new System.Windows.Forms.Label();
+            this.totalamper = new System.Windows.Forms.Label();
             this.power = new System.Windows.Forms.Label();
             this.housetemp = new System.Windows.Forms.Label();
             this.heatertemp = new System.Windows.Forms.Label();
             this.waterlabel = new System.Windows.Forms.Label();
-            this.watertext = new System.Windows.Forms.Label();
+            this.waterlevel = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
@@ -212,17 +212,17 @@
             this.label14.TabIndex = 79;
             this.label14.Text = "V";
             // 
-            // labelTotalAmper
+            // totalamper
             // 
-            this.labelTotalAmper.AutoSize = true;
-            this.labelTotalAmper.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.labelTotalAmper.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.labelTotalAmper.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.labelTotalAmper.Location = new System.Drawing.Point(144, 73);
-            this.labelTotalAmper.Name = "labelTotalAmper";
-            this.labelTotalAmper.Size = new System.Drawing.Size(45, 23);
-            this.labelTotalAmper.TabIndex = 74;
-            this.labelTotalAmper.Text = "23.3";
+            this.totalamper.AutoSize = true;
+            this.totalamper.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.totalamper.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.totalamper.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.totalamper.Location = new System.Drawing.Point(144, 73);
+            this.totalamper.Name = "totalamper";
+            this.totalamper.Size = new System.Drawing.Size(45, 23);
+            this.totalamper.TabIndex = 74;
+            this.totalamper.Text = "23.3";
             // 
             // power
             // 
@@ -264,26 +264,25 @@
             // waterlabel
             // 
             this.waterlabel.BackColor = System.Drawing.Color.Blue;
-            this.waterlabel.Location = new System.Drawing.Point(11, 420);
+            this.waterlabel.Location = new System.Drawing.Point(10, 420);
             this.waterlabel.Name = "waterlabel";
             this.waterlabel.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.waterlabel.Size = new System.Drawing.Size(240, 110);
+            this.waterlabel.Size = new System.Drawing.Size(243, 110);
             this.waterlabel.TabIndex = 85;
             this.waterlabel.Visible = false;
             // 
-            // watertext
+            // waterlevel
             // 
-            this.watertext.AutoSize = true;
-            this.watertext.BackColor = System.Drawing.Color.White;
-            this.watertext.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.watertext.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.watertext.Location = new System.Drawing.Point(82, 460);
-            this.watertext.Margin = new System.Windows.Forms.Padding(0);
-            this.watertext.Name = "watertext";
-            this.watertext.Size = new System.Drawing.Size(95, 19);
-            this.watertext.TabIndex = 86;
-            this.watertext.Text = "Water: 50 %";
-            this.watertext.Visible = false;
+            this.waterlevel.BackColor = System.Drawing.Color.White;
+            this.waterlevel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.waterlevel.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.waterlevel.Location = new System.Drawing.Point(82, 470);
+            this.waterlevel.Margin = new System.Windows.Forms.Padding(0);
+            this.waterlevel.Name = "waterlevel";
+            this.waterlevel.Size = new System.Drawing.Size(100, 21);
+            this.waterlevel.TabIndex = 86;
+            this.waterlevel.Text = "Water: 50 %";
+            this.waterlevel.Visible = false;
             // 
             // label10
             // 
@@ -674,13 +673,13 @@
             this.Controls.Add(this.loginbtn);
             this.Controls.Add(this.logsbtn);
             this.Controls.Add(this.voltage);
-            this.Controls.Add(this.labelTotalAmper);
+            this.Controls.Add(this.totalamper);
             this.Controls.Add(this.power);
             this.Controls.Add(this.housetemp);
             this.Controls.Add(this.heatertemp);
             this.Controls.Add(this.controlp);
             this.Controls.Add(this.label10);
-            this.Controls.Add(this.watertext);
+            this.Controls.Add(this.waterlevel);
             this.Controls.Add(this.waterlabel);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.label4);
@@ -722,12 +721,12 @@
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Label voltage;
         private System.Windows.Forms.Label label14;
-        private System.Windows.Forms.Label labelTotalAmper;
+        private System.Windows.Forms.Label totalamper;
         private System.Windows.Forms.Label power;
         private System.Windows.Forms.Label housetemp;
         private System.Windows.Forms.Label heatertemp;
         private System.Windows.Forms.Label waterlabel;
-        private System.Windows.Forms.Label watertext;
+        private System.Windows.Forms.Label waterlevel;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button controlp;

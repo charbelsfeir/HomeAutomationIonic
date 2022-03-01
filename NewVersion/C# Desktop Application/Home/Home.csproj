@@ -97,7 +97,6 @@
     <Compile Include="Alarm.cs" />
     <Compile Include="Astro.cs" />
     <Compile Include="Condition.cs" />
-    <Compile Include="Config.cs" />
     <Compile Include="ControlP.cs">
       <SubType>Form</SubType>
     </Compile>

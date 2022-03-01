@@ -77,6 +77,7 @@
             this.username = new System.Windows.Forms.RichTextBox();
             this.label13 = new System.Windows.Forms.Label();
             this.editdevices = new System.Windows.Forms.Button();
+            this.runstartup = new System.Windows.Forms.CheckBox();
             this.groupBox3.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
@@ -579,13 +580,12 @@
             // savelimit
             // 
             this.savelimit.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.savelimit.Location = new System.Drawing.Point(268, 103);
+            this.savelimit.Location = new System.Drawing.Point(347, 98);
             this.savelimit.Name = "savelimit";
             this.savelimit.Size = new System.Drawing.Size(75, 23);
             this.savelimit.TabIndex = 90;
             this.savelimit.Text = "Save";
             this.savelimit.UseVisualStyleBackColor = true;
-            this.savelimit.Click += new System.EventHandler(this.Savelimit_Click);
             // 
             // label12
             // 
@@ -679,12 +679,25 @@
             this.editdevices.UseVisualStyleBackColor = false;
             this.editdevices.Click += new System.EventHandler(this.Editdevices_Click);
             // 
+            // runstartup
+            // 
+            this.runstartup.AutoSize = true;
+            this.runstartup.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.runstartup.Location = new System.Drawing.Point(246, 103);
+            this.runstartup.Name = "runstartup";
+            this.runstartup.Size = new System.Drawing.Size(87, 20);
+            this.runstartup.TabIndex = 95;
+            this.runstartup.Text = "On startup";
+            this.runstartup.UseVisualStyleBackColor = true;
+            this.runstartup.CheckedChanged += new System.EventHandler(this.Runstartup_CheckedChanged);
+            // 
             // Settings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(664, 515);
             this.ControlBox = false;
+            this.Controls.Add(this.runstartup);
             this.Controls.Add(this.editdevices);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.label12);
@@ -773,5 +786,6 @@
         private System.Windows.Forms.RichTextBox username;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Button editdevices;
+        private System.Windows.Forms.CheckBox runstartup;
     }
 }
