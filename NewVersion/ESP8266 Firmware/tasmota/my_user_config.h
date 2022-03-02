@@ -47,7 +47,7 @@
                         //  it only allows firmware upgrades starting from version 6.6.0.11
 
 // -- Project -------------------------------------
-#define PROJECT "tasmota" // PROJECT is used as the default topic delimiter
+#define PROJECT "esp1" // PROJECT is used as the default topic delimiter
 
 // If not selected the default will be SONOFF_BASIC
 //#define MODULE                 SONOFF_BASIC      // [Module] Select default module from tasmota_template.h
@@ -116,7 +116,7 @@
 #define MQTT_SOCKET_TIMEOUT 4        // [MqttTimeout] Number of seconds before Mqtt connection timeout
 #define MQTT_WIFI_CLIENT_TIMEOUT 200 // [MqttWifiTimeout] Number of milliseconds before Mqtt Wi-Fi timeout
 
-#define MQTT_HOST ""                                                                                                                             // [MqttHost]
+#define MQTT_HOST "192.168.16.110"                                                                                                               // [MqttHost]
 #define MQTT_FINGERPRINT1 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 // [MqttFingerprint1] (auto-learn)
 #define MQTT_FINGERPRINT2 0xDA, 0x39, 0xA3, 0xEE, 0x5E, 0x6B, 0x4B, 0x0D, 0x32, 0x55, 0xBF, 0xEF, 0x95, 0x60, 0x18, 0x90, 0xAF, 0xD8, 0x07, 0x09 // [MqttFingerprint2] (invalid)
 #define MQTT_PORT 1883                                                                                                                           // [MqttPort] MQTT port (10123 on CloudMQTT)
@@ -147,7 +147,7 @@
 #define PUB_PREFIX2 "tele" // [Prefix3] Tasmota devices publish telemetry data to %prefix%/%topic% being PUB_PREFIX2/MQTT_TOPIC/UPTIME, POWER and TIME
                            //   May be named the same as PUB_PREFIX
 // %topic% token options (also ButtonTopic and SwitchTopic)
-#define MQTT_TOPIC PROJECT "_%06X"   // [Topic] unique MQTT device topic including (part of) device MAC address
+#define MQTT_TOPIC PROJECT ""        // [Topic] unique MQTT device topic including (part of) device MAC address
 #define MQTT_GRPTOPIC "tasmotas"     // [GroupTopic] MQTT Group topic
 #define MQTT_GROUPTOPIC_FORMAT false // [SetOption75] GroupTopic replaces %topic% (false) or fixed topic cmnd/grouptopic (true)
 #define MQTT_BUTTON_TOPIC "0"        // [ButtonTopic] MQTT button topic, "0" = same as MQTT_TOPIC, set to 'PROJECT "_BTN_%06X"' for unique topic including device MAC address
