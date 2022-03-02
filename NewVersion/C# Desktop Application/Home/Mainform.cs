@@ -18,11 +18,13 @@ using System.Windows.Forms;
 
 namespace Home
 {
+    public delegate void ReceivedWirelessMessage(string topic, string message);
+
     public partial class Mainform : Form
     {
-        public Config config;
         private List<Device> devices = new List<Device>();
         private List<Area> areas = new List<Area>();
+        private Config config;
         private Area tempArea = new Area();
         private int lastElecState = -1;
         private int currentElecState = ElecStates.Solar;
@@ -30,18 +32,20 @@ namespace Home
         private Device tempDevice;
         public List<Point> points = new List<Point>();
         public ArduinoReceivedMessage receivedMessage;
-        private Point mousePosition;
-        private bool isEditing = false;
-        private bool isClosing = false;
         private float totalCurrentConsumed = 0.0f;
         private delegate void UpdateCountdownFunc(Device device);
         private delegate void UpdateSecondaryValuesDelegate(int heaterTemp, int houseTemp, int waterLevel);
+        private Point mousePosition;
+        private bool isEditing = false;
+        private bool isClosing = false;
         private List<Logsrow> rows = new List<Logsrow>();
+        //private List<Logsrow> rowalls = new List<Logsrow>();
         private UpdateCountdownFunc delgateCountdown;
         private UpdateCountdownFunc delgateCountdownalarm;
         private UpdateCountdownFunc delgateupdatedatetime;
         private UpdateCountdownFunc delegateupdateweather;
         private bool processCheck { get; set; }
+        // private string CurrentMode { get; set; }
         public DateTime EventDate { get; private set; }
         public DateTime AlarmDate { get; private set; }
         private readonly BackgroundWorker backgroundWorker = new BackgroundWorker();
@@ -53,9 +57,12 @@ namespace Home
         private bool refrigeratorTimerIsUp = false, isRefrigeratorTimerOn = false;
         private bool isHeaterTempReachedLimit = false;
         public ArduinoCommunication arduinoCommunication;
+        private WirelessCommunication wirelessCommunication;
         public Mainform()
         {
             InitializeComponent();
+            ReceivedWirelessMessage receivedWirelessMessage = ProcessWirelessMessage;
+            wirelessCommunication = new WirelessCommunication(receivedWirelessMessage);
             arduinoCommunication = new ArduinoCommunication(this);
             this.KeyPreview = true;
             this.Height = 1024;
@@ -75,12 +82,10 @@ namespace Home
             backgroundWorkers.DoWork += new DoWorkEventHandler(mode2_BgWorker);
             object[] alarmparameters = new object[] { devices, isClosing };
             backgroundWorkers.RunWorkerAsync(alarmparameters);
-            ////
             delgateupdatedatetime = new UpdateCountdownFunc(Updatedatetime);
             updatetime.DoWork += new DoWorkEventHandler(updatetime_BgWorker);
             object[] datetimeparameters = new object[] { devices, isClosing };
             updatetime.RunWorkerAsync(datetimeparameters);
-            ////
             delegateupdateweather = new UpdateCountdownFunc(UpdateWeather);
             updateweathercheck.DoWork += new DoWorkEventHandler(UpdateWeater_BgWorker);
             object[] weatherparameters = new object[] { devices, isClosing };
@@ -93,6 +98,70 @@ namespace Home
             Load_Configuration();
         }
 
+        private void modeImage()
+        {
+            //ApplianceRepo.GetAppliances(devices, mode);
+            string[] temps = ApplianceRepo.getTemps();
+            heatertemp.Text = temps[0];
+            housetemp.Text = temps[1];
+            labelTotalAmper.Text = ApplianceRepo.getTotalAmps();
+            voltage.Text = ApplianceRepo.getVoltage();
+            if (ApplianceRepo.getWaterLvl() != "")
+            {
+                int yWaterloc = 520;
+                int yWaterSize = Convert.ToInt16(ApplianceRepo.getWaterLvl());
+                waterlabel.Location = new System.Drawing.Point(10, yWaterloc - yWaterSize - 20);
+                waterlabel.Size = new System.Drawing.Size(243, yWaterSize + 20);
+                waterlevel.Text = "Water: " + Convert.ToString(yWaterSize) + " %";
+                if (yWaterSize <= 25)
+                {
+                    waterlabel.BackColor = Color.Red;
+                }
+                else if (yWaterSize > 25)
+                {
+                    waterlabel.BackColor = Color.Blue;
+                }
+            }
+        }
+
+        private void ProcessWirelessMessage(string topic, string message)
+        {
+            Debug.WriteLine("Topic " + topic);
+            Debug.WriteLine("Message " + message);
+            if (topic.StartsWith("tele"))
+            {
+                Device device = devices.FirstOrDefault(dev => dev.topic == topic);
+                if (device == null)
+                {
+                    Editlabel editform = new Editlabel(tempArea, devices.Count);
+                    editform.setTopic(topic);
+                    editform.deviceToSave += dev => tempDevice = dev;
+                    editform.ShowDialog();
+                    tempDevice.area = tempArea;
+                    if (IsHandleCreated)
+                        BeginInvoke(new Action(() =>
+                        {
+                            this.drawLabel(tempArea, tempDevice);
+
+                        }));
+                    this.areas.Add(tempArea);
+                    Debug.WriteLine(tempDevice.name);
+                    this.devices.Add(tempDevice);
+                    Save_Devices();
+                    tempArea = new Area();
+                }
+            }
+            else if (topic.StartsWith("stat"))
+            {
+                string secondTopicArg = topic.Split('/')[1];
+                Device device = devices.FirstOrDefault(dev => dev.topic != null && dev.topic.Contains(secondTopicArg));
+                if (device != null)
+                {
+                    device.status = message.ToLower() == "on" ? true : false;
+                }
+            }
+
+        }
 
         private void Load_Configuration()
         {
@@ -119,8 +188,8 @@ namespace Home
             int yWaterSize = waterLevel;
             waterlabel.Location = new System.Drawing.Point(11, yWaterloc - yWaterSize - 20);
             waterlabel.Size = new System.Drawing.Size(240, yWaterSize + 20);
-            watertext.Text = "Water: " + Convert.ToString(waterLevel) + " %";
-            watertext.Visible = true;
+            waterlevel.Text = "Water: " + Convert.ToString(waterLevel) + " %";
+            waterlevel.Visible = true;
             waterlabel.Visible = true;
             if (yWaterSize <= 25)
             {
@@ -134,6 +203,7 @@ namespace Home
 
         public void ProcessArduinoMessage(string message)
         {
+            //Debug.WriteLine(message);
 
             if (message.StartsWith("!"))
             {
@@ -155,7 +225,10 @@ namespace Home
                         totalCurrentConsumed = 0.0f;
                         devices.ForEach(device =>
                         {
+                            if (device.deviceid >= 9)
+                                return;
                             device.current = receivedMessage.Current[device.deviceid];
+
                             if (device.deviceid > 3)
                             {
                                 totalConsumedPowerWithoutInverter += receivedMessage.Current[device.deviceid];
@@ -185,7 +258,8 @@ namespace Home
                         else
                         {
                             totalCurrentConsumed += totalConsumedPowerWithoutInverter;
-                            Debug.WriteLine(totalCurrentConsumed + " " + totalConsumedPowerWithoutInverter);
+                            //Debug.WriteLine(totalCurrentConsumed + " " + totalConsumedPowerWithoutInverter);
+                            //Debug.WriteLine(totalCurrentConsumed + " " + totalConsumedPowerWithoutInverter);
                             BeginInvoke(new Action(() =>
                             {
                                 devices.ElementAt(0).area.labelCurrentValue.Text = "0.0 A";
@@ -334,6 +408,7 @@ namespace Home
             //area.areaLabel.Size = new System.Drawing.Size(area.xMax - area.xMin, area.yMax - area.yMin);
             area.initArea();
             OnoFFlabel(area);
+
         }
         private void Save_Devices()
         {
@@ -355,7 +430,7 @@ namespace Home
                     tempArea.calculateBoundries(this.Width, this.Height);
                     this.drawLabel(tempArea, tempDevice);
                     this.areas.Add(tempArea);
-                    Editlabel editform = new Editlabel(tempArea);
+                    Editlabel editform = new Editlabel(tempArea, devices.Count);
                     editform.deviceToSave += dev => tempDevice = dev;
                     editform.ShowDialog();
                     tempDevice.area = tempArea;
@@ -379,8 +454,6 @@ namespace Home
                     if (device.dawleEnable == true)
                     {
                         device.area.areaLabel.Enabled = true;
-                        device.area.labelCurrentValue.Visible = true;
-                        labelColor(device);
                     }
                     else if (device.dawleEnable == false)
                     {
@@ -396,8 +469,6 @@ namespace Home
                     if (device.moteurEnable == true)
                     {
                         device.area.areaLabel.Enabled = true;
-                        device.area.labelCurrentValue.Visible = true;
-                        labelColor(device);
                     }
                     else if (device.moteurEnable == false)
                     {
@@ -413,8 +484,6 @@ namespace Home
                     if (device.solarEnable == true)
                     {
                         device.area.areaLabel.Enabled = true;
-                        device.area.labelCurrentValue.Visible = true;
-                        labelColor(device);
                     }
                     else if (device.solarEnable == false)
                     {
@@ -797,8 +866,16 @@ namespace Home
         private void btn_click(object sender, EventArgs e)
         {
             Device dev = this.devices.Where(device => device.area.areaLabel == sender).FirstOrDefault();
-            dev.status = !dev.status;
-            arduinoCommunication.sendMessage(Convert.ToString(dev.deviceid) + "." + Convert.ToString(dev.status ? 1 : 0));
+            if (dev.topic == null)
+            {
+                Debug.WriteLine("Sending msg to arduino");
+                arduinoCommunication.sendMessage(Convert.ToString(dev.deviceid) + "." + Convert.ToString(dev.status ? 1 : 0));
+                dev.status = !dev.status;
+            }
+            else
+            {
+                dev.toggleWirelessDevice(wirelessCommunication);
+            }
             //ApplianceRepo.changeState(dev);
             labelColor(dev);
             int xlocation = MousePosition.X - 65;
@@ -819,7 +896,7 @@ namespace Home
                 datetime = Convert.ToDateTime(DateTime.Now.ToString()),
                 name = dev.name,
                 action = "Status Changed",
-                value = "Device ampere",
+                value = Convert.ToString(dev.current),
                 status = (dev.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
             });
             Save_Rows();
@@ -832,8 +909,6 @@ namespace Home
                 if (device.dawleEnable == true)
                 {
                     device.area.areaLabel.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
-                    device.area.labelCurrentValue.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
-                    //device.area.labelCurrentValue.Visible = true;
                 }
             }
             else if (currentElecState == ElecStates.Motor)
@@ -841,9 +916,6 @@ namespace Home
                 if (device.moteurEnable == true)
                 {
                     device.area.areaLabel.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
-                    device.area.labelCurrentValue.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
-                    //device.area.labelCurrentValue.Visible = true;
-
                 }
             }
             else if (currentElecState == ElecStates.Solar)
@@ -851,8 +923,6 @@ namespace Home
                 if (device.solarEnable == true)
                 {
                     device.area.areaLabel.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
-                    device.area.labelCurrentValue.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
-                    //-device.area.labelCurrentValue.Visible = true;
                 }
             }
 
@@ -1003,10 +1073,27 @@ namespace Home
         {
             label12.Text = DateTime.Now.ToString();
             CheckElecState();
+            // labelColor(device);
+
+
+            //modeImage(mode);
+            //ApplianceRepo.changeState(device);
+            //labelColor(device);
         }
         private void UpdateWeather(Device device)
         {
             weather();
+            /*  string jsonStr = File.ReadAllText(@"Test.json");
+              Root root = JsonConvert.DeserializeObject<Root>(jsonStr);
+              label1.Text = root.location.name;
+              label2.Text = root.location.country;
+              label4.Text = root.current.last_updated;
+              root.forecast.forecastday.ForEach(forecast => {
+                  if (forecast.date != DateTime.Now.ToString())
+                  {
+                      label3.Text = forecast.date;
+                  }
+              });*/
         }
         public void Starttimer(List<Device> devices)
         {
@@ -1033,7 +1120,6 @@ namespace Home
         }
         public void startupdate(List<Device> devices)
         {
-            //string messageToSend = "";
             if (IsHandleCreated)
             {
                 devices.ForEach(device =>
@@ -1167,7 +1253,6 @@ namespace Home
             isEditing = false;
             Displayform displayform = new Displayform(devices, currentElecState, rows, this);
             displayform.ShowDialog();
-            //labelColor(devices)
             //updatelabel(devices);
             //modeImage(mode);
             //changeimage(mode);
@@ -1258,6 +1343,7 @@ namespace Home
             pictureBox1.SizeMode = PictureBoxSizeMode.CenterImage;
             pictureBox1.ImageLocation = weatherimage;
         }
+
         private void Button1_Click(object sender, EventArgs e, Process process)
         {
             process.StartInfo.FileName = ("C:\\Program Files (x86)\\Eye4\\SuperIPCam.exe");

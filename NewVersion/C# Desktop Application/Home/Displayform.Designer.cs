@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.label7 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -38,11 +39,13 @@
             this.voltage = new System.Windows.Forms.Label();
             this.ampere = new System.Windows.Forms.Label();
             this.power = new System.Windows.Forms.Label();
-            this.heater = new System.Windows.Forms.Label();
+            this.heatertemp = new System.Windows.Forms.Label();
             this.housetemp = new System.Windows.Forms.Label();
+            this.humidity = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
+            this.label17 = new System.Windows.Forms.Label();
             this.label18 = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
             this.label20 = new System.Windows.Forms.Label();
@@ -59,12 +62,20 @@
             this.label29 = new System.Windows.Forms.Label();
             this.label24 = new System.Windows.Forms.Label();
             this.label25 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.solarlimit = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.SuspendLayout();
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Times New Roman", 15F);
+            this.label7.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label7.Location = new System.Drawing.Point(253, 82);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(179, 22);
+            this.label7.TabIndex = 40;
+            this.label7.Text = "Humidity                  :";
             // 
             // label6
             // 
@@ -182,16 +193,16 @@
             this.power.TabIndex = 57;
             this.power.Text = "23.3";
             // 
-            // heater
+            // heatertemp
             // 
-            this.heater.AutoSize = true;
-            this.heater.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.heater.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.heater.Location = new System.Drawing.Point(439, 26);
-            this.heater.Name = "heater";
-            this.heater.Size = new System.Drawing.Size(30, 23);
-            this.heater.TabIndex = 58;
-            this.heater.Text = "23";
+            this.heatertemp.AutoSize = true;
+            this.heatertemp.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.heatertemp.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.heatertemp.Location = new System.Drawing.Point(439, 26);
+            this.heatertemp.Name = "heatertemp";
+            this.heatertemp.Size = new System.Drawing.Size(30, 23);
+            this.heatertemp.TabIndex = 58;
+            this.heatertemp.Text = "23";
             // 
             // housetemp
             // 
@@ -203,6 +214,17 @@
             this.housetemp.Size = new System.Drawing.Size(30, 23);
             this.housetemp.TabIndex = 59;
             this.housetemp.Text = "23";
+            // 
+            // humidity
+            // 
+            this.humidity.AutoSize = true;
+            this.humidity.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.humidity.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.humidity.Location = new System.Drawing.Point(439, 81);
+            this.humidity.Name = "humidity";
+            this.humidity.Size = new System.Drawing.Size(30, 23);
+            this.humidity.TabIndex = 60;
+            this.humidity.Text = "23";
             // 
             // label14
             // 
@@ -238,6 +260,17 @@
             this.label16.TabIndex = 63;
             this.label16.Text = "W";
             // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.label17.ForeColor = System.Drawing.Color.Red;
+            this.label17.Location = new System.Drawing.Point(479, 82);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(28, 23);
+            this.label17.TabIndex = 66;
+            this.label17.Text = "%";
+            // 
             // label18
             // 
             this.label18.AutoSize = true;
@@ -265,7 +298,7 @@
             this.label20.AutoSize = true;
             this.label20.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label20.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label20.Location = new System.Drawing.Point(6, 86);
+            this.label20.Location = new System.Drawing.Point(6, 89);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(128, 22);
             this.label20.TabIndex = 69;
@@ -320,7 +353,7 @@
             this.heaterlimitnum.AutoSize = true;
             this.heaterlimitnum.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.heaterlimitnum.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.heaterlimitnum.Location = new System.Drawing.Point(142, 86);
+            this.heaterlimitnum.Location = new System.Drawing.Point(150, 88);
             this.heaterlimitnum.Name = "heaterlimitnum";
             this.heaterlimitnum.Size = new System.Drawing.Size(30, 23);
             this.heaterlimitnum.TabIndex = 72;
@@ -331,7 +364,7 @@
             this.label26.AutoSize = true;
             this.label26.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label26.ForeColor = System.Drawing.Color.Red;
-            this.label26.Location = new System.Drawing.Point(183, 85);
+            this.label26.Location = new System.Drawing.Point(183, 88);
             this.label26.Name = "label26";
             this.label26.Size = new System.Drawing.Size(32, 23);
             this.label26.TabIndex = 73;
@@ -368,8 +401,8 @@
             this.groupBox1.Controls.Add(this.label21);
             this.groupBox1.Controls.Add(this.label26);
             this.groupBox1.Controls.Add(this.moteurlimitnum);
-            this.groupBox1.Controls.Add(this.dawlelimitnum);
             this.groupBox1.Controls.Add(this.heaterlimitnum);
+            this.groupBox1.Controls.Add(this.dawlelimitnum);
             this.groupBox1.Font = new System.Drawing.Font("Times New Roman", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.ForeColor = System.Drawing.Color.Orange;
             this.groupBox1.Location = new System.Drawing.Point(645, 48);
@@ -382,24 +415,24 @@
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.label7);
-            this.groupBox2.Controls.Add(this.label8);
             this.groupBox2.Controls.Add(this.label6);
-            this.groupBox2.Controls.Add(this.solarlimit);
             this.groupBox2.Controls.Add(this.label1);
+            this.groupBox2.Controls.Add(this.label17);
             this.groupBox2.Controls.Add(this.label2);
             this.groupBox2.Controls.Add(this.label18);
             this.groupBox2.Controls.Add(this.label3);
             this.groupBox2.Controls.Add(this.label19);
             this.groupBox2.Controls.Add(this.label5);
             this.groupBox2.Controls.Add(this.label16);
+            this.groupBox2.Controls.Add(this.label7);
             this.groupBox2.Controls.Add(this.label15);
             this.groupBox2.Controls.Add(this.voltage);
             this.groupBox2.Controls.Add(this.label14);
             this.groupBox2.Controls.Add(this.ampere);
+            this.groupBox2.Controls.Add(this.humidity);
             this.groupBox2.Controls.Add(this.power);
             this.groupBox2.Controls.Add(this.housetemp);
-            this.groupBox2.Controls.Add(this.heater);
+            this.groupBox2.Controls.Add(this.heatertemp);
             this.groupBox2.Font = new System.Drawing.Font("Times New Roman", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox2.ForeColor = System.Drawing.Color.Orange;
             this.groupBox2.Location = new System.Drawing.Point(34, 48);
@@ -444,39 +477,6 @@
             this.label25.TabIndex = 80;
             this.label25.Text = "Alarm";
             // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label7.Location = new System.Drawing.Point(306, 87);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(125, 22);
-            this.label7.TabIndex = 81;
-            this.label7.Text = "Moteur Limit :";
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.label8.ForeColor = System.Drawing.Color.Red;
-            this.label8.Location = new System.Drawing.Point(487, 85);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(24, 23);
-            this.label8.TabIndex = 83;
-            this.label8.Text = "A";
-            // 
-            // solarlimit
-            // 
-            this.solarlimit.AutoSize = true;
-            this.solarlimit.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.solarlimit.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.solarlimit.Location = new System.Drawing.Point(434, 86);
-            this.solarlimit.Name = "solarlimit";
-            this.solarlimit.Size = new System.Drawing.Size(55, 23);
-            this.solarlimit.TabIndex = 82;
-            this.solarlimit.Text = "44.44";
-            // 
             // Displayform
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -504,6 +504,7 @@
         }
 
         #endregion
+        private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label3;
@@ -514,11 +515,13 @@
         private System.Windows.Forms.Label voltage;
         private System.Windows.Forms.Label ampere;
         private System.Windows.Forms.Label power;
-        private System.Windows.Forms.Label heater;
+        private System.Windows.Forms.Label heatertemp;
         private System.Windows.Forms.Label housetemp;
+        private System.Windows.Forms.Label humidity;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.Label label17;
         private System.Windows.Forms.Label label18;
         private System.Windows.Forms.Label label19;
         private System.Windows.Forms.Label label20;
@@ -535,8 +538,5 @@
         private System.Windows.Forms.Label label29;
         private System.Windows.Forms.Label label24;
         private System.Windows.Forms.Label label25;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Label solarlimit;
     }
 }

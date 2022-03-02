@@ -27,7 +27,7 @@ namespace Home
             updateweather();
             label35.Text = DateTime.Now.ToString();
         }
-        
+
         private async void updateweather()
         {
             HttpResponseMessage response = await client.GetAsync("https://api.weatherapi.com/v1/forecast.json?key=8510e874ebb4400db9a203331220102&q=Lebanon&days=6&aqi=no&alerts=no");
@@ -38,19 +38,19 @@ namespace Home
             DateTime theDate = DateTime.Now;
             DateTime theDatesec = DateTime.Now;
             DateTime theDatethird = DateTime.Now;
-            theDate = theDate + new TimeSpan(1,0, 0, 0);
+            theDate = theDate + new TimeSpan(1, 0, 0, 0);
             theDatesec = theDatesec + new TimeSpan(2, 0, 0, 0);
             theDatethird = theDatethird + new TimeSpan(3, 0, 0, 0);
             resultone = theDate.ToString("yyyy-MM-dd");
             resulttwo = theDatesec.ToString("yyyy-MM-dd");
             resultthree = theDatethird.ToString("yyyy-MM-dd");
-           
-            weatherupdate.Text = "Last updated: " +root.current.last_updated;
+
+            weatherupdate.Text = "Last updated: " + root.current.last_updated;
             root.forecast.forecastday.ForEach(forecast => {
                 if (forecast.date == DateTime.Now.ToString("yyyy-MM-dd"))
                 {
                     forecast.date = DateTime.Now.ToString("dddd");
-                   label1.Text = forecast.date;
+                    label1.Text = forecast.date;
                     string weatherimage = "https:" + forecast.day.condition.icon;
                     pictureBox2.ImageLocation = weatherimage;
                     label12.Text = Convert.ToString(forecast.day.mintemp_c);
@@ -60,7 +60,7 @@ namespace Home
                     label28.Text = Convert.ToString(forecast.day.daily_chance_of_rain);
                     label34.Text = Convert.ToString(forecast.day.daily_chance_of_snow);
                 }
-                else if(forecast.date == resultone)
+                else if (forecast.date == resultone)
                 {
                     string weatherimage = "https:" + forecast.day.condition.icon;
                     pictureBox3.ImageLocation = weatherimage;
@@ -73,13 +73,13 @@ namespace Home
                     label27.Text = Convert.ToString(forecast.day.daily_chance_of_rain);
                     label33.Text = Convert.ToString(forecast.day.daily_chance_of_snow);
                 }
-                else if(forecast.date == resulttwo)
+                else if (forecast.date == resulttwo)
                 {
                     string weatherimage = "https:" + forecast.day.condition.icon;
                     pictureBox4.ImageLocation = weatherimage;
                     forecast.date = resulttwo = theDatesec.ToString("dddd");
                     label3.Text = forecast.date;
-                    label10.Text = Convert.ToString(forecast.day.mintemp_c); 
+                    label10.Text = Convert.ToString(forecast.day.mintemp_c);
                     label14.Text = Convert.ToString(forecast.day.maxtemp_c);
                     label18.Text = Convert.ToString(forecast.day.maxwind_kph);
                     label22.Text = Convert.ToString(forecast.day.avghumidity);
@@ -87,7 +87,7 @@ namespace Home
                     label32.Text = Convert.ToString(forecast.day.daily_chance_of_snow);
 
                 }
-                
+
                 else if (forecast.date == resultthree)
                 {
                     string weatherimages = "https:" + forecast.day.condition.icon;
@@ -148,5 +148,5 @@ namespace Home
             timerHideLabel.Start();
         }
     }
-    
+
 }

@@ -30,24 +30,29 @@ namespace Home
         [JsonIgnore]
         public bool labelClicked { get; set; }
 
+        public Area()
+
+        {
+            areaLabel = new Label();
+        }
 
         public void initArea()
         {
             //areaLabel.Click += Label_Click;
-           // this.label.DoubleClick += Label_DoubleClick;
+            // this.label.DoubleClick += Label_DoubleClick;
 
         }
         //public void initlabel()
         // {
         //}
 
-       /* private void Label_DoubleClick(object sender, EventArgs e)
-        {
+        /* private void Label_DoubleClick(object sender, EventArgs e)
+         {
 
-            Editlabel editform = new Editlabel(this);
+             Editlabel editform = new Editlabel(this);
 
-            editform.ShowDialog();
-        }*/
+             editform.ShowDialog();
+         }*/
 
         private void Label_Click(object sender, EventArgs e)
         {
@@ -86,17 +91,17 @@ namespace Home
                     yMin = point.Y;
                 }
             });
-           
+
             //xMin += 142;
             //yMin -= 95;
         }
 
-       //public override string ToString()
-       //{
+        //public override string ToString()
+        //{
         //  return "Xmin = " + xMin + " Ymin = " + yMin + " Xmax = " + xMax + " Ymax = " + yMax;
         //}
     }
 
-    
+
 
 }

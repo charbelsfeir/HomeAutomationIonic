@@ -65,7 +65,10 @@ C:\Users\Jadro\Documents\New folder (2)\Home automation 1.0\Home\obj\x64\Debug\H
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\Home.exe.config
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\Home.exe
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\Home.pdb
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\M2Mqtt.Net.dll
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\MQTTnet.dll
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\Newtonsoft.Json.dll
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\M2Mqtt.Net.pdb
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\Newtonsoft.Json.xml
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.csprojAssemblyReference.cache
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.ControlP.resources

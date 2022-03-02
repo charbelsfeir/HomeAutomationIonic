@@ -38,7 +38,6 @@ namespace Home.Repositories.Implementations
 
         public void sendMessage(string message)
         {
-            //Debug.WriteLine(message);
             if (isConnected())
                 serialPort.Write("!" + message + "@");
             //else
@@ -52,7 +51,7 @@ namespace Home.Repositories.Implementations
             string[] ports = SerialPort.GetPortNames();
             if (ports.Length > 0)
             {
-                serialPort = new SerialPort(ports[0], 115200, Parity.None, 8);
+                serialPort = new SerialPort(ports[0], 115200, Parity.Even, 8);
                 try
                 {
                     foreach (string port in ports)

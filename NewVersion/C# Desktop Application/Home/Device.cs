@@ -1,4 +1,5 @@
 ﻿using Home.Repositories;
+using Home.Repositories.Implementations;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -20,6 +21,7 @@ namespace Home
         public float current { get; set; }
         
         public Timer timer { get; set; }
+        public string topic { get; set; }
 
         public Alarm alarm { get; set; }
         [JsonIgnore]
@@ -62,28 +64,16 @@ namespace Home
 
         public List<Logsrow> rows { get; set; }
         
-        // [JsonIgnore]
-        //public Logsrow row { get; set; }
+
         public void initDevice()
         {
             btnOnOff.Click += BtnOnOff_Click;
             btnDetails.Click += BtnDetails_Click;
             
         }
-       //public void inittest()
-       // {
-         //   area.areaLabel.Click += label_clicked;
-        //}
-
-       // private void label_clicked(object sender, EventArgs e)
-       // {
-          //  area.labelClicked = true;
-
-        //}
 
         private void BtnDetails_Click(object sender, EventArgs e)
         {
-            //this.form.FormClosed += Form_FormClosed;
             this.form.Hide();
             detailform f = new detailform(this);
             f.ShowDialog();
@@ -99,10 +89,18 @@ namespace Home
         private void BtnOnOff_Click(object sender, EventArgs e)
         {
             btnclicked = true;
-            //  Debug.WriteLine(name + btnclicked);
-            //ApplianceRepo.changeState(this);
         }
-        
+
+        public void toggleWirelessDevice(WirelessCommunication wirelessCmmunication)
+        {
+            status = !status;
+            Debug.WriteLine(status);
+            string firstTopicArg = topic.Split('/')[1];
+            string lastTopicArg = "POWER";
+            string message = status ? "on" : "off";
+            wirelessCmmunication.publishTopic(firstTopicArg, lastTopicArg, message);
+        }
+
     }
     
 }

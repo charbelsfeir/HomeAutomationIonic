@@ -77,6 +77,12 @@
     <Prefer32Bit>true</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="M2Mqtt.Net, Version=4.3.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\M2Mqtt.4.3.0.0\lib\net45\M2Mqtt.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MQTTnet, Version=3.1.2.0, Culture=neutral, PublicKeyToken=b69712f52770c0a7, processorArchitecture=MSIL">
+      <HintPath>..\packages\MQTTnet.3.1.2\lib\net461\MQTTnet.dll</HintPath>
+    </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
@@ -97,7 +103,7 @@
     <Compile Include="Alarm.cs" />
     <Compile Include="Astro.cs" />
     <Compile Include="Condition.cs" />
-    <Compile Include="Config.cs" />
+    <Compile Include="Models\Config.cs" />
     <Compile Include="ControlP.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -148,6 +154,7 @@
       <DependentUpon>Productinfo.cs</DependentUpon>
     </Compile>
     <Compile Include="Repositories\Implementations\ArduinoCommunication.cs" />
+    <Compile Include="Repositories\Implementations\WirelessCommunication.cs" />
     <Compile Include="Weatherform.cs">
       <SubType>Form</SubType>
     </Compile>

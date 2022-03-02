@@ -76,6 +76,8 @@ namespace Home
         {
             devices.ForEach(device =>
             {
+                if (device.area == null)
+                    device.area = new Area();
                 device.area.areaLabel.Location = new System.Drawing.Point(device.area.xMin, device.area.yMin);
                 device.area.areaLabel.Size = new System.Drawing.Size(device.area.xMax - device.area.xMin, device.area.yMax - device.area.yMin);
                 device.deviceScheckbox.Text = device.name;
@@ -84,7 +86,7 @@ namespace Home
                 device.deviceMstartup.Text = device.name;
                 device.devicecheckbox.Text = device.name;
                 device.devicestartup.Text = device.name;
-                if (device.timer.status == true || device.alarm.status == true)
+                /*if (device.timer.status == true || device.alarm.status == true)
                 {
                     if (device.timer.status == true)
                     {
@@ -98,7 +100,7 @@ namespace Home
                 else
                 {
                     device.area.areaLabel.Text = device.name;
-                }
+                }*/
             });
         }
 

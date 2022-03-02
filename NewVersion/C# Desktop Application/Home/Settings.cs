@@ -17,12 +17,12 @@ namespace Home
     public partial class Settings : Form
     {
         private Config config;
-        public Settings(List<Device> devices,LoginClass logged, Config config)
+        public Settings(List<Device> devices, LoginClass logged, Config config)
         {
             InitializeComponent();
             this.config = config;
-            label6.Text = "Settings | | " +DateTime.Now.ToString();
-            if(config==null)
+            label6.Text = "Settings | | " + DateTime.Now.ToString();
+            if (config == null)
             {
                 button2.Enabled = false;
             }
@@ -50,7 +50,7 @@ namespace Home
 
         private void Settings_Load(object sender, EventArgs e)
         {
-            
+
         }
         private void updatecheckbox(List<Device> devices)
         {
@@ -185,7 +185,7 @@ namespace Home
 
         private void Savebtn_Click(object sender, EventArgs e, List<Device> devices)
         {
-             devices.ForEach(device =>
+            devices.ForEach(device =>
             {
                 if (device.devicecheckbox.Checked == true)
                 {
@@ -340,11 +340,11 @@ namespace Home
         }
         private void Save_Devices(List<Device> devices)
         {
-          //  var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
+            //  var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
             string strResulatJson = JsonConvert.SerializeObject(devices);
             File.WriteAllText(@"AreaInfo.json", strResulatJson);
         }
-        
+
         private void dawletab(List<Device> devices)
         {
 
@@ -410,7 +410,7 @@ namespace Home
                     int secylocations = secondylocation + 105;
                     device.devicestartup.Location = new System.Drawing.Point(secondxlocation, secylocations);
                 }
-                
+
                 tabControl1.TabPages[0].Controls.Add(device.devicecheckbox);
                 tabControl1.TabPages[0].Controls.Add(device.devicestartup);
             });
@@ -569,7 +569,7 @@ namespace Home
         {
             savelimit.Click += new EventHandler((sender, e) => Savelimit_Click(sender, e, logged));
         }
-        private void Savelimit_Click(object sender, EventArgs e,LoginClass logged)
+        private void Savelimit_Click(object sender, EventArgs e, LoginClass logged)
         {
             bool isAllConfigEntered = true;
             if (this.dawlebox.Text != "")
@@ -604,7 +604,7 @@ namespace Home
             {
                 isAllConfigEntered = false;
             }
-            if(isAllConfigEntered)
+            if (isAllConfigEntered)
             {
                 button2.Enabled = true;
                 Dump_Config();
@@ -614,7 +614,7 @@ namespace Home
                 timerHideLabel.Tick += TimerHideLabel_Tick;
                 timerHideLabel.Start();
             }
-            
+
         }
 
         private void Dump_Config()
@@ -627,12 +627,12 @@ namespace Home
         {
             button1.Click += new EventHandler((sender, e) => Button1_Click(sender, e, logged));
         }
-        private void Button1_Click(object sender, EventArgs e,LoginClass logged)
+        private void Button1_Click(object sender, EventArgs e, LoginClass logged)
         {
-            if(username.Text != "")
+            if (username.Text != "")
             {
                 logged.username = username.Text;
-                if(password.Text != "")
+                if (password.Text != "")
                 {
                     logged.password = password.Text;
                     label12.Visible = true;
@@ -657,7 +657,7 @@ namespace Home
         {
             editdevices.Click += new EventHandler((sender, e) => Editdevices_Click(sender, e, devices));
         }
-        private void Editdevices_Click(object sender, EventArgs e,List<Device>devices)
+        private void Editdevices_Click(object sender, EventArgs e, List<Device> devices)
         {
             Editdevices otherForm = new Editdevices(devices);
             otherForm.ShowDialog();
