@@ -81,8 +81,8 @@ void sendData()
 
 void setup()
 {
-    Serial.begin(115200);
-    Serial2.begin(115200);
+    Serial.begin(115200, Serial.Mode_8E1);
+    Serial2.begin(115200, SERIAL_8E2);
     for (int i = 0; i <= sizeof(out_pins) / sizeof(int8_t); i++)
     {
         pinMode(out_pins[i], OUTPUT);
