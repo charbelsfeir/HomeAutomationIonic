@@ -17,6 +17,7 @@ namespace Home
     public partial class Settings : Form
     {
         private Config config;
+        
         public Settings(List<Device> devices, LoginClass logged, Config config)
         {
             InitializeComponent();
@@ -33,7 +34,7 @@ namespace Home
                 dawlebox.Text = Convert.ToString(config.EdlCurrentLimit);
                 heatertempbox.Text = Convert.ToString(config.HeaterTempLimit);
             }
-            groupBox3.Visible = true;
+           // groupBox3.Visible = true;
             CenterToScreen();
             dawletab(devices);
             moteurtab(devices);
@@ -117,9 +118,15 @@ namespace Home
                 if (device.deviceScheckbox.Checked == true)
                 {
                     device.solarEnable = true;
+                    device.area.areaLabel.Enabled = true;
+                    device.area.labelCurrentValue.Visible = true;
+                    device.area.areaLabel.Text = device.name;
+                    device.area.areaLabel.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                    device.area.labelCurrentValue.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
                     if (device.deviceSstartup.Checked == true)
                     {
                         device.solarStartup = true;
+                        
                     }
                     else
                     {
@@ -133,6 +140,11 @@ namespace Home
                 }
                 else
                 {
+                    device.status = false;
+                    device.area.areaLabel.Enabled = false;
+                    device.area.labelCurrentValue.Visible = false;
+                    device.area.areaLabel.BackColor = Color.FromArgb(5, 0, 0, 0);
+                    device.area.areaLabel.Text = device.name + "\nDisabled";
                     device.solarEnable = false;
                     device.solarStartup = false;
                 }
@@ -226,10 +238,14 @@ namespace Home
 
         private void dawlelimit(object sender, MouseEventArgs e)
         {
+            groupBox3.Visible = true;
+
         }
 
         private void heaterlimit(object sender, MouseEventArgs e)
         {
+            groupBox3.Visible = true;
+
         }
 
         private void GroupBox3_Enter(object sender, EventArgs e)
@@ -352,6 +368,12 @@ namespace Home
             int ylocation = 28;
             int secondxlocation = 6;
             int secondylocation = 158;
+            int xlocationint = 6;
+            int secondxlocationint = 6;
+            int xlocationintthird = 6;
+            int secondxlocationintthird = 6;
+            int xlocationintfourth = 6;
+            int secondxlocationintfourth = 6;
             devices.ForEach(device =>
             {
 
@@ -376,39 +398,45 @@ namespace Home
                 device.devicestartup.Text = device.name;
                 device.devicestartup.UseVisualStyleBackColor = true;
                 device.devicestartup.Visible = true;
-                if (device.deviceid < 3)
+                if (device.deviceid < 7)
                 {
+
                     device.devicecheckbox.Location = new System.Drawing.Point(xlocation, ylocation);
                     device.devicestartup.Location = new System.Drawing.Point(secondxlocation, secondylocation);
                     secondxlocation += 122;
                     xlocation += 122;
+                    // Debug.WriteLine(device.deviceid + " " + device.deviceScheckbox.Location);
                 }
-                else if (device.deviceid >= 3 && device.deviceid <= 5)
+                if (device.deviceid >= 7 && device.deviceid < 14)
                 {
-                    xlocation -= 122;
+
                     int ylocations = ylocation + 35;
-                    device.devicecheckbox.Location = new System.Drawing.Point(xlocation, ylocations);
-                    secondxlocation -= 122;
                     int secylocations = secondylocation + 35;
-                    device.devicestartup.Location = new System.Drawing.Point(secondxlocation, secylocations);
+                    device.devicecheckbox.Location = new System.Drawing.Point(xlocationint, ylocations);
+                    device.devicestartup.Location = new System.Drawing.Point(secondxlocationint, secylocations);
+                    secondxlocationint += 122;
+                    xlocationint += 122;
+                    // Debug.WriteLine(device.deviceid + " " + device.deviceScheckbox.Location);
+
                 }
-                else if (device.deviceid >= 6 && device.deviceid <= 8)
+                else if (device.deviceid >= 14 && device.deviceid <= 20)
                 {
                     int ylocations = ylocation + 70;
-                    device.devicecheckbox.Location = new System.Drawing.Point(xlocation, ylocations);
-                    xlocation += 122;
                     int secylocations = secondylocation + 70;
-                    device.devicestartup.Location = new System.Drawing.Point(secondxlocation, secylocations);
-                    secondxlocation += 122;
+                    device.devicecheckbox.Location = new System.Drawing.Point(xlocationintthird, ylocations);
+                    xlocationintthird += 122;
+                    device.devicestartup.Location = new System.Drawing.Point(secondxlocationintthird, secylocations);
+                    secondxlocationintthird += 122;
                 }
-                else if (device.deviceid >= 9 && device.deviceid <= 11)
+                else if (device.deviceid >= 21 && device.deviceid <= 28)
                 {
-                    xlocation -= 122;
+                    //xlocation -= 122;
                     int ylocations = ylocation + 105;
-                    device.devicecheckbox.Location = new System.Drawing.Point(xlocation, ylocations);
-                    secondxlocation -= 122;
                     int secylocations = secondylocation + 105;
-                    device.devicestartup.Location = new System.Drawing.Point(secondxlocation, secylocations);
+                    device.devicecheckbox.Location = new System.Drawing.Point(xlocationintthird, ylocations);
+                    xlocationintfourth += 122;
+                    device.devicestartup.Location = new System.Drawing.Point(secondxlocationintthird, secylocations);
+                    secondxlocationintfourth += 122;
                 }
 
                 tabControl1.TabPages[0].Controls.Add(device.devicecheckbox);
@@ -422,6 +450,12 @@ namespace Home
             int ylocation = 28;
             int secondxlocation = 6;
             int secondylocation = 158;
+            int xlocationint = 6;
+            int secondxlocationint = 6;
+            int xlocationintthird = 6;
+            int secondxlocationintthird = 6;
+            int xlocationintfourth = 6;
+            int secondxlocationintfourth = 6;
             devices.ForEach(device =>
             {
 
@@ -446,39 +480,45 @@ namespace Home
                 device.deviceMstartup.Text = device.name;
                 device.deviceMstartup.UseVisualStyleBackColor = true;
                 device.deviceMstartup.Visible = true;
-                if (device.deviceid < 3)
+                if (device.deviceid < 7)
                 {
+
                     device.deviceMcheckbox.Location = new System.Drawing.Point(xlocation, ylocation);
                     device.deviceMstartup.Location = new System.Drawing.Point(secondxlocation, secondylocation);
                     secondxlocation += 122;
                     xlocation += 122;
+                    // Debug.WriteLine(device.deviceid + " " + device.deviceScheckbox.Location);
                 }
-                else if (device.deviceid >= 3 && device.deviceid <= 5)
+                if (device.deviceid >= 7 && device.deviceid < 14)
                 {
-                    xlocation -= 122;
+
                     int ylocations = ylocation + 35;
-                    device.deviceMcheckbox.Location = new System.Drawing.Point(xlocation, ylocations);
-                    secondxlocation -= 122;
                     int secylocations = secondylocation + 35;
-                    device.deviceMstartup.Location = new System.Drawing.Point(secondxlocation, secylocations);
+                    device.deviceMcheckbox.Location = new System.Drawing.Point(xlocationint, ylocations);
+                    device.deviceMstartup.Location = new System.Drawing.Point(secondxlocationint, secylocations);
+                    secondxlocationint += 122;
+                    xlocationint += 122;
+                    // Debug.WriteLine(device.deviceid + " " + device.deviceScheckbox.Location);
+
                 }
-                else if (device.deviceid >= 6 && device.deviceid <= 8)
+                else if (device.deviceid >= 14 && device.deviceid <= 20)
                 {
                     int ylocations = ylocation + 70;
-                    device.deviceMcheckbox.Location = new System.Drawing.Point(xlocation, ylocations);
-                    xlocation += 122;
                     int secylocations = secondylocation + 70;
-                    device.deviceMstartup.Location = new System.Drawing.Point(secondxlocation, secylocations);
-                    secondxlocation += 122;
+                    device.deviceMcheckbox.Location = new System.Drawing.Point(xlocationintthird, ylocations);
+                    xlocationintthird += 122;
+                    device.deviceMstartup.Location = new System.Drawing.Point(secondxlocationintthird, secylocations);
+                    secondxlocationintthird += 122;
                 }
-                else if (device.deviceid >= 9 && device.deviceid <= 11)
+                else if (device.deviceid >= 21 && device.deviceid <= 28)
                 {
-                    xlocation -= 122;
+                    //xlocation -= 122;
                     int ylocations = ylocation + 105;
-                    device.deviceMcheckbox.Location = new System.Drawing.Point(xlocation, ylocations);
-                    secondxlocation -= 122;
                     int secylocations = secondylocation + 105;
-                    device.deviceMstartup.Location = new System.Drawing.Point(secondxlocation, secylocations);
+                    device.deviceMcheckbox.Location = new System.Drawing.Point(xlocationintthird, ylocations);
+                    xlocationintfourth += 122;
+                    device.deviceMstartup.Location = new System.Drawing.Point(secondxlocationintthird, secylocations);
+                    secondxlocationintfourth += 122;
                 }
                 // device.devicecheckbox.Checked = false;
                 // this.Controls.Add(device.devicecheckbox);
@@ -488,17 +528,27 @@ namespace Home
         }
         private void solartab(List<Device> devices)
         {
-            int xlocation = 6;
             int ylocation = 28;
-            int secondxlocation = 6;
             int secondylocation = 158;
+            int secondxlocation = 6;
+            int xlocation = 6;
+            int xlocationint = 6;
+            int secondxlocationint = 6;
+            int xlocationintthird = 6;
+            int secondxlocationintthird = 6;
+            int xlocationintfourth = 6;
+            int secondxlocationintfourth = 6;
+
+            ////
+
             devices.ForEach(device =>
             {
-
+               // int secondxlocation = 6;
+                //int xlocation = 6;
                 device.deviceScheckbox = new CheckBox();
                 device.deviceScheckbox.AutoSize = false;
                 device.deviceScheckbox.Font = new System.Drawing.Font("Times New Roman", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-                device.deviceScheckbox.Location = new System.Drawing.Point(xlocation, ylocation);
+                //device.deviceScheckbox.Location = new System.Drawing.Point(6, ylocation);
                 device.deviceScheckbox.Size = new System.Drawing.Size(114, 24);
                 device.deviceScheckbox.TabIndex = 84;
                 device.deviceScheckbox.TabStop = true;
@@ -509,46 +559,55 @@ namespace Home
                 device.deviceSstartup = new CheckBox();
                 device.deviceSstartup.AutoSize = false;
                 device.deviceSstartup.Font = new System.Drawing.Font("Times New Roman", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-                device.deviceSstartup.Location = new System.Drawing.Point(secondxlocation, secondylocation);
+                //device.deviceSstartup.Location = new System.Drawing.Point(6, secondylocation);
                 device.deviceSstartup.Size = new System.Drawing.Size(114, 24);
                 device.deviceSstartup.TabIndex = 85;
                 device.deviceSstartup.TabStop = true;
                 device.deviceSstartup.Text = device.name;
                 device.deviceSstartup.UseVisualStyleBackColor = true;
                 device.deviceSstartup.Visible = true;
-                if (device.deviceid < 3)
+                // int secondxlocationInt = 6;
+                //int xlocationInt = 6;
+                
+                if (device.deviceid < 7)
                 {
+                   
                     device.deviceScheckbox.Location = new System.Drawing.Point(xlocation, ylocation);
                     device.deviceSstartup.Location = new System.Drawing.Point(secondxlocation, secondylocation);
                     secondxlocation += 122;
                     xlocation += 122;
+                   // Debug.WriteLine(device.deviceid + " " + device.deviceScheckbox.Location);
                 }
-                else if (device.deviceid >= 3 && device.deviceid <= 5)
+                if (device.deviceid >= 7 && device.deviceid < 14)
                 {
-                    xlocation -= 122;
+                    
                     int ylocations = ylocation + 35;
-                    device.deviceScheckbox.Location = new System.Drawing.Point(xlocation, ylocations);
-                    secondxlocation -= 122;
                     int secylocations = secondylocation + 35;
-                    device.deviceSstartup.Location = new System.Drawing.Point(secondxlocation, secylocations);
+                    device.deviceScheckbox.Location = new System.Drawing.Point(xlocationint, ylocations);
+                    device.deviceSstartup.Location = new System.Drawing.Point(secondxlocationint, secylocations);
+                    secondxlocationint += 122;
+                    xlocationint += 122;
+                   // Debug.WriteLine(device.deviceid + " " + device.deviceScheckbox.Location);
+
                 }
-                else if (device.deviceid >= 6 && device.deviceid <= 8)
+                else if (device.deviceid >= 14 && device.deviceid <= 20)
                 {
                     int ylocations = ylocation + 70;
-                    device.deviceScheckbox.Location = new System.Drawing.Point(xlocation, ylocations);
-                    xlocation += 122;
                     int secylocations = secondylocation + 70;
-                    device.deviceSstartup.Location = new System.Drawing.Point(secondxlocation, secylocations);
-                    secondxlocation += 122;
+                    device.deviceScheckbox.Location = new System.Drawing.Point(xlocationintthird, ylocations);
+                    xlocationintthird += 122;
+                    device.deviceSstartup.Location = new System.Drawing.Point(secondxlocationintthird, secylocations);
+                    secondxlocationintthird += 122;
                 }
-                else if (device.deviceid >= 9 && device.deviceid <= 11)
+                else if (device.deviceid >= 21 && device.deviceid <= 28)
                 {
-                    xlocation -= 122;
+                    //xlocation -= 122;
                     int ylocations = ylocation + 105;
-                    device.deviceScheckbox.Location = new System.Drawing.Point(xlocation, ylocations);
-                    secondxlocation -= 122;
                     int secylocations = secondylocation + 105;
-                    device.deviceSstartup.Location = new System.Drawing.Point(secondxlocation, secylocations);
+                    device.deviceScheckbox.Location = new System.Drawing.Point(xlocationintthird, ylocations);
+                    xlocationintfourth += 122;
+                    device.deviceSstartup.Location = new System.Drawing.Point(secondxlocationintthird, secylocations);
+                    secondxlocationintfourth += 122;
                 }
                 // device.devicecheckbox.Checked = false;
                 // this.Controls.Add(device.devicecheckbox);
@@ -613,6 +672,7 @@ namespace Home
                 timerHideLabel.Interval = 2000; // Five seconds.
                 timerHideLabel.Tick += TimerHideLabel_Tick;
                 timerHideLabel.Start();
+                groupBox3.Visible = false;
             }
 
         }
@@ -691,6 +751,16 @@ namespace Home
         private void Savelimit_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void Moteurbox_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void solarlimit(object sender, MouseEventArgs e)
+        {
+            groupBox3.Visible = true;
         }
     }
 }

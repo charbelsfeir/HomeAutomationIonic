@@ -155,6 +155,7 @@
     </Compile>
     <Compile Include="Repositories\Implementations\ArduinoCommunication.cs" />
     <Compile Include="Repositories\Implementations\WirelessCommunication.cs" />
+    <Compile Include="Root.cs" />
     <Compile Include="Weatherform.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -162,7 +163,6 @@
       <DependentUpon>Weatherform.cs</DependentUpon>
     </Compile>
     <Compile Include="Hour.cs" />
-    <Compile Include="Location.cs" />
     <Compile Include="LoginClass.cs" />
     <Compile Include="Logsgraph.cs">
       <SubType>Form</SubType>
@@ -199,7 +199,6 @@
       <DependentUpon>Settings.cs</DependentUpon>
     </Compile>
     <Compile Include="Timer.cs" />
-    <Compile Include="Root.cs" />
     <EmbeddedResource Include="ControlP.resx">
       <DependentUpon>ControlP.cs</DependentUpon>
     </EmbeddedResource>

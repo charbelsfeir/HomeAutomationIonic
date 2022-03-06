@@ -74,12 +74,14 @@ namespace Home
         }
         private void updateAreas(List<Device> devices)
         {
-            devices.ForEach(device =>
-            {
-                if (device.area == null)
+            //  devices.ForEach(device =>
+            //{
+            Device device = devices.Find(dev => dev.deviceid == comboBox1.SelectedIndex);
+            if (device.area == null)
                     device.area = new Area();
                 device.area.areaLabel.Location = new System.Drawing.Point(device.area.xMin, device.area.yMin);
                 device.area.areaLabel.Size = new System.Drawing.Size(device.area.xMax - device.area.xMin, device.area.yMax - device.area.yMin);
+                device.area.labelCurrentValue.Location = new System.Drawing.Point((device.area.xMax + device.area.xMin) / 2 - 35, (device.area.yMax + device.area.yMin) / 2 + 25);
                 device.deviceScheckbox.Text = device.name;
                 device.deviceMcheckbox.Text = device.name;
                 device.deviceSstartup.Text = device.name;
@@ -101,7 +103,7 @@ namespace Home
                 {
                     device.area.areaLabel.Text = device.name;
                 }*/
-            });
+          //  });
         }
 
         private void Editdevices_Load(object sender, EventArgs e)

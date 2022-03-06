@@ -15,11 +15,7 @@ namespace Home
 
     public partial class logsform : Form
     {
-        //private Device device;
-        // private Logsrow logsrow;
-        // private Logsrow row = new Logsrow();
-        //private List<Logsrow> rows;
-        //public DataTable table{get;set; }
+
 
         public logsform(List<Device> devices, List<Logsrow> rows)
         {
@@ -165,18 +161,34 @@ namespace Home
                                 }
                                 else
                                 {
-                                    // rows.ForEach(row =>
-                                    //{
                                     this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                    //});
                                 }
                             }
                             else if (comboBox2.Text == row.action)
                             {
                                 this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                             }
+                            if (nametextbox.Text != "")
+                            {
+                                foreach (DataGridViewRow rowdata in dataGridView2.Rows)
+                                {
+                                    foreach (DataGridViewCell cell in rowdata.Cells)
+                                    {
+                                        cell.Style.ForeColor = Color.Black;
+                                        if (cell.Value.ToString().Contains(nametextbox.Text))
+                                            if (colorcombobox.Text != "")
+                                            {
+                                                Color color = Color.FromName(colorcombobox.Text);
+                                                cell.Style.ForeColor = color;
+                                            }
+
+
+                                    }
+                                }
+                            }
                         }
-                        /*else if(dev == null && comboBox1.Text != "All")
+
+                        else if (comboBox1.Text == row.name)
                         {
                             if (timebox.Checked == true)
                             {
@@ -202,252 +214,28 @@ namespace Home
                                 {
                                     this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                 }
+
                             }
-                        }*/
-                        else if(comboBox1.Text == row.name)
-                        {
-                            if (timebox.Checked == true)
+                            if (nametextbox.Text != "")
                             {
-                                if (row.datetime >= startdatetime && row.datetime <= enddatetime)
+                                foreach (DataGridViewRow rowdata in dataGridView2.Rows)
                                 {
-                                    if (comboBox2.Text == row.action)
+                                    foreach (DataGridViewCell cell in rowdata.Cells)
                                     {
-                                        this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
+                                        cell.Style.ForeColor = Color.Black;
+                                        if (cell.Value.ToString().Contains(nametextbox.Text))
+                                            if (colorcombobox.Text != "")
+                                            {
+                                                Color color = Color.FromName(colorcombobox.Text);
+                                                cell.Style.ForeColor = color;
+                                            }
+
+
                                     }
-                                    else if (comboBox2.Text == "All")
-                                    {
-                                        this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                    }
-                                }
-                            }
-                            else
-                            {
-                                if (comboBox2.Text == row.action)
-                                {
-                                    this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                }
-                                else if (comboBox2.Text == "All")
-                                {
-                                    this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                 }
                             }
                         }
                     });
-
-                    /* if (comboBox1.Text == "All")
-                     {
-                         if (comboBox2.Text == "All")
-                         {
-                             if (timebox.Checked == true)
-                             {
-                                 devices.ForEach(device =>
-                                 {
-
-                                     foreach (Logsrow row in device.rows)
-                                     {
-
-                                         if (row.datetime >= startdatetime && row.datetime <= enddatetime)
-                                         {
-                                             this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                         }
-                                     }
-
-                                 });
-                                 rowalls.ForEach(row =>
-                                 {
-                                     if (row.datetime >= startdatetime && row.datetime <= enddatetime)
-                                     {
-                                         this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                     }
-                                 });
-                             }
-                             else
-                             {
-                                 devices.ForEach(device =>
-                                 {
-
-                                     foreach (Logsrow row in device.rows)
-                                     {
-                                         this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                     }
-
-                                 });
-                                 rowalls.ForEach(row =>
-                                 {
-                                     this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                 });
-                             }
-
-
-                         }
-                         else
-                         {
-                             if (timebox.Checked == true)
-                             {
-                                 devices.ForEach(device =>
-                                 {
-                                     device.rows.Where(row => row.action == comboBox2.Text).ToList().ForEach(row =>
-                                     {
-                                         if (row.datetime >= startdatetime && row.datetime <= enddatetime)
-
-                                             this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                         // }
-                                     });
-                                 });
-                                 rowalls.Where(row => row.action == comboBox2.Text).ToList().ForEach(row =>
-                                 {
-                                     if (row.datetime >= startdatetime && row.datetime <= enddatetime)
-                                         this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                 });
-                             }
-                             else
-                             {
-                                 devices.ForEach(device =>
-                                 {
-                                     device.rows.Where(row => row.action == comboBox2.Text).ToList().ForEach(row =>
-                                     {
-                                         this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                     });
-                                 });
-                                 rowalls.Where(row => row.action == comboBox2.Text).ToList().ForEach(row =>
-                                 {
-                                     this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                 });
-                             }
-
-
-                         }
-                         if (nametextbox.Text != "")
-                         {
-                             foreach (DataGridViewRow row in dataGridView2.Rows)
-                             {
-                                 foreach (DataGridViewCell cell in row.Cells)
-                                 {
-                                     cell.Style.ForeColor = Color.Black;
-                                     if (cell.Value.ToString().Contains(nametextbox.Text))
-                                         if (colorcombobox.Text != "")
-                                         {
-                                             Color color = Color.FromName(colorcombobox.Text);
-                                             cell.Style.ForeColor = color;
-                                         }
-
-
-                                 }
-                             }
-                         }
-                     }
-
-
-                     else if (dev == null)
-                     {
-                         foreach (Logsrow rowall in row)
-                         {
-                             if (timebox.Checked == true)
-                             {
-                                 if (rowall.datetime >= startdatetime && rowall.datetime <= enddatetime)
-                                 {
-                                     if (comboBox1.Text == rowall.name)
-                                     {
-                                         if (comboBox2.Text == rowall.action)
-                                         {
-                                             this.dataGridView2.Rows.Add(rowall.datetime, rowall.name, rowall.action, rowall.value, rowall.status);
-                                         }
-                                         else if (comboBox2.Text == "All")
-                                         {
-                                             this.dataGridView2.Rows.Add(rowall.datetime, rowall.name, rowall.action, rowall.value, rowall.status);
-                                         }
-                                     }
-                                 }
-                             }
-                             if (comboBox1.Text == rowall.name)
-                             {
-                                 if (comboBox2.Text == rowall.action)
-                                 {
-                                     this.dataGridView2.Rows.Add(rowall.datetime, rowall.name, rowall.action, rowall.value, rowall.status);
-                                 }
-                                 else if (comboBox2.Text == "All")
-                                 {
-                                     this.dataGridView2.Rows.Add(rowall.datetime, rowall.name, rowall.action, rowall.value, rowall.status);
-                                 }
-                             }
-                             if (nametextbox.Text != "")
-                             {
-                                 foreach (DataGridViewRow row in dataGridView2.Rows)
-                                 {
-                                     foreach (DataGridViewCell cell in row.Cells)
-                                     {
-                                         cell.Style.ForeColor = Color.Black;
-                                         if (cell.Value.ToString().Contains(nametextbox.Text))
-                                             if (colorcombobox.Text != "")
-                                             {
-                                                 Color color = Color.FromName(colorcombobox.Text);
-                                                 cell.Style.ForeColor = color;
-                                             }
-
-
-                                     }
-                                 }
-                             }
-                         }
-                     }
-                     else if (combotwo == dev.deviceid)
-                     {
-                         if (rows == null)
-                         {
-                             MessageBox.Show("No logs were found for " + dev.name);
-                         }
-                         else
-                         {
-                             foreach (Logsrow row in dev.rows)
-                             {
-                                 if (timebox.Checked == true)
-                                 {
-                                     if (row.datetime >= startdatetime && row.datetime <= enddatetime)
-                                     {
-                                         if (comboBox2.Text == row.action)
-                                         {
-                                             this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                         }
-                                         else if (comboBox2.Text == "All")
-                                         {
-                                             this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                         }
-                                     }
-                                 }
-                                 else
-                                 {
-                                     if (comboBox2.Text == row.action)
-                                     {
-                                         this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                     }
-                                     else if (comboBox2.Text == "All")
-                                     {
-                                         this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                     }
-                                 }
-                             }
-                             if (nametextbox.Text != "")
-                             {
-                                 foreach (DataGridViewRow row in dataGridView2.Rows)
-                                 {
-                                     foreach (DataGridViewCell cell in row.Cells)
-                                     {
-                                         cell.Style.ForeColor = Color.Black;
-                                         if (cell.Value.ToString().Contains(nametextbox.Text))
-                                             if (colorcombobox.Text != "")
-                                             {
-                                                 Color color = Color.FromName(colorcombobox.Text);
-                                                 cell.Style.ForeColor = color;
-                                             }
-                                         //cell.Style.SelectionBackColor = Color.White;
-                                         //cell.Style.SelectionForeColor = Color.Green;
-
-                                     }
-                                 }
-                             }
-                         }
-                     }*/
-
                     label7.Hide();
                 }
                 else

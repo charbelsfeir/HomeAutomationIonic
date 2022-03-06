@@ -41,7 +41,7 @@
             this.power = new System.Windows.Forms.Label();
             this.heatertemp = new System.Windows.Forms.Label();
             this.housetemp = new System.Windows.Forms.Label();
-            this.humidity = new System.Windows.Forms.Label();
+            this.solarlimit = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
@@ -73,9 +73,9 @@
             this.label7.ForeColor = System.Drawing.SystemColors.ControlText;
             this.label7.Location = new System.Drawing.Point(253, 82);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(179, 22);
+            this.label7.Size = new System.Drawing.Size(181, 22);
             this.label7.TabIndex = 40;
-            this.label7.Text = "Humidity                  :";
+            this.label7.Text = "Solar Limit               :";
             // 
             // label6
             // 
@@ -215,16 +215,16 @@
             this.housetemp.TabIndex = 59;
             this.housetemp.Text = "23";
             // 
-            // humidity
+            // solarlimit
             // 
-            this.humidity.AutoSize = true;
-            this.humidity.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.humidity.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.humidity.Location = new System.Drawing.Point(439, 81);
-            this.humidity.Name = "humidity";
-            this.humidity.Size = new System.Drawing.Size(30, 23);
-            this.humidity.TabIndex = 60;
-            this.humidity.Text = "23";
+            this.solarlimit.AutoSize = true;
+            this.solarlimit.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.solarlimit.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.solarlimit.Location = new System.Drawing.Point(439, 81);
+            this.solarlimit.Name = "solarlimit";
+            this.solarlimit.Size = new System.Drawing.Size(30, 23);
+            this.solarlimit.TabIndex = 60;
+            this.solarlimit.Text = "23";
             // 
             // label14
             // 
@@ -267,9 +267,9 @@
             this.label17.ForeColor = System.Drawing.Color.Red;
             this.label17.Location = new System.Drawing.Point(479, 82);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(28, 23);
+            this.label17.Size = new System.Drawing.Size(24, 23);
             this.label17.TabIndex = 66;
-            this.label17.Text = "%";
+            this.label17.Text = "A";
             // 
             // label18
             // 
@@ -429,7 +429,7 @@
             this.groupBox2.Controls.Add(this.voltage);
             this.groupBox2.Controls.Add(this.label14);
             this.groupBox2.Controls.Add(this.ampere);
-            this.groupBox2.Controls.Add(this.humidity);
+            this.groupBox2.Controls.Add(this.solarlimit);
             this.groupBox2.Controls.Add(this.power);
             this.groupBox2.Controls.Add(this.housetemp);
             this.groupBox2.Controls.Add(this.heatertemp);
@@ -517,7 +517,7 @@
         private System.Windows.Forms.Label power;
         private System.Windows.Forms.Label heatertemp;
         private System.Windows.Forms.Label housetemp;
-        private System.Windows.Forms.Label humidity;
+        private System.Windows.Forms.Label solarlimit;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Label label16;

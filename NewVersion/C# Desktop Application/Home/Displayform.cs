@@ -17,12 +17,23 @@ namespace Home
     public partial class Displayform : Form
     {
         private List<Device> devices;
-        public Displayform(List<Device> devices, int elecState, List<Logsrow> rows, Mainform mainform)
+        public Displayform(List<Device> devices, int elecState, List<Logsrow> rows, Mainform mainform,Config config)
         {
             this.devices = devices;
             InitializeComponent();
             int xLocation = 16;
+            int xLocationInt = 16;
             label4.Text = DateTime.Now.ToString();
+            if (config != null)
+            {
+                solarlimit.Text = Convert.ToString(config.SolarCurrentLimit);
+                moteurlimitnum.Text = Convert.ToString(config.MotorCurrentLimit);
+                dawlelimitnum.Text = Convert.ToString(config.EdlCurrentLimit);
+                heaterlimitnum.Text = Convert.ToString(config.HeaterTempLimit);
+            }
+            heatertemp.Text = Convert.ToString( mainform.receivedMessage.HeaterTemp);
+            housetemp.Text = Convert.ToString(mainform.receivedMessage.HouseTemp);
+            ampere.Text = Convert.ToString(mainform.TotalAmper);
             //string[] temps = ApplianceRepo.getTemps();
             //heatertemp.Text = temps[0];
             //housetemp.Text = temps[1];
@@ -105,7 +116,19 @@ namespace Home
                 this.Controls.Add(device.btnOnOff);
                 this.Controls.Add(device.btnDetails);
                 device.form = this;
-                xLocation += 95;
+                if (device.deviceid < 9)
+                {
+                    xLocation += 95;
+                }
+                else if (device.deviceid < 18)
+                {
+                    device.Disabledlabel.Location = new System.Drawing.Point(xLocationInt, 410);
+                    device.btnDetails.Location = new System.Drawing.Point(xLocationInt, 505);
+                    device.btnOnOff.Location = new System.Drawing.Point(xLocationInt, 412);
+                    device.deviceLabel.Location = new System.Drawing.Point(xLocationInt, 380);
+                    xLocationInt += 95;
+                    this.Height = 560;
+                }
                 device.initDevice();
                 btnClicked(device, elecState, rows, mainform);
             });
@@ -225,7 +248,6 @@ namespace Home
         }
         private void Save_Devices()
         {
-            // var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
             string strResulatJson = JsonConvert.SerializeObject(devices);
             File.WriteAllText(@"AreaInfo.json", strResulatJson);
         }
@@ -234,10 +256,7 @@ namespace Home
             string strResulatJson = JsonConvert.SerializeObject(rows);
             File.WriteAllText(@"LogsRows.json", strResulatJson);
         }
-        // private void BtnOnOff_Click1(object sender, EventArgs e)
-        //{
-        //   throw new NotImplementedException();
-        //}
+        
 
 
         private void Voltnum_TextChanged(object sender, EventArgs e)
