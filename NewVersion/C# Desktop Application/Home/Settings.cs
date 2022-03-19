@@ -26,6 +26,9 @@ namespace Home
             if (config == null)
             {
                 button2.Enabled = false;
+                groupBox1.Visible = false;
+                editdevices.Visible = false;
+                tabControl1.Visible = false;
             }
             else
             {

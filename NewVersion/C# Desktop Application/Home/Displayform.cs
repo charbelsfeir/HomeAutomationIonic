@@ -34,11 +34,6 @@ namespace Home
             heatertemp.Text = Convert.ToString( mainform.receivedMessage.HeaterTemp);
             housetemp.Text = Convert.ToString(mainform.receivedMessage.HouseTemp);
             ampere.Text = Convert.ToString(mainform.TotalAmper);
-            //string[] temps = ApplianceRepo.getTemps();
-            //heatertemp.Text = temps[0];
-            //housetemp.Text = temps[1];
-           // ampere.Text = ApplianceRepo.getTotalAmps();
-            //voltage.Text = ApplianceRepo.getVoltage();
             this.devices.ForEach(device =>
             {
                 device.deviceLabel = new Label();

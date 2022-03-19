@@ -102,7 +102,7 @@
             this.log.Name = "log";
             this.log.Size = new System.Drawing.Size(75, 28);
             this.log.TabIndex = 15;
-            this.log.Text = "Log out";
+            this.log.Text = "Leave";
             this.log.UseVisualStyleBackColor = false;
             this.log.Click += new System.EventHandler(this.Log_Click);
             // 

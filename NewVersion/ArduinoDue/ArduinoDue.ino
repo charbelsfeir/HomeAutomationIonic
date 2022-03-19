@@ -125,5 +125,5 @@ void loop()
     heaterTemp = getHeaterTemp();
     tankLevel = tank.getWaterLevel();
     sendData();
-    // delayMicroseconds(1000);
+    delay(2);
 }

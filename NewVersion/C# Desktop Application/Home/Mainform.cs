@@ -39,13 +39,11 @@ namespace Home
         private bool isEditing = false;
         private bool isClosing = false;
         private List<Logsrow> rows = new List<Logsrow>();
-        //private List<Logsrow> rowalls = new List<Logsrow>();
         private UpdateCountdownFunc delgateCountdown;
         private UpdateCountdownFunc delgateCountdownalarm;
         private UpdateCountdownFunc delgateupdatedatetime;
         private UpdateCountdownFunc delegateupdateweather;
         private bool processCheck { get; set; }
-        // private string CurrentMode { get; set; }
         public DateTime EventDate { get; private set; }
         public DateTime AlarmDate { get; private set; }
         private readonly BackgroundWorker backgroundWorker = new BackgroundWorker();
@@ -58,10 +56,12 @@ namespace Home
         private bool isHeaterTempReachedLimit = false;
         public ArduinoCommunication arduinoCommunication;
         private WirelessCommunication wirelessCommunication;
-        public string TotalAmper { get; set; };
+
+        public string TotalAmper { get; set; }
         public Mainform()
         {
             InitializeComponent();
+            //RunCMD();
             ReceivedWirelessMessage receivedWirelessMessage = ProcessWirelessMessage;
             wirelessCommunication = new WirelessCommunication(receivedWirelessMessage);
             arduinoCommunication = new ArduinoCommunication(this);
@@ -92,11 +92,13 @@ namespace Home
             object[] weatherparameters = new object[] { devices, isClosing };
             updateweathercheck.RunWorkerAsync(weatherparameters);
             login(logged);
-            weather();
-            labelclick(process);
+            labelclick(devices);
             cameraclick(process);
             processCheck = false;
             Load_Configuration();
+            Load_Logs();
+            weather();
+
         }
 
         private void Label1_KeyUp(object sender, KeyEventArgs e)
@@ -138,7 +140,7 @@ namespace Home
                     editform.deviceToSave += dev => tempDevice = dev;
                     editform.ShowDialog();
                     //isEditing = true;
-                    
+
                     //tempArea.calculateBoundries(this.Width, this.Height);
                     tempDevice.area = tempArea;
                     if (IsHandleCreated)
@@ -170,14 +172,14 @@ namespace Home
         {
             if (File.Exists(@"Config.json"))
             {
-                Debug.WriteLine("Config exists");
+                // Debug.WriteLine("Config exists");
                 string configStr = File.ReadAllText(@"Config.json");
                 config = JsonConvert.DeserializeObject<Config>(configStr);
 
             }
             else
             {
-                Debug.WriteLine("Config does not exist");
+                //Debug.WriteLine("Config does not exist");
                 Settings settingsForm = new Settings(devices, logged, config);
                 settingsForm.ShowDialog();
             }
@@ -373,6 +375,10 @@ namespace Home
                 string jsonStr = File.ReadAllText(@"Login.json");
                 this.logged = JsonConvert.DeserializeObject<LoginClass>(jsonStr);
             }
+
+        }
+        private void Load_Logs()
+        {
             if (File.Exists(@"LogsRows.json"))
             {
                 string jsonStr = File.ReadAllText(@"LogsRows.json");
@@ -407,7 +413,7 @@ namespace Home
             area.areaCount = areas.Count;
             area.areaLabel.BackColor = System.Drawing.Color.Gray;
 
-           // area.areaLabel.Text = device.name;
+            // area.areaLabel.Text = device.name;
             area.labelCurrentValue = new Label();
             area.labelCurrentValue.AutoSize = true;
             area.labelCurrentValue.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -419,7 +425,7 @@ namespace Home
             area.labelCurrentValue.BackColor = Color.Transparent;
             area.labelCurrentValue.BringToFront();
             ////////
-            
+
             this.label1.Controls.Add(area.labelCurrentValue);
             this.label1.Controls.Add(area.areaLabel);
             labelColor(device);
@@ -439,7 +445,7 @@ namespace Home
             string strResulatJson = JsonConvert.SerializeObject(rows);
             File.WriteAllText(@"LogsRows.json", strResulatJson);
         }
-        
+
         private void updatesettings()
         {
             devices.ForEach(device =>
@@ -522,19 +528,20 @@ namespace Home
                         deviceToBeTurnedOff.area.areaLabel.Enabled = false;
                         arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
                         refrigeratorTimerIsUp = false;
-                        //if (rows == null)
-                        //{
-                        //    rows = new List<Logsrow>();
-                        //}
-                        //rows.Add(new Logsrow()
-                        //{
-                        //    datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                        //    name = deviceToBeTurnedOff.name,
-                        //    action = "Overload",
-                        //    value = Convert.ToString(deviceToBeTurnedOff.current) + " A",
-                        //    status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
-                        //});
-                        //Save_Rows();
+                        deviceToBeTurnedOff.current = 0;
+                        if (rows == null)
+                        {
+                            rows = new List<Logsrow>();
+                        }
+                        rows.Add(new Logsrow()
+                        {
+                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                            name = deviceToBeTurnedOff.name,
+                            action = "Overload",
+                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A",
+                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
+                        });
+                        Save_Rows();
                     }
                     else if (!isRefrigeratorTimerOn)
                     {
@@ -552,19 +559,20 @@ namespace Home
                     HideOverloadlabel(deviceToBeTurnedOff.area);
                     labelColor(deviceToBeTurnedOff);
                     arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
-                    //if (rows == null)
-                    //{
-                    //    rows = new List<Logsrow>();
-                    //}
-                    //rows.Add(new Logsrow()
-                    //{
-                    //    datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                    //    name = deviceToBeTurnedOff.name,
-                    //    action = "Overload",
-                    //    value = Convert.ToString(deviceToBeTurnedOff.current) + " A",
-                    //    status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
-                    //});
-                    //Save_Rows();
+                    deviceToBeTurnedOff.current = 0;
+                    if (rows == null)
+                    {
+                        rows = new List<Logsrow>();
+                    }
+                    rows.Add(new Logsrow()
+                    {
+                        datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                        name = deviceToBeTurnedOff.name,
+                        action = "Overload",
+                        value = Convert.ToString(deviceToBeTurnedOff.current) + " A",
+                        status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
+                    });
+                    Save_Rows();
                     //refrigeratorTimerIsUp = false;
                 }
             }
@@ -602,19 +610,20 @@ namespace Home
                         deviceToBeTurnedOff.area.areaLabel.Enabled = false;
                         arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
                         refrigeratorTimerIsUp = false;
-                        //if (rows == null)
-                        //{
-                        //    rows = new List<Logsrow>();
-                        //}
-                        //rows.Add(new Logsrow()
-                        //{
-                        //    datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                        //    name = deviceToBeTurnedOff.name,
-                        //    action = "Overload",
-                        //    value = Convert.ToString(deviceToBeTurnedOff.current) + " A",
-                        //    status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
-                        //});
-                        //Save_Rows();
+                        deviceToBeTurnedOff.current = 0;
+                        if (rows == null)
+                        {
+                            rows = new List<Logsrow>();
+                        }
+                        rows.Add(new Logsrow()
+                        {
+                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                            name = deviceToBeTurnedOff.name,
+                            action = "Overload",
+                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A",
+                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
+                        });
+                        Save_Rows();
                     }
                     else if (!isRefrigeratorTimerOn)
                     {
@@ -632,8 +641,10 @@ namespace Home
                     HideOverloadlabel(deviceToBeTurnedOff.area);
                     deviceToBeTurnedOff.area.areaLabel.Enabled = false;
                     arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
+                    deviceToBeTurnedOff.current = 0;
+
                     //refrigeratorTimerIsUp = false;
-                    /*if (rows == null)
+                    if (rows == null)
                     {
                         rows = new List<Logsrow>();
                     }
@@ -645,10 +656,10 @@ namespace Home
                         value = Convert.ToString(deviceToBeTurnedOff.current) + " A",
                         status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
                     });
-                    Save_Rows();*/
+                    Save_Rows();
                 }
 
-                    
+
             }
         }
 
@@ -656,6 +667,7 @@ namespace Home
         {
             if (totalCurrentConsumed > config.SolarCurrentLimit)
             {
+                bool deviceturenoff = false;
                 //Debug.WriteLine("Limit Reached");
                 Device deviceToBeTurnedOff = new Device();
                 float maxCurrent = 0.0f;
@@ -667,6 +679,8 @@ namespace Home
                         deviceToBeTurnedOff = devices[i];
                     }
                 }
+
+                //deviceturenoff = true;
                 if (deviceToBeTurnedOff.deviceid == 8 || deviceToBeTurnedOff.deviceid == 1)
                 {
                     if (isRefrigeratorTimerOn && refrigeratorTimerIsUp)
@@ -678,19 +692,21 @@ namespace Home
                         deviceToBeTurnedOff.area.areaLabel.Enabled = false;
                         arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
                         refrigeratorTimerIsUp = false;
-                        //if (rows == null)
-                        //{
-                        //    rows = new List<Logsrow>();
-                        //}
-                        //rows.Add(new Logsrow()
-                        //{
-                        //    datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                        //    name = deviceToBeTurnedOff.name,
-                        //    action = "Overload",
-                        //    value = Convert.ToString(deviceToBeTurnedOff.current) + " A",
-                        //    status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
-                        //});
-                        //Save_Rows();
+                        deviceToBeTurnedOff.current = 0;
+                        if (rows == null)
+                        {
+                            rows = new List<Logsrow>();
+                        }
+                        rows.Add(new Logsrow()
+                        {
+                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                            name = deviceToBeTurnedOff.name,
+                            action = "Overload",
+                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A",
+                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
+                        });
+                        Save_Rows();
+                        //  deviceToBeTurnedOff = devices[-1];
                     }
                     else if (!isRefrigeratorTimerOn)
                     {
@@ -702,27 +718,38 @@ namespace Home
                 }
                 else
                 {
-                    deviceToBeTurnedOff.status = false;
-                    labelColor(deviceToBeTurnedOff);
-                    deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
-                    deviceToBeTurnedOff.area.areaLabel.Enabled = false;
-                    HideOverloadlabel(deviceToBeTurnedOff.area);
-                    arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
-                    refrigeratorTimerIsUp = false;
-                    //if (rows == null)
-                    //{
-                    //    rows = new List<Logsrow>();
-                    //}
-                    //rows.Add(new Logsrow()
-                    //{
-                    //    datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                    //    name = deviceToBeTurnedOff.name,
-                    //    action = "Overload",
-                    //    value = Convert.ToString(deviceToBeTurnedOff.current) + " A",
-                    //    status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
-                    //});
-                    //Save_Rows();
+                    if (deviceToBeTurnedOff.area != null)
+                    {
+                        deviceToBeTurnedOff.status = false;
+                        labelColor(deviceToBeTurnedOff);
+                        deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
+                        deviceToBeTurnedOff.area.areaLabel.Enabled = false;
+                        HideOverloadlabel(deviceToBeTurnedOff.area);
+                        arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
+                        refrigeratorTimerIsUp = false;
+                        deviceToBeTurnedOff.current = 0;
+                        if (rows == null)
+                        {
+                            rows = new List<Logsrow>();
+                        }
+                        rows.Add(new Logsrow()
+                        {
+                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                            name = deviceToBeTurnedOff.name,
+                            action = "Overload",
+                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A",
+                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
+                        });
+                        Save_Rows();
+
+                        Debug.WriteLine(deviceToBeTurnedOff.name + " first ");
+
+                        //deviceToBeTurnedOff = null;
+                        // Debug.WriteLine(deviceToBeTurnedOff.name + "here");
+                    }
+
                 }
+
             }
         }
         private void HideOverloadlabel(Area area)
@@ -964,6 +991,7 @@ namespace Home
             timerHideLabel.Stop();
         }
         System.Windows.Forms.Timer timerHideLabel = new System.Windows.Forms.Timer();
+        // private ProcessStartInfo processInfo;
 
         private void btn_click(object sender, EventArgs e)
         {
@@ -978,7 +1006,6 @@ namespace Home
             {
                 dev.toggleWirelessDevice(wirelessCommunication);
             }
-            //ApplianceRepo.changeState(dev);
             labelColor(dev);
             int xlocation = MousePosition.X - 65;
             int ylocation = MousePosition.Y - 40;
@@ -1030,9 +1057,6 @@ namespace Home
                     device.area.labelCurrentValue.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
                 }
             }
-
-            //device.area.areaLabel.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
-
         }
         private void FileToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -1269,10 +1293,6 @@ namespace Home
             });
             Thread.Sleep(3600000);
         }
-
-
-
-
         private void login(LoginClass logged)
         {
             if (logged.islogged == true)
@@ -1356,7 +1376,7 @@ namespace Home
         private void Displaybtn_Click(object sender, MouseEventArgs e)
         {
             isEditing = false;
-            Displayform displayform = new Displayform(devices, currentElecState, rows, this);
+            Displayform displayform = new Displayform(devices, currentElecState, rows, this, config);
             displayform.ShowDialog();
             //updatelabel(devices);
             //modeImage(mode);
@@ -1410,23 +1430,40 @@ namespace Home
 
         private void Label12_Click(object sender, EventArgs e)
         {
-            Settings displayform = new Settings(devices, logged,config);
+            Settings displayform = new Settings(devices, logged, config);
             displayform.ShowDialog();
         }
-        private void labelclick(Process process)
+        private void labelclick(List<Device> devices)
         {
-            label13.Click += new EventHandler((sender, e) => Label13_Click(sender, e, process));
+            label13.Click += new EventHandler((sender, e) => Label13_Click(sender, e, devices));
         }
         private void cameraclick(Process process)
         {
             button1.Click += new EventHandler((sender, e) => Button1_Click(sender, e, process));
         }
-        private void Label13_Click(object sender, EventArgs e, Process process)
+        private void RunCMD()
         {
-            Displayform displayform = new Displayform(devices, currentElecState, rows, this);
-            displayform.ShowDialog();
-            // logsform displayform = new logsform(devices,rows);
+            var process = new System.Diagnostics.Process();
+
+            var startInfo = new System.Diagnostics.ProcessStartInfo
+            {
+                WindowStyle = System.Diagnostics.ProcessWindowStyle.Normal,
+                WorkingDirectory = "C:\\Program Files\\mosquitto",
+                FileName = "cmd.exe",
+                RedirectStandardInput = true,
+                UseShellExecute = false
+            };
+            process.StartInfo = startInfo;
+            process.Start();
+            process.StandardInput.WriteLine("mosquitto -c mosquitto.conf");
+        }
+        private void Label13_Click(object sender, EventArgs e, List<Device> devices)
+        {
+
+            //Displayform displayform = new Displayform(devices, currentElecState, rows, this, config);
             //displayform.ShowDialog();
+            logsform displayform = new logsform(devices, rows);
+            displayform.ShowDialog();
             // MessageBox.Show("Developped by Jad, Charbel, Elio and Roy Sfeir\n\nlatest version 1.8");
         }
         [DllImport("user32.dll")]
@@ -1479,9 +1516,10 @@ namespace Home
 
         private void PictureBox1_Click(object sender, EventArgs e)
         {
+            weather();
             Weatherform formcon = new Weatherform();
             formcon.ShowDialog();
-            weather();
+
         }
 
         private void Label21_Click(object sender, EventArgs e)

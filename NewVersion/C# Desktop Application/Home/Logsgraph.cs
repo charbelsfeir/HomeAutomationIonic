@@ -9,14 +9,15 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
+using System.Threading;
 
 namespace Home
 {
 
     public partial class logsform : Form
     {
-
-
+        // private bool isClosing = false;
+        private bool clicked = false;
         public logsform(List<Device> devices, List<Logsrow> rows)
         {
             InitializeComponent();
@@ -24,8 +25,10 @@ namespace Home
             endtime.Text = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             label3.Text = DateTime.Now.ToString();
             groupBox3.Visible = false;
+            this.FormClosing += Logsgraph_FormClosing;
             applyclicked(devices, rows);
             dataGridView2.Visible = true;
+            backgroundWorker1.WorkerSupportsCancellation = true;
             dataGridView1.Visible = true;
             Reportrows(devices);
             System.Object[] ItemObject = new System.Object[devices.Count];
@@ -37,8 +40,83 @@ namespace Home
             comboBox1.Items.AddRange(ItemObject);
             comboBox1.Items.Add("Mode");
             comboBox1.Items.Add("All");
-            //this.dataGridView1.Rows.Add();
+            dataGridView2.Visible = false;
+            emptygrid.Visible = false;
+            progresspercen.Visible = false;
+            progressBar1.Visible = false;
+            dataGridView3.Visible = true;
         }
+        private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e)
+        {
+            if (clicked == true)
+            {
+                for (int i = 1; i <= 100; i++)
+                {
+                    // Wait 50 milliseconds.  
+                    Thread.Sleep(50);
+                    // Report progress.  
+                    // Debug.WriteLine(i);
+                    backgroundWorker1.ReportProgress(i);
+
+                }
+            }
+        }
+        System.Windows.Forms.Timer timerHideLabel = new System.Windows.Forms.Timer();
+
+        private void TimerTurnoff_Tick(object sender, EventArgs e)
+        {
+            //devicename.Visible = false;
+            emptygrid.Visible = false;
+            timerHideLabel.Stop();
+        }
+        private void backgroundWorker1_ProgressChanged(object sender,
+            ProgressChangedEventArgs e)
+        {
+            // Change the value of the ProgressBar  
+            if (clicked == true)
+            {
+                progressBar1.Value = e.ProgressPercentage;
+                //Debug.WriteLine(e.ProgressPercentage);
+                // Set the text.  
+                progresspercen.Text = e.ProgressPercentage.ToString() + "%";
+                //progressBar1.Text = e.ProgressPercentage.ToString() + "%";
+            }
+            if (progressBar1.Value == 100)
+            {
+                
+                progressBar1.Visible = false;
+                progresspercen.Visible = false;
+                clicked = false;
+                timerHideLabel.Stop();
+                Debug.WriteLine(this.dataGridView2.Rows.Count);
+                if (this.dataGridView2.Rows.Count == 0)
+                {
+                    emptygrid.Text = "Nothing was Found";
+                    emptygrid.Visible = true;
+                    timerHideLabel.Interval = 3000; // 3 seconds.
+                    timerHideLabel.Tick += TimerTurnoff_Tick;
+                    timerHideLabel.Start();
+                }
+                this.dataGridView3.Visible = false;
+                this.dataGridView2.Visible = true;
+                // backgroundWorker1.WorkerReportsProgress = false;
+                // backgroundWorker1.CancelAsync();
+                progressBar1.Value = 0;
+                //Debug.WriteLine("here2");
+
+            }
+            else if (e.ProgressPercentage < 100)
+            {
+                progressBar1.Visible = true;
+                progresspercen.Visible = true;
+
+            }
+        }
+        private void Logsgraph_FormClosing(object sender, FormClosingEventArgs e)
+        {
+
+        }
+
         private void Label1_Click(object sender, EventArgs e)
         {
 
@@ -73,8 +151,12 @@ namespace Home
 
         private void Cancellog_Click(object sender, EventArgs e)
         {
+            clicked = false;
+            backgroundWorker1.Dispose();
             this.Close();
         }
+
+
 
         private void Button1_Click(object sender, EventArgs e)
         {
@@ -129,70 +211,91 @@ namespace Home
         }
         private void Button2_Click(object sender, EventArgs e, List<Device> devices, List<Logsrow> rows)
         {
-            var combotwo = comboBox1.FindStringExact(comboBox1.Text);
-            var combothree = comboBox2.FindStringExact(comboBox2.Text);
-            if (combotwo > -1)
+            if (clicked == false)
             {
-                label9.Hide();
-                if (combothree > -1)
+                var combotwo = comboBox1.FindStringExact(comboBox1.Text);
+                var combothree = comboBox2.FindStringExact(comboBox2.Text);
+                if (combotwo > -1)
                 {
-
-                    DateTime startdatetime = Convert.ToDateTime(startime.Text);
-                    DateTime enddatetime = Convert.ToDateTime(endtime.Text);
-                    tabControl1.SelectedTab = logspage;
-                    dataGridView2.Visible = true;
-                    dataGridView2.Rows.Clear();
-                    dataGridView2.Refresh();
-                    this.dataGridView2.Rows.Clear();
-                    Device dev = devices.Find(device => device.deviceid == combotwo);
-                    rows.ForEach(row =>
+                    label9.Hide();
+                    if (combothree > -1)
                     {
-                        if (comboBox1.Text == "All")
+                        clicked = true;
+                        progresspercen.Visible = true;
+                        progressBar1.Visible = true;
+                        backgroundWorker1.WorkerReportsProgress = true;
+                        backgroundWorker1.RunWorkerAsync();
+                        this.dataGridView3.Visible = true;
+                        this.dataGridView2.Visible = false;
+                        DateTime startdatetime = Convert.ToDateTime(startime.Text);
+                        DateTime enddatetime = Convert.ToDateTime(endtime.Text);
+                        tabControl1.SelectedTab = logspage;
+                        //dataGridView2.Visible = true;
+                        dataGridView2.Rows.Clear();
+                        dataGridView2.Refresh();
+                        this.dataGridView2.Rows.Clear();
+                        Device dev = devices.Find(device => device.deviceid == combotwo);
+                        rows.ForEach(row =>
                         {
-                            if (comboBox2.Text == "All")
+                            if (comboBox1.Text == "All")
                             {
-                                if (timebox.Checked == true)
+                                if (comboBox2.Text == "All")
                                 {
+                                    if (timebox.Checked == true)
+                                    {
 
-                                    if (row.datetime >= startdatetime && row.datetime <= enddatetime)
+                                        if (row.datetime >= startdatetime && row.datetime <= enddatetime)
+                                        {
+                                            this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
+
+                                        }
+                                    }
+                                    else
                                     {
                                         this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                     }
                                 }
-                                else
+                                else if (comboBox2.Text == row.action)
                                 {
                                     this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                 }
-                            }
-                            else if (comboBox2.Text == row.action)
-                            {
-                                this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                            }
-                            if (nametextbox.Text != "")
-                            {
-                                foreach (DataGridViewRow rowdata in dataGridView2.Rows)
+                                if (nametextbox.Text != "")
                                 {
-                                    foreach (DataGridViewCell cell in rowdata.Cells)
+                                    foreach (DataGridViewRow rowdata in dataGridView2.Rows)
                                     {
-                                        cell.Style.ForeColor = Color.Black;
-                                        if (cell.Value.ToString().Contains(nametextbox.Text))
-                                            if (colorcombobox.Text != "")
-                                            {
-                                                Color color = Color.FromName(colorcombobox.Text);
-                                                cell.Style.ForeColor = color;
-                                            }
+                                        foreach (DataGridViewCell cell in rowdata.Cells)
+                                        {
+                                            cell.Style.ForeColor = Color.Black;
+                                            if (cell.Value.ToString().Contains(nametextbox.Text))
+                                                if (colorcombobox.Text != "")
+                                                {
+                                                    Color color = Color.FromName(colorcombobox.Text);
+                                                    cell.Style.ForeColor = color;
+                                                }
 
 
+                                        }
                                     }
                                 }
                             }
-                        }
 
-                        else if (comboBox1.Text == row.name)
-                        {
-                            if (timebox.Checked == true)
+                            else if (comboBox1.Text == row.name)
                             {
-                                if (row.datetime >= startdatetime && row.datetime <= enddatetime)
+                                if (timebox.Checked == true)
+                                {
+                                    if (row.datetime >= startdatetime && row.datetime <= enddatetime)
+                                    {
+                                        if (comboBox2.Text == row.action)
+                                        {
+                                            this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
+                                        }
+                                        else if (comboBox2.Text == "All")
+                                        {
+                                            this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
+                                        }
+                                    }
+                                }
+                                else
                                 {
                                     if (comboBox2.Text == row.action)
                                     {
@@ -202,52 +305,46 @@ namespace Home
                                     {
                                         this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                     }
-                                }
-                            }
-                            else
-                            {
-                                if (comboBox2.Text == row.action)
-                                {
-                                    this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                }
-                                else if (comboBox2.Text == "All")
-                                {
-                                    this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
-                                }
 
-                            }
-                            if (nametextbox.Text != "")
-                            {
-                                foreach (DataGridViewRow rowdata in dataGridView2.Rows)
+                                }
+                                if (nametextbox.Text != "")
                                 {
-                                    foreach (DataGridViewCell cell in rowdata.Cells)
+                                    foreach (DataGridViewRow rowdata in dataGridView2.Rows)
                                     {
-                                        cell.Style.ForeColor = Color.Black;
-                                        if (cell.Value.ToString().Contains(nametextbox.Text))
-                                            if (colorcombobox.Text != "")
-                                            {
-                                                Color color = Color.FromName(colorcombobox.Text);
-                                                cell.Style.ForeColor = color;
-                                            }
+                                        foreach (DataGridViewCell cell in rowdata.Cells)
+                                        {
+                                            cell.Style.ForeColor = Color.Black;
+                                            if (cell.Value.ToString().Contains(nametextbox.Text))
+                                                if (colorcombobox.Text != "")
+                                                {
+                                                    Color color = Color.FromName(colorcombobox.Text);
+                                                    cell.Style.ForeColor = color;
+                                                }
 
 
+                                        }
                                     }
                                 }
                             }
-                        }
-                    });
-                    label7.Hide();
+                        });
+                        label7.Hide();
+
+                    }
+                    else
+                    {
+                        label7.Text = "Select an action";
+                        label7.Show();
+                    }
                 }
                 else
                 {
-                    label7.Text = "Select an action";
-                    label7.Show();
+                    label9.Text = "Select a name";
+                    label9.Show();
                 }
             }
             else
             {
-                label9.Text = "Select a name";
-                label9.Show();
+                MessageBox.Show("Searching !!! please wait until it finishes");
             }
         }
 

@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Net;
+using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
@@ -23,6 +25,7 @@ namespace Home.Repositories.Implementations
             return BitConverter.ToString(sign).Replace("-", string.Empty);
         }
     }
+    
     public class WirelessCommunication
     {
         private const string FirstConnectionTopic = "tele/+/INFO1";
@@ -31,7 +34,9 @@ namespace Home.Repositories.Implementations
         //private string topicReceived, messgeReceived;
         private MqttClient mqttClient;
         private ReceivedWirelessMessage callback;
-        public WirelessCommunication(ReceivedWirelessMessage callback, int port = 1883, string broker = "192.168.16.110")
+       
+
+        public WirelessCommunication(ReceivedWirelessMessage callback, int port = 1883, string broker = "192.168.16.106")
         {
             string productKey = "a1X2bEn****";
             string deviceName = "homeassistant";
