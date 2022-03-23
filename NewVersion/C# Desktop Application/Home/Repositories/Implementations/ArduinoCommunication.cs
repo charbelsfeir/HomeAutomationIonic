@@ -13,17 +13,17 @@ namespace Home.Repositories.Implementations
     public class ArduinoCommunication
     {
         private SerialPort serialPort;
-        private Mainform mainform;
         private DateTime timeLastMessageReceived;
 
         private const string VID = "2341";
         private const string PID = "003D";
-        private const string DID = "55838323935351503240";
-
+        private const string DID = "55736313337351110112";
+        //private const string DID = "55838323935351503240";
+        private ReceivedArduinoMessage callback;
         private delegate void ProcessMessage(string message);
-        public ArduinoCommunication(Mainform mainform)
+        public ArduinoCommunication(ReceivedArduinoMessage callback)
         {
-            this.mainform = mainform;
+            this.callback = callback;
             timeLastMessageReceived = DateTime.Now;
             openConnection();
         }
@@ -34,13 +34,22 @@ namespace Home.Repositories.Implementations
             //Mainform.ProcessArduinoMessage(serialPort.ReadLine());
             if (isConnected())
             {
-                string message = serialPort.ReadLine();
-                Task.Run(new Action(() =>
+                try
                 {
-                    this.mainform.ProcessArduinoMessage(message);
-                }));
-            }
+                    string message = serialPort.ReadLine();
+                    //Debug.WriteLine("Received message " + message);
+                    Task.Run(new Action(() =>
+                    {
+                        this.callback(message);
+                    }));
+                }
+                catch(Exception ex)
+                {
+                    Debug.WriteLine("Error when receiving a message " + ex.Message);
+                }
             timeLastMessageReceived = DateTime.Now;
+
+            }
         }
 
         public void sendMessage(string message)
@@ -51,6 +60,17 @@ namespace Home.Repositories.Implementations
             //{
 
             //}
+        }
+
+        public void sendMessage(int message)
+        {
+            if(isConnected())
+            {
+                //serialPort.Write("!");
+
+                serialPort.Write(new char[]{'!', (char)message, '@'}, 0, 3);
+                //serialPort.Write("@");
+            }
         }
 
         private static List<string> getPortByVPid(String VID, String PID, string DID)
@@ -79,7 +99,7 @@ namespace Home.Repositories.Implementations
             }
             if (ports.Count > 0)
             {
-                serialPort = new SerialPort(ports[0], 115200, Parity.Even, 8);
+                serialPort = new SerialPort(ports[0], 115200, Parity.Odd, 8);
                 try
                 {
                    

@@ -222,7 +222,15 @@ namespace Home
         {
             Device dev = devices.Where(device => device.btnOnOff == sender).FirstOrDefault();
             dev.status = !dev.status;
-            mainform.arduinoCommunication.sendMessage(Convert.ToString(dev.deviceid) + "." + Convert.ToString(dev.status ? 1 : 0));
+            if (dev.topic == null)
+            {
+                mainform.arduinoCommunication.sendMessage(dev.CalculatePinState());
+            }
+            else
+            {
+                //dev.toggleWirelessDevice(mainform.wirelessCommunication);
+            }
+            //mainform.arduinoCommunication.sendMessage(Convert.ToString(dev.deviceid) + "." + Convert.ToString(dev.status ? 1 : 0));
             //dev.btnOnOff.BackgroundImage = dev.status ? global::Home.Properties.Resources.on50x28_2_ : global::Home.Properties.Resources.off50x23;
             dev.btnOnOff.BackgroundImage = dev.status ? global::Home.Properties.Resources.Updated_Disj_On : global::Home.Properties.Resources.Updated_Disj_Off;
             dev.area.areaLabel.BackColor = dev.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);

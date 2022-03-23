@@ -72,6 +72,18 @@ namespace Home
             
         }
 
+        public int CalculatePinState()
+        {
+            //int firstResult = (int)Math.Pow(2, deviceid + 1) + (status ? 1 : 0);
+            Debug.WriteLine("Device "+deviceid+" status "+status+" Sending " + (deviceid * 2 + (status ? 0 : 1)));
+            return deviceid * 2 + (status ? 0 : 1);
+            //if(firstResult>=256)
+            //{
+            //    return new int[] { 255, firstResult - 255 };
+            //}
+            //return new int[] { firstResult, 64 };
+        }
+
         private void BtnDetails_Click(object sender, EventArgs e)
         {
             this.form.Hide();

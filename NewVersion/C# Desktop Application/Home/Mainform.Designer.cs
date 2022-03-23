@@ -38,10 +38,10 @@
             this.label8 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
-            this.voltage = new System.Windows.Forms.Label();
+            this.txtVoltage = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.labelTotalAmper = new System.Windows.Forms.Label();
-            this.power = new System.Windows.Forms.Label();
+            this.txtPower = new System.Windows.Forms.Label();
             this.housetemp = new System.Windows.Forms.Label();
             this.heatertemp = new System.Windows.Forms.Label();
             this.waterlabel = new System.Windows.Forms.Label();
@@ -188,17 +188,17 @@
             this.label15.TabIndex = 80;
             this.label15.Text = "A";
             // 
-            // voltage
+            // txtVoltage
             // 
-            this.voltage.AutoSize = true;
-            this.voltage.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.voltage.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.voltage.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.voltage.Location = new System.Drawing.Point(147, 44);
-            this.voltage.Name = "voltage";
-            this.voltage.Size = new System.Drawing.Size(40, 23);
-            this.voltage.TabIndex = 73;
-            this.voltage.Text = "233";
+            this.txtVoltage.AutoSize = true;
+            this.txtVoltage.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.txtVoltage.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.txtVoltage.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.txtVoltage.Location = new System.Drawing.Point(147, 44);
+            this.txtVoltage.Name = "txtVoltage";
+            this.txtVoltage.Size = new System.Drawing.Size(40, 23);
+            this.txtVoltage.TabIndex = 73;
+            this.txtVoltage.Text = "233";
             // 
             // label14
             // 
@@ -224,17 +224,17 @@
             this.labelTotalAmper.TabIndex = 74;
             this.labelTotalAmper.Text = "23.3";
             // 
-            // power
+            // txtPower
             // 
-            this.power.AutoSize = true;
-            this.power.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.power.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.power.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.power.Location = new System.Drawing.Point(144, 101);
-            this.power.Name = "power";
-            this.power.Size = new System.Drawing.Size(45, 23);
-            this.power.TabIndex = 75;
-            this.power.Text = "23.3";
+            this.txtPower.AutoSize = true;
+            this.txtPower.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.txtPower.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.txtPower.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.txtPower.Location = new System.Drawing.Point(144, 101);
+            this.txtPower.Name = "txtPower";
+            this.txtPower.Size = new System.Drawing.Size(45, 23);
+            this.txtPower.TabIndex = 75;
+            this.txtPower.Text = "23.3";
             // 
             // housetemp
             // 
@@ -672,9 +672,9 @@
             this.Controls.Add(this.editbtn);
             this.Controls.Add(this.loginbtn);
             this.Controls.Add(this.logsbtn);
-            this.Controls.Add(this.voltage);
+            this.Controls.Add(this.txtVoltage);
             this.Controls.Add(this.labelTotalAmper);
-            this.Controls.Add(this.power);
+            this.Controls.Add(this.txtPower);
             this.Controls.Add(this.housetemp);
             this.Controls.Add(this.heatertemp);
             this.Controls.Add(this.controlp);
@@ -719,10 +719,10 @@
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.Label label15;
-        private System.Windows.Forms.Label voltage;
+        private System.Windows.Forms.Label txtVoltage;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Label labelTotalAmper;
-        private System.Windows.Forms.Label power;
+        private System.Windows.Forms.Label txtPower;
         private System.Windows.Forms.Label housetemp;
         private System.Windows.Forms.Label heatertemp;
         private System.Windows.Forms.Label waterlabel;

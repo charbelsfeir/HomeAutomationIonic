@@ -13,5 +13,6 @@ namespace Home.Models
         public int HeaterTemp { get; set; }
         public int WaterLevel { get; set; }
         public int ElecState { get; set; }
+        public int Voltage { get; set; }
     }
 }

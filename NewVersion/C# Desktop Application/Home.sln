@@ -13,6 +13,9 @@ Global
 		Release|Any CPU = Release|Any CPU
 		Release|x64 = Release|x64
 		Release|x86 = Release|x86
+		Test|Any CPU = Test|Any CPU
+		Test|x64 = Test|x64
+		Test|x86 = Test|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{F303543E-34D8-4911-94B8-A8969B95479B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -27,6 +30,12 @@ Global
 		{F303543E-34D8-4911-94B8-A8969B95479B}.Release|x64.Build.0 = Release|x64
 		{F303543E-34D8-4911-94B8-A8969B95479B}.Release|x86.ActiveCfg = Release|x86
 		{F303543E-34D8-4911-94B8-A8969B95479B}.Release|x86.Build.0 = Release|x86
+		{F303543E-34D8-4911-94B8-A8969B95479B}.Test|Any CPU.ActiveCfg = Test|Any CPU
+		{F303543E-34D8-4911-94B8-A8969B95479B}.Test|Any CPU.Build.0 = Test|Any CPU
+		{F303543E-34D8-4911-94B8-A8969B95479B}.Test|x64.ActiveCfg = Test|x64
+		{F303543E-34D8-4911-94B8-A8969B95479B}.Test|x64.Build.0 = Test|x64
+		{F303543E-34D8-4911-94B8-A8969B95479B}.Test|x86.ActiveCfg = Test|x86
+		{F303543E-34D8-4911-94B8-A8969B95479B}.Test|x86.Build.0 = Test|x86
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

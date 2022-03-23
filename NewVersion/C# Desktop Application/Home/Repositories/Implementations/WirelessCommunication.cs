@@ -36,7 +36,7 @@ namespace Home.Repositories.Implementations
         private ReceivedWirelessMessage callback;
        
 
-        public WirelessCommunication(ReceivedWirelessMessage callback, int port = 1883, string broker = "192.168.16.106")
+        public WirelessCommunication(ReceivedWirelessMessage callback, int port = 1883, string broker = "192.168.43.2")
         {
             string productKey = "a1X2bEn****";
             string deviceName = "homeassistant";

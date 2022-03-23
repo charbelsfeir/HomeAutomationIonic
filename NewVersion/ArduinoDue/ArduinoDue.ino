@@ -16,7 +16,7 @@ uint8_t in_pins[9] = {A0, A1, A2, A3, A4, A5, A6, A7, A8};
 uint8_t elecState = SOLAR_STATE;
 uint8_t message_fields[2];
 
-int houseTemp, heaterTemp, tankLevel;
+int houseTemp, heaterTemp, tankLevel, voltage;
 
 String message_received = "";
 
@@ -38,13 +38,32 @@ int getHeaterTemp()
 {
     return analogRead(HEATER_PIN) * 1.02;
 }
+int getVoltage()
+{
+    return (analogRead(VOLTAGE_PIN) * 0.00488)*198;
+}
+
+/*int getPinNumber(int number)
+{
+  return 1/(log(2)/log(number));
+}*/
+
+int getPinNumber(int number)
+{
+  if(number==0)
+    return 0;
+   else if(number==2)
+    return 1;
+   else
+    return 1+getPinNumber(number-2);
+}
 
 uint8_t ctoi(int charNumber)
 {
     return charNumber - '0';
 }
 
-void turnPin(uint8_t pin, byte state)
+void turnPin(uint8_t pin, uint8_t state)
 {
     digitalWrite(out_pins[pin], state);
     multimeter.ammeters[pin].state = state;
@@ -74,19 +93,45 @@ void sendData()
     content += "\"HouseTemp\":" + String(houseTemp) + ",";
     content += "\"HeaterTemp\":" + String(heaterTemp) + ",";
     content += "\"WaterLevel\":" + String(tankLevel) + ",";
-    content += "\"ElecState\":" + String(elecState) + "}";
-    Serial2.println(content);
+    content += "\"ElecState\":" + String(elecState) + ",";
+    content += "\"Voltage\":" + String(voltage) + "}";
+    //Serial2.println(content);
     Serial.println(content);
+}
+
+void processReceviedMessage(uint8_t receivedNumber)
+{
+  //Serial2.print(receivedNumber[0]);Serial.print('\t');Serial.println(receivedNumber[1]);
+//  int finalNumber = receivedNumber[0]+receivedNumber[1];
+  if(receivedNumber%2==0)
+  {
+    int x = getPinNumber(receivedNumber);
+    Serial2.println(x);
+    turnPin(getPinNumber(receivedNumber), 1);
+  }
+  else{
+    int x = getPinNumber(receivedNumber-1);
+    Serial2.println(x);
+    turnPin(getPinNumber(receivedNumber-1), 0);
+  }
 }
 
 void setup()
 {
-    Serial.begin(115200, Serial.Mode_8E1);
-    Serial2.begin(115200, SERIAL_8E2);
+  Serial.begin(115200, SERIAL_8O1);
+    //Serial.begin(115200, Serial.Mode_8E1);
+    //Serial2.begin(115200, SERIAL_8E2);
+    Serial2.begin(115200);
     for (int i = 0; i <= sizeof(out_pins) / sizeof(int8_t); i++)
     {
         pinMode(out_pins[i], OUTPUT);
+        digitalWrite(out_pins[i], HIGH);
+        delay(500);
+    }
+    for (int i = 0; i <= sizeof(out_pins) / sizeof(int8_t); i++)
+    {
         digitalWrite(out_pins[i], LOW);
+        delay(250);
     }
     pinMode(EDL_PIN, INPUT_PULLUP);
     pinMode(MOTOR_PIN, INPUT_PULLUP);
@@ -99,14 +144,28 @@ void loop()
     {
         if ((char)Serial.read() == '!')
         {
-            message_received = "";
+            //message_received = "";
+            Serial2.println("Message Received");
+            uint8_t numberReceived=255;//[2]={50, 50};
+            uint8_t idx=0;
             while ((c = (char)Serial.read()) != '@')
             {
-                message_received += c;
+              numberReceived = c;
+              Serial2.println((uint8_t)c);
+              break;
+//              ++idx;
+//              if(idx==2)
+//                break;
+                //numberRecevied = c;//message_received += c;
+                //break;
             }
-            message_fields[0] = ctoi(message_received[0]);
-            message_fields[1] = ctoi(message_received[2]);
-            turnPin(message_fields[0], message_fields[1]);
+            //Serial.println(numberRecevied);
+            if(numberReceived!=255){
+              processReceviedMessage(numberReceived);//message_fields[0] = ctoi(message_received[0]);
+              Serial2.println();
+            }
+            //message_fields[1] = ctoi(message_received[2]);
+            //turnPin(message_fields[0], message_fields[1]);
         }
     }
     if (digitalRead(EDL_PIN) == LOW)
@@ -123,7 +182,8 @@ void loop()
     }
     houseTemp = (int)dht.readTemperature(false);
     heaterTemp = getHeaterTemp();
+    voltage = multimeter.getVoltage();
     tankLevel = tank.getWaterLevel();
     sendData();
-    delay(2);
+    delay(50);
 }

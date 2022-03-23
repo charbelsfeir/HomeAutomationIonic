@@ -19,7 +19,7 @@ using System.Windows.Forms;
 namespace Home
 {
     public delegate void ReceivedWirelessMessage(string topic, string message);
-
+    public delegate void ReceivedArduinoMessage(string message);
     public partial class Mainform : Form
     {
         private List<Device> devices = new List<Device>();
@@ -34,7 +34,7 @@ namespace Home
         public ArduinoReceivedMessage receivedMessage;
         private float totalCurrentConsumed = 0.0f;
         private delegate void UpdateCountdownFunc(Device device);
-        private delegate void UpdateSecondaryValuesDelegate(int heaterTemp, int houseTemp, int waterLevel);
+        private delegate void UpdateSecondaryValuesDelegate(int heaterTemp, int houseTemp, int waterLevel, int voltage);
         private Point mousePosition;
         private bool isEditing = false;
         private bool isClosing = false;
@@ -63,8 +63,9 @@ namespace Home
             InitializeComponent();
             //RunCMD();
             ReceivedWirelessMessage receivedWirelessMessage = ProcessWirelessMessage;
+            ReceivedArduinoMessage receivedArduinoMessage = ProcessArduinoMessage;
             wirelessCommunication = new WirelessCommunication(receivedWirelessMessage);
-            arduinoCommunication = new ArduinoCommunication(this);
+            arduinoCommunication = new ArduinoCommunication(receivedArduinoMessage);
             this.KeyPreview = true;
             this.Height = 1024;
             this.Width = 1280;
@@ -185,10 +186,12 @@ namespace Home
             }
         }
 
-        private void UpdateSecondaryValues(int heaterTemp, int houseTemp, int waterLevel)
+        private void UpdateSecondaryValues(int heaterTemp, int houseTemp, int waterLevel, int voltage)
         {
             heatertemp.Text = Convert.ToString(heaterTemp);
             housetemp.Text = Convert.ToString(houseTemp);
+            txtVoltage.Text = Convert.ToString(voltage);
+            txtPower.Text = Convert.ToString(voltage * totalCurrentConsumed);
             int yWaterloc = 530;
             int yWaterSize = waterLevel;
             waterlabel.Location = new System.Drawing.Point(11, yWaterloc - yWaterSize - 20);
@@ -246,8 +249,10 @@ namespace Home
                             {
                                 device.area.labelCurrentValue.Text = receivedMessage.Current[device.deviceid] + " A";
                             }));
-                            arduinoCommunication.sendMessage(Convert.ToString(device.deviceid) + "." + Convert.ToString(device.status ? 1 : 0));
-                            Thread.Sleep(40);
+                            //Debug.WriteLine("Updating pin status");
+                            arduinoCommunication.sendMessage(device.CalculatePinState());
+                            //arduinoCommunication.sendMessage(Convert.ToString(device.deviceid) + "." + (device.status ? "1" : "0"));
+                            Thread.Sleep(60);
                         });
                         if (devices.ElementAt(0).status)
                         {
@@ -526,7 +531,8 @@ namespace Home
                         labelColor(deviceToBeTurnedOff);
                         HideOverloadlabel(deviceToBeTurnedOff.area);
                         deviceToBeTurnedOff.area.areaLabel.Enabled = false;
-                        arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
+                        arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                        //arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
                         refrigeratorTimerIsUp = false;
                         deviceToBeTurnedOff.current = 0;
                         if (rows == null)
@@ -558,7 +564,8 @@ namespace Home
                     deviceToBeTurnedOff.area.areaLabel.Enabled = false;
                     HideOverloadlabel(deviceToBeTurnedOff.area);
                     labelColor(deviceToBeTurnedOff);
-                    arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
+                        arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                    //arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
                     deviceToBeTurnedOff.current = 0;
                     if (rows == null)
                     {
@@ -608,7 +615,8 @@ namespace Home
                         labelColor(deviceToBeTurnedOff);
                         HideOverloadlabel(deviceToBeTurnedOff.area);
                         deviceToBeTurnedOff.area.areaLabel.Enabled = false;
-                        arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
+                        arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                        //arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
                         refrigeratorTimerIsUp = false;
                         deviceToBeTurnedOff.current = 0;
                         if (rows == null)
@@ -640,7 +648,8 @@ namespace Home
                     labelColor(deviceToBeTurnedOff);
                     HideOverloadlabel(deviceToBeTurnedOff.area);
                     deviceToBeTurnedOff.area.areaLabel.Enabled = false;
-                    arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
+                        arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                    //arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
                     deviceToBeTurnedOff.current = 0;
 
                     //refrigeratorTimerIsUp = false;
@@ -690,7 +699,8 @@ namespace Home
                         labelColor(deviceToBeTurnedOff);
                         HideOverloadlabel(deviceToBeTurnedOff.area);
                         deviceToBeTurnedOff.area.areaLabel.Enabled = false;
-                        arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
+                        arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                        //arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
                         refrigeratorTimerIsUp = false;
                         deviceToBeTurnedOff.current = 0;
                         if (rows == null)
@@ -725,7 +735,8 @@ namespace Home
                         deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
                         deviceToBeTurnedOff.area.areaLabel.Enabled = false;
                         HideOverloadlabel(deviceToBeTurnedOff.area);
-                        arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
+                        arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                        //arduinoCommunication.sendMessage(Convert.ToString(deviceToBeTurnedOff.deviceid) + ".0");
                         refrigeratorTimerIsUp = false;
                         deviceToBeTurnedOff.current = 0;
                         if (rows == null)
@@ -999,7 +1010,8 @@ namespace Home
             if (dev.topic == null)
             {
                 Debug.WriteLine("Sending msg to arduino");
-                arduinoCommunication.sendMessage(Convert.ToString(dev.deviceid) + "." + Convert.ToString(dev.status ? 1 : 0));
+                arduinoCommunication.sendMessage(dev.CalculatePinState());
+                //arduinoCommunication.sendMessage(Convert.ToString(dev.deviceid) + "." + Convert.ToString(dev.status ? 1 : 0));
                 dev.status = !dev.status;
             }
             else
@@ -1266,13 +1278,17 @@ namespace Home
                 {
                     if (InvokeRequired)
                     {
-                        this.BeginInvoke(new Action(() => UpdateSecondaryValues(receivedMessage.HeaterTemp, receivedMessage.HouseTemp, receivedMessage.WaterLevel)));
+                        this.BeginInvoke(new Action(() => UpdateSecondaryValues(receivedMessage.HeaterTemp, receivedMessage.HouseTemp, receivedMessage.WaterLevel, receivedMessage.Voltage)));
                     }
                     if (receivedMessage.HeaterTemp >= config.HeaterTempLimit && !isHeaterTempReachedLimit)
                     {
                         isHeaterTempReachedLimit = true;
-                        arduinoCommunication.sendMessage("2.0");
-                        arduinoCommunication.sendMessage("3.0");
+                        devices[2].status = false;
+                        devices[3].status = false;
+                        arduinoCommunication.sendMessage(devices[2].CalculatePinState());
+                        arduinoCommunication.sendMessage(devices[3].CalculatePinState());
+                        //arduinoCommunication.sendMessage("2.0");
+                        //arduinoCommunication.sendMessage("3.0");
                     }
                     else if (receivedMessage.HeaterTemp < config.HeaterTempLimit)
                         isHeaterTempReachedLimit = false;
