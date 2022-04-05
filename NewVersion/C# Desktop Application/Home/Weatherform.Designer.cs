@@ -921,7 +921,7 @@
             this.refresh.TabIndex = 192;
             this.refresh.Text = "Refresh";
             this.refresh.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.refresh.Click += new System.EventHandler(this.Refresh_Click);
+          // this.refresh.Click += new System.EventHandler(this.Refresh_Click);
             // 
             // Weatherform
             // 

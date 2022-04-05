@@ -18,15 +18,18 @@ namespace Home
     {
         // private bool isClosing = false;
         private bool clicked = false;
-        public logsform(List<Device> devices, List<Logsrow> rows)
+        public logsform(List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
             InitializeComponent();
+            //this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backgroundWorker1_DoWork);
+            this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler((sender, e) => this.backgroundWorker1_DoWork(sender, e, mainform));
+            this.backgroundWorker1.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backgroundWorker1_ProgressChanged);
             startime.Text = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             endtime.Text = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             label3.Text = DateTime.Now.ToString();
             groupBox3.Visible = false;
             this.FormClosing += Logsgraph_FormClosing;
-            applyclicked(devices, rows);
+            applyclicked(devices, rows, mainform);
             dataGridView2.Visible = true;
             backgroundWorker1.WorkerSupportsCancellation = true;
             dataGridView1.Visible = true;
@@ -46,72 +49,92 @@ namespace Home
             progressBar1.Visible = false;
             dataGridView3.Visible = true;
         }
-        private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e)
+        private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e, Mainform mainform)
         {
             if (clicked == true)
             {
                 for (int i = 1; i <= 100; i++)
                 {
-                    // Wait 50 milliseconds.  
-                    Thread.Sleep(50);
-                    // Report progress.  
-                    // Debug.WriteLine(i);
+                    Thread.Sleep(100);
                     backgroundWorker1.ReportProgress(i);
-
+                    if (i == 15)
+                    {
+                        mainform.StopBackgroundworker = false;
+                        object[] parametersDailyalarm = new object[] { mainform.devices, mainform.isClosing };
+                        mainform.backgroundWorkerDailyalarm.RunWorkerAsync(parametersDailyalarm);
+                        object[] parameters = new object[] { mainform.devices, mainform.isClosing };
+                        mainform.backgroundWorker.RunWorkerAsync(parameters);
+                        object[] alarmparameters = new object[] { mainform.devices, mainform.isClosing };
+                        mainform.backgroundWorkers.RunWorkerAsync(alarmparameters);
+                        object[] datetimeparameters = new object[] { mainform.devices, mainform.isClosing };
+                        mainform.updatetime.RunWorkerAsync(datetimeparameters);
+                    }
                 }
             }
         }
+
+
+
         System.Windows.Forms.Timer timerHideLabel = new System.Windows.Forms.Timer();
 
         private void TimerTurnoff_Tick(object sender, EventArgs e)
         {
-            //devicename.Visible = false;
             emptygrid.Visible = false;
+            progressBar1.Visible = false;
+            progresspercen.Visible = false;
             timerHideLabel.Stop();
         }
         private void backgroundWorker1_ProgressChanged(object sender,
             ProgressChangedEventArgs e)
         {
-            // Change the value of the ProgressBar  
             if (clicked == true)
             {
                 progressBar1.Value = e.ProgressPercentage;
-                //Debug.WriteLine(e.ProgressPercentage);
-                // Set the text.  
                 progresspercen.Text = e.ProgressPercentage.ToString() + "%";
-                //progressBar1.Text = e.ProgressPercentage.ToString() + "%";
             }
             if (progressBar1.Value == 100)
             {
-                
-                progressBar1.Visible = false;
-                progresspercen.Visible = false;
                 clicked = false;
                 timerHideLabel.Stop();
-                Debug.WriteLine(this.dataGridView2.Rows.Count);
+                emptygrid.Visible = false;
                 if (this.dataGridView2.Rows.Count == 0)
                 {
                     emptygrid.Text = "Nothing was Found";
+                    this.Cursor = Cursors.Default;
                     emptygrid.Visible = true;
                     timerHideLabel.Interval = 3000; // 3 seconds.
                     timerHideLabel.Tick += TimerTurnoff_Tick;
                     timerHideLabel.Start();
                 }
-                this.dataGridView3.Visible = false;
-                this.dataGridView2.Visible = true;
-                // backgroundWorker1.WorkerReportsProgress = false;
-                // backgroundWorker1.CancelAsync();
-                progressBar1.Value = 0;
-                //Debug.WriteLine("here2");
+                if (this.dataGridView2.Rows.Count > 0)
+                {
+                    timerHideLabel.Interval = 2000; // 2 seconds.
+                    timerHideLabel.Tick += TimerTurn_Tick;
+                    timerHideLabel.Start();
+                }
 
             }
             else if (e.ProgressPercentage < 100)
             {
-                progressBar1.Visible = true;
+                emptygrid.Text = "Adding the logs to the table...";
                 progresspercen.Visible = true;
-
+                progressBar1.Visible = true;
             }
         }
+
+        private void TimerTurn_Tick(object sender, EventArgs e)
+        {
+            progressBar1.Visible = false;
+            progresspercen.Visible = false;
+            emptygrid.Visible = false;
+
+            this.dataGridView3.Visible = false;
+            this.dataGridView2.Visible = true;
+            this.Cursor = Cursors.Default;
+            progressBar1.Value = 0;
+            timerHideLabel.Stop();
+        }
+
         private void Logsgraph_FormClosing(object sender, FormClosingEventArgs e)
         {
 
@@ -152,7 +175,6 @@ namespace Home
         private void Cancellog_Click(object sender, EventArgs e)
         {
             clicked = false;
-            backgroundWorker1.Dispose();
             this.Close();
         }
 
@@ -203,13 +225,13 @@ namespace Home
             var f1 = 100 * (i * i) + 50 * i + 15;
             return f1;
         }
-        private void applyclicked(List<Device> devices, List<Logsrow> rows)
+        private void applyclicked(List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
 
-            button2.Click += new EventHandler((sender, e) => Button2_Click(sender, e, devices, rows));
+            button2.Click += new EventHandler((sender, e) => Button2_Click(sender, e, devices, rows, mainform));
 
         }
-        private void Button2_Click(object sender, EventArgs e, List<Device> devices, List<Logsrow> rows)
+        private void Button2_Click(object sender, EventArgs e, List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
             if (clicked == false)
             {
@@ -221,19 +243,22 @@ namespace Home
                     if (combothree > -1)
                     {
                         clicked = true;
-                        progresspercen.Visible = true;
-                        progressBar1.Visible = true;
-                        backgroundWorker1.WorkerReportsProgress = true;
-                        backgroundWorker1.RunWorkerAsync();
+                        mainform.StopBackgroundworker = true;
+                        // progresspercen.Visible = true;
+                        // progressBar1.Visible = true;
+                        this.Cursor = Cursors.AppStarting;
+                        emptygrid.Text = "Searching for the logs...";
+                        emptygrid.Visible = true;
                         this.dataGridView3.Visible = true;
                         this.dataGridView2.Visible = false;
-                        DateTime startdatetime = Convert.ToDateTime(startime.Text);
-                        DateTime enddatetime = Convert.ToDateTime(endtime.Text);
+                        backgroundWorker1.WorkerReportsProgress = true;
+                        backgroundWorker1.RunWorkerAsync();
+
                         tabControl1.SelectedTab = logspage;
                         //dataGridView2.Visible = true;
                         dataGridView2.Rows.Clear();
                         dataGridView2.Refresh();
-                        this.dataGridView2.Rows.Clear();
+                        // this.dataGridView2.Rows.Clear();
                         Device dev = devices.Find(device => device.deviceid == combotwo);
                         rows.ForEach(row =>
                         {
@@ -243,7 +268,8 @@ namespace Home
                                 {
                                     if (timebox.Checked == true)
                                     {
-
+                                        DateTime startdatetime = Convert.ToDateTime(startime.Text);
+                                        DateTime enddatetime = Convert.ToDateTime(endtime.Text);
                                         if (row.datetime >= startdatetime && row.datetime <= enddatetime)
                                         {
                                             this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
@@ -272,8 +298,6 @@ namespace Home
                                                     Color color = Color.FromName(colorcombobox.Text);
                                                     cell.Style.ForeColor = color;
                                                 }
-
-
                                         }
                                     }
                                 }
@@ -283,6 +307,8 @@ namespace Home
                             {
                                 if (timebox.Checked == true)
                                 {
+                                    DateTime startdatetime = Convert.ToDateTime(startime.Text);
+                                    DateTime enddatetime = Convert.ToDateTime(endtime.Text);
                                     if (row.datetime >= startdatetime && row.datetime <= enddatetime)
                                     {
                                         if (comboBox2.Text == row.action)
@@ -320,8 +346,6 @@ namespace Home
                                                     Color color = Color.FromName(colorcombobox.Text);
                                                     cell.Style.ForeColor = color;
                                                 }
-
-
                                         }
                                     }
                                 }

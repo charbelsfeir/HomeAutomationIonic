@@ -272,13 +272,15 @@
             // 
             // emptygrid
             // 
-            this.emptygrid.AutoSize = true;
+            this.emptygrid.BackColor = System.Drawing.Color.DarkGray;
             this.emptygrid.Font = new System.Drawing.Font("Times New Roman", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.emptygrid.Location = new System.Drawing.Point(216, 167);
+            this.emptygrid.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.emptygrid.Location = new System.Drawing.Point(157, 170);
             this.emptygrid.Name = "emptygrid";
-            this.emptygrid.Size = new System.Drawing.Size(150, 20);
+            this.emptygrid.Size = new System.Drawing.Size(264, 20);
             this.emptygrid.TabIndex = 67;
             this.emptygrid.Text = "Nothing was Found";
+            this.emptygrid.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // progresspercen
             // 
@@ -913,6 +915,7 @@
             "Voltage",
             "Mode Changed",
             "Status Changed",
+            "Daily Alarm",
             "All"});
             this.comboBox2.Location = new System.Drawing.Point(75, 59);
             this.comboBox2.Name = "comboBox2";
@@ -1076,8 +1079,7 @@
             // 
             // backgroundWorker1
             // 
-            this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backgroundWorker1_DoWork);
-            this.backgroundWorker1.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backgroundWorker1_ProgressChanged);
+            
             // 
             // logsform
             // 

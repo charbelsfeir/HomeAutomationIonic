@@ -89,3 +89,6 @@ C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Deskt
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.csproj.CopyComplete
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.exe
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.pdb
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.ErrorForm.resources
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.DailyAlarmForm.resources
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.Warningform.resources

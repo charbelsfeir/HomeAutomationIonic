@@ -31,9 +31,14 @@ namespace Home
                 dawlelimitnum.Text = Convert.ToString(config.EdlCurrentLimit);
                 heaterlimitnum.Text = Convert.ToString(config.HeaterTempLimit);
             }
-            heatertemp.Text = Convert.ToString( mainform.receivedMessage.HeaterTemp);
-            housetemp.Text = Convert.ToString(mainform.receivedMessage.HouseTemp);
-            ampere.Text = Convert.ToString(mainform.TotalAmper);
+            if (mainform.receivedMessage != null)
+            {
+                heatertemp.Text = Convert.ToString(mainform.receivedMessage.HeaterTemp);
+                housetemp.Text = Convert.ToString(mainform.receivedMessage.HouseTemp);
+                ampere.Text = mainform.TotalAmper;
+                voltage.Text = mainform.getvoltage;
+                power.Text = mainform.power;
+            }
             this.devices.ForEach(device =>
             {
                 device.deviceLabel = new Label();
@@ -91,7 +96,7 @@ namespace Home
                 device.Disabledlabel.Text = "Disabled";
                 device.Disabledlabel.BringToFront();
                 device.Disabledlabel.Visible = false;
-                if (device.timer.status == true || device.alarm.status == true)
+                if (device.timer.status == true || device.alarm.status == true || device.dailyalarm.status == true)
                 {
                     if (device.timer.status == true)
                     {
@@ -100,6 +105,10 @@ namespace Home
                     else if (device.alarm.status == true)
                     {
                         device.btnDetails.BackColor = System.Drawing.Color.LightSeaGreen;
+                    }
+                    else if(device.dailyalarm.status == true)
+                    {
+                        device.btnDetails.BackColor = System.Drawing.Color.DarkOrange;
                     }
                 }
                 else
@@ -124,7 +133,7 @@ namespace Home
                     xLocationInt += 95;
                     this.Height = 560;
                 }
-                device.initDevice();
+                device.initDevice(devices,rows,mainform);
                 btnClicked(device, elecState, rows, mainform);
             });
             checkmode(elecState);
@@ -221,19 +230,19 @@ namespace Home
         private void BtnOnOff_Click(object sender, EventArgs e, int elecState, List<Logsrow> rows, Mainform mainform)
         {
             Device dev = devices.Where(device => device.btnOnOff == sender).FirstOrDefault();
-            dev.status = !dev.status;
             if (dev.topic == null)
             {
                 mainform.arduinoCommunication.sendMessage(dev.CalculatePinState());
+                dev.status = !dev.status;
             }
             else
             {
-                //dev.toggleWirelessDevice(mainform.wirelessCommunication);
+                Debug.WriteLine("dev status " + dev.status);
+                dev.toggleWirelessDevice(mainform.wirelessCommunication);
             }
-            //mainform.arduinoCommunication.sendMessage(Convert.ToString(dev.deviceid) + "." + Convert.ToString(dev.status ? 1 : 0));
-            //dev.btnOnOff.BackgroundImage = dev.status ? global::Home.Properties.Resources.on50x28_2_ : global::Home.Properties.Resources.off50x23;
             dev.btnOnOff.BackgroundImage = dev.status ? global::Home.Properties.Resources.Updated_Disj_On : global::Home.Properties.Resources.Updated_Disj_Off;
             dev.area.areaLabel.BackColor = dev.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+            dev.area.labelCurrentValue.BackColor = dev.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
             if (rows == null)
             {
                 rows = new List<Logsrow>();
@@ -247,7 +256,7 @@ namespace Home
                 status = (dev.status ? "On" : "Off") + " " + (elecState == ElecStates.Dawle ? "Dawle" : elecState == ElecStates.Motor ? "Motor" : "Solar")
             });
             Save_Logs(rows);
-            Save_Devices();
+            //Save_Devices();
         }
         private void Save_Devices()
         {

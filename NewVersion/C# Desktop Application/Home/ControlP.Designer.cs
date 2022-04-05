@@ -66,6 +66,7 @@
             this.deletetimeralarm = new System.Windows.Forms.Button();
             this.canceltimer = new System.Windows.Forms.Button();
             this.label6 = new System.Windows.Forms.Label();
+            this.dailyalarm = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -93,7 +94,6 @@
             this.timerSave.TabIndex = 16;
             this.timerSave.Text = "Save";
             this.timerSave.UseVisualStyleBackColor = true;
-           // this.timerSave.Click += new System.EventHandler(this.TimerSave_Click);
             // 
             // Timerbox
             // 
@@ -167,7 +167,6 @@
             this.savealarm.TabIndex = 50;
             this.savealarm.Text = "Save";
             this.savealarm.UseVisualStyleBackColor = true;
-           // this.savealarm.Click += new System.EventHandler(this.Savealarm_Click);
             // 
             // label1
             // 
@@ -185,7 +184,7 @@
             this.off.AutoSize = true;
             this.off.BackColor = System.Drawing.SystemColors.Control;
             this.off.Font = new System.Drawing.Font("Times New Roman", 13F);
-            this.off.ForeColor = System.Drawing.Color.Green;
+            this.off.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.off.Location = new System.Drawing.Point(308, 75);
             this.off.Name = "off";
             this.off.Size = new System.Drawing.Size(61, 24);
@@ -198,8 +197,8 @@
             // 
             this.on.AutoSize = true;
             this.on.Font = new System.Drawing.Font("Times New Roman", 13F);
-            this.on.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.on.Location = new System.Drawing.Point(308, 132);
+            this.on.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.on.Location = new System.Drawing.Point(308, 117);
             this.on.Name = "on";
             this.on.Size = new System.Drawing.Size(54, 24);
             this.on.TabIndex = 47;
@@ -250,7 +249,7 @@
             this.groupBox1.Controls.Add(this.startalarm);
             this.groupBox1.Font = new System.Drawing.Font("Times New Roman", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.ForeColor = System.Drawing.Color.DarkOrange;
-            this.groupBox1.Location = new System.Drawing.Point(34, 52);
+            this.groupBox1.Location = new System.Drawing.Point(34, 53);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(239, 137);
             this.groupBox1.TabIndex = 60;
@@ -541,7 +540,6 @@
             this.deletetimeralarm.Size = new System.Drawing.Size(83, 86);
             this.deletetimeralarm.TabIndex = 59;
             this.deletetimeralarm.UseVisualStyleBackColor = false;
-           // this.deletetimeralarm.Click += new System.EventHandler(this.Deletetimeralarm_Click);
             // 
             // canceltimer
             // 
@@ -569,12 +567,24 @@
             this.label6.Text = "label6";
             this.label6.Visible = false;
             // 
+            // dailyalarm
+            // 
+            this.dailyalarm.Font = new System.Drawing.Font("Times New Roman", 13F);
+            this.dailyalarm.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.dailyalarm.Location = new System.Drawing.Point(283, 151);
+            this.dailyalarm.Name = "dailyalarm";
+            this.dailyalarm.Size = new System.Drawing.Size(110, 29);
+            this.dailyalarm.TabIndex = 58;
+            this.dailyalarm.Text = "Daily Alarm";
+            this.dailyalarm.UseVisualStyleBackColor = true;
+            // 
             // ControlP
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(676, 401);
             this.ControlBox = false;
+            this.Controls.Add(this.dailyalarm);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox2);
@@ -644,5 +654,6 @@
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Button dailyalarm;
     }
 }

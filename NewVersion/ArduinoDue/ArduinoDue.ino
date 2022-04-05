@@ -125,13 +125,7 @@ void setup()
     for (int i = 0; i <= sizeof(out_pins) / sizeof(int8_t); i++)
     {
         pinMode(out_pins[i], OUTPUT);
-        digitalWrite(out_pins[i], HIGH);
-        delay(500);
-    }
-    for (int i = 0; i <= sizeof(out_pins) / sizeof(int8_t); i++)
-    {
         digitalWrite(out_pins[i], LOW);
-        delay(250);
     }
     pinMode(EDL_PIN, INPUT_PULLUP);
     pinMode(MOTOR_PIN, INPUT_PULLUP);
@@ -185,5 +179,5 @@ void loop()
     voltage = multimeter.getVoltage();
     tankLevel = tank.getWaterLevel();
     sendData();
-    delay(50);
+    delay(250);
 }

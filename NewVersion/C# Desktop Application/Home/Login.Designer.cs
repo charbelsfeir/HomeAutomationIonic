@@ -50,7 +50,7 @@
             // 
             this.label1.BackColor = System.Drawing.Color.LightSalmon;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(9, 60);
+            this.label1.Location = new System.Drawing.Point(9, 55);
             this.label1.Margin = new System.Windows.Forms.Padding(0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(86, 25);
@@ -62,7 +62,7 @@
             // 
             this.label2.BackColor = System.Drawing.Color.LightSalmon;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(9, 126);
+            this.label2.Location = new System.Drawing.Point(9, 121);
             this.label2.Margin = new System.Windows.Forms.Padding(0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(86, 25);
@@ -75,7 +75,7 @@
             this.Cancel.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.Cancel.FlatAppearance.BorderSize = 0;
             this.Cancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Cancel.Location = new System.Drawing.Point(146, 189);
+            this.Cancel.Location = new System.Drawing.Point(146, 184);
             this.Cancel.Name = "Cancel";
             this.Cancel.Size = new System.Drawing.Size(75, 28);
             this.Cancel.TabIndex = 7;
@@ -89,7 +89,7 @@
             this.Error1.BackColor = System.Drawing.Color.Transparent;
             this.Error1.Font = new System.Drawing.Font("Microsoft Sans Serif", 7F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Error1.ForeColor = System.Drawing.Color.DarkRed;
-            this.Error1.Location = new System.Drawing.Point(38, 88);
+            this.Error1.Location = new System.Drawing.Point(38, 83);
             this.Error1.Name = "Error1";
             this.Error1.Size = new System.Drawing.Size(227, 13);
             this.Error1.TabIndex = 8;
@@ -103,7 +103,7 @@
             this.Passerror.BackColor = System.Drawing.Color.Transparent;
             this.Passerror.Font = new System.Drawing.Font("Microsoft Sans Serif", 7F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Passerror.ForeColor = System.Drawing.Color.DarkRed;
-            this.Passerror.Location = new System.Drawing.Point(37, 157);
+            this.Passerror.Location = new System.Drawing.Point(37, 152);
             this.Passerror.Name = "Passerror";
             this.Passerror.Size = new System.Drawing.Size(226, 13);
             this.Passerror.TabIndex = 9;
@@ -116,7 +116,7 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.Color.Coral;
-            this.label3.Location = new System.Drawing.Point(75, 9);
+            this.label3.Location = new System.Drawing.Point(76, 4);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(116, 39);
             this.label3.TabIndex = 10;
@@ -125,7 +125,7 @@
             // 
             // userbox
             // 
-            this.userbox.Location = new System.Drawing.Point(111, 65);
+            this.userbox.Location = new System.Drawing.Point(111, 60);
             this.userbox.Name = "userbox";
             this.userbox.Size = new System.Drawing.Size(154, 20);
             this.userbox.TabIndex = 11;
@@ -133,7 +133,7 @@
             // 
             // passbox
             // 
-            this.passbox.Location = new System.Drawing.Point(109, 126);
+            this.passbox.Location = new System.Drawing.Point(109, 121);
             this.passbox.Name = "passbox";
             this.passbox.PasswordChar = '*';
             this.passbox.Size = new System.Drawing.Size(154, 20);
@@ -145,7 +145,7 @@
             this.log.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.log.FlatAppearance.BorderSize = 0;
             this.log.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.log.Location = new System.Drawing.Point(41, 189);
+            this.log.Location = new System.Drawing.Point(41, 184);
             this.log.Name = "log";
             this.log.Size = new System.Drawing.Size(75, 28);
             this.log.TabIndex = 6;
@@ -157,7 +157,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.ClientSize = new System.Drawing.Size(276, 229);
+            this.ClientSize = new System.Drawing.Size(276, 221);
             this.ControlBox = false;
             this.Controls.Add(this.passbox);
             this.Controls.Add(this.userbox);
@@ -168,6 +168,7 @@
             this.Controls.Add(this.log);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Location = new System.Drawing.Point(400, 60);
             this.MaximizeBox = false;
             this.MinimizeBox = false;

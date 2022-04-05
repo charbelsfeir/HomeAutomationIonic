@@ -133,6 +133,25 @@
     <Compile Include="Alarm.cs" />
     <Compile Include="Astro.cs" />
     <Compile Include="Condition.cs" />
+    <Compile Include="DailyAlarm.cs" />
+    <Compile Include="DailyAlarmForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DailyAlarmForm.Designer.cs">
+      <DependentUpon>DailyAlarmForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DailyElecLogs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DailyElecLogs.Designer.cs">
+      <DependentUpon>DailyElecLogs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ErrorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ErrorForm.Designer.cs">
+      <DependentUpon>ErrorForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Models\Config.cs" />
     <Compile Include="ControlP.cs">
       <SubType>Form</SubType>
@@ -186,6 +205,13 @@
     <Compile Include="Repositories\Implementations\ArduinoCommunication.cs" />
     <Compile Include="Repositories\Implementations\WirelessCommunication.cs" />
     <Compile Include="Root.cs" />
+    <Compile Include="Warningform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Warningform.Designer.cs">
+      <DependentUpon>Warningform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="warnings.cs" />
     <Compile Include="Weatherform.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -221,7 +247,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="Repositories\ApplianceRepo.cs" />
     <Compile Include="Settings.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -231,6 +256,12 @@
     <Compile Include="Timer.cs" />
     <EmbeddedResource Include="ControlP.resx">
       <DependentUpon>ControlP.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DailyAlarmForm.resx">
+      <DependentUpon>DailyAlarmForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DailyElecLogs.resx">
+      <DependentUpon>DailyElecLogs.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Displayform.resx">
       <DependentUpon>Displayform.cs</DependentUpon>
@@ -244,11 +275,17 @@
     <EmbeddedResource Include="Editlabel.resx">
       <DependentUpon>Editlabel.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ErrorForm.resx">
+      <DependentUpon>ErrorForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Exitlogin.resx">
       <DependentUpon>Exitlogin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Productinfo.resx">
       <DependentUpon>Productinfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Warningform.resx">
+      <DependentUpon>Warningform.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Weatherform.resx">
       <DependentUpon>Weatherform.cs</DependentUpon>
@@ -285,7 +322,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Pictures\" />
     <Folder Include="Repositories\Interfaces\" />
   </ItemGroup>
   <ItemGroup>
@@ -374,6 +410,72 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\Exper3001.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\error-icon.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\errorimage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\errorimage1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Exper1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\warning.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\warning1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\errorimage2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Automation Audio.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\EjaLM.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\EjitLD.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Ra7itLD.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Ra7LM.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Ta2AC9.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Ta2AC12.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Ta2Beds.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Ta2HD.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Ta2HM.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Ta2Kit.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Ta2LR.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Ta2LRef.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Ta2WM.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\serverdesk.gif" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

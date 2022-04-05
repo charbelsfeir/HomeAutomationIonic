@@ -28,7 +28,7 @@ namespace Home
             label3.Text = "Label ID: " + Convert.ToString(numDevices);
             // var labels = tempArea.label;
             //label3.Text = "";
-            
+
         }
 
         public void setTopic(string topic)
@@ -48,7 +48,7 @@ namespace Home
                 {
                     deviceid = numDevices,
                     name = textboxDevName.Text,
-                    topic = textboxTopic.Text.Length>0? textboxTopic.Text:null,
+                    topic = textboxTopic.Text.Length > 0 ? textboxTopic.Text : null,
                     status = false,
                     timer = new Timer()
                     {
@@ -67,16 +67,22 @@ namespace Home
                         startstatus = false,
                         starttime = new DateTime()
                     },
-                   
+                    dailyalarm = new DailyAlarm()
+                    {
+                        status = false,
+                        starttime = new DateTime(),
+                        startstatus = false,
+                        endtime = new DateTime(),
+                        endstatus = false,
+                        DayName = "",
+                        elecstate = -1
+                    },
+
                 };
                 deviceToSave(device);
                 this.Close();
             }
-            else
-            {
-                MessageBox.Show("ok");
-
-            }
+            
         }
 
         private void Editlabel_Load(object sender, EventArgs e)

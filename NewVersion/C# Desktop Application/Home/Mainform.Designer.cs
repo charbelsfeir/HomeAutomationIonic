@@ -50,6 +50,21 @@
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
+            this.label17 = new System.Windows.Forms.Label();
+            this.outsidetemp = new System.Windows.Forms.Label();
+            this.label20 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.humiditynum = new System.Windows.Forms.Label();
+            this.label22 = new System.Windows.Forms.Label();
+            this.weatherupdate = new System.Windows.Forms.Label();
+            this.devicename = new System.Windows.Forms.Label();
+            this.editwireless = new System.Windows.Forms.Label();
+            this.warningNumber = new System.Windows.Forms.Label();
+            this.button2 = new System.Windows.Forms.Button();
+            this.label23 = new System.Windows.Forms.Label();
+            this.warninglabel = new System.Windows.Forms.Label();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.button1 = new System.Windows.Forms.Button();
             this.stopbtn = new System.Windows.Forms.Button();
             this.startbtn = new System.Windows.Forms.Button();
             this.exitbtn = new System.Windows.Forms.Button();
@@ -63,19 +78,6 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
-            this.label17 = new System.Windows.Forms.Label();
-            this.outsidetemp = new System.Windows.Forms.Label();
-            this.label20 = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.humiditynum = new System.Windows.Forms.Label();
-            this.label22 = new System.Windows.Forms.Label();
-            this.weatherupdate = new System.Windows.Forms.Label();
-            this.label21 = new System.Windows.Forms.Label();
-            this.label23 = new System.Windows.Forms.Label();
-            this.label24 = new System.Windows.Forms.Label();
-            this.devicename = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -97,7 +99,7 @@
             this.label4.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label4.Font = new System.Drawing.Font("Times New Roman", 15F);
             this.label4.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label4.Location = new System.Drawing.Point(16, 131);
+            this.label4.Location = new System.Drawing.Point(16, 122);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(118, 22);
             this.label4.TabIndex = 67;
@@ -109,7 +111,7 @@
             this.label5.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label5.Font = new System.Drawing.Font("Times New Roman", 15F);
             this.label5.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label5.Location = new System.Drawing.Point(15, 73);
+            this.label5.Location = new System.Drawing.Point(15, 70);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(124, 22);
             this.label5.TabIndex = 68;
@@ -121,7 +123,7 @@
             this.label18.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label18.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label18.ForeColor = System.Drawing.Color.Red;
-            this.label18.Location = new System.Drawing.Point(191, 159);
+            this.label18.Location = new System.Drawing.Point(191, 147);
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(32, 23);
             this.label18.TabIndex = 83;
@@ -133,7 +135,7 @@
             this.label7.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label7.Font = new System.Drawing.Font("Times New Roman", 15F);
             this.label7.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label7.Location = new System.Drawing.Point(16, 160);
+            this.label7.Location = new System.Drawing.Point(16, 148);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(115, 22);
             this.label7.TabIndex = 69;
@@ -145,7 +147,7 @@
             this.label19.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label19.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label19.ForeColor = System.Drawing.Color.Red;
-            this.label19.Location = new System.Drawing.Point(191, 131);
+            this.label19.Location = new System.Drawing.Point(191, 122);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(32, 23);
             this.label19.TabIndex = 82;
@@ -157,7 +159,7 @@
             this.label8.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label8.Font = new System.Drawing.Font("Times New Roman", 15F);
             this.label8.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label8.Location = new System.Drawing.Point(16, 101);
+            this.label8.Location = new System.Drawing.Point(16, 96);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(98, 22);
             this.label8.TabIndex = 70;
@@ -170,7 +172,7 @@
             this.label16.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.label16.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label16.ForeColor = System.Drawing.Color.Red;
-            this.label16.Location = new System.Drawing.Point(194, 101);
+            this.label16.Location = new System.Drawing.Point(194, 96);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(29, 23);
             this.label16.TabIndex = 81;
@@ -182,7 +184,7 @@
             this.label15.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label15.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label15.ForeColor = System.Drawing.Color.Red;
-            this.label15.Location = new System.Drawing.Point(195, 73);
+            this.label15.Location = new System.Drawing.Point(195, 70);
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(24, 23);
             this.label15.TabIndex = 80;
@@ -196,9 +198,9 @@
             this.txtVoltage.ForeColor = System.Drawing.SystemColors.ControlText;
             this.txtVoltage.Location = new System.Drawing.Point(147, 44);
             this.txtVoltage.Name = "txtVoltage";
-            this.txtVoltage.Size = new System.Drawing.Size(40, 23);
+            this.txtVoltage.Size = new System.Drawing.Size(27, 23);
             this.txtVoltage.TabIndex = 73;
-            this.txtVoltage.Text = "233";
+            this.txtVoltage.Text = "-1";
             // 
             // label14
             // 
@@ -218,7 +220,7 @@
             this.labelTotalAmper.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.labelTotalAmper.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.labelTotalAmper.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.labelTotalAmper.Location = new System.Drawing.Point(144, 73);
+            this.labelTotalAmper.Location = new System.Drawing.Point(144, 70);
             this.labelTotalAmper.Name = "labelTotalAmper";
             this.labelTotalAmper.Size = new System.Drawing.Size(45, 23);
             this.labelTotalAmper.TabIndex = 74;
@@ -230,7 +232,7 @@
             this.txtPower.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.txtPower.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.txtPower.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.txtPower.Location = new System.Drawing.Point(144, 101);
+            this.txtPower.Location = new System.Drawing.Point(144, 96);
             this.txtPower.Name = "txtPower";
             this.txtPower.Size = new System.Drawing.Size(45, 23);
             this.txtPower.TabIndex = 75;
@@ -242,7 +244,7 @@
             this.housetemp.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.housetemp.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.housetemp.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.housetemp.Location = new System.Drawing.Point(151, 160);
+            this.housetemp.Location = new System.Drawing.Point(151, 148);
             this.housetemp.Name = "housetemp";
             this.housetemp.Size = new System.Drawing.Size(30, 23);
             this.housetemp.TabIndex = 77;
@@ -254,7 +256,7 @@
             this.heatertemp.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.heatertemp.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.heatertemp.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.heatertemp.Location = new System.Drawing.Point(151, 131);
+            this.heatertemp.Location = new System.Drawing.Point(151, 122);
             this.heatertemp.Name = "heatertemp";
             this.heatertemp.Size = new System.Drawing.Size(30, 23);
             this.heatertemp.TabIndex = 76;
@@ -310,12 +312,13 @@
             // 
             // label12
             // 
+            this.label12.AutoSize = true;
             this.label12.BackColor = System.Drawing.Color.RosyBrown;
             this.label12.Font = new System.Drawing.Font("Times New Roman", 17F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.ForeColor = System.Drawing.Color.Yellow;
-            this.label12.Location = new System.Drawing.Point(972, 6);
+            this.label12.Location = new System.Drawing.Point(972, 5);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(275, 22);
+            this.label12.Size = new System.Drawing.Size(157, 26);
             this.label12.TabIndex = 99;
             this.label12.Text = "22/22/22/22 222";
             this.label12.Click += new System.EventHandler(this.Label12_Click);
@@ -325,12 +328,187 @@
             this.label13.BackColor = System.Drawing.Color.RosyBrown;
             this.label13.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label13.ForeColor = System.Drawing.Color.Yellow;
-            this.label13.Location = new System.Drawing.Point(42, 9);
+            this.label13.Location = new System.Drawing.Point(40, 7);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(151, 22);
+            this.label13.Size = new System.Drawing.Size(117, 22);
             this.label13.TabIndex = 100;
             this.label13.Text = "Product Info";
             this.label13.Click += new System.EventHandler(this.Label13_Click);
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.label17.Font = new System.Drawing.Font("Times New Roman", 15F);
+            this.label17.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label17.Location = new System.Drawing.Point(12, 178);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(126, 22);
+            this.label17.TabIndex = 102;
+            this.label17.Text = "Outside Temp:";
+            // 
+            // outsidetemp
+            // 
+            this.outsidetemp.AutoSize = true;
+            this.outsidetemp.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.outsidetemp.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.outsidetemp.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.outsidetemp.Location = new System.Drawing.Point(151, 177);
+            this.outsidetemp.Name = "outsidetemp";
+            this.outsidetemp.Size = new System.Drawing.Size(30, 23);
+            this.outsidetemp.TabIndex = 103;
+            this.outsidetemp.Text = "23";
+            // 
+            // label20
+            // 
+            this.label20.AutoSize = true;
+            this.label20.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.label20.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.label20.ForeColor = System.Drawing.Color.Red;
+            this.label20.Location = new System.Drawing.Point(189, 178);
+            this.label20.Name = "label20";
+            this.label20.Size = new System.Drawing.Size(32, 23);
+            this.label20.TabIndex = 104;
+            this.label20.Text = "°C";
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.label9.Font = new System.Drawing.Font("Times New Roman", 15F);
+            this.label9.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label9.Location = new System.Drawing.Point(16, 202);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(89, 22);
+            this.label9.TabIndex = 106;
+            this.label9.Text = "Humidity:";
+            // 
+            // humiditynum
+            // 
+            this.humiditynum.AutoSize = true;
+            this.humiditynum.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.humiditynum.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.humiditynum.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.humiditynum.Location = new System.Drawing.Point(151, 202);
+            this.humiditynum.Name = "humiditynum";
+            this.humiditynum.Size = new System.Drawing.Size(30, 23);
+            this.humiditynum.TabIndex = 107;
+            this.humiditynum.Text = "23";
+            // 
+            // label22
+            // 
+            this.label22.AutoSize = true;
+            this.label22.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.label22.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.label22.ForeColor = System.Drawing.Color.Red;
+            this.label22.Location = new System.Drawing.Point(190, 202);
+            this.label22.Name = "label22";
+            this.label22.Size = new System.Drawing.Size(28, 23);
+            this.label22.TabIndex = 108;
+            this.label22.Text = "%";
+            // 
+            // weatherupdate
+            // 
+            this.weatherupdate.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.weatherupdate.Location = new System.Drawing.Point(56, 296);
+            this.weatherupdate.Name = "weatherupdate";
+            this.weatherupdate.Size = new System.Drawing.Size(128, 24);
+            this.weatherupdate.TabIndex = 114;
+            this.weatherupdate.Text = "label21";
+            this.weatherupdate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // devicename
+            // 
+            this.devicename.AutoSize = true;
+            this.devicename.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.devicename.Location = new System.Drawing.Point(621, 439);
+            this.devicename.Name = "devicename";
+            this.devicename.Size = new System.Drawing.Size(118, 22);
+            this.devicename.TabIndex = 118;
+            this.devicename.Text = "Device Name";
+            this.devicename.Visible = false;
+            // 
+            // editwireless
+            // 
+            this.editwireless.AutoSize = true;
+            this.editwireless.BackColor = System.Drawing.Color.Red;
+            this.editwireless.Font = new System.Drawing.Font("Times New Roman", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.editwireless.Location = new System.Drawing.Point(459, 2);
+            this.editwireless.Name = "editwireless";
+            this.editwireless.Size = new System.Drawing.Size(325, 31);
+            this.editwireless.TabIndex = 119;
+            this.editwireless.Text = "Set Wireless Device Position";
+            this.editwireless.Visible = false;
+            // 
+            // warningNumber
+            // 
+            this.warningNumber.AutoSize = true;
+            this.warningNumber.Location = new System.Drawing.Point(221, 247);
+            this.warningNumber.Name = "warningNumber";
+            this.warningNumber.Size = new System.Drawing.Size(25, 13);
+            this.warningNumber.TabIndex = 121;
+            this.warningNumber.Text = "211";
+            this.warningNumber.Visible = false;
+            // 
+            // button2
+            // 
+            this.button2.BackColor = System.Drawing.Color.Transparent;
+            this.button2.FlatAppearance.BorderSize = 0;
+            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button2.Image = global::Home.Properties.Resources.serverdesk;
+            this.button2.Location = new System.Drawing.Point(1196, 872);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(75, 78);
+            this.button2.TabIndex = 124;
+            this.button2.UseVisualStyleBackColor = false;
+            this.button2.Click += new System.EventHandler(this.Button2_Click);
+            // 
+            // label23
+            // 
+            this.label23.BackColor = System.Drawing.Color.White;
+            this.label23.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label23.ForeColor = System.Drawing.Color.Yellow;
+            this.label23.Image = global::Home.Properties.Resources.errorimage2;
+            this.label23.Location = new System.Drawing.Point(15, 247);
+            this.label23.Name = "label23";
+            this.label23.Size = new System.Drawing.Size(57, 46);
+            this.label23.TabIndex = 123;
+            this.label23.Visible = false;
+            this.label23.Click += new System.EventHandler(this.Label23_Click);
+            // 
+            // warninglabel
+            // 
+            this.warninglabel.BackColor = System.Drawing.Color.White;
+            this.warninglabel.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.warninglabel.ForeColor = System.Drawing.Color.Yellow;
+            this.warninglabel.Image = global::Home.Properties.Resources.warning1;
+            this.warninglabel.Location = new System.Drawing.Point(187, 247);
+            this.warninglabel.Name = "warninglabel";
+            this.warninglabel.Size = new System.Drawing.Size(57, 46);
+            this.warninglabel.TabIndex = 120;
+            this.warninglabel.Visible = false;
+            this.warninglabel.Click += new System.EventHandler(this.Warninglabel_Click);
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Location = new System.Drawing.Point(85, 235);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(65, 60);
+            this.pictureBox1.TabIndex = 105;
+            this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.PictureBox1_Click);
+            // 
+            // button1
+            // 
+            this.button1.BackColor = System.Drawing.Color.Transparent;
+            this.button1.FlatAppearance.BorderSize = 0;
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Image = global::Home.Properties.Resources.cameratwo2;
+            this.button1.Location = new System.Drawing.Point(1194, 781);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(75, 78);
+            this.button1.TabIndex = 101;
+            this.button1.UseVisualStyleBackColor = false;
             // 
             // stopbtn
             // 
@@ -338,7 +516,7 @@
             this.stopbtn.Enabled = false;
             this.stopbtn.FlatAppearance.BorderSize = 0;
             this.stopbtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.stopbtn.Location = new System.Drawing.Point(804, 943);
+            this.stopbtn.Location = new System.Drawing.Point(762, 943);
             this.stopbtn.Name = "stopbtn";
             this.stopbtn.Size = new System.Drawing.Size(58, 57);
             this.stopbtn.TabIndex = 97;
@@ -351,7 +529,7 @@
             this.startbtn.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("startbtn.BackgroundImage")));
             this.startbtn.FlatAppearance.BorderSize = 0;
             this.startbtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.startbtn.Location = new System.Drawing.Point(588, 943);
+            this.startbtn.Location = new System.Drawing.Point(546, 943);
             this.startbtn.Name = "startbtn";
             this.startbtn.Size = new System.Drawing.Size(59, 51);
             this.startbtn.TabIndex = 96;
@@ -365,7 +543,7 @@
             this.exitbtn.FlatAppearance.BorderSize = 0;
             this.exitbtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.exitbtn.Image = ((System.Drawing.Image)(resources.GetObject("exitbtn.Image")));
-            this.exitbtn.Location = new System.Drawing.Point(1182, 932);
+            this.exitbtn.Location = new System.Drawing.Point(1087, 932);
             this.exitbtn.Name = "exitbtn";
             this.exitbtn.Size = new System.Drawing.Size(90, 78);
             this.exitbtn.TabIndex = 95;
@@ -378,7 +556,7 @@
             this.refreshbtn.FlatAppearance.BorderSize = 0;
             this.refreshbtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.refreshbtn.Image = ((System.Drawing.Image)(resources.GetObject("refreshbtn.Image")));
-            this.refreshbtn.Location = new System.Drawing.Point(288, 932);
+            this.refreshbtn.Location = new System.Drawing.Point(250, 932);
             this.refreshbtn.Name = "refreshbtn";
             this.refreshbtn.Size = new System.Drawing.Size(90, 78);
             this.refreshbtn.TabIndex = 94;
@@ -390,7 +568,7 @@
             this.settingsbtn.FlatAppearance.BorderSize = 0;
             this.settingsbtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.settingsbtn.Image = ((System.Drawing.Image)(resources.GetObject("settingsbtn.Image")));
-            this.settingsbtn.Location = new System.Drawing.Point(920, 932);
+            this.settingsbtn.Location = new System.Drawing.Point(859, 932);
             this.settingsbtn.Name = "settingsbtn";
             this.settingsbtn.Size = new System.Drawing.Size(90, 78);
             this.settingsbtn.TabIndex = 93;
@@ -403,7 +581,7 @@
             this.displaybtn.FlatAppearance.BorderSize = 0;
             this.displaybtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.displaybtn.Image = ((System.Drawing.Image)(resources.GetObject("displaybtn.Image")));
-            this.displaybtn.Location = new System.Drawing.Point(154, 932);
+            this.displaybtn.Location = new System.Drawing.Point(120, 932);
             this.displaybtn.Name = "displaybtn";
             this.displaybtn.Size = new System.Drawing.Size(90, 78);
             this.displaybtn.TabIndex = 92;
@@ -415,7 +593,7 @@
             this.editbtn.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("editbtn.BackgroundImage")));
             this.editbtn.FlatAppearance.BorderSize = 0;
             this.editbtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.editbtn.Location = new System.Drawing.Point(693, 932);
+            this.editbtn.Location = new System.Drawing.Point(651, 932);
             this.editbtn.Name = "editbtn";
             this.editbtn.Size = new System.Drawing.Size(80, 78);
             this.editbtn.TabIndex = 91;
@@ -440,7 +618,7 @@
             this.logsbtn.FlatAppearance.BorderSize = 0;
             this.logsbtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.logsbtn.Image = ((System.Drawing.Image)(resources.GetObject("logsbtn.Image")));
-            this.logsbtn.Location = new System.Drawing.Point(1052, 932);
+            this.logsbtn.Location = new System.Drawing.Point(977, 932);
             this.logsbtn.Name = "logsbtn";
             this.logsbtn.Size = new System.Drawing.Size(90, 78);
             this.logsbtn.TabIndex = 89;
@@ -453,7 +631,7 @@
             this.controlp.FlatAppearance.BorderSize = 0;
             this.controlp.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.controlp.Image = ((System.Drawing.Image)(resources.GetObject("controlp.Image")));
-            this.controlp.Location = new System.Drawing.Point(432, 932);
+            this.controlp.Location = new System.Drawing.Point(390, 932);
             this.controlp.Name = "controlp";
             this.controlp.Size = new System.Drawing.Size(90, 78);
             this.controlp.TabIndex = 88;
@@ -469,189 +647,42 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(83, 79);
             this.label3.TabIndex = 3;
+            this.label3.Click += new System.EventHandler(this.Label3_Click);
             // 
             // label2
             // 
             this.label2.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.label2.ForeColor = System.Drawing.Color.LightGray;
             this.label2.Image = ((System.Drawing.Image)(resources.GetObject("label2.Image")));
             this.label2.Location = new System.Drawing.Point(27, 324);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(83, 79);
             this.label2.TabIndex = 2;
+            this.label2.Click += new System.EventHandler(this.Label2_Click);
             // 
             // label1
             // 
-            this.label1.Image = ((System.Drawing.Image)(resources.GetObject("label1.Image")));
-            this.label1.Location = new System.Drawing.Point(-2, -6);
+            this.label1.Image = global::Home.Properties.Resources.Exper1;
+            this.label1.Location = new System.Drawing.Point(-2, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(1275, 950);
             this.label1.TabIndex = 0;
             this.label1.Click += new System.EventHandler(this.Label1_Click);
-            // 
-            // button1
-            // 
-            this.button1.BackColor = System.Drawing.Color.Transparent;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Image = global::Home.Properties.Resources.cameratwo2;
-            this.button1.Location = new System.Drawing.Point(1197, 774);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 78);
-            this.button1.TabIndex = 101;
-            this.button1.UseVisualStyleBackColor = false;
-            // 
-            // label17
-            // 
-            this.label17.AutoSize = true;
-            this.label17.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label17.Font = new System.Drawing.Font("Times New Roman", 15F);
-            this.label17.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label17.Location = new System.Drawing.Point(12, 190);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(126, 22);
-            this.label17.TabIndex = 102;
-            this.label17.Text = "Outside Temp:";
-            this.label17.Click += new System.EventHandler(this.Label17_Click);
-            // 
-            // outsidetemp
-            // 
-            this.outsidetemp.AutoSize = true;
-            this.outsidetemp.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.outsidetemp.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.outsidetemp.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.outsidetemp.Location = new System.Drawing.Point(151, 189);
-            this.outsidetemp.Name = "outsidetemp";
-            this.outsidetemp.Size = new System.Drawing.Size(30, 23);
-            this.outsidetemp.TabIndex = 103;
-            this.outsidetemp.Text = "23";
-            // 
-            // label20
-            // 
-            this.label20.AutoSize = true;
-            this.label20.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label20.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.label20.ForeColor = System.Drawing.Color.Red;
-            this.label20.Location = new System.Drawing.Point(189, 190);
-            this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(32, 23);
-            this.label20.TabIndex = 104;
-            this.label20.Text = "°C";
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Location = new System.Drawing.Point(94, 241);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(65, 60);
-            this.pictureBox1.TabIndex = 105;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.PictureBox1_Click);
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label9.Font = new System.Drawing.Font("Times New Roman", 15F);
-            this.label9.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label9.Location = new System.Drawing.Point(16, 214);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(89, 22);
-            this.label9.TabIndex = 106;
-            this.label9.Text = "Humidity:";
-            // 
-            // humiditynum
-            // 
-            this.humiditynum.AutoSize = true;
-            this.humiditynum.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.humiditynum.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.humiditynum.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.humiditynum.Location = new System.Drawing.Point(151, 214);
-            this.humiditynum.Name = "humiditynum";
-            this.humiditynum.Size = new System.Drawing.Size(30, 23);
-            this.humiditynum.TabIndex = 107;
-            this.humiditynum.Text = "23";
-            // 
-            // label22
-            // 
-            this.label22.AutoSize = true;
-            this.label22.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label22.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.label22.ForeColor = System.Drawing.Color.Red;
-            this.label22.Location = new System.Drawing.Point(190, 214);
-            this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(28, 23);
-            this.label22.TabIndex = 108;
-            this.label22.Text = "%";
-            // 
-            // weatherupdate
-            // 
-            this.weatherupdate.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.weatherupdate.Location = new System.Drawing.Point(65, 302);
-            this.weatherupdate.Name = "weatherupdate";
-            this.weatherupdate.Size = new System.Drawing.Size(128, 24);
-            this.weatherupdate.TabIndex = 114;
-            this.weatherupdate.Text = "label21";
-            this.weatherupdate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.weatherupdate.Click += new System.EventHandler(this.Weatherupdate_Click);
-            // 
-            // label21
-            // 
-            this.label21.BackColor = System.Drawing.Color.RosyBrown;
-            this.label21.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label21.ForeColor = System.Drawing.Color.Yellow;
-            this.label21.Location = new System.Drawing.Point(297, 8);
-            this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(63, 22);
-            this.label21.TabIndex = 115;
-            this.label21.Text = "dawle";
-            this.label21.Click += new System.EventHandler(this.Label21_Click);
-            // 
-            // label23
-            // 
-            this.label23.BackColor = System.Drawing.Color.RosyBrown;
-            this.label23.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label23.ForeColor = System.Drawing.Color.Yellow;
-            this.label23.Location = new System.Drawing.Point(384, 8);
-            this.label23.Name = "label23";
-            this.label23.Size = new System.Drawing.Size(68, 22);
-            this.label23.TabIndex = 116;
-            this.label23.Text = "moteur";
-            this.label23.Click += new System.EventHandler(this.Label23_Click);
-            // 
-            // label24
-            // 
-            this.label24.BackColor = System.Drawing.Color.RosyBrown;
-            this.label24.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label24.ForeColor = System.Drawing.Color.Yellow;
-            this.label24.Location = new System.Drawing.Point(477, 9);
-            this.label24.Name = "label24";
-            this.label24.Size = new System.Drawing.Size(68, 22);
-            this.label24.TabIndex = 117;
-            this.label24.Text = "solar";
-            this.label24.Click += new System.EventHandler(this.Label24_Click);
-            // 
-            // devicename
-            // 
-            this.devicename.AutoSize = true;
-            this.devicename.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.devicename.Location = new System.Drawing.Point(621, 439);
-            this.devicename.Name = "devicename";
-            this.devicename.Size = new System.Drawing.Size(118, 22);
-            this.devicename.TabIndex = 118;
-            this.devicename.Text = "Device Name";
-            this.devicename.Visible = false;
             // 
             // Mainform
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.ClientSize = new System.Drawing.Size(1278, 786);
+            this.ClientSize = new System.Drawing.Size(1278, 1022);
             this.ControlBox = false;
+            this.Controls.Add(this.button2);
+            this.Controls.Add(this.label23);
+            this.Controls.Add(this.warningNumber);
+            this.Controls.Add(this.warninglabel);
+            this.Controls.Add(this.editwireless);
             this.Controls.Add(this.label13);
             this.Controls.Add(this.devicename);
-            this.Controls.Add(this.label24);
-            this.Controls.Add(this.label23);
-            this.Controls.Add(this.label21);
             this.Controls.Add(this.weatherupdate);
             this.Controls.Add(this.label22);
             this.Controls.Add(this.humiditynum);
@@ -751,10 +782,12 @@
         private System.Windows.Forms.Label humiditynum;
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.Label weatherupdate;
-        private System.Windows.Forms.Label label21;
-        private System.Windows.Forms.Label label23;
-        private System.Windows.Forms.Label label24;
         private System.Windows.Forms.Label devicename;
+        private System.Windows.Forms.Label editwireless;
+        private System.Windows.Forms.Label warninglabel;
+        private System.Windows.Forms.Label warningNumber;
+        public System.Windows.Forms.Label label23;
+        private System.Windows.Forms.Button button2;
     }
 }
 

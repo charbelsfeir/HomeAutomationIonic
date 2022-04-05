@@ -23,7 +23,40 @@ namespace Home
             passbox.Select();
             process.StartInfo.FileName = ("C:\\windows\\system32\\osk.exe");
             process.Start();
+            this.KeyUp += new KeyEventHandler(
+                (sender, e) => Exit_KeyUp(sender, e, logged));
             //  Process myprocess = Process.Start("C:\\windows\\system32\\osk.exe");
+        }
+
+        private void Exit_KeyUp(object sender, KeyEventArgs e, LoginClass logged)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                if (!File.Exists(@"Login.json"))
+                {
+                    logged.password = "admin";
+                }
+                if (passbox.Text == logged.password)
+                {
+                    this.Close();
+                    logged.isExited = true;
+                    process.Kill();
+                    Environment.Exit(1);
+                }
+                else if (passbox.Text != logged.password)
+                {
+                    if (passbox.Text == "")
+                    {
+                        Passerror.Text = "You have to enter the Password";
+                        Passerror.Show();
+                    }
+                    else
+                    {
+                        Passerror.Text = "You have entered the wrong Password";
+                        Passerror.Show();
+                    }
+                }
+            }
         }
 
         private void OpenMain(object sender, EventArgs e)
@@ -43,37 +76,31 @@ namespace Home
         }
         private void Log_Click(object sender, EventArgs e, LoginClass logged)
         {
-            //var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
             if (!File.Exists(@"Login.json"))
             {
-               // logged.username = "admin";
                 logged.password = "admin";
             }
-            
-                if (passbox.Text == logged.password)
-                {
-                    this.Close();
-                    logged.isExited = true;
+            if (passbox.Text == logged.password)
+            {
+                this.Close();
+                logged.isExited = true;
                 process.Kill();
-                    Environment.Exit(1);
-                }
-                else if (passbox.Text != logged.password)
-                {
-                   
-                    if (passbox.Text == "")
-                    {
-                        Passerror.Text = "You have to enter the Password";
-                        Passerror.Show();
-                    }
-                    else
-                    {
-                        Passerror.Text = "You have entered the wrong Password";
-                        Passerror.Show();
-                    }
+                Environment.Exit(1);
+            }
+            else if (passbox.Text != logged.password)
+            {
 
+                if (passbox.Text == "")
+                {
+                    Passerror.Text = "You have to enter the Password";
+                    Passerror.Show();
                 }
-            
-           
+                else
+                {
+                    Passerror.Text = "You have entered the wrong Password";
+                    Passerror.Show();
+                }
+            }
         }
 
         private void Cancel_Click(object sender, EventArgs e)

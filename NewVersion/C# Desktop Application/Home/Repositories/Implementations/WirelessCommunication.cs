@@ -25,7 +25,7 @@ namespace Home.Repositories.Implementations
             return BitConverter.ToString(sign).Replace("-", string.Empty);
         }
     }
-    
+
     public class WirelessCommunication
     {
         private const string FirstConnectionTopic = "tele/+/INFO1";
@@ -34,9 +34,9 @@ namespace Home.Repositories.Implementations
         //private string topicReceived, messgeReceived;
         private MqttClient mqttClient;
         private ReceivedWirelessMessage callback;
-       
 
-        public WirelessCommunication(ReceivedWirelessMessage callback, int port = 1883, string broker = "192.168.43.2")
+
+        public WirelessCommunication(Mainform mainform, ReceivedWirelessMessage callback, int port = 1883, string broker = "192.168.16.170")
         {
             string productKey = "a1X2bEn****";
             string deviceName = "homeassistant";
@@ -60,17 +60,8 @@ namespace Home.Repositories.Implementations
         {
             string topic = e.Topic;
             string message = Encoding.Default.GetString(e.Message);
-            //if (e.Topic.StartsWith("tele"))
-            //    publishTopic("esp1", "POWER", "on");
             this.callback(topic, message);
-            //ReceivedWirelessMessage receivedWirelessMessage = MessageCallback;
         }
-
-        /*public void MessageCallback(ReceivedWirelessMessage receivedWirelessMessage)
-        {
-            receivedWirelessMessage(topicReceived, messgeReceived);
-        }*/
-
         public void publishTopic(string firstArg, string secondArg, string data)
         {
             Debug.WriteLine("Sending to topic " + string.Format(CmndTopic, firstArg, secondArg));

@@ -21,7 +21,7 @@ namespace Home
         public List<Point> points;
         public Action<Device> timerToShow;
         public DateTime EventDate { get; private set; }
-        public ControlP(List<Device> devices,List<Logsrow> rows)
+        public ControlP(List<Device> devices, List<Logsrow> rows)
         {
             this.devices = devices;
             InitializeComponent();
@@ -31,9 +31,11 @@ namespace Home
             endalarm.Text = DateTime.Now.ToString();
             groupBox3.Visible = false;
             int xlocation = 65;
+            Delete_TimerAlarm(rows);
             int ylocation = 195;
             savealarms(rows);
             savetimers(rows);
+            savedaily(rows);
             this.devices.ForEach(device =>
             {
 
@@ -68,7 +70,6 @@ namespace Home
                 }
                 this.Controls.Add(device.deviceRadiobtn);
             });
-
         }
 
         System.Windows.Forms.Timer timerHideLabel = new System.Windows.Forms.Timer();
@@ -145,10 +146,10 @@ namespace Home
             string strResulatJson = JsonConvert.SerializeObject(devices);
             File.WriteAllText(@"AreaInfo.json", strResulatJson);
         }
-        private void Save_Logs(List<Logsrow>rows)
+        private void Save_Logs(List<Logsrow> rows)
         {
-                string strResulatJson = JsonConvert.SerializeObject(rows);
-                File.WriteAllText(@"LogsRows.json", strResulatJson);
+            string strResulatJson = JsonConvert.SerializeObject(rows);
+            File.WriteAllText(@"LogsRows.json", strResulatJson);
         }
         public void Alarm(List<Device> devices, List<Logsrow> rows)
         {
@@ -161,7 +162,6 @@ namespace Home
                     {
                         if (on.Checked == true)
                         {
-
                             device.alarm.status = true;
                             device.alarm.startstatus = false;
                             device.alarm.endstatus = true;
@@ -227,7 +227,7 @@ namespace Home
                             });
                             Save_Logs(rows);
                         }
-                        
+
                     }
                     else
                     {
@@ -327,7 +327,7 @@ namespace Home
                                     MessageBox.Show("Select ONLY one Time Mode");
                                 }
 
-                                
+
                             }
                             else if (on.Checked == false && off.Checked == false)
                             {
@@ -389,15 +389,19 @@ namespace Home
         }
         private void savetimers(List<Logsrow> rows)
         {
-           timerSave.Click += new EventHandler((sender, e) => TimerSave_Click(sender, e, rows));
+            timerSave.Click += new EventHandler((sender, e) => TimerSave_Click(sender, e, rows));
+        }
+        private void savedaily(List<Logsrow> rows)
+        {
+            dailyalarm.Click += new EventHandler((sender, e) => Dailyalarm_Click(sender, e, rows));
         }
         private void Delete_TimerAlarm(List<Logsrow> rows)
         {
-           deletetimeralarm.Click += new EventHandler((sender, e) => Deletetimeralarm_Click(sender, e, rows));
+            deletetimeralarm.Click += new EventHandler((sender, e) => Deletetimeralarm_Click(sender, e, rows));
         }
-        private void Savealarm_Click(object sender, EventArgs e,List<Logsrow>rows)
+        private void Savealarm_Click(object sender, EventArgs e, List<Logsrow> rows)
         {
-            this.Alarm(devices,rows);
+            this.Alarm(devices, rows);
             groupBox3.Visible = false;
         }
 
@@ -422,7 +426,7 @@ namespace Home
 
         }
 
-        private void TimerSave_Click(object sender, EventArgs e,List<Logsrow>rows)
+        private void TimerSave_Click(object sender, EventArgs e, List<Logsrow> rows)
         {
             groupBox3.Visible = false;
             if (Timerbox.Text == "")
@@ -431,7 +435,7 @@ namespace Home
             }
             else
             {
-                this.Timer(devices,rows);
+                this.Timer(devices, rows);
             }
         }
 
@@ -449,75 +453,77 @@ namespace Home
         {
 
         }
-        private void deleteAlarmsTimers(List<Device> devices,List<Logsrow>rows)
+        private void deleteAlarmsTimers(List<Logsrow> rows)
         {
-            this.devices = devices;
-            this.devices.ForEach(device =>
+            //this.devices = devices;
+            Device device = devices.Where(dev => dev.deviceRadiobtn.Checked == true).FirstOrDefault();
+            //this.devices.ForEach(device =>
+            //{
+            Debug.WriteLine("Timer " + device.timer.status);
+            if (device.deviceRadiobtn.Checked == true)
             {
-                if (device.deviceRadiobtn.Checked == true)
+                //Timer
+                if (device.timer.status == true)
                 {
-                    //Timer
-                    if (device.timer.status == true)
+
+                    label6.Visible = true;
+                    label6.Text = "Deleted";
+                    timerHideLabel.Interval = 2000; // Five seconds.
+                    timerHideLabel.Tick += TimerHideLabel_Tick;
+                    timerHideLabel.Start();
+                    if (rows == null)
                     {
-                        
-                        label6.Visible = true;
-                        label6.Text = "Deleted";
-                        timerHideLabel.Interval = 2000; // Five seconds.
-                        timerHideLabel.Tick += TimerHideLabel_Tick;
-                        timerHideLabel.Start();
-                        if (rows == null)
-                        {
-                            rows = new List<Logsrow>();
-                        }
-                        rows.Add(new Logsrow()
-                        {
-                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                            name = device.name,
-                            action = "Timer",
-                            value = device.timer.time +" "+ device.timer.timeMode,
-                            status = "Deleted"
-                        });
-                        device.timer.status = false;
-                        device.timer.starttime = new DateTime();
-                        device.timer.onoff = false;
-                        device.timer.time = 0;
-                        device.timer.timeMode = "None";
-                        device.timer.endtime = new DateTime();
+                        rows = new List<Logsrow>();
                     }
-                    //alarm
-                    if (device.alarm.status == true)
+                    rows.Add(new Logsrow()
                     {
-                        label6.Visible = true;
-                        label6.Text = "Deleted";
-                        timerHideLabel.Interval = 2000; // Five seconds.
-                        timerHideLabel.Tick += TimerHideLabel_Tick;
-                        timerHideLabel.Start();
-                        if (rows == null)
-                        {
-                            rows = new List<Logsrow>();
-                        }
-                        rows.Add(new Logsrow()
-                        {
-                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                            name = device.name,
-                            action = "Alarm",
-                            value = "Deleted",
-                            status = "Deleted"
-                        });
-                        device.alarm.status = false;
-                        device.alarm.startstatus = false;
-                        device.alarm.starttime = new DateTime();
-                        device.alarm.endstatus = false;
-                        device.alarm.endtime = new DateTime();
-                    }
-                    device.area.areaLabel.Text = device.name;
+                        datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                        name = device.name,
+                        action = "Timer",
+                        value = device.timer.time + " " + device.timer.timeMode,
+                        status = "Deleted"
+                    });
+                    device.timer.status = false;
+                    device.timer.starttime = new DateTime();
+                    device.timer.onoff = false;
+                    device.timer.time = 0;
+                    device.timer.timeMode = "None";
+                    device.timer.endtime = new DateTime();
                 }
-            });
+                //alarm
+                if (device.alarm.status == true)
+                {
+                    label6.Visible = true;
+                    label6.Text = "Deleted";
+                    timerHideLabel.Interval = 2000; // Five seconds.
+                    timerHideLabel.Tick += TimerHideLabel_Tick;
+                    timerHideLabel.Start();
+                    if (rows == null)
+                    {
+                        rows = new List<Logsrow>();
+                    }
+                    rows.Add(new Logsrow()
+                    {
+                        datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                        name = device.name,
+                        action = "Alarm",
+                        value = "Deleted",
+                        status = "Deleted"
+                    });
+                    device.alarm.status = false;
+                    device.alarm.startstatus = false;
+                    device.alarm.starttime = new DateTime();
+                    device.alarm.endstatus = false;
+                    device.alarm.endtime = new DateTime();
+                }
+                device.area.areaLabel.Text = device.name;
+            }
+            //});
             Save_TimerAlarm();
         }
-        private void Deletetimeralarm_Click(object sender, EventArgs e,List<Logsrow>rows)
+        private void Deletetimeralarm_Click(object sender, EventArgs e, List<Logsrow> rows)
         {
-            this.deleteAlarmsTimers(devices,rows);
+            this.deleteAlarmsTimers(rows);
         }
 
         private void One_Click(object sender, EventArgs e)
@@ -651,6 +657,12 @@ namespace Home
         private void Label5_Click(object sender, EventArgs e)
         {
             SendKeys.Send(" ");
+        }
+
+        private void Dailyalarm_Click(object sender, EventArgs e,List<Logsrow> rows)
+        {
+            DailyAlarmForm form = new DailyAlarmForm(devices, rows);
+            form.ShowDialog();
         }
     }
 }

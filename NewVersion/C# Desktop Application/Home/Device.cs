@@ -24,6 +24,7 @@ namespace Home
         public string topic { get; set; }
 
         public Alarm alarm { get; set; }
+        public DailyAlarm dailyalarm { get; set; }
         [JsonIgnore]
         public RadioButton deviceRadiobtn { get; set; }
         [JsonIgnore]
@@ -62,20 +63,21 @@ namespace Home
         public bool solarEnable { get; set; }
         public bool solarStartup { get; set; }
 
-        public List<Logsrow> rows { get; set; }
-        
+        // public List<Logsrow> rows { get; set; }
 
-        public void initDevice()
+
+        public void initDevice(List<Device>devices,List<Logsrow>rows,Mainform mainform)
         {
             btnOnOff.Click += BtnOnOff_Click;
-            btnDetails.Click += BtnDetails_Click;
+            //btnDetails.Click += BtnDetails_Click;
+            btnDetails.Click += new EventHandler((sender, e) => BtnDetails_Click(sender, e, devices,rows,mainform));
             
         }
 
         public int CalculatePinState()
         {
             //int firstResult = (int)Math.Pow(2, deviceid + 1) + (status ? 1 : 0);
-            Debug.WriteLine("Device "+deviceid+" status "+status+" Sending " + (deviceid * 2 + (status ? 0 : 1)));
+          // Debug.WriteLine("Device "+deviceid+" status "+status+" Sending " + (deviceid * 2 + (status ? 0 : 1)));
             return deviceid * 2 + (status ? 0 : 1);
             //if(firstResult>=256)
             //{
@@ -84,10 +86,10 @@ namespace Home
             //return new int[] { firstResult, 64 };
         }
 
-        private void BtnDetails_Click(object sender, EventArgs e)
+        private void BtnDetails_Click(object sender, EventArgs e,List<Device>devices,List<Logsrow>rows,Mainform mainform)
         {
             this.form.Hide();
-            detailform f = new detailform(this);
+            detailform f = new detailform(this,devices,rows,mainform);
             f.ShowDialog();
 
 

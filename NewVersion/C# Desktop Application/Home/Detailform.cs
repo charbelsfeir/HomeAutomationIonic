@@ -18,9 +18,10 @@ namespace Home
         public List<Point> points;
         private Device device;
         //private Displayform Frm2 = new Displayform();
-        public detailform(Device device)
+        public detailform(Device device,List<Device>devices,List<Logsrow>rows,Mainform mainform)
         {
             InitializeComponent();
+            deletedailyalarm(devices, rows,mainform);
             this.device = device;
             label1.Text = this.device.name;
             label2.Text = this.device.status?"On":"Off";
@@ -34,6 +35,24 @@ namespace Home
             label10.Text = this.device.timer.onoff?"On":"Off";
             label22.Text = DateTime.Now.ToString();
             label14.Text = this.device.timer.starttime.ToString("( hh:mm )");
+            label35.Text = this.device.dailyalarm.status?"On":"Off";
+            label36.Text = this.device.dailyalarm.startstatus ? "On" : "Off";
+            label37.Text = this.device.dailyalarm.starttime.ToString("hh:mm:ss");
+            label33.Text = this.device.dailyalarm.endstatus ? "On" : "Off";
+            label38.Text = this.device.dailyalarm.endtime.ToString("hh:mm:ss");
+            label41.Text = this.device.dailyalarm.DayName;
+            if(this.device.dailyalarm.elecstate == ElecStates.Dawle)
+            {
+                label44.Text = "Dawle";
+            }
+            if (this.device.dailyalarm.elecstate == ElecStates.Motor)
+            {
+                label44.Text = "Motor";
+            }
+            if (this.device.dailyalarm.elecstate == ElecStates.Solar)
+            {
+                label44.Text = "Solar";
+            }
         }
         public void SetFromDisplayform(string text)
         {
@@ -73,8 +92,29 @@ namespace Home
         {
                 
         }
-        
-        
-        
+        private void deletedailyalarm(List<Device> devices,List<Logsrow>rows,Mainform mainform)
+        {
+            button2.Click += new EventHandler((sender, e) => Button2_Click(sender, e, devices, rows,mainform));
+        }
+        private void Button2_Click(object sender, EventArgs e,List<Device>devices,List<Logsrow>rows,Mainform mainform)
+        {
+            this.Close();
+            ControlP form = new ControlP(devices, rows);
+            form.ShowDialog();
+            Device dev = devices.Where(device => device.dailyalarm.status == true).FirstOrDefault();
+            if(dev != null)
+            {
+                mainform.label23.Visible = true;
+            }
+            else
+            {
+                mainform.label23.Visible = false;
+            }
+        }
+
+        private void Button2_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

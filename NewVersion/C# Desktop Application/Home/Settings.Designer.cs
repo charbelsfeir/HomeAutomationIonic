@@ -38,6 +38,7 @@
             this.savebtn = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.three = new System.Windows.Forms.Label();
             this.one = new System.Windows.Forms.Label();
             this.slash = new System.Windows.Forms.Label();
             this.two = new System.Windows.Forms.Label();
@@ -49,7 +50,6 @@
             this.zero = new System.Windows.Forms.Label();
             this.pm = new System.Windows.Forms.Label();
             this.five = new System.Windows.Forms.Label();
-            this.three = new System.Windows.Forms.Label();
             this.six = new System.Windows.Forms.Label();
             this.enter = new System.Windows.Forms.Label();
             this.dot = new System.Windows.Forms.Label();
@@ -207,6 +207,19 @@
             this.groupBox3.Visible = false;
             this.groupBox3.Enter += new System.EventHandler(this.GroupBox3_Enter);
             // 
+            // three
+            // 
+            this.three.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.three.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.three.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.three.Location = new System.Drawing.Point(110, 10);
+            this.three.Name = "three";
+            this.three.Size = new System.Drawing.Size(46, 43);
+            this.three.TabIndex = 65;
+            this.three.Text = "3";
+            this.three.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.three.Click += new System.EventHandler(this.Three_Click);
+            // 
             // one
             // 
             this.one.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
@@ -349,19 +362,6 @@
             this.five.Text = "5";
             this.five.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.five.Click += new System.EventHandler(this.Five_Click);
-            // 
-            // three
-            // 
-            this.three.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.three.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.three.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.three.Location = new System.Drawing.Point(110, 10);
-            this.three.Name = "three";
-            this.three.Size = new System.Drawing.Size(46, 43);
-            this.three.TabIndex = 65;
-            this.three.Text = "3";
-            this.three.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.three.Click += new System.EventHandler(this.Three_Click);
             // 
             // six
             // 
@@ -577,6 +577,7 @@
             this.solarsave.TabIndex = 91;
             this.solarsave.Text = "Save";
             this.solarsave.UseVisualStyleBackColor = true;
+            this.solarsave.Click += new System.EventHandler(this.Solarsave_Click);
             // 
             // savelimit
             // 

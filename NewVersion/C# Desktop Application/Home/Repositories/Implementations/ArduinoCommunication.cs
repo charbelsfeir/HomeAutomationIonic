@@ -17,10 +17,11 @@ namespace Home.Repositories.Implementations
 
         private const string VID = "2341";
         private const string PID = "003D";
-        private const string DID = "55736313337351110112";
-        //private const string DID = "55838323935351503240";
+        //private const string DID = "55736313337351110112"; // using to test
+        private const string DID = "55838323935351503240";// main one 
         private ReceivedArduinoMessage callback;
         private delegate void ProcessMessage(string message);
+        public string transfererrormessage;
         public ArduinoCommunication(ReceivedArduinoMessage callback)
         {
             this.callback = callback;
@@ -43,11 +44,12 @@ namespace Home.Repositories.Implementations
                         this.callback(message);
                     }));
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     Debug.WriteLine("Error when receiving a message " + ex.Message);
+                    transfererrormessage = "Error #004, " + ex.Message;
                 }
-            timeLastMessageReceived = DateTime.Now;
+                timeLastMessageReceived = DateTime.Now;
 
             }
         }
@@ -64,12 +66,18 @@ namespace Home.Repositories.Implementations
 
         public void sendMessage(int message)
         {
-            if(isConnected())
+            if (isConnected())
             {
                 //serialPort.Write("!");
+                try
+                {
 
-                serialPort.Write(new char[]{'!', (char)message, '@'}, 0, 3);
-                //serialPort.Write("@");
+                    serialPort.Write(new char[] { '!', (char)message, '@' }, 0, 3);
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine("Error in serial port write : " + ex.Message);
+                }//serialPort.Write("@");
             }
         }
 
@@ -85,7 +93,7 @@ namespace Home.Repositories.Implementations
                 RegistryKey rk2 = rk1.OpenSubKey(pattern);
                 comports.Add((string)rk2.GetValue("PortName"));
             }
-            catch(Exception ex) { }
+            catch (Exception ex) { }
             return comports;
         }
 
@@ -95,14 +103,14 @@ namespace Home.Repositories.Implementations
             foreach (string port in ports)
             {
 
-                Debug.WriteLine(port);
+                //Debug.WriteLine(port);
             }
             if (ports.Count > 0)
             {
                 serialPort = new SerialPort(ports[0], 115200, Parity.Odd, 8);
                 try
                 {
-                   
+                    transfererrormessage = null;
                     serialPort.DataReceived += SerialPort_DataReceived;
                     serialPort.ReadTimeout = 500;
                     serialPort.WriteTimeout = 500;
@@ -110,7 +118,22 @@ namespace Home.Repositories.Implementations
                 }
                 catch (Exception ex)
                 {
-
+                    string errormsg = ex.Message;
+                    if (errormsg.Contains("does not exist"))
+                    {
+                        transfererrormessage = "Error #001, please check connection";
+                        //transfererrormessage = errormsg;
+                        //ErrorForm form = new ErrorForm();
+                        // form.ShowDialog();
+                    }
+                    if (errormsg.Contains("access denied"))
+                    {
+                        transfererrormessage = "Error #002, please check connection";
+                    }
+                    else
+                    {
+                        transfererrormessage = "Error #006," + errormsg;
+                    }
                 }
             }
 
@@ -119,11 +142,17 @@ namespace Home.Repositories.Implementations
         public bool isConnected()
         {
             if (serialPort == null)
+            {
+                transfererrormessage = "Error #005, please check connection";
                 return false;
+            }
             if ((DateTime.Now - timeLastMessageReceived).Seconds > 5)
             {
+
                 serialPort.Close();
                 openConnection();
+                transfererrormessage = null;
+
             }
             return serialPort.IsOpen;
         }

@@ -17,8 +17,8 @@ namespace Home
     public partial class Settings : Form
     {
         private Config config;
-        
-        public Settings(List<Device> devices, LoginClass logged, Config config)
+
+        public Settings(List<Device> devices, LoginClass logged, Config config, Mainform mainform)
         {
             InitializeComponent();
             this.config = config;
@@ -37,14 +37,14 @@ namespace Home
                 dawlebox.Text = Convert.ToString(config.EdlCurrentLimit);
                 heatertempbox.Text = Convert.ToString(config.HeaterTempLimit);
             }
-           // groupBox3.Visible = true;
+            // groupBox3.Visible = true;
             CenterToScreen();
             dawletab(devices);
             moteurtab(devices);
             solartab(devices);
-            btnclicked(devices);
-            solarbtnclicked(devices);
-            moteurbtnclicked(devices);
+            btnclicked(devices, mainform);
+            solarbtnclicked(devices, mainform);
+            moteurbtnclicked(devices, mainform);
             updatecheckbox(devices);
             Loginsaveclicked(logged);
             editclicked(devices);
@@ -97,39 +97,43 @@ namespace Home
         {
 
         }
-        private void btnclicked(List<Device> devices)
+        private void btnclicked(List<Device> devices, Mainform mainform)
         {
-            savebtn.Click += new EventHandler((sender, e) => Savebtn_Click(sender, e, devices));
+            savebtn.Click += new EventHandler((sender, e) => Savebtn_Click(sender, e, devices, mainform));
         }
-        private void moteurbtnclicked(List<Device> devices)
+        private void moteurbtnclicked(List<Device> devices, Mainform mainform)
         {
-            moteursave.Click += new EventHandler((sender, e) => Moteursave_Click(sender, e, devices));
+            moteursave.Click += new EventHandler((sender, e) => Moteursave_Click(sender, e, devices, mainform));
         }
-        private void solarbtnclicked(List<Device> devices)
+        private void solarbtnclicked(List<Device> devices, Mainform mainform)
         {
-            solarsave.Click += new EventHandler((sender, e) => Solarbtn_Click(sender, e, devices));
+            solarsave.Click += new EventHandler((sender, e) => Solarbtn_Click(sender, e, devices, mainform));
         }
         private void TimerHideLabel_Tick(object sender, EventArgs e)
         {
             label12.Visible = false;
             timerHideLabel.Stop();
         }
-        private void Solarbtn_Click(object sender, EventArgs e, List<Device> devices)
+        private void Solarbtn_Click(object sender, EventArgs e, List<Device> devices, Mainform mainform)
         {
             devices.ForEach(device =>
             {
                 if (device.deviceScheckbox.Checked == true)
                 {
+                    if (mainform.currentElecState == ElecStates.Solar)
+                    {
+                        device.area.areaLabel.Enabled = true;
+                        device.area.labelCurrentValue.Visible = true;
+                        device.area.areaLabel.Text = device.name;
+                        device.area.areaLabel.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                        device.area.labelCurrentValue.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+
+                    }
                     device.solarEnable = true;
-                    device.area.areaLabel.Enabled = true;
-                    device.area.labelCurrentValue.Visible = true;
-                    device.area.areaLabel.Text = device.name;
-                    device.area.areaLabel.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
-                    device.area.labelCurrentValue.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                    
                     if (device.deviceSstartup.Checked == true)
                     {
                         device.solarStartup = true;
-                        
                     }
                     else
                     {
@@ -138,16 +142,20 @@ namespace Home
                 }
                 else if (device.deviceSstartup.Checked == true && device.deviceScheckbox.Checked == false)
                 {
-                    MessageBox.Show("You must enable " + device.name + " to make it launch on Solar");
+                    MessageBox.Show("You must enable " + device.name + " to make the device turn ON, on Solar");
                     device.deviceSstartup.Checked = false;
                 }
                 else
                 {
-                    device.status = false;
-                    device.area.areaLabel.Enabled = false;
-                    device.area.labelCurrentValue.Visible = false;
-                    device.area.areaLabel.BackColor = Color.FromArgb(5, 0, 0, 0);
-                    device.area.areaLabel.Text = device.name + "\nDisabled";
+                    
+                    if (mainform.currentElecState == ElecStates.Solar)
+                    {
+                        device.status = false;
+                        device.area.areaLabel.Enabled = false;
+                        device.area.labelCurrentValue.Visible = false;
+                        device.area.areaLabel.BackColor = Color.FromArgb(5, 0, 0, 0);
+                        device.area.areaLabel.Text = device.name + "\nDisabled";
+                    }
                     device.solarEnable = false;
                     device.solarStartup = false;
                 }
@@ -160,12 +168,21 @@ namespace Home
             Save_Devices(devices);
         }
 
-        private void Moteursave_Click(object sender, EventArgs e, List<Device> devices)
+        private void Moteursave_Click(object sender, EventArgs e, List<Device> devices, Mainform mainform)
         {
             devices.ForEach(device =>
             {
                 if (device.deviceMcheckbox.Checked == true)
                 {
+                    if (mainform.currentElecState == ElecStates.Motor)
+                    {
+                        device.area.areaLabel.Enabled = true;
+                        device.area.labelCurrentValue.Visible = true;
+                        device.area.areaLabel.Text = device.name;
+                        device.area.areaLabel.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                        device.area.labelCurrentValue.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+
+                    }
                     device.moteurEnable = true;
                     if (device.deviceMstartup.Checked == true)
                     {
@@ -178,14 +195,22 @@ namespace Home
                 }
                 else if (device.deviceMstartup.Checked == true && device.deviceMcheckbox.Checked == false)
                 {
-                    MessageBox.Show("You must enable " + device.name + " to make it launch on Moteur");
+                    MessageBox.Show("You must enable " + device.name + " to make the device turn ON, on Moteur");
                     device.deviceMstartup.Checked = false;
                 }
                 else
                 {
                     device.moteurEnable = false;
                     device.moteurStartup = false;
-
+                    
+                    if (mainform.currentElecState == ElecStates.Motor)
+                    {
+                        device.status = false;
+                        device.area.areaLabel.Enabled = false;
+                        device.area.labelCurrentValue.Visible = false;
+                        device.area.areaLabel.BackColor = Color.FromArgb(5, 0, 0, 0);
+                        device.area.areaLabel.Text = device.name + "\nDisabled";
+                    }
                 }
                 label12.Visible = true;
                 label12.Text = "Saved";
@@ -198,12 +223,21 @@ namespace Home
         }
 
 
-        private void Savebtn_Click(object sender, EventArgs e, List<Device> devices)
+        private void Savebtn_Click(object sender, EventArgs e, List<Device> devices, Mainform mainform)
         {
             devices.ForEach(device =>
             {
                 if (device.devicecheckbox.Checked == true)
                 {
+                    if (mainform.currentElecState == ElecStates.Dawle)
+                    {
+                        device.area.areaLabel.Enabled = true;
+                        device.area.labelCurrentValue.Visible = true;
+                        device.area.areaLabel.Text = device.name;
+                        device.area.areaLabel.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                        device.area.labelCurrentValue.BackColor = device.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+
+                    }
                     device.dawleEnable = true;
                     if (device.devicestartup.Checked == true)
                     {
@@ -216,13 +250,22 @@ namespace Home
                 }
                 else if (device.devicestartup.Checked == true && device.devicecheckbox.Checked == false)
                 {
-                    MessageBox.Show("You must enable " + device.name + " to make it launch on Dawle");
+                    MessageBox.Show("You must enable " + device.name + " to make the device turn ON, on Dawle");
                     device.devicestartup.Checked = false;
                 }
                 else
                 {
                     device.dawleEnable = false;
                     device.dawleStartup = false;
+                    
+                    if (mainform.currentElecState == ElecStates.Dawle)
+                    {
+                        device.status = false;
+                        device.area.areaLabel.Enabled = false;
+                        device.area.labelCurrentValue.Visible = false;
+                        device.area.areaLabel.BackColor = Color.FromArgb(5, 0, 0, 0);
+                        device.area.areaLabel.Text = device.name + "\nDisabled";
+                    }
                 }
                 label12.Visible = true;
                 label12.Text = "Saved";
@@ -278,6 +321,7 @@ namespace Home
 
         private void Enter_Click(object sender, EventArgs e)
         {
+            groupBox3.Visible = false;
             // SendKeys.Send("{}");
         }
 
@@ -408,7 +452,6 @@ namespace Home
                     device.devicestartup.Location = new System.Drawing.Point(secondxlocation, secondylocation);
                     secondxlocation += 122;
                     xlocation += 122;
-                    // Debug.WriteLine(device.deviceid + " " + device.deviceScheckbox.Location);
                 }
                 if (device.deviceid >= 7 && device.deviceid < 14)
                 {
@@ -419,8 +462,6 @@ namespace Home
                     device.devicestartup.Location = new System.Drawing.Point(secondxlocationint, secylocations);
                     secondxlocationint += 122;
                     xlocationint += 122;
-                    // Debug.WriteLine(device.deviceid + " " + device.deviceScheckbox.Location);
-
                 }
                 else if (device.deviceid >= 14 && device.deviceid <= 20)
                 {
@@ -433,7 +474,6 @@ namespace Home
                 }
                 else if (device.deviceid >= 21 && device.deviceid <= 28)
                 {
-                    //xlocation -= 122;
                     int ylocations = ylocation + 105;
                     int secylocations = secondylocation + 105;
                     device.devicecheckbox.Location = new System.Drawing.Point(xlocationintthird, ylocations);
@@ -490,7 +530,6 @@ namespace Home
                     device.deviceMstartup.Location = new System.Drawing.Point(secondxlocation, secondylocation);
                     secondxlocation += 122;
                     xlocation += 122;
-                    // Debug.WriteLine(device.deviceid + " " + device.deviceScheckbox.Location);
                 }
                 if (device.deviceid >= 7 && device.deviceid < 14)
                 {
@@ -501,8 +540,6 @@ namespace Home
                     device.deviceMstartup.Location = new System.Drawing.Point(secondxlocationint, secylocations);
                     secondxlocationint += 122;
                     xlocationint += 122;
-                    // Debug.WriteLine(device.deviceid + " " + device.deviceScheckbox.Location);
-
                 }
                 else if (device.deviceid >= 14 && device.deviceid <= 20)
                 {
@@ -515,7 +552,6 @@ namespace Home
                 }
                 else if (device.deviceid >= 21 && device.deviceid <= 28)
                 {
-                    //xlocation -= 122;
                     int ylocations = ylocation + 105;
                     int secylocations = secondylocation + 105;
                     device.deviceMcheckbox.Location = new System.Drawing.Point(xlocationintthird, ylocations);
@@ -523,8 +559,6 @@ namespace Home
                     device.deviceMstartup.Location = new System.Drawing.Point(secondxlocationintthird, secylocations);
                     secondxlocationintfourth += 122;
                 }
-                // device.devicecheckbox.Checked = false;
-                // this.Controls.Add(device.devicecheckbox);
                 tabControl1.TabPages[1].Controls.Add(device.deviceMcheckbox);
                 tabControl1.TabPages[1].Controls.Add(device.deviceMstartup);
             });
@@ -546,12 +580,10 @@ namespace Home
 
             devices.ForEach(device =>
             {
-               // int secondxlocation = 6;
-                //int xlocation = 6;
+                
                 device.deviceScheckbox = new CheckBox();
                 device.deviceScheckbox.AutoSize = false;
                 device.deviceScheckbox.Font = new System.Drawing.Font("Times New Roman", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-                //device.deviceScheckbox.Location = new System.Drawing.Point(6, ylocation);
                 device.deviceScheckbox.Size = new System.Drawing.Size(114, 24);
                 device.deviceScheckbox.TabIndex = 84;
                 device.deviceScheckbox.TabStop = true;
@@ -562,36 +594,29 @@ namespace Home
                 device.deviceSstartup = new CheckBox();
                 device.deviceSstartup.AutoSize = false;
                 device.deviceSstartup.Font = new System.Drawing.Font("Times New Roman", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-                //device.deviceSstartup.Location = new System.Drawing.Point(6, secondylocation);
                 device.deviceSstartup.Size = new System.Drawing.Size(114, 24);
                 device.deviceSstartup.TabIndex = 85;
                 device.deviceSstartup.TabStop = true;
                 device.deviceSstartup.Text = device.name;
                 device.deviceSstartup.UseVisualStyleBackColor = true;
                 device.deviceSstartup.Visible = true;
-                // int secondxlocationInt = 6;
-                //int xlocationInt = 6;
-                
                 if (device.deviceid < 7)
                 {
-                   
+
                     device.deviceScheckbox.Location = new System.Drawing.Point(xlocation, ylocation);
                     device.deviceSstartup.Location = new System.Drawing.Point(secondxlocation, secondylocation);
                     secondxlocation += 122;
                     xlocation += 122;
-                   // Debug.WriteLine(device.deviceid + " " + device.deviceScheckbox.Location);
                 }
                 if (device.deviceid >= 7 && device.deviceid < 14)
                 {
-                    
+
                     int ylocations = ylocation + 35;
                     int secylocations = secondylocation + 35;
                     device.deviceScheckbox.Location = new System.Drawing.Point(xlocationint, ylocations);
                     device.deviceSstartup.Location = new System.Drawing.Point(secondxlocationint, secylocations);
                     secondxlocationint += 122;
                     xlocationint += 122;
-                   // Debug.WriteLine(device.deviceid + " " + device.deviceScheckbox.Location);
-
                 }
                 else if (device.deviceid >= 14 && device.deviceid <= 20)
                 {
@@ -604,7 +629,6 @@ namespace Home
                 }
                 else if (device.deviceid >= 21 && device.deviceid <= 28)
                 {
-                    //xlocation -= 122;
                     int ylocations = ylocation + 105;
                     int secylocations = secondylocation + 105;
                     device.deviceScheckbox.Location = new System.Drawing.Point(xlocationintthird, ylocations);
@@ -612,8 +636,6 @@ namespace Home
                     device.deviceSstartup.Location = new System.Drawing.Point(secondxlocationintthird, secylocations);
                     secondxlocationintfourth += 122;
                 }
-                // device.devicecheckbox.Checked = false;
-                // this.Controls.Add(device.devicecheckbox);
                 tabControl1.TabPages[2].Controls.Add(device.deviceScheckbox);
                 tabControl1.TabPages[2].Controls.Add(device.deviceSstartup);
             });
@@ -722,8 +744,10 @@ namespace Home
         }
         private void Editdevices_Click(object sender, EventArgs e, List<Device> devices)
         {
+            Process myprocess = Process.Start("C:\\windows\\system32\\osk.exe");
             Editdevices otherForm = new Editdevices(devices);
             otherForm.ShowDialog();
+            myprocess.Kill();
         }
 
         private void Editdevices_Click(object sender, EventArgs e)
@@ -764,6 +788,11 @@ namespace Home
         private void solarlimit(object sender, MouseEventArgs e)
         {
             groupBox3.Visible = true;
+        }
+
+        private void Solarsave_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
