@@ -258,6 +258,17 @@ namespace Home
                 catch (Exception e)
                 {
                     Debug.WriteLine("Json error " + e.Message);
+                    if (warnings == null)
+                    {
+                        warnings = new List<warnings>();
+
+                    }
+                    warnings.Add(new warnings()
+                    {
+                        datetime = DateTime.Now,
+                        Warningnumb = warnings.Count,
+                        WarningMessage = e.Message,
+                    });
                 }
                 if (receivedMessage != null && receivedMessage.Current != null && IsHandleCreated)
                     if (receivedMessage.Current.Count == 9 && devices.Count >= 9)
@@ -277,6 +288,7 @@ namespace Home
                             else if (device.deviceid > 0)
                             {
                                 totalCurrentConsumed += receivedMessage.Current[device.deviceid];
+                               
                             }
                             if (IsHandleCreated)
                                 BeginInvoke(new Action(() =>
@@ -286,7 +298,7 @@ namespace Home
                             //Debug.WriteLine("Updating pin status");
                             arduinoCommunication.sendMessage(device.CalculatePinState());
                             //arduinoCommunication.sendMessage(Convert.ToString(device.deviceid) + "." + (device.status ? "1" : "0"));
-                            Thread.Sleep(150);
+                            //Thread.Sleep(250);
                         });
                         if (devices.ElementAt(0).status)
                         {
@@ -296,7 +308,7 @@ namespace Home
                             if (IsHandleCreated)
                                 BeginInvoke(new Action(() =>
                                 {
-                                    devices.ElementAt(0).area.labelCurrentValue.Text = Convert.ToString(inverterConsumption) + " A";
+                                    devices.ElementAt(0).area.labelCurrentValue.Text = inverterConsumption.ToString("0.00") + " A";
                                     labelTotalAmper.Text = totalCurrentConsumed.ToString("0.00");
                                     txtPower.Text = Convert.ToString(Convert.ToInt32(receivedMessage.Voltage * totalCurrentConsumed));
                                 }));
@@ -312,6 +324,7 @@ namespace Home
 
                             }));
                         }
+                        Thread.Sleep(250);
                     }
                 TotalAmper = labelTotalAmper.Text;
             }
@@ -592,17 +605,13 @@ namespace Home
                         timerHideLabel.Start();
                     }
                 }
-
                 else
                 {
                     if (otherTimerisUp && devicetoberturnedoff_ID == deviceToBeTurnedOff.deviceid)
                     {
                         deviceToBeTurnedOff.status = false;
-                        if (deviceToBeTurnedOff.area != null)
-                        {
-                            deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
-                            deviceToBeTurnedOff.area.areaLabel.Enabled = false;
-                        }
+                        deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
+                        deviceToBeTurnedOff.area.areaLabel.Enabled = false;
                         labelColor(deviceToBeTurnedOff);
                         HideOverloadlabel(deviceToBeTurnedOff.area);
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
@@ -714,11 +723,8 @@ namespace Home
                     if (otherTimerisUp && devicetoberturnedoff_ID == deviceToBeTurnedOff.deviceid)
                     {
                         deviceToBeTurnedOff.status = false;
-                        if (deviceToBeTurnedOff.area != null)
-                        {
-                            deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
-                            deviceToBeTurnedOff.area.areaLabel.Enabled = false;
-                        }
+                        deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
+                        deviceToBeTurnedOff.area.areaLabel.Enabled = false;
                         labelColor(deviceToBeTurnedOff);
                         HideOverloadlabel(deviceToBeTurnedOff.area);
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
@@ -772,10 +778,9 @@ namespace Home
                         deviceToBeTurnedOff = devices[i];
                     }
                 }
-                if (deviceToBeTurnedOff.deviceid < 8 && refrigeratorTimerIsUp && deviceToBeTurnedOff.deviceid > 1)
+                if (deviceToBeTurnedOff.deviceid < 8 && deviceToBeTurnedOff.deviceid > 1 && refrigeratorTimerIsUp)
                 {
                     refrigeratorTimerIsUp = false;
-                    
                 }
                 if (deviceToBeTurnedOff.deviceid == 8 || deviceToBeTurnedOff.deviceid == 1)
                 {
@@ -812,17 +817,14 @@ namespace Home
                         timerHideLabel.Start();
                     }
                 }
-                
+
                 else
                 {
                     if (otherTimerisUp && devicetoberturnedoff_ID == deviceToBeTurnedOff.deviceid)
                     {
                         deviceToBeTurnedOff.status = false;
-                        if (deviceToBeTurnedOff.area != null)
-                        {
-                            deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
-                            deviceToBeTurnedOff.area.areaLabel.Enabled = false;
-                        }
+                        deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
+                        deviceToBeTurnedOff.area.areaLabel.Enabled = false;
                         labelColor(deviceToBeTurnedOff);
                         HideOverloadlabel(deviceToBeTurnedOff.area);
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
@@ -842,7 +844,6 @@ namespace Home
                         Save_Rows();
                         Overload_Audio(deviceToBeTurnedOff);
                         deviceToBeTurnedOff.current = 0;
-
                     }
                     else if (!isOtherTimerOn && !otherTimerisUp)
                     {
@@ -1550,6 +1551,17 @@ namespace Home
                         devices[3].status = false;
                         arduinoCommunication.sendMessage(devices[2].CalculatePinState());
                         arduinoCommunication.sendMessage(devices[3].CalculatePinState());
+                        if (warnings == null)
+                        {
+                            warnings = new List<warnings>();
+
+                        }
+                        warnings.Add(new warnings()
+                        {
+                            datetime = DateTime.Now,
+                            Warningnumb = warnings.Count,
+                            WarningMessage = "Heater turned Off" + receivedMessage.HeaterTemp,
+                        });
                     }
                     else if (receivedMessage.HeaterTemp < config.HeaterTempLimit)
                         isHeaterTempReachedLimit = false;

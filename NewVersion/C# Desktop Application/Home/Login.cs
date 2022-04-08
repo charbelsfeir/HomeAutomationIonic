@@ -21,7 +21,7 @@ namespace Home
 
             logClicked(logged);
             userbox.Select();
-            this.KeyUp += new KeyEventHandler(
+            passbox.KeyUp += new KeyEventHandler(
                 (sender, e) => Login_KeyUp(sender, e, logged));
         }
 
