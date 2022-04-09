@@ -1577,7 +1577,6 @@ namespace Home
             string date = DateTime.Now.ToString("dd/MM/yyyy");
             Debug.WriteLine(time);
             arduinoCommunication.sendDate(date);
-
             arduinoCommunication.sendTime(time);
         }
 
@@ -1585,9 +1584,16 @@ namespace Home
         {
             if (IsHandleCreated)
             {
-                sendDateTime();
+                try
+                {
+                    sendDateTime();
+
+                }
+                catch(Exception ex)
+                { }
                 Tickweather();
             }
+            //Thread.Sleep(1500);
             Thread.Sleep(3600000);
         }
         private void login(LoginClass logged)

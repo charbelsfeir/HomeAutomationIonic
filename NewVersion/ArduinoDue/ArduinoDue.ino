@@ -168,7 +168,8 @@ void loop()
   myRTC.updateTime();
   while (Serial.available())
   {
-    if ((char)Serial.read() == '!')
+    c = (char)Serial.read();
+    if (c == '!')
     {
       //message_received = "";
       Serial2.println("Message Received");
@@ -193,7 +194,7 @@ void loop()
       //message_fields[1] = ctoi(message_received[2]);
       //turnPin(message_fields[0], message_fields[1]);
     }
-    else if (Serial.read() == '(')
+    else if (c == '(')
     {
       int dateElements[3];
       String element = "";
@@ -214,7 +215,7 @@ void loop()
         setDate(dateElements[0], dateElements[1], dateElements[2]);
       }
     }
-    else if (Serial.read() == '$')
+    else if (c == '$')
     {
       int timeElements[2];
       String element = "";

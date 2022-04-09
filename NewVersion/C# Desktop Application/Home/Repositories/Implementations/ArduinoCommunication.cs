@@ -56,13 +56,15 @@ namespace Home.Repositories.Implementations
 
         public void sendDate(string date)
         {
+            Console.WriteLine(date);
             if (isConnected())
                 serialPort.Write("(" + date + ")");
         }
 
         public void sendTime(string time)
         {
-            if(isConnected())
+            Console.WriteLine(time);
+            if (isConnected())
             {
                 serialPort.Write("$" + time + "#");
             }
