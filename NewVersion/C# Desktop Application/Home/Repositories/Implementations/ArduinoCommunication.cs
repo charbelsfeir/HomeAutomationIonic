@@ -54,6 +54,20 @@ namespace Home.Repositories.Implementations
             }
         }
 
+        public void sendDate(string date)
+        {
+            if (isConnected())
+                serialPort.Write("(" + date + ")");
+        }
+
+        public void sendTime(string time)
+        {
+            if(isConnected())
+            {
+                serialPort.Write("$" + time + "#");
+            }
+        }
+
         public void sendMessage(string message)
         {
             if (isConnected())

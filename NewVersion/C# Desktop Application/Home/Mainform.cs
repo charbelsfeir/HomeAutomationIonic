@@ -288,7 +288,7 @@ namespace Home
                             else if (device.deviceid > 0)
                             {
                                 totalCurrentConsumed += receivedMessage.Current[device.deviceid];
-                               
+
                             }
                             if (IsHandleCreated)
                                 BeginInvoke(new Action(() =>
@@ -1570,10 +1570,22 @@ namespace Home
                 Thread.Sleep(400);
             }
         }
+
+        private void sendDateTime()
+        {
+            string time = DateTime.Now.ToString("HH:mm");
+            string date = DateTime.Now.ToString("dd/MM/yyyy");
+            Debug.WriteLine(time);
+            arduinoCommunication.sendDate(date);
+
+            arduinoCommunication.sendTime(time);
+        }
+
         public void startWeather(List<Device> devices)
         {
             if (IsHandleCreated)
             {
+                sendDateTime();
                 Tickweather();
             }
             Thread.Sleep(3600000);
@@ -1697,6 +1709,7 @@ namespace Home
         {
             label12.Text = DateTime.Now.ToString();
             weather();
+            sendDateTime();
         }
 
         private void Exitbtn_Click(object sender, MouseEventArgs e)
