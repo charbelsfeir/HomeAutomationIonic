@@ -42,7 +42,30 @@ namespace Home
                     }
                 }
             });
+            ColorCell();
 
+        }
+        private void ColorCell()
+        {
+            foreach (DataGridViewRow rowdata in dataGridView1.Rows)
+            {
+                foreach (DataGridViewCell cell in rowdata.Cells)
+                {
+                    cell.Style.ForeColor = Color.Black;
+                    if (cell.Value.ToString().Contains("Dawle"))
+                    {
+                        cell.Style.BackColor = Color.Red;
+                    }
+                    if (cell.Value.ToString().Contains("Motor"))
+                    {
+                        cell.Style.BackColor = Color.Green;
+                    }
+                    if (cell.Value.ToString().Contains("Solar"))
+                    {
+                        cell.Style.BackColor = Color.Yellow;
+                    }
+                }
+            }
         }
         private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e, Mainform mainform)
         {
@@ -106,6 +129,8 @@ namespace Home
                     }
                 }
             });
+            ColorCell();
+
         }
         private void Motorbtn_Click(object sender, EventArgs e, List<Logsrow> rows)
         {
@@ -127,6 +152,7 @@ namespace Home
                     }
                 }
             });
+            ColorCell();
         }
         private void Solar_Click(object sender, EventArgs e, List<Logsrow> rows)
         {
@@ -148,6 +174,13 @@ namespace Home
                     }
                 }
             });
+            ColorCell();
+
+        }
+
+        private void DailyElecLogs_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

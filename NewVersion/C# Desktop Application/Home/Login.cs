@@ -29,7 +29,7 @@ namespace Home
         {
             if (e.KeyCode == Keys.Enter)
             {
-                if (!File.Exists(@"Login.json"))
+                if (!File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
                 {
                     logged.username = "admin";
                     logged.password = "admin";
@@ -93,7 +93,7 @@ namespace Home
         private void button_Click(object sender, EventArgs e, LoginClass logged)
         {
             //var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
-            if (!File.Exists(@"Login.json"))
+            if (!File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
             {
                 logged.username = "admin";
                 logged.password = "admin";

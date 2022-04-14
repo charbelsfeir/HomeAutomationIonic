@@ -600,6 +600,7 @@
             this.label12.TabIndex = 91;
             this.label12.Text = "label12";
             this.label12.Visible = false;
+            this.label12.Click += new System.EventHandler(this.Label12_Click);
             // 
             // button1
             // 

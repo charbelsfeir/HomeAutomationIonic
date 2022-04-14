@@ -71,7 +71,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(78, 19);
             this.label3.TabIndex = 2;
-            this.label3.Text = "Version 2.1";
+            this.label3.Text = "Version 2.2";
             // 
             // label4
             // 
@@ -142,7 +142,6 @@
             this.label13.Size = new System.Drawing.Size(121, 19);
             this.label13.TabIndex = 12;
             this.label13.Text = "Copyright © 2022";
-            //this.label13.Click += new System.EventHandler(this.Label13_Click);
             // 
             // label11
             // 

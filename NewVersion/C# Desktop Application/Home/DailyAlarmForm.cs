@@ -181,12 +181,12 @@ namespace Home
         private void Save_Logs(List<Logsrow> rows)
         {
             string strResulatJson = JsonConvert.SerializeObject(rows);
-            File.WriteAllText(@"LogsRows.json", strResulatJson);
+            File.WriteAllText("D:\\shared\\C# Desktop Application\\LogsRows.json", strResulatJson);
         }
         private void Save_Devices(List<Device> devices)
         {
             string strResulatJson = JsonConvert.SerializeObject(devices);
-            File.WriteAllText(@"AreaInfo.json", strResulatJson);
+            File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
         }
         private void DailyAlarmForm_Load(object sender, EventArgs e)
         {

@@ -405,7 +405,7 @@ namespace Home
         {
             //  var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
             string strResulatJson = JsonConvert.SerializeObject(devices);
-            File.WriteAllText(@"AreaInfo.json", strResulatJson);
+            File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
         }
 
         private void dawletab(List<Device> devices)
@@ -705,7 +705,7 @@ namespace Home
         private void Dump_Config()
         {
             string configStr = JsonConvert.SerializeObject(this.config);
-            File.WriteAllText(@"Config.json", configStr);
+            File.WriteAllText("D:\\shared\\C# Desktop Application\\Config.json", configStr);
         }
 
         private void Loginsaveclicked(LoginClass logged)
@@ -726,7 +726,7 @@ namespace Home
                     timerHideLabel.Tick += TimerHideLabel_Tick;
                     timerHideLabel.Start();
                     string strResulatJson = JsonConvert.SerializeObject(logged);
-                    File.WriteAllText(@"Login.json", strResulatJson);
+                    File.WriteAllText("D:\\shared\\C# Desktop Application\\Login.json", strResulatJson);
                 }
                 else
                 {
@@ -791,6 +791,11 @@ namespace Home
         }
 
         private void Solarsave_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Label12_Click(object sender, EventArgs e)
         {
 
         }

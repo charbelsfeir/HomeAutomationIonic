@@ -66,9 +66,8 @@ namespace Home
                 dev.area.xMin = Convert.ToInt32(devxMin.Text);
                 dev.area.yMax = Convert.ToInt32(devyMax.Text);
                 dev.area.yMin = Convert.ToInt32(devyMin.Text);
-                //var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
                 string strResulatJson = JsonConvert.SerializeObject(devices);
-                File.WriteAllText(@"AreaInfo.json", strResulatJson);
+                File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
                 updateAreas(devices);
             }
         }

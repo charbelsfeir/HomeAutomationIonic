@@ -106,6 +106,9 @@
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <Prefer32Bit>true</Prefer32Bit>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Resources\experpng_N2C_icon.ico</ApplicationIcon>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="M2Mqtt.Net, Version=4.3.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\M2Mqtt.4.3.0.0\lib\net45\M2Mqtt.Net.dll</HintPath>
@@ -140,6 +143,7 @@
     <Compile Include="DailyAlarmForm.Designer.cs">
       <DependentUpon>DailyAlarmForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="DailyCheckups.cs" />
     <Compile Include="DailyElecLogs.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -196,6 +200,7 @@
       <DependentUpon>Exitlogin.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\ArduinoReceivedMessage.cs" />
+    <Compile Include="OverLoad_logs.cs" />
     <Compile Include="Productinfo.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -476,6 +481,15 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\serverdesk.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MainIcon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\hnet.com-image.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\experpng_N2C_icon.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -78,6 +78,7 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
+            this.minimize = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -316,7 +317,7 @@
             this.label12.BackColor = System.Drawing.Color.RosyBrown;
             this.label12.Font = new System.Drawing.Font("Times New Roman", 17F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.ForeColor = System.Drawing.Color.Yellow;
-            this.label12.Location = new System.Drawing.Point(972, 5);
+            this.label12.Location = new System.Drawing.Point(890, 5);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(157, 26);
             this.label12.TabIndex = 99;
@@ -325,12 +326,13 @@
             // 
             // label13
             // 
+            this.label13.AutoSize = true;
             this.label13.BackColor = System.Drawing.Color.RosyBrown;
             this.label13.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label13.ForeColor = System.Drawing.Color.Yellow;
             this.label13.Location = new System.Drawing.Point(40, 7);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(117, 22);
+            this.label13.Size = new System.Drawing.Size(107, 22);
             this.label13.TabIndex = 100;
             this.label13.Text = "Product Info";
             this.label13.Click += new System.EventHandler(this.Label13_Click);
@@ -669,13 +671,26 @@
             this.label1.TabIndex = 0;
             this.label1.Click += new System.EventHandler(this.Label1_Click);
             // 
+            // minimize
+            // 
+            this.minimize.BackColor = System.Drawing.Color.DarkOrange;
+            this.minimize.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.minimize.ForeColor = System.Drawing.Color.Yellow;
+            this.minimize.Location = new System.Drawing.Point(1235, 14);
+            this.minimize.Name = "minimize";
+            this.minimize.Size = new System.Drawing.Size(22, 5);
+            this.minimize.TabIndex = 125;
+            this.minimize.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.minimize.Click += new System.EventHandler(this.Minimize_Click);
+            // 
             // Mainform
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.ClientSize = new System.Drawing.Size(1278, 1022);
+            this.ClientSize = new System.Drawing.Size(1278, 786);
             this.ControlBox = false;
+            this.Controls.Add(this.minimize);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.label23);
             this.Controls.Add(this.warningNumber);
@@ -726,6 +741,7 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "Mainform";
@@ -788,6 +804,7 @@
         private System.Windows.Forms.Label warningNumber;
         public System.Windows.Forms.Label label23;
         private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Label minimize;
     }
 }
 

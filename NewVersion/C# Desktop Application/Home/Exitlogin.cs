@@ -23,7 +23,7 @@ namespace Home
             passbox.Select();
             process.StartInfo.FileName = ("C:\\windows\\system32\\osk.exe");
             process.Start();
-            this.KeyUp += new KeyEventHandler(
+            passbox.KeyUp += new KeyEventHandler(
                 (sender, e) => Exit_KeyUp(sender, e, logged));
             //  Process myprocess = Process.Start("C:\\windows\\system32\\osk.exe");
         }
@@ -32,7 +32,7 @@ namespace Home
         {
             if (e.KeyCode == Keys.Enter)
             {
-                if (!File.Exists(@"Login.json"))
+                if (!File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
                 {
                     logged.password = "admin";
                 }
@@ -76,7 +76,7 @@ namespace Home
         }
         private void Log_Click(object sender, EventArgs e, LoginClass logged)
         {
-            if (!File.Exists(@"Login.json"))
+            if (!File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
             {
                 logged.password = "admin";
             }

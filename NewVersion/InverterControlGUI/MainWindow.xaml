@@ -1,0 +1,17 @@
+﻿<Window x:Class="InverterControlGUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:InverterControlGUI"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="422.182" Width="597.091">
+    <Grid>
+        <TextBox HorizontalAlignment="Left" Height="23" Margin="30,46,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="442" AutomationProperties.Name="txtMessage" Name="txtMessage"/>
+        <Button Content="Send" HorizontalAlignment="Left" Margin="485,47,0,0" VerticalAlignment="Top" Width="75" AutomationProperties.Name="btnSendMessage" Name="btnSendMessage" Click="btnSendMessage_Click"/>
+        <ListBox HorizontalAlignment="Left" Height="287" Margin="30,84,0,0" VerticalAlignment="Top" Width="530" AutomationProperties.Name="listDataReceived" Name="listDataReceived"/>
+        <ComboBox HorizontalAlignment="Left" Margin="30,19,0,0" VerticalAlignment="Top" Width="120" AutomationProperties.Name="comboCOMDevices" Name="comboCOMDevices"/>
+        <Button Content="Open Device" HorizontalAlignment="Left" Margin="168,21,0,0" VerticalAlignment="Top" Width="75" AutomationProperties.Name="btnOpenDevice" Name="btnOpenDevice" Click="btnOpenDevice_Click"/>
+
+    </Grid>
+</Window>
