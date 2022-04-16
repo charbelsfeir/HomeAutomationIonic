@@ -276,6 +276,16 @@ namespace Home
 
                                         }
                                     }
+                                    else if (todaylogs.Checked == true)
+                                    {
+                                        DateTime startdate = Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd"));
+                                        DateTime enddatetime = Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd"));
+                                        DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("yyyy-MM-dd"));
+                                        if (rowstart >= startdate && rowstart <= enddatetime)
+                                        {
+                                            this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
+                                        }
+                                    }
                                     else
                                     {
                                         this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
@@ -283,7 +293,30 @@ namespace Home
                                 }
                                 else if (comboBox2.Text == row.action)
                                 {
-                                    this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
+                                    if (timebox.Checked == true)
+                                    {
+                                        DateTime startdatetime = Convert.ToDateTime(startime.Text);
+                                        DateTime enddatetime = Convert.ToDateTime(endtime.Text);
+                                        if (row.datetime >= startdatetime && row.datetime <= enddatetime)
+                                        {
+                                            this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
+
+                                        }
+                                    }
+                                    else if (todaylogs.Checked == true)
+                                    {
+                                        DateTime startdate = Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd"));
+                                        DateTime enddatetime = Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd"));
+                                        DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("yyyy-MM-dd"));
+                                        if (rowstart >= startdate && rowstart <= enddatetime)
+                                        {
+                                            this.dataGridView2.Rows.Add(row.datetime, row.action, row.value);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
+                                    }
                                 }
                                 if (nametextbox.Text != "")
                                 {
@@ -310,6 +343,24 @@ namespace Home
                                     DateTime startdatetime = Convert.ToDateTime(startime.Text);
                                     DateTime enddatetime = Convert.ToDateTime(endtime.Text);
                                     if (row.datetime >= startdatetime && row.datetime <= enddatetime)
+                                    {
+                                        if (comboBox2.Text == row.action)
+                                        {
+                                            this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
+                                        }
+                                        else if (comboBox2.Text == "All")
+                                        {
+                                            this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
+                                        }
+                                    }
+
+                                }
+                                else if (todaylogs.Checked == true)
+                                {
+                                    DateTime startdate = Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd"));
+                                    DateTime enddatetime = Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd"));
+                                    DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("yyyy-MM-dd"));
+                                    if (rowstart >= startdate && rowstart <= enddatetime)
                                     {
                                         if (comboBox2.Text == row.action)
                                         {

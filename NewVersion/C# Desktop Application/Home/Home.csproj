@@ -150,6 +150,12 @@
     <Compile Include="DailyElecLogs.Designer.cs">
       <DependentUpon>DailyElecLogs.cs</DependentUpon>
     </Compile>
+    <Compile Include="DevicesSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DevicesSettings.Designer.cs">
+      <DependentUpon>DevicesSettings.cs</DependentUpon>
+    </Compile>
     <Compile Include="ErrorForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -267,6 +273,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="DailyElecLogs.resx">
       <DependentUpon>DailyElecLogs.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DevicesSettings.resx">
+      <DependentUpon>DevicesSettings.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Displayform.resx">
       <DependentUpon>Displayform.cs</DependentUpon>

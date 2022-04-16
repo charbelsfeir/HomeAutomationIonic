@@ -412,7 +412,7 @@
             // weatherupdate
             // 
             this.weatherupdate.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.weatherupdate.Location = new System.Drawing.Point(56, 296);
+            this.weatherupdate.Location = new System.Drawing.Point(72, 296);
             this.weatherupdate.Name = "weatherupdate";
             this.weatherupdate.Size = new System.Drawing.Size(128, 24);
             this.weatherupdate.TabIndex = 114;
@@ -493,7 +493,7 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Location = new System.Drawing.Point(85, 235);
+            this.pictureBox1.Location = new System.Drawing.Point(101, 235);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(65, 60);
             this.pictureBox1.TabIndex = 105;
@@ -676,7 +676,7 @@
             this.minimize.BackColor = System.Drawing.Color.DarkOrange;
             this.minimize.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.minimize.ForeColor = System.Drawing.Color.Yellow;
-            this.minimize.Location = new System.Drawing.Point(1235, 14);
+            this.minimize.Location = new System.Drawing.Point(1235, 15);
             this.minimize.Name = "minimize";
             this.minimize.Size = new System.Drawing.Size(22, 5);
             this.minimize.TabIndex = 125;

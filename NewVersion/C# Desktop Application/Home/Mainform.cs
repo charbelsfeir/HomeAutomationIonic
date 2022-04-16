@@ -42,8 +42,6 @@ namespace Home
         private delegate void UpdateCountdownFuncSecond();
         private delegate void UpdateSecondaryValuesDelegate(int heaterTemp, int houseTemp, int waterLevel, int voltage);
         private Point mousePosition;
-        private Point mainformMouseposition;
-        private Point SaveMousePosition;
         private bool isEditing = false;
         public bool isClosing = false;
         private List<Logsrow> rows = new List<Logsrow>();
@@ -133,9 +131,6 @@ namespace Home
             Load_Configuration();
             Load_Logs();
             button2.Visible = false;
-            
-           
-             
             // weather();
         }
 
@@ -264,7 +259,6 @@ namespace Home
         }
         public void ProcessArduinoMessage(string message)
         {
-
             if (message.StartsWith("!"))
             {
                 string filtered_message = message.TrimStart('!');
@@ -306,7 +300,6 @@ namespace Home
                             else if (device.deviceid > 0)
                             {
                                 totalCurrentConsumed += receivedMessage.Current[device.deviceid];
-
                             }
                             if (IsHandleCreated)
                                 BeginInvoke(new Action(() =>
@@ -326,7 +319,7 @@ namespace Home
                             if (IsHandleCreated)
                                 BeginInvoke(new Action(() =>
                                 {
-                                    devices.ElementAt(0).area.labelCurrentValue.Text = inverterConsumption.ToString("0.00") + " A";
+                                    devices.ElementAt(0).area.labelCurrentValue.Text = devices.ElementAt(0).current.ToString("0.00") + " A";
                                     labelTotalAmper.Text = totalCurrentConsumed.ToString("0.00");
                                     txtPower.Text = Convert.ToString(Convert.ToInt32(receivedMessage.Voltage * totalCurrentConsumed));
                                 }));
@@ -342,7 +335,7 @@ namespace Home
 
                             }));
                         }
-                        Thread.Sleep(250);
+                        Thread.Sleep(260);
                     }
                 TotalAmper = labelTotalAmper.Text;
             }
@@ -421,25 +414,7 @@ namespace Home
 
         private void Mainform_MouseMove(object sender, MouseEventArgs e)
         {
-            //mousePosition = e.Location;
-            mainformMouseposition = e.Location;
-            /* if (!isEditing)
-             {
-                 if (areas.Count > 0)
-                 {
-                     int idx = 0;
-
-                     foreach (Area area in areas)
-                     {
-                         if (IsInPolygon(area, e.Location))
-                         {
-                             Debug.WriteLine("Area " + idx);
-                             break;
-                         }
-                         ++idx;
-                     }
-                 }
-             }*/
+            mousePosition = e.Location;
         }
 
 
@@ -654,6 +629,7 @@ namespace Home
                             {
                                 overloadlogs.Add(new OverLoad_logs()
                                 {
+                                    overloaddatetime = DateTime.Now,
                                     devicename = dev.name,
                                     deviceAmper = dev.current
                                 });
@@ -706,6 +682,7 @@ namespace Home
                             {
                                 overloadlogs.Add(new OverLoad_logs()
                                 {
+                                    overloaddatetime = DateTime.Now,
                                     devicename = dev.name,
                                     deviceAmper = dev.current
                                 });
@@ -800,6 +777,7 @@ namespace Home
                             {
                                 overloadlogs.Add(new OverLoad_logs()
                                 {
+                                    overloaddatetime = DateTime.Now,
                                     devicename = dev.name,
                                     deviceAmper = dev.current
                                 });
@@ -853,6 +831,7 @@ namespace Home
                             {
                                 overloadlogs.Add(new OverLoad_logs()
                                 {
+                                    overloaddatetime = DateTime.Now,
                                     devicename = dev.name,
                                     deviceAmper = dev.current
                                 });
@@ -933,6 +912,7 @@ namespace Home
                             {
                                 overloadlogs.Add(new OverLoad_logs()
                                 {
+                                    overloaddatetime = DateTime.Now,
                                     devicename = dev.name,
                                     deviceAmper = dev.current
                                 });
@@ -986,6 +966,7 @@ namespace Home
                             {
                                 overloadlogs.Add(new OverLoad_logs()
                                 {
+                                    overloaddatetime = DateTime.Now,
                                     devicename = dev.name,
                                     deviceAmper = dev.current
                                 });
@@ -1498,7 +1479,7 @@ namespace Home
             {
                 dateTime = DateTime.Now,
                 checkupTotalamper = TotalAmper,
-                checkVoltage = txtVoltage.Text
+                checkVoltage = getvoltage
             });
             Save_Checkups();
         }
@@ -1639,7 +1620,6 @@ namespace Home
         {
             label12.Text = DateTime.Now.ToString();
             CheckElecState();
-            
             if (warnings != null)
                 if (warnings.Count > 0)
                 {
@@ -1651,8 +1631,8 @@ namespace Home
             {
                 txtVoltage.Text = "-1";
                 checkform = false;
-                // ErrorForm form = new ErrorForm(this);
-                //form.ShowDialog();
+                ErrorForm form = new ErrorForm(this);
+                form.ShowDialog();
             }
             else
             {
@@ -1687,7 +1667,7 @@ namespace Home
                     Tick(device);
                 }
             });
-            if (DateTime.Now.ToString("T") == DateTime.Parse("12:00:00").ToString("T"))
+            if (DateTime.Now.ToString("T") == DateTime.Parse("13:30:00").ToString("T"))
             {
                 deviceamperTick();
             }
@@ -1695,26 +1675,12 @@ namespace Home
         }
         private void deviceamperTick()
         {
-            //if (DateTime.Now == DateTime.Parse("15:10:00"))
-            //{
-                checkups.Clear();
-                Save_Checkups();
-                if (warnings == null)
-                {
-                    warnings = new List<warnings>();
-
-                }
-                warnings.Add(new warnings()
-                {
-                    datetime = DateTime.Now,
-                    Warningnumb = warnings.Count,
-                    WarningMessage = " checkups cleared ",
-                });
-            //}
+            checkups.Clear();
+            Save_Checkups();
         }
         public void StartDeviceAmper(List<Device> devices)
         {
-            if (IsHandleCreated && TotalAmper != "0.00")
+            if (IsHandleCreated && TotalAmper != "0.00" && getvoltage != "-1")
             {
                 TickDeviceAmper();
             }
@@ -1770,7 +1736,7 @@ namespace Home
                     else if (receivedMessage.HeaterTemp < config.HeaterTempLimit)
                         isHeaterTempReachedLimit = false;
                 }
-                Thread.Sleep(550);
+                Thread.Sleep(700);
             }
         }
 
