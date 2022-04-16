@@ -79,6 +79,8 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.minimize = new System.Windows.Forms.Label();
+            this.cleanscreenLabel = new System.Windows.Forms.Label();
+            this.closecleanscreen = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -676,12 +678,32 @@
             this.minimize.BackColor = System.Drawing.Color.DarkOrange;
             this.minimize.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.minimize.ForeColor = System.Drawing.Color.Yellow;
-            this.minimize.Location = new System.Drawing.Point(1235, 15);
+            this.minimize.Location = new System.Drawing.Point(1210, 12);
             this.minimize.Name = "minimize";
-            this.minimize.Size = new System.Drawing.Size(22, 5);
+            this.minimize.Size = new System.Drawing.Size(22, 10);
             this.minimize.TabIndex = 125;
             this.minimize.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.minimize.Click += new System.EventHandler(this.Minimize_Click);
+            // 
+            // cleanscreenLabel
+            // 
+            this.cleanscreenLabel.BackColor = System.Drawing.Color.White;
+            this.cleanscreenLabel.Location = new System.Drawing.Point(0, 0);
+            this.cleanscreenLabel.Name = "cleanscreenLabel";
+            this.cleanscreenLabel.Size = new System.Drawing.Size(100, 23);
+            this.cleanscreenLabel.TabIndex = 126;
+            this.cleanscreenLabel.Visible = false;
+            this.cleanscreenLabel.Click += new System.EventHandler(this.CleanscreenLabel_Click);
+            // 
+            // closecleanscreen
+            // 
+            this.closecleanscreen.BackColor = System.Drawing.Color.Chocolate;
+            this.closecleanscreen.Location = new System.Drawing.Point(553, 402);
+            this.closecleanscreen.Name = "closecleanscreen";
+            this.closecleanscreen.Size = new System.Drawing.Size(38, 10);
+            this.closecleanscreen.TabIndex = 127;
+            this.closecleanscreen.Visible = false;
+            this.closecleanscreen.Click += new System.EventHandler(this.Closecleanscreen_Click_1);
             // 
             // Mainform
             // 
@@ -690,6 +712,8 @@
             this.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.ClientSize = new System.Drawing.Size(1278, 786);
             this.ControlBox = false;
+            this.Controls.Add(this.cleanscreenLabel);
+            this.Controls.Add(this.closecleanscreen);
             this.Controls.Add(this.minimize);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.label23);
@@ -805,6 +829,8 @@
         public System.Windows.Forms.Label label23;
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Label minimize;
+        private System.Windows.Forms.Label cleanscreenLabel;
+        private System.Windows.Forms.Label closecleanscreen;
     }
 }
 

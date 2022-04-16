@@ -42,9 +42,9 @@ namespace Home
         {
 
             int xlocation = 6;
-            int ylocation = 32;
+            int ylocation = 30;
             int secondxlocation = 6;
-            int secondylocation = 158;
+            int secondylocation = 225;
             int xlocationint = 6;
             int secondxlocationint = 6;
             int xlocationintthird = 6;
@@ -120,9 +120,9 @@ namespace Home
         private void moteurtab(List<Device> devices)
         {
             int xlocation = 6;
-            int ylocation = 28;
+            int ylocation = 30;
             int secondxlocation = 6;
-            int secondylocation = 158;
+            int secondylocation = 225;
             int xlocationint = 6;
             int secondxlocationint = 6;
             int xlocationintthird = 6;
@@ -195,8 +195,8 @@ namespace Home
         }
         private void solartab(List<Device> devices)
         {
-            int ylocation = 28;
-            int secondylocation = 158;
+            int ylocation = 30;
+            int secondylocation = 225;
             int secondxlocation = 6;
             int xlocation = 6;
             int xlocationint = 6;
@@ -335,6 +335,7 @@ namespace Home
                 }
                 label12.Visible = true;
                 label12.Text = "Saved";
+                checkBox1.Visible = true;
                 checkBox1.Checked = true;
                 checkBox1.Text = DateTime.Now.ToString("G");
                 timerHideLabel.Interval = 2000; // Five seconds.
@@ -390,6 +391,8 @@ namespace Home
                 }
                 label12.Visible = true;
                 label12.Text = "Saved";
+                checkBox1.Visible = true;
+
                 checkBox1.Checked = true;
                 checkBox1.Text = DateTime.Now.ToString("G");
                 timerHideLabel.Interval = 2000; // Five seconds.
@@ -447,6 +450,7 @@ namespace Home
                 }
                 label12.Visible = true;
                 label12.Text = "Saved";
+                checkBox1.Visible = true;
                 checkBox1.Checked = true;
                 checkBox1.Text = DateTime.Now.ToString("G");
                 timerHideLabel.Interval = 2000; // Five seconds.

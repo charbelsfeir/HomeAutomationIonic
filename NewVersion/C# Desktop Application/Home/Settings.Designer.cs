@@ -65,6 +65,7 @@
             this.label13 = new System.Windows.Forms.Label();
             this.editdevices = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
+            this.button4 = new System.Windows.Forms.Button();
             this.groupBox3.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
@@ -180,7 +181,6 @@
             this.groupBox3.Size = new System.Drawing.Size(258, 210);
             this.groupBox3.TabIndex = 80;
             this.groupBox3.TabStop = false;
-            this.groupBox3.Visible = false;
             this.groupBox3.Enter += new System.EventHandler(this.GroupBox3_Enter);
             // 
             // three
@@ -519,12 +519,26 @@
             this.button3.FlatAppearance.BorderSize = 0;
             this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button3.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button3.Location = new System.Drawing.Point(217, 376);
+            this.button3.Location = new System.Drawing.Point(277, 376);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(117, 23);
             this.button3.TabIndex = 95;
             this.button3.Text = "Devices Startup";
             this.button3.UseVisualStyleBackColor = false;
+            // 
+            // button4
+            // 
+            this.button4.BackColor = System.Drawing.Color.RosyBrown;
+            this.button4.FlatAppearance.BorderSize = 0;
+            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button4.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button4.Location = new System.Drawing.Point(143, 376);
+            this.button4.Name = "button4";
+            this.button4.Size = new System.Drawing.Size(97, 23);
+            this.button4.TabIndex = 96;
+            this.button4.Text = "Clean Screen";
+            this.button4.UseVisualStyleBackColor = false;
+            //this.button4.Click += new System.EventHandler(this.Button4_Click);
             // 
             // Settings
             // 
@@ -532,6 +546,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(531, 407);
             this.ControlBox = false;
+            this.Controls.Add(this.button4);
             this.Controls.Add(this.button3);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.editdevices);
@@ -604,5 +619,6 @@
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Button editdevices;
         private System.Windows.Forms.Button button3;
+        private System.Windows.Forms.Button button4;
     }
 }

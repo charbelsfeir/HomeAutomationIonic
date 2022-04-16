@@ -233,6 +233,19 @@ namespace Home
                 settingsForm.ShowDialog();
             }
         }
+        public void cleanscreen()
+        {
+            cleanscreenLabel.Size = new System.Drawing.Size(1280, 1024);
+            cleanscreenLabel.Visible = true;
+            closecleanscreen.Location = new System.Drawing.Point(1210, 12);
+            closecleanscreen.Visible = true;
+        }
+        private void Closecleanscreen_Click_1(object sender, EventArgs e)
+        {
+            cleanscreenLabel.Visible = false;
+            closecleanscreen.Visible = false;
+
+        }
         public void UpdateSecondaryValues(int heaterTemp, int houseTemp, int waterLevel, int voltage)
         {
             heatertemp.Text = Convert.ToString(heaterTemp);
@@ -335,7 +348,7 @@ namespace Home
 
                             }));
                         }
-                        Thread.Sleep(260);
+                        Thread.Sleep(250);
                     }
                 TotalAmper = labelTotalAmper.Text;
             }
@@ -1736,7 +1749,7 @@ namespace Home
                     else if (receivedMessage.HeaterTemp < config.HeaterTempLimit)
                         isHeaterTempReachedLimit = false;
                 }
-                Thread.Sleep(700);
+                Thread.Sleep(500);
             }
         }
 
@@ -2114,6 +2127,16 @@ namespace Home
         private void Minimize_Click(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Minimized;
+        }
+
+        //private void Closecleanscreen_Click_1(object sender, EventArgs e)
+        //{
+
+        //}
+
+        private void CleanscreenLabel_Click(object sender, EventArgs e)
+        {
+
         }
 
         private void Label2_Click(object sender, EventArgs e)

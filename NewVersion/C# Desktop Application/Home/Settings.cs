@@ -42,6 +42,8 @@ namespace Home
             Loginsaveclicked(logged);
             editclicked(devices);
             saveclicked(logged);
+            editdeviceStatus(devices, mainform);
+            Cleanscreenbtn(mainform);
         }
 
 
@@ -277,6 +279,9 @@ namespace Home
         private void editdeviceStatus(List<Device>devices,Mainform mainform)
         {
            button3.Click += new EventHandler((sender, e) => Button3_Click(sender, e, mainform, devices));
+        } private void Cleanscreenbtn(Mainform mainform)
+        {
+           button4.Click += new EventHandler((sender, e) => Button4_Click(sender, e, mainform));
         }
         private void Button1_Click(object sender, EventArgs e, LoginClass logged)
         {
@@ -366,11 +371,18 @@ namespace Home
         {
 
         }
-
+        private void Button4_Click(object sender, EventArgs e,Mainform mainform)
+        {
+            mainform.cleanscreen();
+        }
         private void Button3_Click(object sender, EventArgs e,Mainform mainform,List<Device>devices)
         {
             DevicesSettings form = new DevicesSettings(devices, mainform);
             form.ShowDialog();
         }
+
+        
+
+        
     }
 }
