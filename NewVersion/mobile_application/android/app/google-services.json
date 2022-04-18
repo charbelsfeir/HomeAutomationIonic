@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "168341359792",
+    "project_id": "crs-homeautomation",
+    "storage_bucket": "crs-homeautomation.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:168341359792:android:0eaac0f2bcd8a214713f75",
+        "android_client_info": {
+          "package_name": "com.crs.homeautomation.mobile_application"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "168341359792-8d9u866inr847kbcdpfupoqru8l7mglb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.crs.homeautomation.mobile_application",
+            "certificate_hash": "b92bda63b2418be14c9979f3a90bf00747ece745"
+          }
+        },
+        {
+          "client_id": "168341359792-cukliq2hfm7shaggk36u0kt21cfmpp2i.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5RZpdQXbpD1xxX5C6FfNO0HyQKMjbeO8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "168341359792-cukliq2hfm7shaggk36u0kt21cfmpp2i.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
