@@ -19,7 +19,7 @@ using System.Windows.Forms;
 
 namespace Home
 {
-    public delegate void ReceivedWirelessMessage(string topic, string message);
+    public delegate void ReceivedMqttMessage(string topic, string message);
     public delegate void ReceivedArduinoMessage(string message);
     public partial class Mainform : Form
     {
@@ -62,8 +62,8 @@ namespace Home
         private HttpClient client = new HttpClient();
         private bool refrigeratorTimerIsUp = false, isRefrigeratorTimerOn = false, otherTimerisUp = false, isOtherTimerOn = false;
         private bool isHeaterTempReachedLimit = false;
-        public ArduinoCommunication arduinoCommunication;
-        public WirelessCommunication wirelessCommunication;
+        private ArduinoCommunication arduinoCommunication;
+        private MqttCommunication mqttCommunication;
         private bool wirlessediting = false;
         private bool checkform = false;
         public string TotalAmper { get; set; }
@@ -82,10 +82,10 @@ namespace Home
             this.Icon = Properties.Resources.experpng_N2C_icon;
             this.Height = 1024;
             this.Width = 1280;
-            ReceivedWirelessMessage receivedWirelessMessage = ProcessWirelessMessage;
+            ReceivedMqttMessage receivedWirelessMessage = ProcessMqttMessage;
             ReceivedArduinoMessage receivedArduinoMessage = ProcessArduinoMessage;
             arduinoCommunication = new ArduinoCommunication(receivedArduinoMessage);
-            wirelessCommunication = new WirelessCommunication(this, receivedWirelessMessage);
+            //wirelessCommunication = new WirelessCommunication(this, receivedWirelessMessage);
             this.KeyPreview = true;
             this.KeyUp += Label1_KeyUp;
             this.label1.MouseMove += Mainform_MouseMove;
@@ -182,7 +182,7 @@ namespace Home
         }
 
 
-        private void ProcessWirelessMessage(string topic, string message)
+        private void ProcessMqttMessage(string topic, string message)
         {
             Debug.WriteLine("Topic " + topic);
             Debug.WriteLine("Message " + message);
@@ -200,6 +200,20 @@ namespace Home
                         {
                             editwireless.Visible = true;
                         }));
+                }
+            }
+            else if (topic.StartsWith("stat/wired") && topic.EndsWith("POWER"))
+            {
+                int devIdxFromTopic = Convert.ToInt32(topic.Split('/')[2]);
+                if (devIdxFromTopic < devices.Count)
+                {
+                    Device device = devices.FirstOrDefault(dev => dev.deviceid == devIdxFromTopic);
+                    device.status = message.ToLower() == "on" ? true : false;
+                    labelColor(device);
+                    if (device.btnOnOff != null)
+                    {
+                        device.btnOnOff.BackgroundImage = device.status ? global::Home.Properties.Resources.Updated_Disj_On : global::Home.Properties.Resources.Updated_Disj_Off;
+                    }
                 }
             }
             else if (topic.StartsWith("stat"))
@@ -321,6 +335,7 @@ namespace Home
                                     device.area.labelCurrentValue.Text = receivedMessage.Current[device.deviceid] + " A";
                                 }));
                             arduinoCommunication.sendMessage(device.CalculatePinState());
+                            device.updateWiredDeviceMqtt(mqttCommunication);
                         });
                         if (devices.ElementAt(0).status)
                         {
@@ -629,6 +644,8 @@ namespace Home
                         labelColor(deviceToBeTurnedOff);
                         HideOverloadlabel(deviceToBeTurnedOff.area);
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                        deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
+                        deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         refrigeratorTimerIsUp = false;
                         if (rows == null)
                         {
@@ -681,6 +698,7 @@ namespace Home
                         labelColor(deviceToBeTurnedOff);
                         HideOverloadlabel(deviceToBeTurnedOff.area);
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                        deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         otherTimerisUp = false;
                         devicetoberturnedoff_ID = -1;
                         if (rows == null)
@@ -777,6 +795,7 @@ namespace Home
                         labelColor(deviceToBeTurnedOff);
                         HideOverloadlabel(deviceToBeTurnedOff.area);
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                        deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         refrigeratorTimerIsUp = false;
                         if (rows == null)
                         {
@@ -830,6 +849,7 @@ namespace Home
                         labelColor(deviceToBeTurnedOff);
                         HideOverloadlabel(deviceToBeTurnedOff.area);
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                        deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         otherTimerisUp = false;
                         devicetoberturnedoff_ID = -1;
                         if (rows == null)
@@ -912,6 +932,7 @@ namespace Home
                         labelColor(deviceToBeTurnedOff);
                         HideOverloadlabel(deviceToBeTurnedOff.area);
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                        deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         refrigeratorTimerIsUp = false;
                         if (rows == null)
                         {
@@ -965,6 +986,7 @@ namespace Home
                         labelColor(deviceToBeTurnedOff);
                         HideOverloadlabel(deviceToBeTurnedOff.area);
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                        deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         otherTimerisUp = false;
                         devicetoberturnedoff_ID = -1;
                         if (rows == null)
@@ -1339,11 +1361,12 @@ namespace Home
             {
                 Debug.WriteLine("Sending msg to arduino");
                 arduinoCommunication.sendMessage(dev.CalculatePinState());
+                dev.updateWiredDeviceMqtt(mqttCommunication);
                 dev.status = !dev.status;
             }
             else
             {
-                dev.toggleWirelessDevice(wirelessCommunication);
+                dev.toggleWirelessDevice(mqttCommunication);
             }
             labelColor(dev);
             int xlocation = MousePosition.X - 65;
@@ -1750,6 +1773,8 @@ namespace Home
                         devices[3].status = false;
                         labelColor(devices[2]);
                         labelColor(devices[3]);
+                        devices[2].updateWiredDeviceMqtt(mqttCommunication);
+                        devices[3].updateWiredDeviceMqtt(mqttCommunication);
                         arduinoCommunication.sendMessage(devices[2].CalculatePinState());
                         arduinoCommunication.sendMessage(devices[3].CalculatePinState());
                         if (warnings == null)

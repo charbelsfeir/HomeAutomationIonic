@@ -2,3 +2,4 @@ packages
 .vs
 Home/bin
 Home/obj
+.idea/

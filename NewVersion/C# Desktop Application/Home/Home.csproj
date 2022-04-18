@@ -236,6 +236,7 @@
       <DependentUpon>Productinfo.cs</DependentUpon>
     </Compile>
     <Compile Include="Repositories\Implementations\ArduinoCommunication.cs" />
+    <Compile Include="Repositories\Implementations\MqttCommunication.cs" />
     <Compile Include="Repositories\Implementations\WirelessCommunication.cs" />
     <Compile Include="Root.cs" />
     <Compile Include="Warningform.cs">

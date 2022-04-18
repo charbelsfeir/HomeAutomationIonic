@@ -12,7 +12,7 @@ using uPLibrary.Networking.M2Mqtt.Messages;
 
 namespace Home.Repositories.Implementations
 {
-    class CryptoUtil
+    /*class CryptoUtil
     {
         public static string hmacSha256(String plainText, String key)
         {
@@ -24,7 +24,7 @@ namespace Home.Repositories.Implementations
             byte[] sign = hmac.ComputeHash(plainTextBytes);
             return BitConverter.ToString(sign).Replace("-", string.Empty);
         }
-    }
+    }*/
 
     public class WirelessCommunication
     {
