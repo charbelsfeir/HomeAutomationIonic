@@ -51,6 +51,7 @@ class HomePage extends StatelessWidget {
                     0xe3b3,
                     fontFamily: 'MaterialIcons',
                   ),
+                  size: 40,
                 ),
               ),
               alignment: Alignment.topRight,
