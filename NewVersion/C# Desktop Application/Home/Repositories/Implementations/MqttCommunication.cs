@@ -29,6 +29,7 @@ namespace Home.Repositories.Implementations
         private const string StatTopic = "stat/+/POWER";
         private const string CmndWiredTopic = "cmnd/wired/+/POWER";
         private const string CmndTopic = "cmnd/{0}/{1}";
+        private const string NotificationTopic = "stat/notification";
         private MqttClient mqttClient;
         private ReceivedMqttMessage callback;
 
@@ -68,6 +69,12 @@ namespace Home.Repositories.Implementations
             mqttClient.Publish(string.Format(CmndTopic, firstArg, secondArg), Encoding.UTF8.GetBytes(data));
         }
 
+        public void publishNotification(string data)
+        {
+            Debug.WriteLine(data);
+            mqttClient.Publish(NotificationTopic, Encoding.UTF8.GetBytes(data));
+        }
+        
         public void publishWiredTopic(string topic, string data)
         {
             mqttClient.Publish(topic, Encoding.UTF8.GetBytes(data));

@@ -132,6 +132,13 @@ namespace Home
             Load_Configuration();
             Load_Logs();
             button2.Visible = false;
+            NotificationModel notificationModel = new NotificationModel()
+            {
+                content = "Test notification",
+                title = "Notification",
+                alertLevel = NotificaionLevel.INFO
+            };
+            mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
             // weather();
         }
 

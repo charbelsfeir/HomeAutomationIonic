@@ -228,6 +228,8 @@
       <DependentUpon>Exitlogin.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\ArduinoReceivedMessage.cs" />
+    <Compile Include="Models\NotificaionLevel.cs" />
+    <Compile Include="Models\NotificationModel.cs" />
     <Compile Include="OverLoad_logs.cs" />
     <Compile Include="Productinfo.cs">
       <SubType>Form</SubType>
