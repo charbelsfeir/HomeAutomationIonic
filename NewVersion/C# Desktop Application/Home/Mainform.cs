@@ -220,11 +220,11 @@ namespace Home
         }
         private void Load_Configuration()
         {
-            if (File.Exists("D:\\shared\\C# Desktop Application\\Config.json"))
-            //if (File.Exists(@"Config.json"))
+            //if (File.Exists("D:\\shared\\C# Desktop Application\\Config.json"))
+            if (File.Exists(@"Config.json"))
             {
-                string configStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\Config.json");
-                //string configStr = File.ReadAllText(@"Config.json");
+                //string configStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\Config.json");
+                string configStr = File.ReadAllText(@"Config.json");
                 config = JsonConvert.DeserializeObject<Config>(configStr);
 
             }
@@ -432,46 +432,46 @@ namespace Home
 
         private void Load_Devices()
         {
-            if (File.Exists("D:\\shared\\C# Desktop Application\\AreaInfo.json"))
-            //if (File.Exists(@"AreaInfo.json"))
+            //if (File.Exists("D:\\shared\\C# Desktop Application\\AreaInfo.json"))
+            if (File.Exists(@"AreaInfo.json"))
             {
-                string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json");
-                //string jsonStr = File.ReadAllText(@"AreaInfo.json");
+                //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json");
+                string jsonStr = File.ReadAllText(@"AreaInfo.json");
                 this.devices = JsonConvert.DeserializeObject<List<Device>>(jsonStr);
                 foreach (Device dev in devices)
                 {
                     drawLabel(dev.area, dev);
                 }
             }
-            if (File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
-            //if (File.Exists(@"Login.json"))
+            //if (File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
+            if (File.Exists(@"Login.json"))
             {
-                string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\Login.json");
-                //string jsonStr = File.ReadAllText(@"Login.json");
+                //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\Login.json");
+                string jsonStr = File.ReadAllText(@"Login.json");
                 this.logged = JsonConvert.DeserializeObject<LoginClass>(jsonStr);
             }
         }
         private void Load_Logs()
         {
-            if (File.Exists("D:\\shared\\C# Desktop Application\\LogsRows.json"))
-            //if (File.Exists(@"LogsRows.json"))
+            //if (File.Exists("D:\\shared\\C# Desktop Application\\LogsRows.json"))
+            if (File.Exists(@"LogsRows.json"))
             {
-                string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\LogsRows.json");
-                //string jsonStr = File.ReadAllText(@"LogsRows.json");
+                //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\LogsRows.json");
+                string jsonStr = File.ReadAllText(@"LogsRows.json");
                 this.rows = JsonConvert.DeserializeObject<List<Logsrow>>(jsonStr);
             }
-            if (File.Exists("D:\\shared\\C# Desktop Application\\DeviceCheckups.json"))
-            //if (File.Exists(@"DeviceCheckups.json"))
+            //if (File.Exists("D:\\shared\\C# Desktop Application\\DeviceCheckups.json"))
+            if (File.Exists(@"DeviceCheckups.json"))
             {
-                string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\DeviceCheckups.json");
-                //string jsonStr = File.ReadAllText(@"DeviceCheckups.json");
+                //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\DeviceCheckups.json");
+                string jsonStr = File.ReadAllText(@"DeviceCheckups.json");
                 this.checkups = JsonConvert.DeserializeObject<List<DailyCheckups>>(jsonStr);
             }
-            if (File.Exists("D:\\shared\\C# Desktop Application\\OverLoadlogs.json"))
-            //if (File.Exists(@"OverLoadlogs.json"))
+            //if (File.Exists("D:\\shared\\C# Desktop Application\\OverLoadlogs.json"))
+            if (File.Exists(@"OverLoadlogs.json"))
             {
-                string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\OverLoadlogs.json");
-                //string jsonStr = File.ReadAllText(@"OverLoadlogs.json");
+                //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\OverLoadlogs.json");
+                string jsonStr = File.ReadAllText(@"OverLoadlogs.json");
                 this.overloadlogs = JsonConvert.DeserializeObject<List<OverLoad_logs>>(jsonStr);
             }
         }
@@ -520,26 +520,26 @@ namespace Home
         private void Save_Devices()
         {
             string strResulatJson = JsonConvert.SerializeObject(devices);
-            File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
-            //File.WriteAllText(@"AreaInfo.json", strResulatJson);
+            //File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
+            File.WriteAllText(@"AreaInfo.json", strResulatJson);
         }
         private void Save_Checkups()
         {
             string strResulatJson = JsonConvert.SerializeObject(checkups);
-            File.WriteAllText("D:\\shared\\C# Desktop Application\\DeviceCheckups.json", strResulatJson);
-            //File.WriteAllText(@"DeviceCheckups.json", strResulatJson);
+            //File.WriteAllText("D:\\shared\\C# Desktop Application\\DeviceCheckups.json", strResulatJson);
+            File.WriteAllText(@"DeviceCheckups.json", strResulatJson);
         }
         private void Save_OverLoad_logs()
         {
             string strResulatJson = JsonConvert.SerializeObject(overloadlogs);
-            File.WriteAllText("D:\\shared\\C# Desktop Application\\OverLoadlogs.json", strResulatJson);
-            //File.WriteAllText(@"OverLoadlogs.json", strResulatJson);
+            //File.WriteAllText("D:\\shared\\C# Desktop Application\\OverLoadlogs.json", strResulatJson);
+            File.WriteAllText(@"OverLoadlogs.json", strResulatJson);
         }
         private void Save_Rows()
         {
             string strResulatJson = JsonConvert.SerializeObject(rows);
-            File.WriteAllText("D:\\shared\\C# Desktop Application\\LogsRows.json", strResulatJson);
-            //File.WriteAllText(@"LogsRows.json", strResulatJson);
+            //File.WriteAllText("D:\\shared\\C# Desktop Application\\LogsRows.json", strResulatJson);
+            File.WriteAllText(@"LogsRows.json", strResulatJson);
         }
         private void updatesettings()
         {

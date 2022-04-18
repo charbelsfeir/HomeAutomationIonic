@@ -10,11 +10,18 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using LiveCharts;
 using System.Diagnostics;
+using System.Threading;
 
 namespace Home
 {
     public partial class Graph : Form
     {
+        private bool countHasended = false;
+        private int z;
+        private int calculatehourly;
+        private int test;
+        private string x = "01";
+
         public Graph(List<DailyCheckups> checkups)
         {
             InitializeComponent();
@@ -62,9 +69,7 @@ namespace Home
                 chart1.Legends[0].Enabled = false;
                 objChart.AxisX.ScrollBar.Enabled = true;
                 objChart.CursorX.IsUserSelectionEnabled = true;
-                string x = "01";
-                int test = 0;
-                DateTime newdatetime = new DateTime();
+                test = 0;
                 checkups.ForEach(checks =>
                 {
                     //if(checks.dateTime == date_time)
@@ -72,7 +77,7 @@ namespace Home
                     //datetime += Convert.ToString(checks.dateTime) + " , ";
                     //deviceamper += checks.deviceAmper;
                     //}
-                    int calculatehourly = 0;
+                    calculatehourly = 0;
                     chart1.Series.Add(Convert.ToString(checks.dateTime));
                     chart1.Series[Convert.ToString(checks.dateTime)].Color = Color.Green;
                     chart1.Series[Convert.ToString(checks.dateTime)].ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
@@ -86,46 +91,122 @@ namespace Home
                                 {
                                     test++;
                                     Debug.WriteLine("numbers :  " + test);
-                                    for (int z = 1; z <= test; z++)
+                                    calculatehourly += deviceamper.deviceAmper;
+                                    for (z = 1; z <= test; z++)
                                     {
-                                        calculatehourly += deviceamper.deviceAmper;
-                                        //Debug.WriteLine("Time : "+ deviceamper.deviceDateTime + "each device : "+deviceamper.deviceAmper +"\nAll "+calculatehourly);
-                                        if (z == test)
-                                        {
-                                            newdatetime = deviceamper.deviceDateTime;
-                                            if (checks.hourlyGraphs == null)
-                                            {
-                                                checks.hourlyGraphs = new List<HourlyGraph>();
-                                            }
-                                            checks.hourlyGraphs.Add(new HourlyGraph()
-                                            {
-                                                HdeviceDateTime = newdatetime,
-                                                HdeviceAmper = calculatehourly,
-                                            });
-                                            Debug.WriteLine("counts : " + checks.hourlyGraphs.Count());
-                                        }
+                                        //if (countHasended == true)
+                                        //{
+                                        //    if (z == test)
+                                        //    {
+                                        //        newdatetime = deviceamper.deviceDateTime;
+                                        //        if (checks.hourlyGraphs == null)
+                                        //        {
+                                        //            checks.hourlyGraphs = new List<HourlyGraph>();
+                                        //        }
+                                        //        checks.hourlyGraphs.Add(new HourlyGraph()
+                                        //        {
+                                        //            HdeviceDateTime = newdatetime,
+                                        //            HdeviceAmper = calculatehourly,
+                                        //        });
+                                        //        Debug.WriteLine("counts : " + checks.hourlyGraphs.Count());
+                                        //    }
+                                        //}
                                     }
+                                    starttimer(checkups);
                                 }
-
                                 //chart1.Series[Convert.ToString(checks.dateTime)].Points.AddY(deviceamper.deviceAmper);
-
                             }
-
-
                         });
-
-                        if (checks.hourlyGraphs != null)
-                        {
-                            checks.hourlyGraphs.ForEach(hourlogs =>
-                            {
-                                chart1.Series[Convert.ToString(checks.dateTime)].Points.AddXY(hourlogs.HdeviceDateTime.ToString("HH"), hourlogs.HdeviceAmper);
-                            });
-                        }
+                        //if (checks.hourlyGraphs != null)
+                        //{
+                        //    checks.hourlyGraphs.ForEach(hourlogs =>
+                        //    {
+                        //        chart1.Series[Convert.ToString(checks.dateTime)].Points.AddXY(hourlogs.HdeviceDateTime.ToString("HH"), hourlogs.HdeviceAmper);
+                        //    });
+                        //}
                     }
                 });
             }
         }
+        System.Windows.Forms.Timer timerHideLabel = new System.Windows.Forms.Timer();
+        private bool stoptimer = false;
+        private void starttimer(List<DailyCheckups> checkups)
+        {
+            if (z == test + 1 && stoptimer == false)
+            {
+                stoptimer = true;
+                Debug.WriteLine("timer started");
+                timerHideLabel.Interval = 500; // 3 seconds.
+                                               //timerHideLabel.Tick += TimerHideLabel_Tick;
+                timerHideLabel.Tick += new EventHandler((sender, e) => TimerHideLabel_Tick(sender, e, checkups));
+                timerHideLabel.Start();
+            }
+        }
+        private void displaygraph(List<DailyCheckups> checkups)
+        {
+            DateTime newdatetime = new DateTime();
+            checkups.ForEach(checks =>
+            {
+                for (int i = 1; i <= 1; i++)
+                {
+                    checks.deviceampers.ForEach(deviceamper =>
+                    {
+                        if (checks.dateTime.ToString("yyyy/MM/dd") == DateTime.Now.ToString("yyyy/MM/dd"))
+                        {
+                            if (deviceamper.deviceDateTime.ToString("HH") == x)
+                            {
 
+                                //test++;
+                                //starttimer(checkups);
+
+                                //for (z = 1; z <= test; z++)
+                                //{
+                                //    calculatehourly += deviceamper.deviceAmper;
+                                Debug.WriteLine("z = " + z);
+
+                                if (countHasended == true)
+                                {
+                                    countHasended = false;
+                                    if (z == test + 1)
+                                    {
+                                        Debug.WriteLine("HERE2 ");
+                                        newdatetime = deviceamper.deviceDateTime;
+                                        if (checks.hourlyGraphs == null)
+                                        {
+                                            checks.hourlyGraphs = new List<HourlyGraph>();
+                                        }
+                                        checks.hourlyGraphs.Add(new HourlyGraph()
+                                        {
+                                            HdeviceDateTime = newdatetime,
+                                            HdeviceAmper = calculatehourly,
+                                        });
+                                        Debug.WriteLine("counts : " + checks.hourlyGraphs.Count() );
+                                    }
+                                    //}
+                                }
+
+                            }
+                            //chart1.Series[Convert.ToString(checks.dateTime)].Points.AddY(deviceamper.deviceAmper);
+                        }
+                    });
+                    if (checks.hourlyGraphs != null)
+                    {
+                        checks.hourlyGraphs.ForEach(hourlogs =>
+                        {
+                            chart1.Series[Convert.ToString(checks.dateTime)].Points.AddXY(hourlogs.HdeviceDateTime.ToString("HH"), hourlogs.HdeviceAmper);
+                        });
+                    }
+                }
+            });
+
+        }
+        private void TimerHideLabel_Tick(object sender, EventArgs e, List<DailyCheckups> checkups)
+        {
+            countHasended = true;
+            displaygraph(checkups);
+            Debug.WriteLine("ended");
+            timerHideLabel.Stop();
+        }
         private void Graph_Load(object sender, EventArgs e)
         {
 
