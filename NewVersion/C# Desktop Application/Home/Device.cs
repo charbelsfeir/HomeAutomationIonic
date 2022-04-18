@@ -105,14 +105,20 @@ namespace Home
             btnclicked = true;
         }
 
-        public void toggleWirelessDevice(WirelessCommunication wirelessCmmunication)
+        public void updateWiredDeviceMqtt(MqttCommunication mqttCommunication)
+        {
+            string topic = "stat/wried/{0}/POWER";
+            mqttCommunication.publishWiredTopic(string.format(topic, deviceid), status ? "on" : "off");
+        }
+        
+        public void toggleWirelessDevice(MqttCommunication mqttCmmunication)
         {
             status = !status;
             Debug.WriteLine(status);
             string firstTopicArg = topic.Split('/')[1];
             string lastTopicArg = "POWER";
             string message = status ? "on" : "off";
-            wirelessCmmunication.publishTopic(firstTopicArg, lastTopicArg, message);
+            mqttCmmunication.publishTopic(firstTopicArg, lastTopicArg, message);
         }
 
     }
