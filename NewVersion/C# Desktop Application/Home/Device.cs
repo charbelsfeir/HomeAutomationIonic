@@ -107,8 +107,8 @@ namespace Home
 
         public void updateWiredDeviceMqtt(MqttCommunication mqttCommunication)
         {
-            string topic = "stat/wried/{0}/POWER";
-            mqttCommunication.publishWiredTopic(string.format(topic, deviceid), status ? "on" : "off");
+            string topic = "stat/wired/{0}/POWER";
+            mqttCommunication.publishWiredTopic(String.Format(topic, deviceid), status ? "on" : "off");
         }
         
         public void toggleWirelessDevice(MqttCommunication mqttCmmunication)

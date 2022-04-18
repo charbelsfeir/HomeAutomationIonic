@@ -33,7 +33,7 @@ namespace Home.Repositories.Implementations
         private const string CmndTopic = "cmnd/{0}/{1}";
         //private string topicReceived, messgeReceived;
         private MqttClient mqttClient;
-        private ReceivedWirelessMessage callback;
+       /* private ReceivedWirelessMessage callback;
 
 
         public WirelessCommunication(Mainform mainform, ReceivedWirelessMessage callback, int port = 1883, string broker = "192.168.16.170")
@@ -67,6 +67,6 @@ namespace Home.Repositories.Implementations
             Debug.WriteLine("Sending to topic " + string.Format(CmndTopic, firstArg, secondArg));
             Debug.WriteLine(data);
             mqttClient.Publish(string.Format(CmndTopic, firstArg, secondArg), Encoding.UTF8.GetBytes(data));
-        }
+        }*/
     }
 }

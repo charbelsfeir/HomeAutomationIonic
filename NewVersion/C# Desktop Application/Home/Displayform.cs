@@ -234,11 +234,14 @@ namespace Home
             {
                 mainform.arduinoCommunication.sendMessage(dev.CalculatePinState());
                 dev.status = !dev.status;
+                dev.updateWiredDeviceMqtt(mainform.mqttCommunication);
             }
             else
             {
                 Debug.WriteLine("dev status " + dev.status);
-                dev.toggleWirelessDevice(mainform.wirelessCommunication);
+                //dev.toggleWirelessDevice(mainform.wirelessCommunication);
+                dev.toggleWirelessDevice(mainform.mqttCommunication);
+
             }
             dev.btnOnOff.BackgroundImage = dev.status ? global::Home.Properties.Resources.Updated_Disj_On : global::Home.Properties.Resources.Updated_Disj_Off;
             dev.area.areaLabel.BackColor = dev.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);

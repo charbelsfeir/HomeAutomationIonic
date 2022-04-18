@@ -62,8 +62,8 @@ namespace Home
         private HttpClient client = new HttpClient();
         private bool refrigeratorTimerIsUp = false, isRefrigeratorTimerOn = false, otherTimerisUp = false, isOtherTimerOn = false;
         private bool isHeaterTempReachedLimit = false;
-        private ArduinoCommunication arduinoCommunication;
-        private MqttCommunication mqttCommunication;
+        public ArduinoCommunication arduinoCommunication;
+        public MqttCommunication mqttCommunication;
         private bool wirlessediting = false;
         private bool checkform = false;
         public string TotalAmper { get; set; }
@@ -82,9 +82,10 @@ namespace Home
             this.Icon = Properties.Resources.experpng_N2C_icon;
             this.Height = 1024;
             this.Width = 1280;
-            ReceivedMqttMessage receivedWirelessMessage = ProcessMqttMessage;
+            ReceivedMqttMessage receivedMqttMessage = ProcessMqttMessage;
             ReceivedArduinoMessage receivedArduinoMessage = ProcessArduinoMessage;
             arduinoCommunication = new ArduinoCommunication(receivedArduinoMessage);
+            mqttCommunication = new MqttCommunication(receivedMqttMessage);
             //wirelessCommunication = new WirelessCommunication(this, receivedWirelessMessage);
             this.KeyPreview = true;
             this.KeyUp += Label1_KeyUp;
@@ -202,12 +203,13 @@ namespace Home
                         }));
                 }
             }
-            else if (topic.StartsWith("stat/wired") && topic.EndsWith("POWER"))
+            else if (topic.StartsWith("cmnd/wired") && topic.EndsWith("POWER"))
             {
                 int devIdxFromTopic = Convert.ToInt32(topic.Split('/')[2]);
                 if (devIdxFromTopic < devices.Count)
                 {
                     Device device = devices.FirstOrDefault(dev => dev.deviceid == devIdxFromTopic);
+                    Debug.WriteLine("Device " + device.name + " State " + device.status);
                     device.status = message.ToLower() == "on" ? true : false;
                     labelColor(device);
                     if (device.btnOnOff != null)

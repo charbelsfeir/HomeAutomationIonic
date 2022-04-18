@@ -1,3 +1,11 @@
+
+using System;
+using System.Diagnostics;
+using System.Security.Cryptography;
+using System.Text;
+using uPLibrary.Networking.M2Mqtt;
+using uPLibrary.Networking.M2Mqtt.Messages;
+
 namespace Home.Repositories.Implementations
 {
     
@@ -24,7 +32,7 @@ namespace Home.Repositories.Implementations
         private MqttClient mqttClient;
         private ReceivedMqttMessage callback;
 
-        public MqttCommunication()
+        public MqttCommunication(ReceivedMqttMessage callback, int port = 1883, string broker = "192.168.16.170")
         {
             string productKey = "a1X2bEn****";
             string deviceName = "homeassistant";
