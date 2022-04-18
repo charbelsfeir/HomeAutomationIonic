@@ -18,7 +18,7 @@ namespace Home
     {
         // private bool isClosing = false;
         private bool clicked = false;
-        public logsform(List<Device> devices, List<Logsrow> rows, Mainform mainform)
+        public logsform(List<Device> devices, List<Logsrow> rows, Mainform mainform, List<DailyCheckups> checkups)
         {
             InitializeComponent();
             //this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backgroundWorker1_DoWork);
@@ -27,6 +27,7 @@ namespace Home
             startime.Text = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             endtime.Text = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             label3.Text = DateTime.Now.ToString();
+            clickbtn1(checkups);
             groupBox3.Visible = false;
             this.FormClosing += Logsgraph_FormClosing;
             applyclicked(devices, rows, mainform);
@@ -177,10 +178,64 @@ namespace Home
             clicked = false;
             this.Close();
         }
+       
+        private void CreateChart(List<DailyCheckups> checkups)
+        {
+            //var series = new Series("Finance");
 
+            // Frist parameter is X-Axis and Second is Collection of Y- Axis
+            //var series1 = new System.Windows.Forms.DataVisualization.Charting.Series
+            //{
+            //    Name = "Series1",
 
+            //    IsVisibleInLegend = false,
+            //    IsXValueIndexed = true,
+            //    ChartType = SeriesChartType.Line
+            //};
+            //DateTime date_time = Convert.ToDateTime(DateTime.Now.ToString("d"));
+            //DailyCheckups check = checkups.Find(amper => Convert.ToDateTime(amper.dateTime.ToString("d")) == date_time);
+            var objChart = chart1.ChartAreas[0];
+            objChart.AxisX.IntervalType = System.Windows.Forms.DataVisualization.Charting.DateTimeIntervalType.Hours;
+            objChart.AxisX.Minimum = 1;
+            objChart.AxisX.Maximum = 24;
+            //objChart.AxisY.IntervalType = System.Windows.Forms.DataVisualization.Charting.DateTimeIntervalType.Hours;
+            //objChart.AxisY.Minimum = 1;
+            //objChart.AxisY.Maximum = 24;
+            chart1.Series.Clear();
 
-        private void Button1_Click(object sender, EventArgs e)
+            checkups.ForEach(checks =>
+            {
+                //if(checks.dateTime == date_time)
+                //{
+                //datetime += Convert.ToString(checks.dateTime) + " , ";
+                //deviceamper += checks.deviceAmper;
+                //}
+                chart1.Series.Add(Convert.ToString(checks.dateTime));
+                chart1.Series[Convert.ToString(checks.dateTime)].Color = Color.Green;
+                chart1.Series[Convert.ToString(checks.dateTime)].ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
+                for(int i = 1;i<= checkups.Count; i++)
+                {
+                    checks.deviceampers.ForEach(deviceamper => { 
+                    chart1.Series[Convert.ToString(checks.dateTime)].Points.AddXY(deviceamper.deviceDateTime.ToString("yyyy/MM/dd hh:mm:ss"), deviceamper.deviceAmper);
+                    });
+                }
+            });
+                //series1.Points.DataBindXY(new[] { datetime }, new[] { deviceamper });
+                //chart1.Series.Add(series1);
+                //Debug.WriteLine(check.dateTime + " " + check.deviceAmper);
+        }
+        private void clickbtn1(List<DailyCheckups> checkups)
+        {
+            button1.Click += new EventHandler((sender, e) => Button1_Click(sender, e, checkups));
+        }
+        private void Button1_Click(object sender, EventArgs e, List<DailyCheckups> checkups)
+        {
+            //chart1.Visible = true;
+            //CreateChart(checkups);
+            Graph form = new Graph(checkups);
+            form.ShowDialog();
+        }
+        /*private void Button1_Click(object sender, EventArgs e)
         {
             var comboone = comboBox4.FindStringExact(comboBox4.Text);
             if (comboone > -1)
@@ -224,7 +279,7 @@ namespace Home
 
             var f1 = 100 * (i * i) + 50 * i + 15;
             return f1;
-        }
+        }*/
         private void applyclicked(List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
 

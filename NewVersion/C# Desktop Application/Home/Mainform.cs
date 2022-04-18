@@ -71,8 +71,8 @@ namespace Home
         public string power { get; set; }
         private bool processCheck { get; set; }
         private bool processCheckTwo { get; set; }
-        public DateTime EventDate { get; private set; }
-        public DateTime AlarmDate { get; private set; }
+        private DateTime EventDate { get; set; }
+        private DateTime AlarmDate { get; set; }
         public bool StopBackgroundworker = false;
 
         public Mainform()
@@ -217,13 +217,14 @@ namespace Home
                     }
                 }
             }
-
         }
         private void Load_Configuration()
         {
             if (File.Exists("D:\\shared\\C# Desktop Application\\Config.json"))
+            //if (File.Exists(@"Config.json"))
             {
                 string configStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\Config.json");
+                //string configStr = File.ReadAllText(@"Config.json");
                 config = JsonConvert.DeserializeObject<Config>(configStr);
 
             }
@@ -319,10 +320,7 @@ namespace Home
                                 {
                                     device.area.labelCurrentValue.Text = receivedMessage.Current[device.deviceid] + " A";
                                 }));
-                            //Debug.WriteLine("Updating pin status");
                             arduinoCommunication.sendMessage(device.CalculatePinState());
-                            //arduinoCommunication.sendMessage(Convert.ToString(device.deviceid) + "." + (device.status ? "1" : "0"));
-                            //Thread.Sleep(250);
                         });
                         if (devices.ElementAt(0).status)
                         {
@@ -435,8 +433,10 @@ namespace Home
         private void Load_Devices()
         {
             if (File.Exists("D:\\shared\\C# Desktop Application\\AreaInfo.json"))
+            //if (File.Exists(@"AreaInfo.json"))
             {
                 string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json");
+                //string jsonStr = File.ReadAllText(@"AreaInfo.json");
                 this.devices = JsonConvert.DeserializeObject<List<Device>>(jsonStr);
                 foreach (Device dev in devices)
                 {
@@ -444,26 +444,34 @@ namespace Home
                 }
             }
             if (File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
+            //if (File.Exists(@"Login.json"))
             {
                 string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\Login.json");
+                //string jsonStr = File.ReadAllText(@"Login.json");
                 this.logged = JsonConvert.DeserializeObject<LoginClass>(jsonStr);
             }
         }
         private void Load_Logs()
         {
             if (File.Exists("D:\\shared\\C# Desktop Application\\LogsRows.json"))
+            //if (File.Exists(@"LogsRows.json"))
             {
                 string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\LogsRows.json");
+                //string jsonStr = File.ReadAllText(@"LogsRows.json");
                 this.rows = JsonConvert.DeserializeObject<List<Logsrow>>(jsonStr);
             }
             if (File.Exists("D:\\shared\\C# Desktop Application\\DeviceCheckups.json"))
+            //if (File.Exists(@"DeviceCheckups.json"))
             {
                 string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\DeviceCheckups.json");
+                //string jsonStr = File.ReadAllText(@"DeviceCheckups.json");
                 this.checkups = JsonConvert.DeserializeObject<List<DailyCheckups>>(jsonStr);
             }
             if (File.Exists("D:\\shared\\C# Desktop Application\\OverLoadlogs.json"))
+            //if (File.Exists(@"OverLoadlogs.json"))
             {
                 string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\OverLoadlogs.json");
+                //string jsonStr = File.ReadAllText(@"OverLoadlogs.json");
                 this.overloadlogs = JsonConvert.DeserializeObject<List<OverLoad_logs>>(jsonStr);
             }
         }
@@ -513,21 +521,25 @@ namespace Home
         {
             string strResulatJson = JsonConvert.SerializeObject(devices);
             File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
+            //File.WriteAllText(@"AreaInfo.json", strResulatJson);
         }
         private void Save_Checkups()
         {
             string strResulatJson = JsonConvert.SerializeObject(checkups);
             File.WriteAllText("D:\\shared\\C# Desktop Application\\DeviceCheckups.json", strResulatJson);
+            //File.WriteAllText(@"DeviceCheckups.json", strResulatJson);
         }
         private void Save_OverLoad_logs()
         {
             string strResulatJson = JsonConvert.SerializeObject(overloadlogs);
             File.WriteAllText("D:\\shared\\C# Desktop Application\\OverLoadlogs.json", strResulatJson);
+            //File.WriteAllText(@"OverLoadlogs.json", strResulatJson);
         }
         private void Save_Rows()
         {
             string strResulatJson = JsonConvert.SerializeObject(rows);
             File.WriteAllText("D:\\shared\\C# Desktop Application\\LogsRows.json", strResulatJson);
+            //File.WriteAllText(@"LogsRows.json", strResulatJson);
         }
         private void updatesettings()
         {
@@ -1487,14 +1499,27 @@ namespace Home
             {
                 checkups = new List<DailyCheckups>();
             }
-
-            checkups.Add(new DailyCheckups()
+            devices.ForEach(dev =>
             {
-                dateTime = DateTime.Now,
-                checkupTotalamper = TotalAmper,
-                checkVoltage = getvoltage
+                DailyCheckups check = checkups.Find(checks => checks.dateTime.ToString("yyy/MM/dd") == DateTime.Now.ToString("yyyy/MM/dd"));
+                if (dev.status == true && dev.current > 0 && check != null)
+                {
+                    check.deviceampers.Add(new deviceamper()
+                    {
+                        deviceAmper = 0,
+                    });
+                    Save_Checkups();
+                }
+                else if (dev.status == true && dev.current > 0 && check == null)
+                {
+                    checkups.Add(new DailyCheckups()
+                    {
+                        dateTime = DateTime.Now,
+                        deviceampers = new List<deviceamper>(),
+                    });
+                    Save_Checkups();
+                }
             });
-            Save_Checkups();
         }
         private void UpdateCountdown(Device device)
         {
@@ -1644,8 +1669,8 @@ namespace Home
             {
                 txtVoltage.Text = "-1";
                 checkform = false;
-                ErrorForm form = new ErrorForm(this);
-                form.ShowDialog();
+              //  ErrorForm form = new ErrorForm(this);
+                //form.ShowDialog();
             }
             else
             {
@@ -1680,24 +1705,17 @@ namespace Home
                     Tick(device);
                 }
             });
-            if (DateTime.Now.ToString("T") == DateTime.Parse("13:30:00").ToString("T"))
-            {
-                deviceamperTick();
-            }
+
             Thread.Sleep(1000);
         }
-        private void deviceamperTick()
-        {
-            checkups.Clear();
-            Save_Checkups();
-        }
+
         public void StartDeviceAmper(List<Device> devices)
         {
-            if (IsHandleCreated && TotalAmper != "0.00" && getvoltage != "-1")
+            if (IsHandleCreated)
             {
                 TickDeviceAmper();
             }
-            Thread.Sleep(300000);
+            Thread.Sleep(60000);
         }
         public void Startalarm(List<Device> devices)
         {
@@ -1849,7 +1867,7 @@ namespace Home
         private void Logsbtn_Click(object sender, MouseEventArgs e)
         {
             isEditing = false;
-            logsform displayform = new logsform(devices, rows, this);
+            logsform displayform = new logsform(devices, rows, this, checkups);
             displayform.ShowDialog();
         }
 
@@ -1925,7 +1943,7 @@ namespace Home
 
         private void Label12_Click(object sender, EventArgs e)
         {
-            logsform form = new logsform(devices, rows, this);
+            logsform form = new logsform(devices, rows, this, checkups);
             form.ShowDialog();
         }
         private void labelclick(List<Device> devices)
@@ -1957,10 +1975,10 @@ namespace Home
         {
             //Displayform displayform = new Displayform(devices, currentElecState, rows, this, config);
             //displayform.ShowDialog();
-
-
-            Productinfo displayform = new Productinfo();
-            displayform.ShowDialog();
+            Graph form = new Graph(checkups);
+            form.ShowDialog();
+            //  Productinfo displayform = new Productinfo();
+            // displayform.ShowDialog();
         }
         [DllImport("user32.dll")]
         static extern bool SetForegroundWindow(IntPtr hWnd);
