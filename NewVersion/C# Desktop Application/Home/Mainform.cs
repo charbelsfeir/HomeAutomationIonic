@@ -136,7 +136,7 @@ namespace Home
             {
                 content = "Test notification",
                 title = "Notification",
-                alertLevel = NotificaionLevel.INFO
+                alertLevel = NotificaionLevel.WARNING
             };
             mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
             // weather();
