@@ -25,8 +25,11 @@ namespace Home
     {
         public List<Device> devices = new List<Device>();
         private List<Area> areas = new List<Area>();
-        private List<DailyCheckups> checkups = new List<DailyCheckups>();
+        //private List<DailyCheckups> checkups = new List<DailyCheckups>();
         private List<OverLoad_logs> overloadlogs = new List<OverLoad_logs>();
+        private List<deviceamper> deviceampers = new List<deviceamper>();
+        private List<HourlyGraph> hourlyGraphs = new List<HourlyGraph>();
+
         private Config config;
         private Area tempArea = new Area();
         private int lastElecState = -1;
@@ -50,12 +53,14 @@ namespace Home
         private UpdateCountdownFuncSecond delgateDeviceAmper;
         private UpdateCountdownFunc delgateCountdownDailyAlarm;
         private UpdateCountdownFuncSecond delgateupdatedatetime;
+        private UpdateCountdownFuncSecond delgateupdateHourly;
         private UpdateCountdownFuncSecond delegateupdateweather;
         public readonly BackgroundWorker backgroundWorker = new BackgroundWorker();
         public readonly BackgroundWorker backgroundWorkers = new BackgroundWorker();
         public readonly BackgroundWorker backgroundWorkerAmper = new BackgroundWorker();
         public readonly BackgroundWorker backgroundWorkerDailyalarm = new BackgroundWorker();
         public readonly BackgroundWorker updatetime = new BackgroundWorker();
+        public readonly BackgroundWorker updateHourly = new BackgroundWorker();
         private readonly BackgroundWorker updateweathercheck = new BackgroundWorker();
         private Process process = new Process();
         private Process processtwo = new Process();
@@ -74,6 +79,21 @@ namespace Home
         private DateTime EventDate { get; set; }
         private DateTime AlarmDate { get; set; }
         public bool StopBackgroundworker = false;
+        private bool stopbackgroundSecond = true;
+
+        // ------------------------------------------- GRAPH --------------------------------------------------- //
+        private int z;
+        private float calculatehourly;
+        private int CalculateEachStep;
+        private int x = 0;
+        private DateTime newdatetime = new DateTime();
+        private int x1 = 0;
+        private string tempID = "";
+        private bool NextStep = false;
+        private bool info = false;
+        // ------------------------------------------- GRAPH --------------------------------------------------- //
+        //private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
+        private string Load_Save_Path = @""; // my pc
 
         public Mainform()
         {
@@ -118,6 +138,10 @@ namespace Home
             object[] datetimeparameters = new object[] { devices, isClosing };
             updatetime.RunWorkerAsync(datetimeparameters);
             ////
+            delgateupdateHourly = new UpdateCountdownFuncSecond(UpdatedateHourly);
+            updateHourly.DoWork += new DoWorkEventHandler(updateHourly_BgWorker);
+
+            ////
             delegateupdateweather = new UpdateCountdownFuncSecond(UpdateWeather);
             updateweathercheck.DoWork += new DoWorkEventHandler(UpdateWeater_BgWorker);
             object[] weatherparameters = new object[] { devices, isClosing };
@@ -136,7 +160,7 @@ namespace Home
             {
                 content = "Test notification",
                 title = "Notification",
-                alertLevel = NotificaionLevel.INFO
+                alertLevel = NotificaionLevel.WARNING
             };
             mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
             // weather();
@@ -241,13 +265,14 @@ namespace Home
                 }
             }
         }
+
         private void Load_Configuration()
         {
             //if (File.Exists("D:\\shared\\C# Desktop Application\\Config.json"))
-            if (File.Exists(@"Config.json"))
+            if (File.Exists(Load_Save_Path + "Config.json"))
             {
                 //string configStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\Config.json");
-                string configStr = File.ReadAllText(@"Config.json");
+                string configStr = File.ReadAllText(Load_Save_Path + "Config.json");
                 config = JsonConvert.DeserializeObject<Config>(configStr);
 
             }
@@ -426,6 +451,15 @@ namespace Home
             }
             Debug.WriteLine("Thread has finished its job everything");
         }
+        private void updateHourly_BgWorker(object sender, DoWorkEventArgs e)
+        {
+            object[] datetimeparameters = e.Argument as object[];
+            while (!(bool)datetimeparameters[1] && stopbackgroundSecond == false)
+            {
+                startupdateHourly((List<Device>)datetimeparameters[0]);
+            }
+            Debug.WriteLine("Thread has finished its job everything");
+        }
         private void UpdateWeater_BgWorker(object sender, DoWorkEventArgs e)
         {
             object[] weatherparameters = e.Argument as object[];
@@ -457,10 +491,10 @@ namespace Home
         private void Load_Devices()
         {
             //if (File.Exists("D:\\shared\\C# Desktop Application\\AreaInfo.json"))
-            if (File.Exists(@"AreaInfo.json"))
+            if (File.Exists(Load_Save_Path + "AreaInfo.json"))
             {
                 //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json");
-                string jsonStr = File.ReadAllText(@"AreaInfo.json");
+                string jsonStr = File.ReadAllText(Load_Save_Path + "AreaInfo.json");
                 this.devices = JsonConvert.DeserializeObject<List<Device>>(jsonStr);
                 foreach (Device dev in devices)
                 {
@@ -468,35 +502,40 @@ namespace Home
                 }
             }
             //if (File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
-            if (File.Exists(@"Login.json"))
+            if (File.Exists(Load_Save_Path + "Login.json"))
             {
                 //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\Login.json");
-                string jsonStr = File.ReadAllText(@"Login.json");
+                string jsonStr = File.ReadAllText(Load_Save_Path + "Login.json");
                 this.logged = JsonConvert.DeserializeObject<LoginClass>(jsonStr);
             }
         }
         private void Load_Logs()
         {
             //if (File.Exists("D:\\shared\\C# Desktop Application\\LogsRows.json"))
-            if (File.Exists(@"LogsRows.json"))
+            if (File.Exists(Load_Save_Path + "LogsRows.json"))
             {
                 //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\LogsRows.json");
-                string jsonStr = File.ReadAllText(@"LogsRows.json");
+                string jsonStr = File.ReadAllText(Load_Save_Path + "LogsRows.json");
                 this.rows = JsonConvert.DeserializeObject<List<Logsrow>>(jsonStr);
             }
             //if (File.Exists("D:\\shared\\C# Desktop Application\\DeviceCheckups.json"))
-            if (File.Exists(@"DeviceCheckups.json"))
+            if (File.Exists(Load_Save_Path + "DeviceCheckups.json"))
             {
                 //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\DeviceCheckups.json");
-                string jsonStr = File.ReadAllText(@"DeviceCheckups.json");
-                this.checkups = JsonConvert.DeserializeObject<List<DailyCheckups>>(jsonStr);
+                string jsonStr = File.ReadAllText(Load_Save_Path + "DeviceCheckups.json");
+                this.deviceampers = JsonConvert.DeserializeObject<List<deviceamper>>(jsonStr);
             }
             //if (File.Exists("D:\\shared\\C# Desktop Application\\OverLoadlogs.json"))
-            if (File.Exists(@"OverLoadlogs.json"))
+            if (File.Exists(Load_Save_Path + "OverLoadlogs.json"))
             {
                 //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\OverLoadlogs.json");
-                string jsonStr = File.ReadAllText(@"OverLoadlogs.json");
+                string jsonStr = File.ReadAllText(Load_Save_Path + "OverLoadlogs.json");
                 this.overloadlogs = JsonConvert.DeserializeObject<List<OverLoad_logs>>(jsonStr);
+            }
+            if (File.Exists(Load_Save_Path + "Hourly.json"))
+            {
+                string jsonStr = File.ReadAllText(Load_Save_Path + "Hourly.json");
+                this.hourlyGraphs = JsonConvert.DeserializeObject<List<HourlyGraph>>(jsonStr);
             }
         }
         private void drawLabel(Area area, Device device)
@@ -544,26 +583,30 @@ namespace Home
         private void Save_Devices()
         {
             string strResulatJson = JsonConvert.SerializeObject(devices);
-            //File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
-            File.WriteAllText(@"AreaInfo.json", strResulatJson);
+            File.WriteAllText(Load_Save_Path + "AreaInfo.json", strResulatJson);
+        }
+        private void Save_HourlyGraph()
+        {
+            string strResulatJson = JsonConvert.SerializeObject(hourlyGraphs);
+            File.WriteAllText(Load_Save_Path + "Hourly.json", strResulatJson);
         }
         private void Save_Checkups()
         {
-            string strResulatJson = JsonConvert.SerializeObject(checkups);
+            string strResulatJson = JsonConvert.SerializeObject(deviceampers);
             //File.WriteAllText("D:\\shared\\C# Desktop Application\\DeviceCheckups.json", strResulatJson);
-            File.WriteAllText(@"DeviceCheckups.json", strResulatJson);
+            File.WriteAllText(Load_Save_Path + "DeviceCheckups.json", strResulatJson);
         }
         private void Save_OverLoad_logs()
         {
             string strResulatJson = JsonConvert.SerializeObject(overloadlogs);
             //File.WriteAllText("D:\\shared\\C# Desktop Application\\OverLoadlogs.json", strResulatJson);
-            File.WriteAllText(@"OverLoadlogs.json", strResulatJson);
+            File.WriteAllText(Load_Save_Path + "OverLoadlogs.json", strResulatJson);
         }
         private void Save_Rows()
         {
             string strResulatJson = JsonConvert.SerializeObject(rows);
             //File.WriteAllText("D:\\shared\\C# Desktop Application\\LogsRows.json", strResulatJson);
-            File.WriteAllText(@"LogsRows.json", strResulatJson);
+            File.WriteAllText(Load_Save_Path + "LogsRows.json", strResulatJson);
         }
         private void updatesettings()
         {
@@ -656,6 +699,13 @@ namespace Home
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         refrigeratorTimerIsUp = false;
+                        NotificationModel notificationModel = new NotificationModel()
+                        {
+                            content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
+                            title = "Over-Load",
+                            alertLevel = NotificaionLevel.WARNING
+                        };
+                        mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                         if (rows == null)
                         {
                             rows = new List<Logsrow>();
@@ -710,6 +760,13 @@ namespace Home
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         otherTimerisUp = false;
                         devicetoberturnedoff_ID = -1;
+                        NotificationModel notificationModel = new NotificationModel()
+                        {
+                            content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
+                            title = "Over-Load",
+                            alertLevel = NotificaionLevel.WARNING
+                        };
+                        mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                         if (rows == null)
                         {
                             rows = new List<Logsrow>();
@@ -806,6 +863,13 @@ namespace Home
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         refrigeratorTimerIsUp = false;
+                        NotificationModel notificationModel = new NotificationModel()
+                        {
+                            content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
+                            title = "Over-Load",
+                            alertLevel = NotificaionLevel.WARNING
+                        };
+                        mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                         if (rows == null)
                         {
                             rows = new List<Logsrow>();
@@ -861,6 +925,13 @@ namespace Home
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         otherTimerisUp = false;
                         devicetoberturnedoff_ID = -1;
+                        NotificationModel notificationModel = new NotificationModel()
+                        {
+                            content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
+                            title = "Over-Load",
+                            alertLevel = NotificaionLevel.WARNING
+                        };
+                        mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                         if (rows == null)
                         {
                             rows = new List<Logsrow>();
@@ -943,6 +1014,13 @@ namespace Home
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         refrigeratorTimerIsUp = false;
+                        NotificationModel notificationModel = new NotificationModel()
+                        {
+                            content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
+                            title = "Over-Load",
+                            alertLevel = NotificaionLevel.WARNING
+                        };
+                        mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                         if (rows == null)
                         {
                             rows = new List<Logsrow>();
@@ -998,6 +1076,13 @@ namespace Home
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         otherTimerisUp = false;
                         devicetoberturnedoff_ID = -1;
+                        NotificationModel notificationModel = new NotificationModel()
+                        {
+                            content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
+                            title = "Over-Load",
+                            alertLevel = NotificaionLevel.WARNING
+                        };
+                        mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                         if (rows == null)
                         {
                             rows = new List<Logsrow>();
@@ -1168,12 +1253,28 @@ namespace Home
                         SoundPlayer sndplayr = new
                         SoundPlayer(Home.Properties.Resources.Ra7itLD);
                         sndplayr.Play();
+
+                        NotificationModel notificationModel = new NotificationModel()
+                        {
+                            content = "Ra7it l Dawle",
+                            title = "Mode Changed",
+                            alertLevel = NotificaionLevel.INFO
+                        };
+                        mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                     }
                     else if (lastElecState == ElecStates.Motor)
                     {
                         SoundPlayer sndplayr = new
                         SoundPlayer(Home.Properties.Resources.Ra7LM);
                         sndplayr.Play();
+
+                        NotificationModel notificationModel = new NotificationModel()
+                        {
+                            content = "Ra7 l Motor",
+                            title = "Mode Changed",
+                            alertLevel = NotificaionLevel.INFO
+                        };
+                        mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                     }
                     changeimage(currentElecState);
                 }
@@ -1279,6 +1380,13 @@ namespace Home
             {
                 label2.Image = edl;
                 DawleStats();
+                NotificationModel notificationModel = new NotificationModel()
+                {
+                    content = "Ejit l Dawle",
+                    title = "Mode Changed",
+                    alertLevel = NotificaionLevel.INFO
+                };
+                mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                 if (rows == null)
                 {
                     rows = new List<Logsrow>();
@@ -1311,6 +1419,13 @@ namespace Home
                     status = ""
                 });
                 Save_Rows();
+                NotificationModel notificationModel = new NotificationModel()
+                {
+                    content = "Eja L Motor",
+                    title = "Mode Changed",
+                    alertLevel = NotificaionLevel.INFO
+                };
+                mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
             }
             else
             {
@@ -1527,31 +1642,31 @@ namespace Home
         }
         private void UpdateDeviceAmper()
         {
-            if (checkups == null)
+            if (deviceampers == null)
             {
-                checkups = new List<DailyCheckups>();
+                deviceampers = new List<deviceamper>();
             }
             devices.ForEach(dev =>
             {
-                DailyCheckups check = checkups.Find(checks => checks.dateTime.ToString("yyy/MM/dd") == DateTime.Now.ToString("yyyy/MM/dd"));
-                if (dev.status == true && dev.current > 0 && check != null)
+                if (dev.status == true)
                 {
-                    check.deviceampers.Add(new deviceamper()
+
+                    deviceampers.Add(new deviceamper()
                     {
-                        deviceAmper = 0,
-                    });
-                    Save_Checkups();
-                }
-                else if (dev.status == true && dev.current > 0 && check == null)
-                {
-                    checkups.Add(new DailyCheckups()
-                    {
-                        dateTime = DateTime.Now,
-                        deviceampers = new List<deviceamper>(),
+                        deviceDateTime = DateTime.Now,
+                        DINFO_Name = Convert.ToString(dev.deviceid),
+                        deviceAmper = dev.current,
                     });
                     Save_Checkups();
                 }
             });
+            deviceampers.Add(new deviceamper()
+            {
+                deviceDateTime = DateTime.Now,
+                DINFO_Name = "Total Amper",
+                deviceAmper = totalCurrentConsumed,
+            });
+            Save_Checkups();
         }
         private void UpdateCountdown(Device device)
         {
@@ -1680,16 +1795,22 @@ namespace Home
         {
             this.Invoke(delgateupdatedatetime);
         }
+        public void TickHourly()
+        {
+            this.Invoke(delgateupdateHourly);
+        }
         public void Tickweather()
         {
             this.Invoke(delegateupdateweather);
 
         }
-
+        private int device_ID = 0;
         private void Updatedatetime()
         {
             label12.Text = DateTime.Now.ToString();
             CheckElecState();
+
+
             if (warnings != null)
                 if (warnings.Count > 0)
                 {
@@ -1701,8 +1822,15 @@ namespace Home
             {
                 txtVoltage.Text = "-1";
                 checkform = false;
-              //  ErrorForm form = new ErrorForm(this);
-                //form.ShowDialog();
+                ErrorForm form = new ErrorForm(this);
+                form.ShowDialog();
+                NotificationModel notificationModel = new NotificationModel()
+                {
+                    content = arduinoCommunication.transfererrormessage,
+                    title = "Arduino Error",
+                    alertLevel = NotificaionLevel.ERROR
+                };
+                mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
             }
             else
             {
@@ -1714,7 +1842,6 @@ namespace Home
             weather();
         }
 
-
         public void Startdailyalarm(List<Device> devices)
         {
             devices.ForEach(device =>
@@ -1723,10 +1850,58 @@ namespace Home
                 {
                     DailyalarmTick(device);
                 }
+
             });
+            DateTime datenow = DateTime.Parse("17:50:00");
+            string fixeddatenow = datenow.ToString("HH:mm:ss");
+            DateTime datenowsec = DateTime.Parse("17:53:00");
+            string fixeddatenowsec = datenow.ToString("HH:mm:ss");
+            if (DateTime.Now.ToString("HH:mm:ss") == fixeddatenowsec)
+            {
+                stopbackgroundSecond = false;
+            }
+            if (DateTime.Now.ToString("HH:mm:ss") == fixeddatenow)
+            {
+                object[] hourlyparameters = new object[] { devices, isClosing };
+                updateHourly.RunWorkerAsync(hourlyparameters);
+                stopbackgroundSecond = false;
+            }
             Thread.Sleep(1000);
 
         }
+
+        private void displaygraph()
+        {
+
+            deviceampers.ForEach(deviceamper =>
+            {
+                if (deviceamper.deviceDateTime.ToString("yyyy/MM/dd") == DateTime.Now.ToString("yyyy/MM/dd"))
+                {
+                    if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x)
+                    {
+                        if (z == CalculateEachStep + 1 && NextStep == false)
+                        {
+                            NextStep = true;
+                            float calculatehourlySecond = 0;
+                            calculatehourlySecond = calculatehourly / CalculateEachStep;
+                            if (hourlyGraphs == null)
+                            {
+                                hourlyGraphs = new List<HourlyGraph>();
+                            }
+                            hourlyGraphs.Add(new HourlyGraph()
+                            {
+                                HINFO_Name = tempID,
+                                HdeviceDateTime = newdatetime,
+                                HdeviceAmper = calculatehourlySecond,
+                            });
+                            Save_HourlyGraph();
+                        }
+
+                    }
+                }
+            });
+        }
+        
 
         public void Starttimer(List<Device> devices)
         {
@@ -1747,7 +1922,7 @@ namespace Home
             {
                 TickDeviceAmper();
             }
-            Thread.Sleep(60000);
+            Thread.Sleep(5000);
         }
         public void Startalarm(List<Device> devices)
         {
@@ -1759,6 +1934,86 @@ namespace Home
                 }
             });
             Thread.Sleep(1000);
+        }
+        private void UpdatedateHourly()
+        {
+            devices.ForEach(device =>
+            {
+                if (device_ID == device.deviceid || info == true)
+                {
+
+                    if (x == x1 && x < 24)
+                    {
+                        displaygraph();
+                        x += 1;
+                    }
+                    else if (x < 24 && x1 != x)
+                    {
+                        x1 = x;
+                        NextStep = false;
+                        CalculateEachStep = 0;
+                        calculatehourly = 0;
+                        deviceampers.ForEach(deviceamper =>
+                         {
+                             if (deviceamper.deviceDateTime.ToString("yyyy/MM/dd") == DateTime.Now.ToString("yyyy/MM/dd"))
+                             {
+                                 if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && deviceamper.DINFO_Name == "Total Amper" && info == true)
+                                 {
+                                     CalculateEachStep++;
+                                     calculatehourly += deviceamper.deviceAmper;
+                                     for (z = 0; z <= CalculateEachStep; z++)
+                                     {
+                                         tempID = deviceamper.DINFO_Name;
+                                         newdatetime = deviceamper.deviceDateTime;
+                                     }
+                                 }
+                                 else if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && device.deviceid == Convert.ToInt32(deviceamper.DINFO_Name) && info == false)
+                                 {
+                                     CalculateEachStep++;
+                                     calculatehourly += deviceamper.deviceAmper;
+                                     for (z = 0; z <= CalculateEachStep; z++)
+                                     {
+                                         tempID = deviceamper.DINFO_Name;
+                                         newdatetime = deviceamper.deviceDateTime;
+                                     }
+                                 }
+
+                             }
+                         });
+
+                    }
+                    if (x == 24)
+                    {
+                        //stopHourlyLogs = true;
+                        x1 = 0;
+                        x = 0;
+                        if (device_ID < devices.Count())
+                        {
+                            device_ID++;
+                        }
+                        else
+                        {
+                            if (info == true)
+                            {
+                                info = false;
+                                device_ID = 0;
+                            }
+                            else
+                            {
+                                info = true;
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        private void startupdateHourly(List<Device> devices)
+        {
+            if (IsHandleCreated)
+            {
+                TickHourly();
+            }
+            Thread.Sleep(50);
         }
         public void startupdate(List<Device> devices)
         {
@@ -1836,9 +2091,24 @@ namespace Home
                         WarningMessage = "Warning #009 " + ex.Message,
                     });
                 }
+                backupfiles();
                 Tickweather();
             }
             Thread.Sleep(3600000);
+
+        }
+        private void backupfiles()
+        {
+            if (File.Exists("D:\\shared\\C# Desktop Application\\LogsRows.json"))
+            {
+                FileInfo fi = new FileInfo("D:\\shared\\C# Desktop Application\\LogsRows.json");
+                fi.CopyTo("C:\\Program Files\\mosquittov2\\backup\\display\\AOUC.json", true);
+            }
+            if (File.Exists("D:\\shared\\C# Desktop Application\\AreaInfo.json"))
+            {
+                FileInfo fi = new FileInfo("D:\\shared\\C# Desktop Application\\AreaInfo.json");
+                fi.CopyTo("C:\\Program Files\\mosquittov2\\backup\\display\\MLGV.json", true);
+            }
         }
         private void login(LoginClass logged)
         {
@@ -1901,7 +2171,7 @@ namespace Home
         private void Logsbtn_Click(object sender, MouseEventArgs e)
         {
             isEditing = false;
-            logsform displayform = new logsform(devices, rows, this, checkups);
+            logsform displayform = new logsform(devices, rows, this, deviceampers,hourlyGraphs);
             displayform.ShowDialog();
         }
 
@@ -1977,8 +2247,8 @@ namespace Home
 
         private void Label12_Click(object sender, EventArgs e)
         {
-            logsform form = new logsform(devices, rows, this, checkups);
-            form.ShowDialog();
+            //logsform form = new logsform(devices, rows, this, checkups);
+            //form.ShowDialog();
         }
         private void labelclick(List<Device> devices)
         {
@@ -2009,7 +2279,7 @@ namespace Home
         {
             //Displayform displayform = new Displayform(devices, currentElecState, rows, this, config);
             //displayform.ShowDialog();
-            Graph form = new Graph(checkups);
+            Graph form = new Graph(deviceampers, devices, hourlyGraphs);
             form.ShowDialog();
             //  Productinfo displayform = new Productinfo();
             // displayform.ShowDialog();

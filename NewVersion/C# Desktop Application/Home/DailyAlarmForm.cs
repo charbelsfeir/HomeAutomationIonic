@@ -272,7 +272,6 @@ namespace Home
 
         private void Enter_Click(object sender, EventArgs e)
         {
-            groupBox3.Visible = false;
         }
 
         private void Five_Click(object sender, EventArgs e)

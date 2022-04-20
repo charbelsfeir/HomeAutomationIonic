@@ -157,13 +157,13 @@
     <Compile Include="DailyAlarmForm.Designer.cs">
       <DependentUpon>DailyAlarmForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="DailyCheckups.cs" />
     <Compile Include="DailyElecLogs.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="DailyElecLogs.Designer.cs">
       <DependentUpon>DailyElecLogs.cs</DependentUpon>
     </Compile>
+    <Compile Include="DailyGraph.cs" />
     <Compile Include="deviceamper.cs" />
     <Compile Include="DevicesSettings.cs">
       <SubType>Form</SubType>
