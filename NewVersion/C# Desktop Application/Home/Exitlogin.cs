@@ -7,6 +7,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -15,11 +16,16 @@ namespace Home
 {
     public partial class Exitlogin : Form
     {
+        private string passwordDecrypt;
         Process process = new Process();
         public Exitlogin(LoginClass logged)
         {
             InitializeComponent();
             logClicked(logged);
+            if (File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
+            {
+                Decrypt(logged.password);
+            }
             passbox.Select();
             process.StartInfo.FileName = ("C:\\windows\\system32\\osk.exe");
             process.Start();
@@ -36,7 +42,7 @@ namespace Home
                 {
                     logged.password = "admin";
                 }
-                if (passbox.Text == logged.password)
+                if (passbox.Text == passwordDecrypt)
                 {
                     this.Close();
                     logged.isExited = true;
@@ -58,7 +64,34 @@ namespace Home
                 }
             }
         }
+        public string Decrypt(string cipherText)
+        {
+            string EncryptionKey = "012312d56789ABM1OOAHIJKLMNOPQRSTUVWXYZ";
+            //string EncryptionKey = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            cipherText = cipherText.Replace(" ", "+");
+            byte[] cipherBytes = Convert.FromBase64String(cipherText);
+            using (Aes encryptor = Aes.Create())
+            {
+                Rfc2898DeriveBytes pdb = new Rfc2898DeriveBytes(EncryptionKey, new byte[] {
+            0x49, 0x76, 0x61, 0x6e, 0x20, 0x4d, 0x65, 0x64, 0x76, 0x65, 0x64, 0x65, 0x76
+        });
+                encryptor.Key = pdb.GetBytes(32);
+                encryptor.IV = pdb.GetBytes(16);
+                using (MemoryStream ms = new MemoryStream())
+                {
+                    using (CryptoStream cs = new CryptoStream(ms, encryptor.CreateDecryptor(), CryptoStreamMode.Write))
+                    {
+                        cs.Write(cipherBytes, 0, cipherBytes.Length);
+                        cs.Close();
+                    }
+                    cipherText = Encoding.Unicode.GetString(ms.ToArray());
+                }
+            }
+            passwordDecrypt = cipherText;
+            //Debug.WriteLine(cipherText);
+            return cipherText;
 
+        }
         private void OpenMain(object sender, EventArgs e)
         {
 
@@ -80,7 +113,7 @@ namespace Home
             {
                 logged.password = "admin";
             }
-            if (passbox.Text == logged.password)
+            if (passbox.Text == passwordDecrypt)
             {
                 this.Close();
                 logged.isExited = true;

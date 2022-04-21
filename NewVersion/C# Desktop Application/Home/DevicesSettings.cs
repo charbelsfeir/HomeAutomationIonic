@@ -335,9 +335,6 @@ namespace Home
                 }
                 label12.Visible = true;
                 label12.Text = "Saved";
-                checkBox1.Visible = true;
-                checkBox1.Checked = true;
-                checkBox1.Text = DateTime.Now.ToString("G");
                 timerHideLabel.Interval = 2000; // Five seconds.
                 timerHideLabel.Tick += TimerHideLabel_Tick;
                 timerHideLabel.Start();
@@ -391,10 +388,6 @@ namespace Home
                 }
                 label12.Visible = true;
                 label12.Text = "Saved";
-                checkBox1.Visible = true;
-
-                checkBox1.Checked = true;
-                checkBox1.Text = DateTime.Now.ToString("G");
                 timerHideLabel.Interval = 2000; // Five seconds.
                 timerHideLabel.Tick += TimerHideLabel_Tick;
                 timerHideLabel.Start();
@@ -450,9 +443,6 @@ namespace Home
                 }
                 label12.Visible = true;
                 label12.Text = "Saved";
-                checkBox1.Visible = true;
-                checkBox1.Checked = true;
-                checkBox1.Text = DateTime.Now.ToString("G");
                 timerHideLabel.Interval = 2000; // Five seconds.
                 timerHideLabel.Tick += TimerHideLabel_Tick;
                 timerHideLabel.Start();
