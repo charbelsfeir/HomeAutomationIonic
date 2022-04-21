@@ -72,6 +72,7 @@
             this.exitdailyalarm = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
+            this.onedaybox = new System.Windows.Forms.CheckBox();
             this.groupBox3.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -428,7 +429,7 @@
             // endalarm
             // 
             this.endalarm.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.endalarm.Location = new System.Drawing.Point(405, 118);
+            this.endalarm.Location = new System.Drawing.Point(400, 118);
             this.endalarm.Name = "endalarm";
             this.endalarm.Size = new System.Drawing.Size(160, 25);
             this.endalarm.TabIndex = 84;
@@ -439,7 +440,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Times New Roman", 13F);
             this.label1.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label1.Location = new System.Drawing.Point(347, 84);
+            this.label1.Location = new System.Drawing.Point(342, 84);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(43, 20);
             this.label1.TabIndex = 81;
@@ -450,7 +451,7 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Times New Roman", 13F);
             this.label2.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label2.Location = new System.Drawing.Point(347, 118);
+            this.label2.Location = new System.Drawing.Point(342, 118);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(42, 20);
             this.label2.TabIndex = 82;
@@ -459,7 +460,7 @@
             // startalarm
             // 
             this.startalarm.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.startalarm.Location = new System.Drawing.Point(405, 84);
+            this.startalarm.Location = new System.Drawing.Point(400, 84);
             this.startalarm.Name = "startalarm";
             this.startalarm.Size = new System.Drawing.Size(160, 25);
             this.startalarm.TabIndex = 83;
@@ -543,7 +544,7 @@
             this.groupBox1.Controls.Add(this.MotorCheckbox);
             this.groupBox1.Controls.Add(this.Dawlebox);
             this.groupBox1.Controls.Add(this.Solarbox);
-            this.groupBox1.Location = new System.Drawing.Point(169, 154);
+            this.groupBox1.Location = new System.Drawing.Point(173, 158);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(76, 113);
             this.groupBox1.TabIndex = 91;
@@ -554,7 +555,7 @@
             // 
             this.groupBox2.Controls.Add(this.Oncheckbox);
             this.groupBox2.Controls.Add(this.offcheckbox);
-            this.groupBox2.Location = new System.Drawing.Point(53, 160);
+            this.groupBox2.Location = new System.Drawing.Point(57, 164);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(99, 100);
             this.groupBox2.TabIndex = 92;
@@ -605,12 +606,24 @@
             this.label6.Text = "label6";
             this.label6.Visible = false;
             // 
+            // onedaybox
+            // 
+            this.onedaybox.AutoSize = true;
+            this.onedaybox.Location = new System.Drawing.Point(12, 142);
+            this.onedaybox.Name = "onedaybox";
+            this.onedaybox.Size = new System.Drawing.Size(96, 17);
+            this.onedaybox.TabIndex = 97;
+            this.onedaybox.Text = "One Time Only";
+            this.onedaybox.UseVisualStyleBackColor = true;
+            this.onedaybox.Click += new System.EventHandler(this.Onedaybox_Click);
+            // 
             // DailyAlarmForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(610, 350);
             this.ControlBox = false;
+            this.Controls.Add(this.onedaybox);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.exitdailyalarm);
@@ -695,5 +708,6 @@
         private System.Windows.Forms.Label exitdailyalarm;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.CheckBox onedaybox;
     }
 }

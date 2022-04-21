@@ -120,6 +120,10 @@ namespace Home
                 {
                     Dayname += " Sunday";
                 }
+                if (onedaybox.Checked)
+                {
+                    Dayname += "Today";
+                }
                 if (MotorCheckbox.Checked)
                 {
                     elecstate = ElecStates.Motor;
@@ -298,6 +302,7 @@ namespace Home
                 Fridaybox.Checked = true;
                 Saturdaybox.Checked = true;
                 SundayBox.Checked = true;
+                onedaybox.Checked = false;
             }
             else
             {
@@ -308,6 +313,7 @@ namespace Home
                 Fridaybox.Checked = false;
                 Saturdaybox.Checked = false;
                 SundayBox.Checked = false;
+                onedaybox.Checked = false;
             }
         }
 
@@ -346,6 +352,22 @@ namespace Home
                 timerHideLabel.Tick += TimerHideLabel_Tick;
                 timerHideLabel.Start();
             }
+        }
+
+        private void Onedaybox_Click(object sender, EventArgs e)
+        {
+            if (onedaybox.Checked)
+            {
+                Mondaybox.Checked = false;
+                Tuesdaybox.Checked = false;
+                WednesdayBox.Checked = false;
+                Thursdaybox.Checked = false;
+                Fridaybox.Checked = false;
+                Saturdaybox.Checked = false;
+                SundayBox.Checked = false;
+                SelectAllbox.Checked = false;
+            }
+
         }
     }
 }

@@ -12,11 +12,7 @@ namespace Home
         public string HINFO_Name { get; set; }
         public DateTime HdeviceDateTime { get; set; }
         public float HdeviceAmper { get; set; }
-
         [JsonIgnore]
         public List<DailyGraph> dailyGraphs { get; set; }
-
-        
-
     }
 }

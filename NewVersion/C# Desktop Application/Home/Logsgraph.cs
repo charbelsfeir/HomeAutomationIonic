@@ -27,20 +27,20 @@ namespace Home
             startime.Text = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             endtime.Text = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             label3.Text = DateTime.Now.ToString();
-            clickbtn1(deviceampers, devices,hourlyGraphs);
+            clickbtn1(deviceampers, devices, hourlyGraphs, mainform);
             groupBox3.Visible = false;
             this.FormClosing += Logsgraph_FormClosing;
             applyclicked(devices, rows, mainform);
             dataGridView2.Visible = true;
             backgroundWorker1.WorkerSupportsCancellation = true;
             dataGridView1.Visible = true;
-            Reportrows(devices);System.Object[] ItemObject = new System.Object[devices.Count];
+            Reportrows(devices); System.Object[] ItemObject = new System.Object[devices.Count];
             for (int i = 0; i <= devices.Count - 1; i++)
             {
                 Device dev = devices.Find(device => device.deviceid == i);
                 ItemObject[i] = dev.name;
             }
-            
+
             comboBox1.Items.AddRange(ItemObject);
             comboBox1.Items.Add("Mode");
             comboBox1.Items.Add("All");
@@ -178,64 +178,17 @@ namespace Home
             clicked = false;
             this.Close();
         }
-       
-        
-        private void clickbtn1(List<deviceamper> deviceampers, List<Device> devices, List<HourlyGraph> hourlyGraphs)
+
+
+        private void clickbtn1(List<deviceamper> deviceampers, List<Device> devices, List<HourlyGraph> hourlyGraphs, Mainform mainform)
         {
-            button1.Click += new EventHandler((sender, e) => Button1_Click(sender, e, deviceampers, devices, hourlyGraphs));
+            button1.Click += new EventHandler((sender, e) => Button1_Click(sender, e, deviceampers, devices, hourlyGraphs, mainform));
         }
-        private void Button1_Click(object sender, EventArgs e, List<deviceamper> deviceampers,List<Device> devices,List<HourlyGraph> hourlyGraphs)
+        private void Button1_Click(object sender, EventArgs e, List<deviceamper> deviceampers, List<Device> devices, List<HourlyGraph> hourlyGraphs, Mainform mainform)
         {
-            //chart1.Visible = true;
-            //CreateChart(checkups);
-            Graph form = new Graph(deviceampers, devices, hourlyGraphs);
+            Graph form = new Graph(deviceampers, devices, hourlyGraphs, mainform);
             form.ShowDialog();
         }
-        /*private void Button1_Click(object sender, EventArgs e)
-        {
-            var comboone = comboBox4.FindStringExact(comboBox4.Text);
-            if (comboone > -1)
-            {
-
-                tabControl1.SelectedTab = graphpage;
-                Debug.WriteLine("switched");
-                Error1.Hide();
-            }
-            else
-            {
-                Error1.Text = "Select a name";
-                Error1.Show();
-            }
-            chart1.Series.Clear();
-            var series1 = new System.Windows.Forms.DataVisualization.Charting.Series
-            {
-                Name = "Series1",
-                Color = System.Drawing.Color.Green,
-                IsVisibleInLegend = false,
-                IsXValueIndexed = true,
-                ChartType = SeriesChartType.Line
-            };
-
-            this.chart1.Series.Add(series1);
-            for (int i = 0; i < 100; i++)
-            {
-                series1.Points.AddXY(i, f(i));
-                //chart1.ChartAreas[0].AxisX.Maximum = i;
-                //chart1.ChartAreas[0].AxisX.Minimum = i;
-                //chart1.ChartAreas[0].AxisY.Maximum = f1;
-                //chart1.ChartAreas[0].AxisY.Minimum = f1;
-                //series1.Points.Add(i);
-            }
-
-
-            chart1.Invalidate();
-        }
-        private double f(int i)
-        {
-
-            var f1 = 100 * (i * i) + 50 * i + 15;
-            return f1;
-        }*/
         private void applyclicked(List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
 
@@ -255,8 +208,6 @@ namespace Home
                     {
                         clicked = true;
                         mainform.StopBackgroundworker = true;
-                        // progresspercen.Visible = true;
-                        // progressBar1.Visible = true;
                         this.Cursor = Cursors.AppStarting;
                         emptygrid.Text = "Searching for the logs...";
                         emptygrid.Visible = true;
@@ -264,12 +215,9 @@ namespace Home
                         this.dataGridView2.Visible = false;
                         backgroundWorker1.WorkerReportsProgress = true;
                         backgroundWorker1.RunWorkerAsync();
-
                         tabControl1.SelectedTab = logspage;
-                        //dataGridView2.Visible = true;
                         dataGridView2.Rows.Clear();
                         dataGridView2.Refresh();
-                        // this.dataGridView2.Rows.Clear();
                         Device dev = devices.Find(device => device.deviceid == combotwo);
                         rows.ForEach(row =>
                         {

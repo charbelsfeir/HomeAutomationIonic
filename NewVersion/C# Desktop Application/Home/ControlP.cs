@@ -39,7 +39,7 @@ namespace Home
             savealarms(rows);
             savetimers(rows);
             savedaily(rows);
-            deviceannounce.BackColor = Color.FromArgb(90, 0, 0, 0);
+            deviceannounce.BackColor = Color.FromArgb(98, 0, 0, 0);
             deviceannounce.Visible = false;
             this.devices.ForEach(device =>
             {
@@ -171,8 +171,8 @@ namespace Home
                             if (on.Checked == true)
                             {
                                 device.alarm.status = true;
-                                device.alarm.startstatus = false;
-                                device.alarm.endstatus = true;
+                                device.alarm.startstatus = true;
+                                device.alarm.endstatus = false;
                                 if (Convert.ToDateTime(startalarm.Text) < Convert.ToDateTime(endalarm.Text))
                                 {
                                     if (Convert.ToDateTime(startalarm.Text) > new DateTime())
@@ -190,8 +190,8 @@ namespace Home
                             {
 
                                 device.alarm.status = true;
-                                device.alarm.startstatus = true;
-                                device.alarm.endstatus = false;
+                                device.alarm.startstatus = false;
+                                device.alarm.endstatus =true;
                                 if (Convert.ToDateTime(startalarm.Text) < Convert.ToDateTime(endalarm.Text))
                                 {
                                     if (Convert.ToDateTime(startalarm.Text) > new DateTime())

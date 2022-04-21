@@ -92,13 +92,14 @@ namespace Home
         private bool NextStep = false;
         private bool info = false;
         // ------------------------------------------- GRAPH --------------------------------------------------- //
-        //private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
-        private string Load_Save_Path = @""; // my pc
+        private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
+        //private string Load_Save_Path = @""; // my pc
 
         public Mainform()
         {
             InitializeComponent();
             RunCMD();
+            Process.Start("C:\\Program Files\\OpenVPN\\bin\\openvpn-gui.exe");
             this.Icon = Properties.Resources.experpng_N2C_icon;
             this.Height = 1024;
             this.Width = 1280;
@@ -395,7 +396,7 @@ namespace Home
 
                             }));
                         }
-                        Thread.Sleep(250);
+                        Thread.Sleep(255);
                     }
                 TotalAmper = labelTotalAmper.Text;
             }
@@ -519,10 +520,10 @@ namespace Home
                 this.rows = JsonConvert.DeserializeObject<List<Logsrow>>(jsonStr);
             }
             //if (File.Exists("D:\\shared\\C# Desktop Application\\DeviceCheckups.json"))
-            if (File.Exists(Load_Save_Path + "DeviceCheckups.json"))
+            if (File.Exists(Load_Save_Path + "DeviceAmper.json"))
             {
                 //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\DeviceCheckups.json");
-                string jsonStr = File.ReadAllText(Load_Save_Path + "DeviceCheckups.json");
+                string jsonStr = File.ReadAllText(Load_Save_Path + "DeviceAmper.json");
                 this.deviceampers = JsonConvert.DeserializeObject<List<deviceamper>>(jsonStr);
             }
             //if (File.Exists("D:\\shared\\C# Desktop Application\\OverLoadlogs.json"))
@@ -594,7 +595,7 @@ namespace Home
         {
             string strResulatJson = JsonConvert.SerializeObject(deviceampers);
             //File.WriteAllText("D:\\shared\\C# Desktop Application\\DeviceCheckups.json", strResulatJson);
-            File.WriteAllText(Load_Save_Path + "DeviceCheckups.json", strResulatJson);
+            File.WriteAllText(Load_Save_Path + "DeviceAmper.json", strResulatJson);
         }
         private void Save_OverLoad_logs()
         {
@@ -1592,7 +1593,57 @@ namespace Home
             {
 
                 label23.Visible = true;
-                if (device.dailyalarm.DayName.Contains(datetime))
+                if (device.dailyalarm.DayName.Contains("Today"))
+                {
+
+                    if (remaining.TotalSeconds == 0)
+                    {
+
+                        if (currentElecState == device.dailyalarm.elecstate)
+                        {
+                            device.status = device.dailyalarm.startstatus;
+                            Save_Devices();
+                            labelColor(device);
+                        }
+                        //EventDate = device.dailyalarm.endtime;
+
+                    }
+
+                    if (remaining.TotalSeconds < 1)
+                    {
+                        DateTime endDate = DateTime.Parse(device.dailyalarm.endtime.ToString("T"));
+                        DateTime enddaate = DateTime.Parse(DateTime.Now.ToString("T"));
+                        TimeSpan endremaining = endDate - enddaate;
+                        if (endremaining.TotalSeconds == 0)
+                        {
+                            if (currentElecState == device.dailyalarm.elecstate)
+                            {
+                                device.status = device.dailyalarm.endstatus;
+                                device.dailyalarm.status = false;
+                                device.dailyalarm.starttime = new DateTime();
+                                device.dailyalarm.startstatus = false;
+                                device.dailyalarm.endtime = new DateTime();
+                                device.dailyalarm.endstatus = false;
+                                device.dailyalarm.DayName = "";
+                                device.dailyalarm.elecstate = -1;
+                                Save_Devices();
+                                labelColor(device);
+                                if (warnings == null)
+                                {
+                                    warnings = new List<warnings>();
+
+                                }
+                                warnings.Add(new warnings()
+                                {
+                                    datetime = DateTime.Now,
+                                    Warningnumb = warnings.Count,
+                                    WarningMessage = "Daily Alarm for : " + device.name + " has ended for today",
+                                });
+                            }
+                        }
+                    }
+                }
+                else if (device.dailyalarm.DayName.Contains(datetime))
                 {
 
                     //   TimeSpan addday = EventDate + DateTime.Now.ToShortDateString;
@@ -1645,6 +1696,12 @@ namespace Home
             if (deviceampers == null)
             {
                 deviceampers = new List<deviceamper>();
+                deviceampers.Add(new deviceamper()
+                {
+                    deviceDateTime = DateTime.Now,
+                    DINFO_Name = "Total Amper",
+                    deviceAmper = totalCurrentConsumed,
+                });
             }
             devices.ForEach(dev =>
             {
@@ -1822,8 +1879,6 @@ namespace Home
             {
                 txtVoltage.Text = "-1";
                 checkform = false;
-                ErrorForm form = new ErrorForm(this);
-                form.ShowDialog();
                 NotificationModel notificationModel = new NotificationModel()
                 {
                     content = arduinoCommunication.transfererrormessage,
@@ -1831,6 +1886,8 @@ namespace Home
                     alertLevel = NotificaionLevel.ERROR
                 };
                 mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
+                ErrorForm form = new ErrorForm(this);
+                form.ShowDialog();
             }
             else
             {
@@ -1852,9 +1909,9 @@ namespace Home
                 }
 
             });
-            DateTime datenow = DateTime.Parse("17:50:00");
+            DateTime datenow = DateTime.Parse("23:58:30");
             string fixeddatenow = datenow.ToString("HH:mm:ss");
-            DateTime datenowsec = DateTime.Parse("17:53:00");
+            DateTime datenowsec = DateTime.Parse("23:59:30");
             string fixeddatenowsec = datenow.ToString("HH:mm:ss");
             if (DateTime.Now.ToString("HH:mm:ss") == fixeddatenowsec)
             {
@@ -1901,7 +1958,7 @@ namespace Home
                 }
             });
         }
-        
+
 
         public void Starttimer(List<Device> devices)
         {
@@ -1915,14 +1972,13 @@ namespace Home
 
             Thread.Sleep(1000);
         }
-
         public void StartDeviceAmper(List<Device> devices)
         {
             if (IsHandleCreated)
             {
                 TickDeviceAmper();
             }
-            Thread.Sleep(5000);
+            Thread.Sleep(60000);
         }
         public void Startalarm(List<Device> devices)
         {
@@ -2109,6 +2165,16 @@ namespace Home
                 FileInfo fi = new FileInfo("D:\\shared\\C# Desktop Application\\AreaInfo.json");
                 fi.CopyTo("C:\\Program Files\\mosquittov2\\backup\\display\\MLGV.json", true);
             }
+            if (File.Exists("D:\\shared\\C# Desktop Application\\Hourly.json"))
+            {
+                FileInfo fi = new FileInfo("D:\\shared\\C# Desktop Application\\Hourly.json");
+                fi.CopyTo("C:\\Program Files\\mosquittov2\\backup\\display\\JSUM.json", true);
+            }
+            if (File.Exists("D:\\shared\\C# Desktop Application\\DeviceAmper.json"))
+            {
+                FileInfo fi = new FileInfo("D:\\shared\\C# Desktop Application\\DeviceAmper.json");
+                fi.CopyTo("C:\\Program Files\\mosquittov2\\backup\\display\\HQSO.json", true);
+            }
         }
         private void login(LoginClass logged)
         {
@@ -2171,7 +2237,7 @@ namespace Home
         private void Logsbtn_Click(object sender, MouseEventArgs e)
         {
             isEditing = false;
-            logsform displayform = new logsform(devices, rows, this, deviceampers,hourlyGraphs);
+            logsform displayform = new logsform(devices, rows, this, deviceampers, hourlyGraphs);
             displayform.ShowDialog();
         }
 
@@ -2279,10 +2345,10 @@ namespace Home
         {
             //Displayform displayform = new Displayform(devices, currentElecState, rows, this, config);
             //displayform.ShowDialog();
-            Graph form = new Graph(deviceampers, devices, hourlyGraphs);
+            Graph form = new Graph(deviceampers, devices, hourlyGraphs, this);
             form.ShowDialog();
-            //  Productinfo displayform = new Productinfo();
-            // displayform.ShowDialog();
+            // Productinfo displayform = new Productinfo();
+            //displayform.ShowDialog();
         }
         [DllImport("user32.dll")]
         static extern bool SetForegroundWindow(IntPtr hWnd);

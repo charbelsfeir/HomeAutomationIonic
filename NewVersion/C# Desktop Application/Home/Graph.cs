@@ -13,6 +13,7 @@ using System.Diagnostics;
 using System.Threading;
 using Newtonsoft.Json;
 using System.IO;
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace Home
 {
@@ -39,7 +40,7 @@ namespace Home
         private string select_INFO;
         private bool testbool = false;
 
-        public Graph(List<deviceamper> deviceampers, List<Device> devices, List<HourlyGraph> hourlyGraphs)
+        public Graph(List<deviceamper> deviceampers, List<Device> devices, List<HourlyGraph> hourlyGraphs, Mainform mainform)
         {
             InitializeComponent();
             this.FormClosing += Graph_FormClosing;
@@ -73,20 +74,18 @@ namespace Home
             objChart.AxisY.Maximum = 30;
             objChart.AxisX.Minimum = 0;
             objChart.AxisX.Maximum = 24;
-
-            clickbtn(deviceampers, devices, hourlyGraphs);
-            chart1.Series.Clear();
+            clickbtn(deviceampers, devices, hourlyGraphs, mainform);
         }
-
         private void Graph_FormClosing(object sender, FormClosingEventArgs e)
         {
             isClosing = true;
+
         }
-        
+
         private void UpdateCountdown(List<deviceamper> deviceampers)
         {
             deviceamper deviceamper = deviceampers.Find(devA => devA.deviceDateTime.ToString("yyyy/MM/dd") == hourlytextbox.Text && Convert.ToInt32(devA.deviceDateTime.ToString("HH")) == x && devA.DINFO_Name == select_INFO);
-            if (hourBox1.Checked && x < 24 && x != x1)
+            if (hourBox1.Checked && x < 25 && x != x1)
             {
                 x1 = x;
                 testbool = false;
@@ -107,22 +106,10 @@ namespace Home
                 {
                     deviceampers.ForEach(devAm =>
                     {
-
                         if (testx2 == false)
                         {
                             testx2 = true;
-                            Debug.WriteLine(x);
-                            float calculatehourlySecond = 0.0f;
-                            calculatehourlySecond = calculatehourly / CalculateEachStep;
-                            if (devAm.hourlyGraphs == null)
-                            {
-                                devAm.hourlyGraphs = new List<HourlyGraph>();
-                            }
-                            devAm.hourlyGraphs.Add(new HourlyGraph()
-                            {
-                                HdeviceDateTime = DateTime.Now,
-                                HdeviceAmper = 5,
-                            });
+                            chart1.Series[Convert.ToString(devAm.deviceDateTime)].Points.AddXY(x, 0);
                         }
                     });
                 }
@@ -139,15 +126,7 @@ namespace Home
                             testbool = true;
                             float calculatehourlySecond = 0.0f;
                             calculatehourlySecond = calculatehourly / CalculateEachStep;
-                            if (devAm.hourlyGraphs == null)
-                            {
-                                devAm.hourlyGraphs = new List<HourlyGraph>();
-                            }
-                            devAm.hourlyGraphs.Add(new HourlyGraph()
-                            {
-                                HdeviceDateTime = newdatetime,
-                                HdeviceAmper = calculatehourlySecond,
-                            });
+                            chart1.Series[Convert.ToString(devAm.deviceDateTime)].Points.AddXY(x, calculatehourlySecond);
                         }
                     });
                 }
@@ -156,19 +135,7 @@ namespace Home
             if (x == 24)
             {
                 StopBackgroundworkers = true;
-                chart1.Series.Clear();
                 xString1 = "";
-                deviceampers.ForEach(checks =>
-                {
-                    if (checks.hourlyGraphs != null)
-                    {
-                        checks.hourlyGraphs.ForEach(hourlogs =>
-                        {
-                            chart1.Series[Convert.ToString(checks.deviceDateTime)].Points.AddY(hourlogs.HdeviceAmper);
-                        });
-
-                    }
-                });
             }
         }
         private void UpdateCountdownSecond(List<HourlyGraph> hourlyGraphs)
@@ -207,7 +174,7 @@ namespace Home
                             hourgraph.dailyGraphs.Add(new DailyGraph()
                             {
                                 DdeviceDateTime = DateTime.Now,
-                                DdeviceAmper = 5,
+                                DdeviceAmper = 0,
                             });
                         }
                     });
@@ -244,7 +211,6 @@ namespace Home
             if (x == 31)
             {
                 StopBackgroundworkers = true;
-                chart1.Series.Clear();
                 if (hourlyGraphs != null)
                 {
                     xString1 = "";
@@ -293,7 +259,7 @@ namespace Home
             {
                 Tick(checkups);
             }
-            Thread.Sleep(50);
+            Thread.Sleep(30);
         }
         public void Startcheckup(List<HourlyGraph> hourlyGraphs)
         {
@@ -301,17 +267,19 @@ namespace Home
             {
                 TickSec(hourlyGraphs);
             }
-            Thread.Sleep(50);
+            Thread.Sleep(30);
         }
-        private void clickbtn(List<deviceamper> checkups, List<Device> devices, List<HourlyGraph> hourlyGraphs)
+        private void clickbtn(List<deviceamper> checkups, List<Device> devices, List<HourlyGraph> hourlyGraphs, Mainform mainform)
         {
-            button1.Click += new EventHandler((sender, e) => button1_Click(sender, e, checkups, devices, hourlyGraphs));
+            button1.Click += new EventHandler((sender, e) => button1_Click(sender, e, checkups, devices, hourlyGraphs, mainform));
         }
 
-        private void button1_Click(object sender, EventArgs e, List<deviceamper> deviceampers, List<Device> devices, List<HourlyGraph> hourlyGraphs)
+        private void button1_Click(object sender, EventArgs e, List<deviceamper> deviceampers, List<Device> devices, List<HourlyGraph> hourlyGraphs, Mainform mainform)
         {
 
             groupBox3.Visible = false;
+            //mainform.StopBackgroundworker = true;
+            chart1.Series.Clear();
             xString1 = "";
             if (deviceampers != null)
                 deviceampers.ForEach(deviceamp =>
@@ -320,18 +288,21 @@ namespace Home
                         deviceamp.hourlyGraphs.Clear();
                 });
             var comboone = comboBox1.FindStringExact(comboBox1.Text);
+            var objChart = chart1.ChartAreas[0];
             Device device = devices.Find(dev => dev.deviceid == comboone);
             if (device != null)
             {
                 select_INFO = Convert.ToString(device.deviceid);
                 Debug.WriteLine(select_INFO);
+                objChart.AxisY.Title = device.name;
+
             }
             if (device == null)
             {
                 select_INFO = comboBox1.Text;
+                objChart.AxisY.Title = comboBox1.Text;
             }
             z = 0;
-            var objChart = chart1.ChartAreas[0];
             objChart.AxisX.IntervalType = System.Windows.Forms.DataVisualization.Charting.DateTimeIntervalType.Number;
             objChart.AxisY.IntervalType = System.Windows.Forms.DataVisualization.Charting.DateTimeIntervalType.Number;
             objChart.AxisY.Minimum = 0;
@@ -342,13 +313,28 @@ namespace Home
             chart1.Legends[0].Enabled = false;
             objChart.AxisX.ScrollBar.Enabled = true;
             objChart.CursorX.IsUserSelectionEnabled = true;
-            objChart.AxisY.Maximum = 30;
+            //chart1.ChartAreas[0].AxisX.Enabled = AxisEnabled.False;
+            objChart.AxisY.MajorGrid.Enabled = false;
+            objChart.AxisY.MinorGrid.Enabled = true;
+
+            if (editmaxY.Text == "")
+            {
+                objChart.AxisY.Maximum = 30;
+                editmaxY.Text = Convert.ToString(30);
+            }
+            else
+            {
+                objChart.AxisY.Maximum = Convert.ToInt32(editmaxY.Text);
+            }
+            objChart.AxisY.TitleFont = new Font("Arial", 12, FontStyle.Bold);
             StopBackgroundworkers = false;
             if (hourBox1.Checked)
             {
                 x = 0;
+                objChart.AxisX.Title = "Per Hours";
+                objChart.AxisX.TitleFont = new Font("Arial", 12, FontStyle.Bold);
                 objChart.AxisX.Minimum = 0;
-                objChart.AxisX.Maximum = 24;
+                objChart.AxisX.Maximum = 23.5;
                 object[] parameters = new object[] { deviceampers, isClosing };
                 backgroundWorkering.RunWorkerAsync(parameters);
                 deviceampers.ForEach(deviceamp =>
@@ -357,32 +343,42 @@ namespace Home
                     {
                         xString1 += Convert.ToString(deviceamp.deviceDateTime) + "  ";
                         chart1.Series.Add(Convert.ToString(deviceamp.deviceDateTime));
-                        chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].Color = Color.Green;
+                        chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].Color = Color.Red;
+                        chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].BorderWidth = 3;
+                        chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].IsValueShownAsLabel = true;
+                        chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].LabelFormat = "{0.00}";
+                        chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].LabelBackColor = Color.OrangeRed;
                         chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
                     }
                 });
             }
             if (DailyBox.Checked)
             {
+                objChart.AxisX.Title = "Per Days";
+                objChart.AxisX.TitleFont = new Font("Arial", 13, FontStyle.Bold);
                 DateTime startdatetime = Convert.ToDateTime(Firsttext.Text);
                 xString = startdatetime.ToString("yyyy/MM");
                 x = 1;
+                objChart.AxisX.Minimum = 1;
                 objChart.AxisX.Maximum = 31;
-
-                objChart.AxisY.Minimum = 1;
                 object[] parametersSecond = new object[] { hourlyGraphs, isClosing };
                 backgroundWorkeringSecond.RunWorkerAsync(parametersSecond);
                 hourlyGraphs.ForEach(hourlogs =>
                 {
                     if (!xString1.Contains(Convert.ToString(hourlogs.HdeviceDateTime)))
                     {
+                        chart1.Series[Convert.ToString(hourlogs.HdeviceDateTime)].LabelFormat = "{0.00}";
                         xString1 += Convert.ToString(hourlogs.HdeviceDateTime) + "  ";
                         chart1.Series.Add(Convert.ToString(hourlogs.HdeviceDateTime));
                         chart1.Series[Convert.ToString(hourlogs.HdeviceDateTime)].Color = Color.Green;
+                        chart1.Series[Convert.ToString(hourlogs.HdeviceDateTime)].IsValueShownAsLabel = true;
+                        chart1.Series[Convert.ToString(hourlogs.HdeviceDateTime)].LabelBackColor = Color.OrangeRed;
+                        chart1.Series[Convert.ToString(hourlogs.HdeviceDateTime)].BorderWidth = 3;
                         chart1.Series[Convert.ToString(hourlogs.HdeviceDateTime)].ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
                     }
                 });
             }
+            //starttimer(mainform);
         }
         private void Graph_Load(object sender, EventArgs e)
         {
@@ -523,6 +519,11 @@ namespace Home
             DailyBox.Checked = false;
             groupBox2.Visible = true;
             groupBox1.Visible = false;
+        }
+
+        private void Label3_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

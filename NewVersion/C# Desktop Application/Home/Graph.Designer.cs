@@ -62,6 +62,8 @@
             this.dot = new System.Windows.Forms.Label();
             this.doubledot = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
+            this.editmaxY = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -70,18 +72,30 @@
             // 
             // chart1
             // 
+            this.chart1.BackColor = System.Drawing.Color.PaleGreen;
+            this.chart1.BackSecondaryColor = System.Drawing.Color.White;
+            this.chart1.BorderlineColor = System.Drawing.Color.DarkRed;
+            this.chart1.BorderlineWidth = 10;
             chartArea1.AxisX.MaximumAutoSize = 10F;
             chartArea1.Name = "ChartArea1";
             this.chart1.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
             this.chart1.Legends.Add(legend1);
-            this.chart1.Location = new System.Drawing.Point(11, 64);
+            this.chart1.Location = new System.Drawing.Point(-31, 44);
             this.chart1.Name = "chart1";
+            series1.BackSecondaryColor = System.Drawing.Color.White;
+            series1.BorderColor = System.Drawing.Color.White;
+            series1.BorderWidth = 5;
             series1.ChartArea = "ChartArea1";
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
             series1.Legend = "Legend1";
+            series1.MarkerBorderColor = System.Drawing.Color.Red;
+            series1.MarkerBorderWidth = 50;
+            series1.MarkerColor = System.Drawing.Color.Red;
+            series1.MarkerSize = 10;
             series1.Name = "Series1";
             this.chart1.Series.Add(series1);
-            this.chart1.Size = new System.Drawing.Size(1057, 481);
+            this.chart1.Size = new System.Drawing.Size(1213, 520);
             this.chart1.TabIndex = 1;
             this.chart1.Text = "chart1";
             // 
@@ -104,7 +118,7 @@
             this.button1.BackColor = System.Drawing.Color.RosyBrown;
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(832, 20);
+            this.button1.Location = new System.Drawing.Point(808, 20);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 29);
             this.button1.TabIndex = 3;
@@ -125,7 +139,7 @@
             // 
             this.DailyBox.AutoSize = true;
             this.DailyBox.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.DailyBox.Location = new System.Drawing.Point(270, 22);
+            this.DailyBox.Location = new System.Drawing.Point(256, 22);
             this.DailyBox.Name = "DailyBox";
             this.DailyBox.Size = new System.Drawing.Size(53, 23);
             this.DailyBox.TabIndex = 5;
@@ -144,7 +158,7 @@
             // 
             // Secondtext
             // 
-            this.Secondtext.Location = new System.Drawing.Point(228, 22);
+            this.Secondtext.Location = new System.Drawing.Point(223, 22);
             this.Secondtext.Name = "Secondtext";
             this.Secondtext.Size = new System.Drawing.Size(100, 23);
             this.Secondtext.TabIndex = 7;
@@ -164,7 +178,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(182, 25);
+            this.label2.Location = new System.Drawing.Point(177, 25);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(31, 17);
             this.label2.TabIndex = 9;
@@ -177,9 +191,9 @@
             this.groupBox1.Controls.Add(this.Secondtext);
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(473, 3);
+            this.groupBox1.Location = new System.Drawing.Point(459, 3);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(352, 57);
+            this.groupBox1.Size = new System.Drawing.Size(335, 57);
             this.groupBox1.TabIndex = 10;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Day";
@@ -189,7 +203,7 @@
             // 
             this.groupBox2.Controls.Add(this.hourlytextbox);
             this.groupBox2.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(338, 3);
+            this.groupBox2.Location = new System.Drawing.Point(324, 3);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(126, 57);
             this.groupBox2.TabIndex = 11;
@@ -224,7 +238,7 @@
             this.groupBox3.Controls.Add(this.enter);
             this.groupBox3.Controls.Add(this.dot);
             this.groupBox3.Controls.Add(this.doubledot);
-            this.groupBox3.Location = new System.Drawing.Point(464, 145);
+            this.groupBox3.Location = new System.Drawing.Point(376, 149);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(271, 210);
             this.groupBox3.TabIndex = 81;
@@ -458,17 +472,38 @@
             this.label3.AutoSize = true;
             this.label3.BackColor = System.Drawing.Color.RosyBrown;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(1053, 6);
+            this.label3.Location = new System.Drawing.Point(1151, 6);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(21, 20);
             this.label3.TabIndex = 82;
             this.label3.Text = "X";
+            this.label3.Click += new System.EventHandler(this.Label3_Click);
+            // 
+            // editmaxY
+            // 
+            this.editmaxY.Location = new System.Drawing.Point(992, 25);
+            this.editmaxY.Name = "editmaxY";
+            this.editmaxY.Size = new System.Drawing.Size(32, 20);
+            this.editmaxY.TabIndex = 83;
+            this.editmaxY.Text = "30";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(900, 28);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(86, 13);
+            this.label4.TabIndex = 84;
+            this.label4.Text = "Axis(Y) Maximum";
             // 
             // Graph
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1080, 557);
+            this.BackColor = System.Drawing.Color.PaleGreen;
+            this.ClientSize = new System.Drawing.Size(1184, 557);
+            this.Controls.Add(this.label4);
+            this.Controls.Add(this.editmaxY);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox2);
@@ -526,5 +561,7 @@
         private System.Windows.Forms.Label dot;
         private System.Windows.Forms.Label doubledot;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.TextBox editmaxY;
+        private System.Windows.Forms.Label label4;
     }
 }
