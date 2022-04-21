@@ -70,9 +70,7 @@ namespace Home
             }
             logged.username = encryptString;
             string strResulatJson = JsonConvert.SerializeObject(logged);
-            //File.WriteAllText(@"Login.json", strResulatJson);
             File.WriteAllText("D:\\shared\\C# Desktop Application\\Login.json", strResulatJson);
-            //return encryptString;
         }
         public void encryptSecond(string encryptString, LoginClass logged)
         {
@@ -97,39 +95,8 @@ namespace Home
             }
             logged.password = encryptString;
             string strResulatJson = JsonConvert.SerializeObject(logged);
-            //File.WriteAllText(@"Login.json", strResulatJson);
-
             File.WriteAllText("D:\\shared\\C# Desktop Application\\Login.json", strResulatJson);
-            //return encryptString;
         }
-
-        //public string Decrypt(string cipherText)
-        //{
-        //    string EncryptionKey = "012312d56789ABM1OOAHIJKLMNOPQRSTUVWXYZ";
-        //    //string EncryptionKey = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        //    cipherText = cipherText.Replace(" ", "+");
-        //    byte[] cipherBytes = Convert.FromBase64String(cipherText);
-        //    using (Aes encryptor = Aes.Create())
-        //    {
-        //        Rfc2898DeriveBytes pdb = new Rfc2898DeriveBytes(EncryptionKey, new byte[] {
-        //    0x49, 0x76, 0x61, 0x6e, 0x20, 0x4d, 0x65, 0x64, 0x76, 0x65, 0x64, 0x65, 0x76
-        //});
-        //        encryptor.Key = pdb.GetBytes(32);
-        //        encryptor.IV = pdb.GetBytes(16);
-        //        using (MemoryStream ms = new MemoryStream())
-        //        {
-        //            using (CryptoStream cs = new CryptoStream(ms, encryptor.CreateDecryptor(), CryptoStreamMode.Write))
-        //            {
-        //                cs.Write(cipherBytes, 0, cipherBytes.Length);
-        //                cs.Close();
-        //            }
-        //            cipherText = Encoding.Unicode.GetString(ms.ToArray());
-        //        }
-        //    }
-        //    //Debug.WriteLine(cipherText);
-        //    return cipherText;
-
-        //}
         private void Settings_Load(object sender, EventArgs e)
         {
 
@@ -279,14 +246,6 @@ namespace Home
         {
 
         }
-        private void Save_Devices(List<Device> devices)
-        {
-            //  var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
-            string strResulatJson = JsonConvert.SerializeObject(devices);
-            File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
-        }
-
-
         private void TabPage1_Click(object sender, EventArgs e)
         {
 

@@ -1614,18 +1614,12 @@ namespace Home
                         DateTime endDate = DateTime.Parse(device.dailyalarm.endtime.ToString("T"));
                         DateTime enddaate = DateTime.Parse(DateTime.Now.ToString("T"));
                         TimeSpan endremaining = endDate - enddaate;
-                        if (endremaining.TotalSeconds == 0)
+                        if (endremaining.TotalSeconds < 1)
                         {
                             if (currentElecState == device.dailyalarm.elecstate)
                             {
                                 device.status = device.dailyalarm.endstatus;
-                                device.dailyalarm.status = false;
-                                device.dailyalarm.starttime = new DateTime();
-                                device.dailyalarm.startstatus = false;
-                                device.dailyalarm.endtime = new DateTime();
-                                device.dailyalarm.endstatus = false;
-                                device.dailyalarm.DayName = "";
-                                device.dailyalarm.elecstate = -1;
+                                
                                 Save_Devices();
                                 labelColor(device);
                                 if (warnings == null)
@@ -1640,6 +1634,14 @@ namespace Home
                                     WarningMessage = "Daily Alarm for : " + device.name + " has ended for today",
                                 });
                             }
+                            device.dailyalarm.status = false;
+                            device.dailyalarm.starttime = new DateTime();
+                            device.dailyalarm.startstatus = false;
+                            device.dailyalarm.endtime = new DateTime();
+                            device.dailyalarm.endstatus = false;
+                            device.dailyalarm.DayName = "";
+                            device.dailyalarm.elecstate = -1;
+                            Save_Devices();
                         }
                     }
                 }

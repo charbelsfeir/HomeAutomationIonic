@@ -51,37 +51,7 @@ namespace Home
                         this.Close();
                         logged.islogged = true;
                     }
-                    else if (passbox.Text != logged.password)
-                    {
-                        //Error1.Hide();
-                        //if (passbox.Text == "")
-                        //{
-                        //    Passerror.Text = "You have to enter the Password";
-                        //    Passerror.Show();
-                        //}
-                        //else
-                        //{
-                        //    Passerror.Text = "You have entered the wrong Password";
-                        //    Passerror.Show();
-                        //}
-
-                    }
                 }
-                //else if (userbox.Text != logged.username)
-                //{
-                //    Passerror.Hide();
-                //    Error1.Hide();
-                //    if (userbox.Text == "")
-                //    {
-                //        Error1.Text = "You have to enter the Username";
-                //        Error1.Show();
-                //    }
-                //    else
-                //    {
-                //        Error1.Text = "You have entered the wrong Username";
-                //        Error1.Show();
-                //    }
-                //}
             }
         }
 
@@ -165,7 +135,6 @@ namespace Home
                 logged.username = "admin";
                 logged.password = "admin";
             }
-
             if (userbox.Text == usernameDecrypt)
             {
                 if (passbox.Text == passwordDecrypt)
@@ -174,37 +143,7 @@ namespace Home
                     logged.islogged = true;
 
                 }
-                //else if (passbox.Text != logged.password)
-                //{
-                //    Error1.Hide();
-                //    if (passbox.Text == "")
-                //    {
-                //        Passerror.Text = "You have to enter the Password";
-                //        Passerror.Show();
-                //    }
-                //    else
-                //    {
-                //        Passerror.Text = "You have entered the wrong Password";
-                //        Passerror.Show();
-                //    }
-
-                //}
             }
-            //else if (userbox.Text != logged.username)
-            //{
-            //    Passerror.Hide();
-            //    Error1.Hide();
-            //    if (userbox.Text == "")
-            //    {
-            //        Error1.Text = "You have to enter the Username";
-            //        Error1.Show();
-            //    }
-            //    else
-            //    {
-            //        Error1.Text = "You have entered the wrong Username";
-            //        Error1.Show();
-            //    }
-            //}
         }
 
 
@@ -221,12 +160,6 @@ namespace Home
 
         private void Button2_Click(object sender, EventArgs e)
         {
-
-
-            //Mainform otherForm = new Mainform();
-            //otherForm.FormClosed += new FormClosedEventHandler(otherForm_FormClosed);
-            //this.Hide();
-            //  Environment.Exit(0);
             this.Close();
         }
 

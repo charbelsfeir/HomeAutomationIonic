@@ -50,19 +50,6 @@ namespace Home
                     process.Kill();
                     Environment.Exit(1);
                 }
-                //else if (passbox.Text != logged.password)
-                //{
-                //    if (passbox.Text == "")
-                //    {
-                //        Passerror.Text = "You have to enter the Password";
-                //        Passerror.Show();
-                //    }
-                //    else
-                //    {
-                //        Passerror.Text = "You have entered the wrong Password";
-                //        Passerror.Show();
-                //    }
-                //}
             }
         }
         public string Decrypt(string cipherText)
@@ -121,20 +108,6 @@ namespace Home
                 process.Kill();
                 Environment.Exit(1);
             }
-            //else if (passbox.Text != logged.password)
-            //{
-
-            //    if (passbox.Text == "")
-            //    {
-            //        Passerror.Text = "You have to enter the Password";
-            //        Passerror.Show();
-            //    }
-            //    else
-            //    {
-            //        Passerror.Text = "You have entered the wrong Password";
-            //        Passerror.Show();
-            //    }
-            //}
         }
 
         private void Cancel_Click(object sender, EventArgs e)

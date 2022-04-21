@@ -529,6 +529,7 @@
             // button4
             // 
             this.button4.BackColor = System.Drawing.Color.RosyBrown;
+            this.button4.Enabled = false;
             this.button4.FlatAppearance.BorderSize = 0;
             this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button4.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -538,7 +539,6 @@
             this.button4.TabIndex = 96;
             this.button4.Text = "Clean Screen";
             this.button4.UseVisualStyleBackColor = false;
-            //this.button4.Click += new System.EventHandler(this.Button4_Click);
             // 
             // Settings
             // 
