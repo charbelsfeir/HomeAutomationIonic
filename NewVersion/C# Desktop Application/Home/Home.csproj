@@ -528,5 +528,11 @@
   <ItemGroup>
     <None Include="Resources\experpng_N2C_icon.ico" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LoginCap.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Exitcap.PNG" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

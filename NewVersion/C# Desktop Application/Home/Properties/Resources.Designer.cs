@@ -211,6 +211,16 @@ namespace Home.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Exitcap {
+            get {
+                object obj = ResourceManager.GetObject("Exitcap", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Exper {
             get {
                 object obj = ResourceManager.GetObject("Exper", resourceCulture);
@@ -274,6 +284,16 @@ namespace Home.Properties {
         internal static System.Drawing.Bitmap logimage {
             get {
                 object obj = ResourceManager.GetObject("logimage", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap LoginCap {
+            get {
+                object obj = ResourceManager.GetObject("LoginCap", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

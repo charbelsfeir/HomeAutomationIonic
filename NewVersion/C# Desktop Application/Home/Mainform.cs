@@ -92,14 +92,14 @@ namespace Home
         private bool NextStep = false;
         private bool info = false;
         // ------------------------------------------- GRAPH --------------------------------------------------- //
-        //private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
-        private string Load_Save_Path = @""; // my pc
+        private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
+        //private string Load_Save_Path = @""; // my pc
 
         public Mainform()
         {
             InitializeComponent();
             RunCMD();
-            //Process.Start("C:\\Program Files\\OpenVPN\\bin\\openvpn-gui.exe");
+            Process.Start("C:\\Program Files\\OpenVPN\\bin\\openvpn-gui.exe");
             this.Icon = Properties.Resources.experpng_N2C_icon;
             this.Height = 1024;
             this.Width = 1280;
@@ -1879,7 +1879,7 @@ namespace Home
             {
                 txtVoltage.Text = "-1";
                 checkform = false;
-               /* NotificationModel notificationModel = new NotificationModel()
+               NotificationModel notificationModel = new NotificationModel()
                 {
                     content = arduinoCommunication.transfererrormessage,
                     title = "Arduino Error",
@@ -1887,7 +1887,7 @@ namespace Home
                 };
                 mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                 ErrorForm form = new ErrorForm(this);
-                form.ShowDialog();*/
+                form.ShowDialog();
             }
             else
             {

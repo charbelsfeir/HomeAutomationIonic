@@ -29,6 +29,7 @@ namespace Home
             passbox.Select();
             process.StartInfo.FileName = ("C:\\windows\\system32\\osk.exe");
             process.Start();
+            //passbox.BackColor = Color.FromArgb(247, 101, 10, 1);
             passbox.KeyUp += new KeyEventHandler(
                 (sender, e) => Exit_KeyUp(sender, e, logged));
             //  Process myprocess = Process.Start("C:\\windows\\system32\\osk.exe");
@@ -49,19 +50,19 @@ namespace Home
                     process.Kill();
                     Environment.Exit(1);
                 }
-                else if (passbox.Text != logged.password)
-                {
-                    if (passbox.Text == "")
-                    {
-                        Passerror.Text = "You have to enter the Password";
-                        Passerror.Show();
-                    }
-                    else
-                    {
-                        Passerror.Text = "You have entered the wrong Password";
-                        Passerror.Show();
-                    }
-                }
+                //else if (passbox.Text != logged.password)
+                //{
+                //    if (passbox.Text == "")
+                //    {
+                //        Passerror.Text = "You have to enter the Password";
+                //        Passerror.Show();
+                //    }
+                //    else
+                //    {
+                //        Passerror.Text = "You have entered the wrong Password";
+                //        Passerror.Show();
+                //    }
+                //}
             }
         }
         public string Decrypt(string cipherText)
@@ -120,20 +121,20 @@ namespace Home
                 process.Kill();
                 Environment.Exit(1);
             }
-            else if (passbox.Text != logged.password)
-            {
+            //else if (passbox.Text != logged.password)
+            //{
 
-                if (passbox.Text == "")
-                {
-                    Passerror.Text = "You have to enter the Password";
-                    Passerror.Show();
-                }
-                else
-                {
-                    Passerror.Text = "You have entered the wrong Password";
-                    Passerror.Show();
-                }
-            }
+            //    if (passbox.Text == "")
+            //    {
+            //        Passerror.Text = "You have to enter the Password";
+            //        Passerror.Show();
+            //    }
+            //    else
+            //    {
+            //        Passerror.Text = "You have entered the wrong Password";
+            //        Passerror.Show();
+            //    }
+            //}
         }
 
         private void Cancel_Click(object sender, EventArgs e)
