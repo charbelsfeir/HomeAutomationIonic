@@ -14,7 +14,7 @@
 
 #define VOLTAGE_PIN A9
 #define HEATER_PIN A10
-uint8_t out_pins[9] = {30, 31, 32, 33, 34, 35, 36, 37, 38};
+uint8_t out_pins[10] = {30, 31, 32, 33, 34, 35, 36, 37, 38,39};
 uint8_t in_pins[9] = {A0, A1, A2, A3, A4, A5, A6, A7, A8};
 uint8_t elecState = SOLAR_STATE;
 uint8_t message_fields[2];
@@ -93,7 +93,8 @@ void sendData()
   content += String(multimeter.ammeters[5].getPinPower()) + ",";
   content += String(multimeter.ammeters[6].getPinPower()) + ",";
   content += String(multimeter.ammeters[7].getPinPower()) + ",";
-  content += String(multimeter.ammeters[8].getPinPower()) + "],";
+  content += String(multimeter.ammeters[8].getPinPower()) + ",";
+  content += String(0) + "],";
   content += "\"HouseTemp\":" + String(houseTemp) + ",";
   content += "\"HeaterTemp\":" + String(heaterTemp) + ",";
   content += "\"WaterLevel\":" + String(tankLevel) + ",";
@@ -261,5 +262,5 @@ void loop()
   sendData();
   // printString("hi", 2, 0, 0);
   displayTime();
-  delay(250);
+  delay(275);
 }

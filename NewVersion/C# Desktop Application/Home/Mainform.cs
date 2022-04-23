@@ -141,13 +141,15 @@ namespace Home
             ////
             delgateupdateHourly = new UpdateCountdownFuncSecond(UpdatedateHourly);
             updateHourly.DoWork += new DoWorkEventHandler(updateHourly_BgWorker);
-
+            //object[] hourlyparameters = new object[] { devices, isClosing };
+            //updateHourly.RunWorkerAsync(hourlyparameters);
             ////
             delegateupdateweather = new UpdateCountdownFuncSecond(UpdateWeather);
             updateweathercheck.DoWork += new DoWorkEventHandler(UpdateWeater_BgWorker);
             object[] weatherparameters = new object[] { devices, isClosing };
             updateweathercheck.RunWorkerAsync(weatherparameters);
             ////
+
 
             login(logged);
             labelclick(devices);
@@ -346,7 +348,7 @@ namespace Home
                     });
                 }
                 if (receivedMessage != null && receivedMessage.Current != null && IsHandleCreated)
-                    if (receivedMessage.Current.Count == 9 && devices.Count >= 9)
+                    if (receivedMessage.Current.Count == 10 && devices.Count >= 10)
                     {
                         float totalConsumedPowerWithoutInverter = 0.0f;
                         totalCurrentConsumed = 0.0f;
@@ -454,10 +456,10 @@ namespace Home
         }
         private void updateHourly_BgWorker(object sender, DoWorkEventArgs e)
         {
-            object[] datetimeparameters = e.Argument as object[];
-            while (!(bool)datetimeparameters[1] && stopbackgroundSecond == false)
+            object[] hourlyparameters = e.Argument as object[];
+            while (!(bool)hourlyparameters[1] && stopbackgroundSecond == false)
             {
-                startupdateHourly((List<Device>)datetimeparameters[0]);
+                startupdateHourly((List<Device>)hourlyparameters[0]);
             }
             Debug.WriteLine("Thread has finished its job everything");
         }
@@ -1487,6 +1489,18 @@ namespace Home
                 Debug.WriteLine("Sending msg to arduino");
                 arduinoCommunication.sendMessage(dev.CalculatePinState());
                 dev.updateWiredDeviceMqtt(mqttCommunication);
+                if (dev.deviceid == 9 && dev.status == true)
+                {
+                    devices.ElementAt(2).status = false;
+                    devices.ElementAt(3).status = false;
+                    devices.ElementAt(7).status = false;
+                    labelColor(devices.ElementAt(7));
+                    labelColor(devices.ElementAt(2));
+                    labelColor(devices.ElementAt(3));
+                    devices.ElementAt(3).updateWiredDeviceMqtt(mqttCommunication);
+                    devices.ElementAt(7).updateWiredDeviceMqtt(mqttCommunication);
+                    devices.ElementAt(2).updateWiredDeviceMqtt(mqttCommunication);
+                }
                 dev.status = !dev.status;
             }
             else
@@ -1619,7 +1633,7 @@ namespace Home
                             if (currentElecState == device.dailyalarm.elecstate)
                             {
                                 device.status = device.dailyalarm.endstatus;
-                                
+
                                 Save_Devices();
                                 labelColor(device);
                                 if (warnings == null)
@@ -1911,19 +1925,22 @@ namespace Home
                 }
 
             });
-            DateTime datenow = DateTime.Parse("23:58:30");
-            string fixeddatenow = datenow.ToString("HH:mm:ss");
-            DateTime datenowsec = DateTime.Parse("23:59:30");
-            string fixeddatenowsec = datenow.ToString("HH:mm:ss");
-            if (DateTime.Now.ToString("HH:mm:ss") == fixeddatenowsec)
+            DateTime datenow = DateTime.Parse("23:59:00");
+            //string fixeddatenow = datenow.ToString("HH:mm:ss");
+            //DateTime datenowsec = DateTime.Parse("23:49:00");
+            //string fixeddatenowsec = datenow.ToString("HH:mm:ss");
+            //if (DateTime.Now.ToString("HH:mm:ss") == datenowsec.ToString("HH:mm:ss"))
+            //{
+
+            //    stopbackgroundSecond = true;
+            //    Debug.WriteLine("ended");
+            //}
+            if (DateTime.Now.ToString("HH:mm:ss") == datenow.ToString("HH:mm:ss"))
             {
                 stopbackgroundSecond = false;
-            }
-            if (DateTime.Now.ToString("HH:mm:ss") == fixeddatenow)
-            {
                 object[] hourlyparameters = new object[] { devices, isClosing };
                 updateHourly.RunWorkerAsync(hourlyparameters);
-                stopbackgroundSecond = false;
+                Debug.WriteLine("started");
             }
             Thread.Sleep(1000);
 
@@ -1999,13 +2016,9 @@ namespace Home
             {
                 if (device_ID == device.deviceid || info == true)
                 {
+                    Debug.WriteLine(" top device_ID = " + device_ID);
 
-                    if (x == x1 && x < 24)
-                    {
-                        displaygraph();
-                        x += 1;
-                    }
-                    else if (x < 24 && x1 != x)
+                    if (x < 24 && x1 != x)
                     {
                         x1 = x;
                         NextStep = false;
@@ -2015,51 +2028,65 @@ namespace Home
                          {
                              if (deviceamper.deviceDateTime.ToString("yyyy/MM/dd") == DateTime.Now.ToString("yyyy/MM/dd"))
                              {
-                                 if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && deviceamper.DINFO_Name == "Total Amper" && info == true)
+                                 if (deviceamper.DINFO_Name == "Total Amper")
                                  {
-                                     CalculateEachStep++;
-                                     calculatehourly += deviceamper.deviceAmper;
-                                     for (z = 0; z <= CalculateEachStep; z++)
+                                     if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && deviceamper.DINFO_Name == "Total Amper" && info == true)
                                      {
-                                         tempID = deviceamper.DINFO_Name;
-                                         newdatetime = deviceamper.deviceDateTime;
+                                         CalculateEachStep++;
+                                         calculatehourly += deviceamper.deviceAmper;
+                                         for (z = 0; z <= CalculateEachStep; z++)
+                                         {
+                                             tempID = deviceamper.DINFO_Name;
+                                             newdatetime = deviceamper.deviceDateTime;
+                                         }
                                      }
                                  }
-                                 else if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && device.deviceid == Convert.ToInt32(deviceamper.DINFO_Name) && info == false)
+                                 if (deviceamper.DINFO_Name != "Total Amper")
                                  {
-                                     CalculateEachStep++;
-                                     calculatehourly += deviceamper.deviceAmper;
-                                     for (z = 0; z <= CalculateEachStep; z++)
+                                     if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && device.deviceid == Convert.ToInt32(deviceamper.DINFO_Name) && info == false)
                                      {
-                                         tempID = deviceamper.DINFO_Name;
-                                         newdatetime = deviceamper.deviceDateTime;
+                                         CalculateEachStep++;
+                                         calculatehourly += deviceamper.deviceAmper;
+                                         for (z = 0; z <= CalculateEachStep; z++)
+                                         {
+                                             tempID = deviceamper.DINFO_Name;
+                                             newdatetime = deviceamper.deviceDateTime;
+                                         }
                                      }
                                  }
-
                              }
                          });
 
                     }
+                    else if (x == x1 && x < 25)
+                    {
+                        displaygraph();
+                        x += 1;
+                        Debug.WriteLine("x = " + x);
+                    }
                     if (x == 24)
                     {
                         //stopHourlyLogs = true;
-                        x1 = 0;
-                        x = 0;
-                        if (device_ID < devices.Count())
+                        //x1 = 0;
+                        //x = 0;
+                        if (device_ID < devices.Count() && info == false)
                         {
+                            x1 = 0;
+                            x = 0;
                             device_ID++;
-                        }
-                        else
-                        {
-                            if (info == true)
-                            {
-                                info = false;
-                                device_ID = 0;
-                            }
-                            else
+                            Debug.WriteLine("device id = " + device_ID);
+                            Debug.WriteLine(devices.Count());
+                            if (device_ID == devices.Count())
                             {
                                 info = true;
+                                Debug.WriteLine("here two");
                             }
+                        }
+                        else if (device_ID == devices.Count() && info == true)
+                        {
+                            info = false;
+                            device_ID = -1;
+                            stopbackgroundSecond = true;
                         }
                     }
                 }
@@ -2348,8 +2375,8 @@ namespace Home
             //Displayform displayform = new Displayform(devices, currentElecState, rows, this, config);
             //displayform.ShowDialog();
 
-            Settings settingsForm = new Settings(devices, logged, config, this);
-            settingsForm.ShowDialog();
+            Graph form = new Graph(deviceampers, devices, hourlyGraphs, this);
+            form.ShowDialog();
             //Productinfo displayform = new Productinfo();
             //displayform.ShowDialog();
         }

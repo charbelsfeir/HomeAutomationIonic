@@ -47,7 +47,14 @@ namespace Home.Repositories.Implementations
             this.callback = callback;
             //MqttSign sign = new MqttSign();
             mqttClient = new MqttClient(broker, port, false, MqttSslProtocols.SSLv3, null, null);
-            mqttClient.Connect(clientid);
+            try
+            {
+                mqttClient.Connect(clientid);
+            }
+            catch(Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+            }
             mqttClient.MqttMsgPublishReceived += MqttClient_MqttMsgPublishReceived;
             mqttClient.Subscribe(new string[] { FirstConnectionTopic }, new byte[] { MqttMsgBase.QOS_LEVEL_AT_MOST_ONCE });
             mqttClient.Subscribe(new string[] { StatTopic }, new byte[] { MqttMsgBase.QOS_LEVEL_AT_MOST_ONCE });

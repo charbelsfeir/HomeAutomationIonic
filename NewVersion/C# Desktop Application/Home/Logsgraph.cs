@@ -169,7 +169,6 @@ namespace Home
                     }
                 }
             });
-
         }
 
 
@@ -207,12 +206,12 @@ namespace Home
                     if (combothree > -1)
                     {
                         clicked = true;
-                        mainform.StopBackgroundworker = true;
                         this.Cursor = Cursors.AppStarting;
                         emptygrid.Text = "Searching for the logs...";
                         emptygrid.Visible = true;
                         this.dataGridView3.Visible = true;
                         this.dataGridView2.Visible = false;
+                        mainform.StopBackgroundworker = true;
                         backgroundWorker1.WorkerReportsProgress = true;
                         backgroundWorker1.RunWorkerAsync();
                         tabControl1.SelectedTab = logspage;

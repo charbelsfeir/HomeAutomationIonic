@@ -92,3 +92,15 @@ C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Deskt
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.ErrorForm.resources
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.DailyAlarmForm.resources
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.Warningform.resources
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.DailyElecLogs.resources
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.DevicesSettings.resources
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.Graph.resources
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\LiveCharts.dll
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\LiveCharts.WinForms.dll
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\LiveCharts.Wpf.dll
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\LiveCharts.pdb
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\LiveCharts.xml
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\LiveCharts.WinForms.pdb
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\LiveCharts.WinForms.xml
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\LiveCharts.Wpf.pdb
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\LiveCharts.Wpf.xml
