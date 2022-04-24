@@ -80,7 +80,7 @@ namespace Home
         private DateTime AlarmDate { get; set; }
         public bool StopBackgroundworker = false;
         private bool stopbackgroundSecond = true;
-
+        public bool customBackgroundWorker = false;
         // ------------------------------------------- GRAPH --------------------------------------------------- //
         private int z;
         private float calculatehourly;
@@ -416,11 +416,11 @@ namespace Home
             }
             Debug.WriteLine("Thread has finished its job Daily Alarm");
         }
-
+        
         private void mode4_BgWorker(object sender, DoWorkEventArgs e)
         {
             object[] parameters = e.Argument as object[];
-            while (!(bool)parameters[1])
+            while (!(bool)parameters[1] && customBackgroundWorker == false)
             {
                 StartDeviceAmper((List<Device>)parameters[0]);
             }
@@ -514,24 +514,18 @@ namespace Home
         }
         private void Load_Logs()
         {
-            //if (File.Exists("D:\\shared\\C# Desktop Application\\LogsRows.json"))
             if (File.Exists(Load_Save_Path + "LogsRows.json"))
             {
-                //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\LogsRows.json");
                 string jsonStr = File.ReadAllText(Load_Save_Path + "LogsRows.json");
                 this.rows = JsonConvert.DeserializeObject<List<Logsrow>>(jsonStr);
             }
-            //if (File.Exists("D:\\shared\\C# Desktop Application\\DeviceCheckups.json"))
             if (File.Exists(Load_Save_Path + "DeviceAmper.json"))
             {
-                //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\DeviceCheckups.json");
                 string jsonStr = File.ReadAllText(Load_Save_Path + "DeviceAmper.json");
                 this.deviceampers = JsonConvert.DeserializeObject<List<deviceamper>>(jsonStr);
             }
-            //if (File.Exists("D:\\shared\\C# Desktop Application\\OverLoadlogs.json"))
             if (File.Exists(Load_Save_Path + "OverLoadlogs.json"))
             {
-                //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\OverLoadlogs.json");
                 string jsonStr = File.ReadAllText(Load_Save_Path + "OverLoadlogs.json");
                 this.overloadlogs = JsonConvert.DeserializeObject<List<OverLoad_logs>>(jsonStr);
             }
@@ -596,19 +590,16 @@ namespace Home
         private void Save_Checkups()
         {
             string strResulatJson = JsonConvert.SerializeObject(deviceampers);
-            //File.WriteAllText("D:\\shared\\C# Desktop Application\\DeviceCheckups.json", strResulatJson);
             File.WriteAllText(Load_Save_Path + "DeviceAmper.json", strResulatJson);
         }
         private void Save_OverLoad_logs()
         {
             string strResulatJson = JsonConvert.SerializeObject(overloadlogs);
-            //File.WriteAllText("D:\\shared\\C# Desktop Application\\OverLoadlogs.json", strResulatJson);
             File.WriteAllText(Load_Save_Path + "OverLoadlogs.json", strResulatJson);
         }
         private void Save_Rows()
         {
             string strResulatJson = JsonConvert.SerializeObject(rows);
-            //File.WriteAllText("D:\\shared\\C# Desktop Application\\LogsRows.json", strResulatJson);
             File.WriteAllText(Load_Save_Path + "LogsRows.json", strResulatJson);
         }
         private void updatesettings()
@@ -838,7 +829,6 @@ namespace Home
         {
             if (totalCurrentConsumed > config.MotorCurrentLimit)
             {
-                //Debug.WriteLine("Limit Reached");
                 Device deviceToBeTurnedOff = new Device();
                 float maxCurrent = 0.0f;
                 for (int i = 1; i < 9; i++)
@@ -990,7 +980,6 @@ namespace Home
         {
             if (totalCurrentConsumed > config.SolarCurrentLimit)
             {
-                //bool deviceturenoff = false;
                 Device deviceToBeTurnedOff = new Device();
                 float maxCurrent = 0.0f;
                 for (int i = 1; i < 9; i++)
@@ -1367,7 +1356,6 @@ namespace Home
                     device.area.labelCurrentValue.Visible = false;
 
                 }
-                //arduinoCommunication.sendMessage(Convert.ToString(device.deviceid) + "." + Convert.ToString(device.status ? 1 : 0));
             });
         }
         private void changeimage(int state)
@@ -1560,24 +1548,10 @@ namespace Home
                 }
             }
         }
-        private void FileToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-
-
         private void Mainform_Load(object sender, EventArgs e)
         {
 
         }
-
-
-
-
-
-
-
         private void Label1_Click(object sender, EventArgs e)
         {
             tempArea.points.Add(mousePosition);
@@ -1598,7 +1572,6 @@ namespace Home
         }
         private void UpdateCountdownDaily(Device device)
         {
-            //DateTime dateTime = DateTime.Now;
             DateTime theDate = DateTime.Parse(device.dailyalarm.starttime.ToString("T"));
             DateTime todaydate = DateTime.Parse(DateTime.Now.ToString("T"));
             TimeSpan remaining = theDate - todaydate;
@@ -1619,8 +1592,6 @@ namespace Home
                             Save_Devices();
                             labelColor(device);
                         }
-                        //EventDate = device.dailyalarm.endtime;
-
                     }
 
                     if (remaining.TotalSeconds < 1)
@@ -1662,7 +1633,6 @@ namespace Home
                 else if (device.dailyalarm.DayName.Contains(datetime))
                 {
 
-                    //   TimeSpan addday = EventDate + DateTime.Now.ToShortDateString;
                     if (remaining.TotalSeconds == 0)
                     {
 
@@ -1672,8 +1642,6 @@ namespace Home
                             Save_Devices();
                             labelColor(device);
                         }
-                        //EventDate = device.dailyalarm.endtime;
-
                     }
 
                     if (remaining.TotalSeconds < 1)
@@ -1805,7 +1773,6 @@ namespace Home
                     device.status = device.alarm.startstatus;
                     Save_Devices();
                     labelColor(device);
-                    // Debug.WriteLine("first DONE");
                     AlarmDate = device.alarm.endtime;
                     TimeSpan endremaining = AlarmDate - DateTime.Now;
                     if (endremaining.TotalSeconds < 1)
@@ -1895,7 +1862,7 @@ namespace Home
             {
                 txtVoltage.Text = "-1";
                 checkform = false;
-               NotificationModel notificationModel = new NotificationModel()
+              NotificationModel notificationModel = new NotificationModel()
                 {
                     content = arduinoCommunication.transfererrormessage,
                     title = "Arduino Error",
@@ -1926,15 +1893,6 @@ namespace Home
 
             });
             DateTime datenow = DateTime.Parse("23:59:00");
-            //string fixeddatenow = datenow.ToString("HH:mm:ss");
-            //DateTime datenowsec = DateTime.Parse("23:49:00");
-            //string fixeddatenowsec = datenow.ToString("HH:mm:ss");
-            //if (DateTime.Now.ToString("HH:mm:ss") == datenowsec.ToString("HH:mm:ss"))
-            //{
-
-            //    stopbackgroundSecond = true;
-            //    Debug.WriteLine("ended");
-            //}
             if (DateTime.Now.ToString("HH:mm:ss") == datenow.ToString("HH:mm:ss"))
             {
                 stopbackgroundSecond = false;
@@ -2066,9 +2024,6 @@ namespace Home
                     }
                     if (x == 24)
                     {
-                        //stopHourlyLogs = true;
-                        //x1 = 0;
-                        //x = 0;
                         if (device_ID < devices.Count() && info == false)
                         {
                             x1 = 0;
@@ -2318,6 +2273,10 @@ namespace Home
         {
             Exitlogin displayform = new Exitlogin(logged);
             displayform.ShowDialog();
+            if(logged.isExited == true)
+            {
+                this.Close();
+            }
         }
 
         private void Startbtn_Click(object sender, MouseEventArgs e)
@@ -2342,8 +2301,6 @@ namespace Home
 
         private void Label12_Click(object sender, EventArgs e)
         {
-            //logsform form = new logsform(devices, rows, this, checkups);
-            //form.ShowDialog();
         }
         private void labelclick(List<Device> devices)
         {
@@ -2374,11 +2331,11 @@ namespace Home
         {
             //Displayform displayform = new Displayform(devices, currentElecState, rows, this, config);
             //displayform.ShowDialog();
-
-            Graph form = new Graph(deviceampers, devices, hourlyGraphs, this);
-            form.ShowDialog();
-            //Productinfo displayform = new Productinfo();
-            //displayform.ShowDialog();
+            //logsform form = new logsform(devices, rows, this, deviceampers, hourlyGraphs);
+            //form.ShowDialog();
+            
+            Productinfo displayform = new Productinfo();
+            displayform.ShowDialog();
         }
         [DllImport("user32.dll")]
         static extern bool SetForegroundWindow(IntPtr hWnd);
@@ -2405,7 +2362,6 @@ namespace Home
                 outsidetemp.Text = Convert.ToInt32(root.current.temp_c).ToString();
                 pictureBox1.SizeMode = PictureBoxSizeMode.CenterImage;
                 pictureBox1.ImageLocation = weatherimage;
-                // TransferErrormsg = null;
             }
             catch (Exception ex)
             {
@@ -2417,8 +2373,6 @@ namespace Home
                 string errormsg = ex.Message;
                 if (errormsg.Contains("An error occurred while sending the request"))
                 {
-                    // TransferErrormsg = "Error #003, please check connection";
-
                     warnings.Add(new warnings()
                     {
                         datetime = DateTime.Now,
@@ -2546,12 +2500,6 @@ namespace Home
         {
             this.WindowState = FormWindowState.Minimized;
         }
-
-        //private void Closecleanscreen_Click_1(object sender, EventArgs e)
-        //{
-
-        //}
-
         private void CleanscreenLabel_Click(object sender, EventArgs e)
         {
 
@@ -2567,9 +2515,6 @@ namespace Home
             DailyElecLogs form = new DailyElecLogs(this, rows);
             form.ShowDialog();
         }
-
-
-
         private void Label13_Click(object sender, EventArgs e)
         {
 

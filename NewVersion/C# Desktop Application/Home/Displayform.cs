@@ -23,7 +23,9 @@ namespace Home
             InitializeComponent();
             int xLocation = 16;
             int xLocationInt = 16;
-            label4.Text = DateTime.Now.ToString();
+            label29.Text = DateTime.Now.ToString();
+            button1.MouseEnter += Button1_MouseEnter;
+            button1.MouseLeave += Button1_MouseLeave;
             if (config != null)
             {
                 solarlimit.Text = Convert.ToString(config.SolarCurrentLimit);
@@ -139,10 +141,16 @@ namespace Home
             checkmode(elecState);
 
         }
-        private void BtnOnClick(object sender, EventArgs eventArg)
+
+        private void Button1_MouseLeave(object sender, EventArgs e)
         {
+            button1.ForeColor = Color.Black;
         }
 
+        private void Button1_MouseEnter(object sender, EventArgs e)
+        {
+            button1.ForeColor = Color.Red;
+        }
         public Displayform()
         {
             InitializeComponent();
@@ -278,11 +286,6 @@ namespace Home
             Save_Logs(rows);
             //Save_Devices();
         }
-        private void Save_Devices()
-        {
-            string strResulatJson = JsonConvert.SerializeObject(devices);
-            File.WriteAllText(@"AreaInfo.json", strResulatJson);
-        }
         private void Save_Logs(List<Logsrow> rows)
         {
             string strResulatJson = JsonConvert.SerializeObject(rows);
@@ -365,6 +368,11 @@ namespace Home
         private void Label24_Click_1(object sender, EventArgs e)
         {
 
+        }
+
+        private void Button1_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

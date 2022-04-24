@@ -41,8 +41,8 @@ namespace Home
             {
                 if (!File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
                 {
-                    logged.username = "admin";
-                    logged.password = "admin";
+                    usernameDecrypt = "admin";
+                    passwordDecrypt = "admin";
                 }
                 if (userbox.Text == usernameDecrypt)
                 {
@@ -64,7 +64,6 @@ namespace Home
         public string Decrypt(string cipherText)
         {
             string EncryptionKey = "012312d56789ABM1OOAHIJKLMNOPQRSTUVWXYZ";
-            //string EncryptionKey = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
             cipherText = cipherText.Replace(" ", "+");
             byte[] cipherBytes = Convert.FromBase64String(cipherText);
             using (Aes encryptor = Aes.Create())
@@ -85,14 +84,12 @@ namespace Home
                 }
             }
             usernameDecrypt = cipherText;
-            //Debug.WriteLine(cipherText);
             return cipherText;
 
         }
         public string DecryptSecond(string cipherText)
         {
             string EncryptionKey = "012312d56789ABM1OOAHIJKLMNOPQRSTUVWXYZ";
-            //string EncryptionKey = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
             cipherText = cipherText.Replace(" ", "+");
             byte[] cipherBytes = Convert.FromBase64String(cipherText);
             using (Aes encryptor = Aes.Create())
@@ -113,7 +110,6 @@ namespace Home
                 }
             }
             passwordDecrypt = cipherText;
-            //Debug.WriteLine(cipherText);
             return cipherText;
 
         }
@@ -129,11 +125,10 @@ namespace Home
         }
         private void button_Click(object sender, EventArgs e, LoginClass logged)
         {
-            //var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
             if (!File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
             {
-                logged.username = "admin";
-                logged.password = "admin";
+                usernameDecrypt = "admin";
+                passwordDecrypt = "admin";
             }
             if (userbox.Text == usernameDecrypt)
             {

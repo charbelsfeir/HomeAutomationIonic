@@ -88,22 +88,6 @@ namespace Home
             device.devicecheckbox.Text = device.name;
             device.devicestartup.Text = device.name;
             device.area.areaLabel.Text = device.name;
-            /*if (device.timer.status == true || device.alarm.status == true)
-            {
-                if (device.timer.status == true)
-                {
-                    device.area.areaLabel.Text = device.name + "\nTimer : " + device.timer.status;
-                }
-                else if (device.alarm.status == true)
-                {
-                    device.area.areaLabel.Text = device.name + "\nAlarm : " + device.alarm.status;
-                }
-            }
-            else
-            {
-                device.area.areaLabel.Text = device.name;
-            }*/
-            //  });
         }
 
         private void Editdevices_Load(object sender, EventArgs e)

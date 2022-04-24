@@ -29,10 +29,8 @@ namespace Home
             passbox.Select();
             process.StartInfo.FileName = ("C:\\windows\\system32\\osk.exe");
             process.Start();
-            //passbox.BackColor = Color.FromArgb(247, 101, 10, 1);
             passbox.KeyUp += new KeyEventHandler(
                 (sender, e) => Exit_KeyUp(sender, e, logged));
-            //  Process myprocess = Process.Start("C:\\windows\\system32\\osk.exe");
         }
 
         private void Exit_KeyUp(object sender, KeyEventArgs e, LoginClass logged)
@@ -99,14 +97,14 @@ namespace Home
         {
             if (!File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
             {
-                logged.password = "admin";
+                passwordDecrypt = "admin";
             }
             if (passbox.Text == passwordDecrypt)
             {
                 this.Close();
                 logged.isExited = true;
                 process.Kill();
-                Environment.Exit(1);
+                //Environment.Exit(1);
             }
         }
 

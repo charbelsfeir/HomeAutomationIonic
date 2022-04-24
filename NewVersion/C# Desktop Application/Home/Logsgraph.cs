@@ -16,12 +16,10 @@ namespace Home
 
     public partial class logsform : Form
     {
-        // private bool isClosing = false;
         private bool clicked = false;
         public logsform(List<Device> devices, List<Logsrow> rows, Mainform mainform, List<deviceamper> deviceampers, List<HourlyGraph> hourlyGraphs)
         {
             InitializeComponent();
-            //this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backgroundWorker1_DoWork);
             this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler((sender, e) => this.backgroundWorker1_DoWork(sender, e, mainform));
             this.backgroundWorker1.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backgroundWorker1_ProgressChanged);
             startime.Text = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
@@ -44,6 +42,7 @@ namespace Home
             comboBox1.Items.AddRange(ItemObject);
             comboBox1.Items.Add("Mode");
             comboBox1.Items.Add("All");
+
             dataGridView2.Visible = false;
             emptygrid.Visible = false;
             progresspercen.Visible = false;
@@ -200,6 +199,7 @@ namespace Home
             {
                 var combotwo = comboBox1.FindStringExact(comboBox1.Text);
                 var combothree = comboBox2.FindStringExact(comboBox2.Text);
+                string getRowValue = "";
                 if (combotwo > -1)
                 {
                     label9.Hide();
@@ -276,22 +276,6 @@ namespace Home
                                         this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                     }
                                 }
-                                if (nametextbox.Text != "")
-                                {
-                                    foreach (DataGridViewRow rowdata in dataGridView2.Rows)
-                                    {
-                                        foreach (DataGridViewCell cell in rowdata.Cells)
-                                        {
-                                            cell.Style.ForeColor = Color.Black;
-                                            if (cell.Value.ToString().Contains(nametextbox.Text))
-                                                if (colorcombobox.Text != "")
-                                                {
-                                                    Color color = Color.FromName(colorcombobox.Text);
-                                                    cell.Style.ForeColor = color;
-                                                }
-                                        }
-                                    }
-                                }
                             }
 
                             else if (comboBox1.Text == row.name)
@@ -340,28 +324,32 @@ namespace Home
                                     {
                                         this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                     }
-
                                 }
-                                if (nametextbox.Text != "")
+                            }
+                            string comboboxstring = "";
+                            for (int i = 0; i <= comboBox1.Items.Count - 1; i++)
+                            {
+                                comboboxstring += comboBox1.GetItemText(comboBox1.Items[i]);
+                            }
+                            for (int i = 0; i <= comboBox2.Items.Count - 1; i++)
+                            {
+                                comboboxstring += comboBox2.GetItemText(comboBox2.Items[i]);
+                            }
+                            foreach (DataGridViewRow rowdata in dataGridView2.Rows)
+                            {
+                                foreach (DataGridViewCell cell in rowdata.Cells)
                                 {
-                                    foreach (DataGridViewRow rowdata in dataGridView2.Rows)
-                                    {
-                                        foreach (DataGridViewCell cell in rowdata.Cells)
+                                    if (comboboxstring.Contains(cell.Value.ToString()))
+                                        if (!getRowValue.Contains(cell.Value.ToString()))
                                         {
-                                            cell.Style.ForeColor = Color.Black;
-                                            if (cell.Value.ToString().Contains(nametextbox.Text))
-                                                if (colorcombobox.Text != "")
-                                                {
-                                                    Color color = Color.FromName(colorcombobox.Text);
-                                                    cell.Style.ForeColor = color;
-                                                }
+                                            getRowValue += cell.Value.ToString();
+                                            nametextbox.Items.Add(cell.Value.ToString());
                                         }
-                                    }
                                 }
+
                             }
                         });
                         label7.Hide();
-
                     }
                     else
                     {
@@ -570,6 +558,26 @@ namespace Home
         private void Button2_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void Button3_Click(object sender, EventArgs e)
+        {
+            if (nametextbox.Text != "")
+            {
+                foreach (DataGridViewRow rowdata in dataGridView2.Rows)
+                {
+                    foreach (DataGridViewCell cell in rowdata.Cells)
+                    {
+                        cell.Style.ForeColor = Color.Black;
+                        if (cell.Value.ToString().Contains(nametextbox.Text))
+                            if (colorcombobox.Text != "")
+                            {
+                                Color color = Color.FromName(colorcombobox.Text);
+                                cell.Style.BackColor = color;
+                            }
+                    }
+                }
+            }
         }
     }
 }

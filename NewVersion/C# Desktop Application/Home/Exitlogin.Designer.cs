@@ -72,7 +72,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Black;
             this.BackgroundImage = global::Home.Properties.Resources.Exitcap;
-            this.ClientSize = new System.Drawing.Size(346, 213);
+            this.ClientSize = new System.Drawing.Size(346, 214);
             this.Controls.Add(this.passbox);
             this.Controls.Add(this.Cancel);
             this.Controls.Add(this.log);

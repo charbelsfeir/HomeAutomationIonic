@@ -16,8 +16,7 @@ namespace Home
         {
             InitializeComponent();
             label4.BackColor = Color.FromArgb(5, 0, 0, 0);
-            versionLabel.Text = "Version 2.3";
-           // label4.Image = Color.FromArgb(10, 250, 250, 250);
+            versionLabel.Text = "Version 2.4";
         }
 
         private void Productinfo_Load(object sender, EventArgs e)

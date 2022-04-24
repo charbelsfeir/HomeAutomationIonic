@@ -43,7 +43,8 @@ namespace Home
             InitializeComponent();
             this.FormClosing += Graph_FormClosing;
             Firsttext.Text = DateTime.Now.ToString("yyyy/MM/dd");
-            this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler((sender, e) => this.backgroundWorker1_DoWork(sender, e, mainform));
+            label5clicks(mainform);
+            label6clicks(mainform);
             Secondtext.Text = DateTime.Now.ToString("yyyy/MM/dd");
             hourlytextbox.Text = DateTime.Now.ToString("yyyy/MM/dd");
             delgateCountdown = new UpdateCountdownFunc(UpdateCountdown);
@@ -73,6 +74,7 @@ namespace Home
             objChart.AxisY.Maximum = 30;
             objChart.AxisX.Minimum = 0;
             objChart.AxisX.Maximum = 24;
+            hourboxclicked(deviceampers);
             clickbtn(deviceampers, devices, hourlyGraphs, mainform);
         }
         private void Graph_FormClosing(object sender, FormClosingEventArgs e)
@@ -105,8 +107,6 @@ namespace Home
                                     CalculateEachStep++;
                                     calculatehourly += deviceamp.deviceAmper;
                                     //Debug.WriteLine(deviceamp.DINFO_Name);
-                                    Debug.WriteLine(deviceamp.deviceDateTime.ToString() + " hourly = " + calculatehourly + " each step = " + CalculateEachStep);
-
                                     for (z = 0; z <= CalculateEachStep; z++)
                                     {
                                         //newdatetime = deviceamper.deviceDateTime;
@@ -142,7 +142,6 @@ namespace Home
                             testbool = true;
                             calculatehourlySecond = calculatehourly / CalculateEachStep;
                             chart1.Series[Convert.ToString(devAm.deviceDateTime)].Points.AddXY(x, calculatehourlySecond);
-                            Debug.WriteLine(calculatehourlySecond);
                         }
                     });
                 }
@@ -296,7 +295,7 @@ namespace Home
             {
                 Tick(checkups);
             }
-            Thread.Sleep(20);
+            Thread.Sleep(50);
         }
         public void Startcheckup(List<HourlyGraph> hourlyGraphs)
         {
@@ -304,7 +303,7 @@ namespace Home
             {
                 TickSec(hourlyGraphs);
             }
-            Thread.Sleep(20);
+            Thread.Sleep(1000);
         }
         private void clickbtn(List<deviceamper> checkups, List<Device> devices, List<HourlyGraph> hourlyGraphs, Mainform mainform)
         {
@@ -317,7 +316,6 @@ namespace Home
             groupBox3.Visible = false;
             StopBackgroundworkers = true;
             //mainform.StopBackgroundworker = true;
-            chart1.Series.Clear();
             xString1 = "";
             if (deviceampers != null)
                 deviceampers.ForEach(deviceamp =>
@@ -371,26 +369,10 @@ namespace Home
             if (hourBox1.Checked)
             {
                 x = 0;
-                objChart.AxisX.Title = "Per Hours";
-                objChart.AxisX.TitleFont = new Font("Arial", 12, FontStyle.Bold);
-                objChart.AxisX.Minimum = 0;
-                objChart.AxisX.Maximum = 23.5;
+                
                 object[] parameters = new object[] { deviceampers, isClosing };
                 backgroundWorkering.RunWorkerAsync(parameters);
-                deviceampers.ForEach(deviceamp =>
-                {
-                    if (!xString1.Contains(Convert.ToString(deviceamp.deviceDateTime)))
-                    {
-                        xString1 += Convert.ToString(deviceamp.deviceDateTime) + "  ";
-                        chart1.Series.Add(Convert.ToString(deviceamp.deviceDateTime));
-                        chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].Color = Color.Red;
-                        chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].BorderWidth = 3;
-                        chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].IsValueShownAsLabel = true;
-                        chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].LabelFormat = "{0.00}";
-                        chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].LabelBackColor = Color.OrangeRed;
-                        chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StepLine;
-                    }
-                });
+               
             }
             if (DailyBox.Checked)
             {
@@ -421,40 +403,9 @@ namespace Home
             //starttimer(mainform);
         }
 
-        private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e, Mainform mainform)
-        {
-            //if (clicked == true)
-            //{
-            for (int i = 1; i <= 100; i++)
-            {
-                Thread.Sleep(100);
-                backgroundWorker1.ReportProgress(i);
-                if (i == 8)
-                {
-                    mainform.StopBackgroundworker = false;
-                    object[] parametersDailyalarm = new object[] { mainform.devices, mainform.isClosing };
-                    mainform.backgroundWorkerDailyalarm.RunWorkerAsync(parametersDailyalarm);
-                    object[] parameters = new object[] { mainform.devices, mainform.isClosing };
-                    mainform.backgroundWorker.RunWorkerAsync(parameters);
-                    object[] alarmparameters = new object[] { mainform.devices, mainform.isClosing };
-                    mainform.backgroundWorkers.RunWorkerAsync(alarmparameters);
-                    object[] datetimeparameters = new object[] { mainform.devices, mainform.isClosing };
-                    mainform.updatetime.RunWorkerAsync(datetimeparameters);
-                }
-            }
-            //}
-        }
+      
 
-        private void backgroundWorker1_ProgressChanged(object sender,
-            ProgressChangedEventArgs e)
-        {
-
-            progressBar1.Value = e.ProgressPercentage;
-            //progresspercen.Text = e.ProgressPercentage.ToString() + "%";
-            if (progressBar1.Value == 100)
-            {
-            }
-        }
+        
         private void Graph_Load(object sender, EventArgs e)
         {
 
@@ -588,12 +539,37 @@ namespace Home
             groupBox2.Visible = false;
             hourBox1.Checked = false;
         }
-
-        private void HourBox1_Click(object sender, EventArgs e)
+        private void hourboxclicked(List<deviceamper> deviceampers)
+        {
+            hourBox1.Click += new EventHandler((sender,e) => HourBox1_Click(sender,e,deviceampers));
+        }
+        private void HourBox1_Click(object sender, EventArgs e,List<deviceamper>deviceampers)
         {
             DailyBox.Checked = false;
             groupBox2.Visible = true;
             groupBox1.Visible = false;
+            chart1.Series.Clear();
+            var objChart = chart1.ChartAreas[0];
+            objChart.AxisX.Title = "Per Hours";
+            objChart.AxisX.TitleFont = new Font("Arial", 12, FontStyle.Bold);
+            objChart.AxisX.Minimum = 0;
+            objChart.AxisX.Maximum = 23.5;
+            deviceampers.ForEach(deviceamp =>
+            {
+                if (!xString1.Contains(Convert.ToString(deviceamp.deviceDateTime)))
+                {
+                    xString1 += Convert.ToString(deviceamp.deviceDateTime) + "  ";
+                    chart1.Series.Add(Convert.ToString(deviceamp.deviceDateTime));
+                    chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].Color = Color.Red;
+                    chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].BorderWidth = 3;
+                    chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].IsValueShownAsLabel = true;
+                    chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].LabelFormat = "{0.00}";
+                    chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].LabelBackColor = Color.OrangeRed;
+                    chart1.Series[Convert.ToString(deviceamp.deviceDateTime)].ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StepLine;
+                }
+                
+            });
+            hourBox1.Checked = false;
         }
 
         private void Label3_Click(object sender, EventArgs e)
@@ -604,6 +580,36 @@ namespace Home
         private void EditmaxY_Click(object sender, EventArgs e)
         {
             groupBox3.Visible = true;
+        }
+
+        private void label5clicks(Mainform mainform)
+        {
+            label5.Click += new EventHandler((sender, e) => Label5_Click(sender, e, mainform));
+        }
+        private void Label5_Click(object sender, EventArgs e,Mainform mainform)
+        {
+            mainform.StopBackgroundworker = false;
+            object[] parametersDailyalarm = new object[] { mainform.devices, mainform.isClosing };
+            mainform.backgroundWorkerDailyalarm.RunWorkerAsync(parametersDailyalarm);
+            object[] parameters = new object[] { mainform.devices, mainform.isClosing };
+            mainform.backgroundWorker.RunWorkerAsync(parameters);
+            object[] alarmparameters = new object[] { mainform.devices, mainform.isClosing };
+            mainform.backgroundWorkers.RunWorkerAsync(alarmparameters);
+            object[] datetimeparameters = new object[] { mainform.devices, mainform.isClosing };
+            mainform.updatetime.RunWorkerAsync(datetimeparameters);
+            mainform.customBackgroundWorker = false;
+            object[] parametersAmper = new object[] { mainform.devices, mainform.isClosing };
+            mainform.backgroundWorkerAmper.RunWorkerAsync(parametersAmper);
+        }
+        private void label6clicks(Mainform mainform)
+        {
+            label6.Click += new EventHandler((sender, e) => Label6_Click(sender, e, mainform));
+        }
+        private void Label6_Click(object sender, EventArgs e,Mainform mainform)
+        {
+            mainform.StopBackgroundworker = true;
+            mainform.customBackgroundWorker = true;
+
         }
     }
 }
