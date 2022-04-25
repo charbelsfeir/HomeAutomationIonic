@@ -79,7 +79,7 @@ class _LoadingPageState extends State<LoadingPage> {
         MaterialPageRoute(
           fullscreenDialog: true,
           builder: (context) => _userModel.isLoggedIn == true
-              ? const HomePage()
+              ? HomePage()
               : _userModel.isSignedUp
                   ? SignIn()
                   : SignUp(),
