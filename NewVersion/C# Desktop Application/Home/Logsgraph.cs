@@ -326,6 +326,7 @@ namespace Home
                                     }
                                 }
                             }
+                            bool ElecstateLogs = false;
                             string comboboxstring = "";
                             for (int i = 0; i <= comboBox1.Items.Count - 1; i++)
                             {
@@ -339,12 +340,22 @@ namespace Home
                             {
                                 foreach (DataGridViewCell cell in rowdata.Cells)
                                 {
+                                if (cell.Value.ToString().Contains("Dawle") && ElecstateLogs == false || cell.Value.ToString().Contains("Motor") && ElecstateLogs == false  || cell.Value.ToString().Contains("Solar") && ElecstateLogs == false)
+                                    {
+                                        ElecstateLogs = true;
+                                        nametextbox.Items.Add("Dawle");
+                                        nametextbox.Items.Add("Motor");
+                                        nametextbox.Items.Add("Solar");
+                                    }
                                     if (comboboxstring.Contains(cell.Value.ToString()))
+                                    {
+                                        
                                         if (!getRowValue.Contains(cell.Value.ToString()))
                                         {
                                             getRowValue += cell.Value.ToString();
                                             nametextbox.Items.Add(cell.Value.ToString());
                                         }
+                                    }
                                 }
 
                             }
@@ -552,7 +563,6 @@ namespace Home
 
         private void nameclicked(object sender, EventArgs e)
         {
-            Process myprocess = Process.Start("C:\\windows\\system32\\osk.exe");
         }
 
         private void Button2_Click(object sender, EventArgs e)
@@ -578,6 +588,10 @@ namespace Home
                     }
                 }
             }
+        }
+        private void Colorcombobox_Click(object sender, EventArgs e)
+        {
+            Process.Start("C:\\windows\\system32\\osk.exe");
         }
     }
 }

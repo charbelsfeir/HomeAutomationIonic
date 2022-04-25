@@ -25,11 +25,9 @@ namespace Home
     {
         public List<Device> devices = new List<Device>();
         private List<Area> areas = new List<Area>();
-        //private List<DailyCheckups> checkups = new List<DailyCheckups>();
         private List<OverLoad_logs> overloadlogs = new List<OverLoad_logs>();
         private List<deviceamper> deviceampers = new List<deviceamper>();
         private List<HourlyGraph> hourlyGraphs = new List<HourlyGraph>();
-
         private Config config;
         private Area tempArea = new Area();
         private int lastElecState = -1;
@@ -100,6 +98,7 @@ namespace Home
             InitializeComponent();
             RunCMD();
             Process.Start("C:\\Program Files\\OpenVPN\\bin\\openvpn-gui.exe");
+            Process.Start("C:\\Program Files\\OpenVPN\\bin\\openvpnserv.exe");
             this.Icon = Properties.Resources.experpng_N2C_icon;
             this.Height = 1024;
             this.Width = 1280;
@@ -154,11 +153,13 @@ namespace Home
             login(logged);
             labelclick(devices);
             cameraclick(process);
-            processCheck = false;
+            //processCheck = false;
             processCheckTwo = false;
             Load_Configuration();
             Load_Logs();
             button2.Visible = false;
+            process.StartInfo.FileName = ("C:\\Program Files (x86)\\Eye4\\SuperIPCam.exe");
+            processCheck = true;
             NotificationModel notificationModel = new NotificationModel()
             {
                 content = "Test notification",
@@ -166,7 +167,6 @@ namespace Home
                 alertLevel = NotificaionLevel.WARNING
             };
             mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-            // weather();
         }
 
 
@@ -493,10 +493,8 @@ namespace Home
 
         private void Load_Devices()
         {
-            //if (File.Exists("D:\\shared\\C# Desktop Application\\AreaInfo.json"))
             if (File.Exists(Load_Save_Path + "AreaInfo.json"))
             {
-                //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json");
                 string jsonStr = File.ReadAllText(Load_Save_Path + "AreaInfo.json");
                 this.devices = JsonConvert.DeserializeObject<List<Device>>(jsonStr);
                 foreach (Device dev in devices)
@@ -504,10 +502,8 @@ namespace Home
                     drawLabel(dev.area, dev);
                 }
             }
-            //if (File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
             if (File.Exists(Load_Save_Path + "Login.json"))
             {
-                //string jsonStr = File.ReadAllText("D:\\shared\\C# Desktop Application\\Login.json");
                 string jsonStr = File.ReadAllText(Load_Save_Path + "Login.json");
                 this.logged = JsonConvert.DeserializeObject<LoginClass>(jsonStr);
             }
@@ -692,6 +688,7 @@ namespace Home
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
+                        mouveMouse();
                         refrigeratorTimerIsUp = false;
                         NotificationModel notificationModel = new NotificationModel()
                         {
@@ -748,6 +745,7 @@ namespace Home
                         deviceToBeTurnedOff.status = false;
                         deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
                         deviceToBeTurnedOff.area.areaLabel.Enabled = false;
+                        mouveMouse();
                         labelColor(deviceToBeTurnedOff);
                         HideOverloadlabel(deviceToBeTurnedOff.area);
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
@@ -856,6 +854,7 @@ namespace Home
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         refrigeratorTimerIsUp = false;
+                        mouveMouse();
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
@@ -918,6 +917,7 @@ namespace Home
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         otherTimerisUp = false;
                         devicetoberturnedoff_ID = -1;
+                        mouveMouse();
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
@@ -1006,6 +1006,7 @@ namespace Home
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         refrigeratorTimerIsUp = false;
+                        mouveMouse();
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
@@ -1067,6 +1068,7 @@ namespace Home
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         otherTimerisUp = false;
+                        mouveMouse();
                         devicetoberturnedoff_ID = -1;
                         NotificationModel notificationModel = new NotificationModel()
                         {
@@ -1123,52 +1125,62 @@ namespace Home
                 }
             }
         }
+        
         private void Overload_Audio(Device device)
         {
-            if (device.deviceid == 1)
+            bool stopAudio = false;
+            if (device.deviceid == 1 && stopAudio == false)
             {
+                stopAudio = true;
                 SoundPlayer sndplayr = new
                 SoundPlayer(Home.Properties.Resources.Ta2AC12);
                 sndplayr.Play();
             }
-            else if (device.deviceid == 2)
+            else if (device.deviceid == 2 && stopAudio == false)
             {
+                stopAudio = true;
                 SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2HD);
                 sndplayr.Play();
             }
-            else if (device.deviceid == 3)
+            else if (device.deviceid == 3 && stopAudio == false)
             {
+                stopAudio = true;
                 SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2HM);
                 sndplayr.Play();
             }
-            else if (device.deviceid == 4)
+            else if (device.deviceid == 4 && stopAudio == false)
             {
+                stopAudio = true;
                 SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2LR);
                 sndplayr.Play();
             }
-            else if (device.deviceid == 5)
+            else if (device.deviceid == 5 && stopAudio == false)
             {
+                stopAudio = true;
                 SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2Beds);
                 sndplayr.Play();
             }
-            else if (device.deviceid == 6)
+            else if (device.deviceid == 6 && stopAudio == false)
             {
+                stopAudio = true;
                 SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2Kit);
                 sndplayr.Play();
             }
-            else if (device.deviceid == 7)
+            else if (device.deviceid == 7 && stopAudio == false)
             {
+                stopAudio = true;
                 SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2WM);
                 sndplayr.Play();
             }
-            else if (device.deviceid == 8)
+            else if (device.deviceid == 8 && stopAudio == false)
             {
+                stopAudio = true;
                 SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2LRef);
                 sndplayr.Play();
@@ -1479,15 +1491,18 @@ namespace Home
                 dev.updateWiredDeviceMqtt(mqttCommunication);
                 if (dev.deviceid == 9 && dev.status == true)
                 {
-                    devices.ElementAt(2).status = false;
-                    devices.ElementAt(3).status = false;
-                    devices.ElementAt(7).status = false;
-                    labelColor(devices.ElementAt(7));
-                    labelColor(devices.ElementAt(2));
-                    labelColor(devices.ElementAt(3));
-                    devices.ElementAt(3).updateWiredDeviceMqtt(mqttCommunication);
-                    devices.ElementAt(7).updateWiredDeviceMqtt(mqttCommunication);
-                    devices.ElementAt(2).updateWiredDeviceMqtt(mqttCommunication);
+                    devices[2].status = false;
+                    devices[3].status = false;
+                    devices[7].status = false;
+                    labelColor(devices[7]);
+                    labelColor(devices[2]);
+                    labelColor(devices[3]);
+                    arduinoCommunication.sendMessage(devices[7].CalculatePinState());
+                    arduinoCommunication.sendMessage(devices[3].CalculatePinState());
+                    arduinoCommunication.sendMessage(devices[2].CalculatePinState());
+                    devices[3].updateWiredDeviceMqtt(mqttCommunication);
+                    devices[7].updateWiredDeviceMqtt(mqttCommunication);
+                    devices[2].updateWiredDeviceMqtt(mqttCommunication);
                 }
                 dev.status = !dev.status;
             }
@@ -2265,7 +2280,7 @@ namespace Home
 
         private void Refreshbtn_Click(object sender, MouseEventArgs e)
         {
-            //label12.Text = DateTime.Now.ToString();
+            label12.Text = DateTime.Now.ToString();
             weather();
             sendDateTime();
         }
@@ -2276,6 +2291,7 @@ namespace Home
             if(logged.isExited == true)
             {
                 this.Close();
+                process.Kill();
             }
         }
 
@@ -2298,9 +2314,21 @@ namespace Home
                 isEditing = false;
             }
         }
-
+        private void mouveMouse()
+        {
+            this.Cursor = new Cursor(Cursor.Current.Handle);
+            Cursor.Position = new Point(Cursor.Position.X - 50, Cursor.Position.Y - 50);
+        }
         private void Label12_Click(object sender, EventArgs e)
         {
+           
+            NotificationModel notificationModel = new NotificationModel()
+            {
+                content = "Test notification",
+                title = "Notification",
+                alertLevel = NotificaionLevel.WARNING
+            };
+            mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
         }
         private void labelclick(List<Device> devices)
         {
