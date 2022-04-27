@@ -37,7 +37,7 @@ class MyApp extends StatelessWidget {
         '/': (context) => const LoadingPage(),
         '/signin': (context) => SignIn(),
         '/signup': (context) => SignUp(),
-        '/home': (context) => const HomePage(),
+        '/home': (context) => HomePage(),
       },
       // home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
