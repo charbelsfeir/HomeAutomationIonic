@@ -109,6 +109,7 @@ namespace Home
             //wirelessCommunication = new WirelessCommunication(this, receivedWirelessMessage);
             this.KeyPreview = true;
             this.KeyUp += Label1_KeyUp;
+            this.label1.Click += Label1_Click1;
             this.label1.MouseMove += Mainform_MouseMove;
             this.FormClosing += Mainform_FormClosing;
             Load_Devices();
@@ -158,8 +159,6 @@ namespace Home
             Load_Configuration();
             Load_Logs();
             button2.Visible = false;
-            process.StartInfo.FileName = ("C:\\Program Files (x86)\\Eye4\\SuperIPCam.exe");
-            processCheck = true;
             NotificationModel notificationModel = new NotificationModel()
             {
                 content = "Test notification",
@@ -169,8 +168,29 @@ namespace Home
             mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
         }
 
+        private void Label1_Click1(object sender, EventArgs e)
+        {
+            int xmin;
+            int ymin;
+            int newXmax;
+            int newYmax;
+            if (editlabelPos)
+            {
+                devices[editdeviceID].area.areaLabel.Location = new System.Drawing.Point(mousePosition.X, mousePosition.Y);
+                xmin = devices[editdeviceID].area.xMin;
+                ymin = devices[editdeviceID].area.yMin;
+                newXmax = devices[editdeviceID].area.xMax + (mousePosition.X - xmin);
+                newYmax = devices[editdeviceID].area.yMax + (mousePosition.Y - ymin);
 
-
+                //area.areaLabel.Size = new System.Drawing.Size(area.xMax - area.xMin, area.yMax - area.yMin);
+                devices[editdeviceID].area.labelCurrentValue.Location = new System.Drawing.Point((newXmax + mousePosition.X) / 2 - 35, (newYmax + mousePosition.Y) / 2 + 25);
+                devices[editdeviceID].area.Overloadlabel.Location = new System.Drawing.Point(mousePosition.X, (newYmax + mousePosition.Y) / 2 - 10);
+                devices[editdeviceID].area.xMax = newXmax;
+                devices[editdeviceID].area.yMax = newYmax;
+                devices[editdeviceID].area.xMin = mousePosition.X;
+                devices[editdeviceID].area.yMin = mousePosition.Y;
+            }
+        }
         private void Label1_KeyUp(object sender, KeyEventArgs e)
         {
             if (isEditing)
@@ -234,6 +254,7 @@ namespace Home
                     BeginInvoke(new Action(() =>
                         {
                             editwireless.Visible = true;
+                            editwireless.Text = "Set Wireless Device Position";
                         }));
                 }
             }
@@ -416,7 +437,7 @@ namespace Home
             }
             Debug.WriteLine("Thread has finished its job Daily Alarm");
         }
-        
+
         private void mode4_BgWorker(object sender, DoWorkEventArgs e)
         {
             object[] parameters = e.Argument as object[];
@@ -572,7 +593,12 @@ namespace Home
             labelColor(device);
             area.initArea();
             OnoFFlabel(area);
+            device.initTest(this, devices);
+
         }
+        public bool editdevices = false;
+        public bool editlabelPos = false;
+        public int editdeviceID = -1;
         private void Save_Devices()
         {
             string strResulatJson = JsonConvert.SerializeObject(devices);
@@ -654,6 +680,7 @@ namespace Home
         }
         private void OnoFFlabel(Area area)
         {
+
             area.areaLabel.Click += btn_click;
         }
 
@@ -1125,7 +1152,7 @@ namespace Home
                 }
             }
         }
-        
+
         private void Overload_Audio(Device device)
         {
             bool stopAudio = false;
@@ -1483,57 +1510,59 @@ namespace Home
 
         private void btn_click(object sender, EventArgs e)
         {
-            Device dev = this.devices.Where(device => device.area.areaLabel == sender).FirstOrDefault();
-            if (dev.topic == null)
+            if (!editdevices)
             {
-                Debug.WriteLine("Sending msg to arduino");
-                arduinoCommunication.sendMessage(dev.CalculatePinState());
-                dev.updateWiredDeviceMqtt(mqttCommunication);
-                if (dev.deviceid == 9 && dev.status == true)
+                Device dev = this.devices.Where(device => device.area.areaLabel == sender).FirstOrDefault();
+                if (dev.topic == null)
                 {
-                    devices[2].status = false;
-                    devices[3].status = false;
-                    devices[7].status = false;
-                    labelColor(devices[7]);
-                    labelColor(devices[2]);
-                    labelColor(devices[3]);
-                    arduinoCommunication.sendMessage(devices[7].CalculatePinState());
-                    arduinoCommunication.sendMessage(devices[3].CalculatePinState());
-                    arduinoCommunication.sendMessage(devices[2].CalculatePinState());
-                    devices[3].updateWiredDeviceMqtt(mqttCommunication);
-                    devices[7].updateWiredDeviceMqtt(mqttCommunication);
-                    devices[2].updateWiredDeviceMqtt(mqttCommunication);
+                    Debug.WriteLine("Sending msg to arduino");
+                    arduinoCommunication.sendMessage(dev.CalculatePinState());
+                    dev.updateWiredDeviceMqtt(mqttCommunication);
+                    if (dev.deviceid == 9 && dev.status == true)
+                    {
+                        devices[2].status = false;
+                        devices[3].status = false;
+                        devices[7].status = false;
+                        labelColor(devices[7]);
+                        labelColor(devices[2]);
+                        labelColor(devices[3]);
+                        arduinoCommunication.sendMessage(devices[7].CalculatePinState());
+                        arduinoCommunication.sendMessage(devices[3].CalculatePinState());
+                        arduinoCommunication.sendMessage(devices[2].CalculatePinState());
+                        devices[3].updateWiredDeviceMqtt(mqttCommunication);
+                        devices[7].updateWiredDeviceMqtt(mqttCommunication);
+                        devices[2].updateWiredDeviceMqtt(mqttCommunication);
+                    }
+                    dev.status = !dev.status;
                 }
-                dev.status = !dev.status;
-            }
-            else
-            {
-                dev.toggleWirelessDevice(mqttCommunication);
-            }
-            labelColor(dev);
-            int xlocation = MousePosition.X - 65;
-            int ylocation = MousePosition.Y - 40;
-            devicename.Text = dev.name;
-            devicename.Location = new System.Drawing.Point(xlocation, ylocation);
-            devicename.Visible = true;
-            timerHideLabel.Interval = 2000; // 3 seconds.
-            timerHideLabel.Tick += TimerHideLabel_Tick;
-            timerHideLabel.Start();
+                else
+                {
+                    dev.toggleWirelessDevice(mqttCommunication);
+                }
+                labelColor(dev);
+                int xlocation = MousePosition.X - 65;
+                int ylocation = MousePosition.Y - 40;
+                devicename.Text = dev.name;
+                devicename.Location = new System.Drawing.Point(xlocation, ylocation);
+                devicename.Visible = true;
+                timerHideLabel.Interval = 2000; // 3 seconds.
+                timerHideLabel.Tick += TimerHideLabel_Tick;
+                timerHideLabel.Start();
 
-            if (rows == null)
-            {
-                rows = new List<Logsrow>();
+                if (rows == null)
+                {
+                    rows = new List<Logsrow>();
+                }
+                rows.Add(new Logsrow()
+                {
+                    datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                    name = dev.name,
+                    action = "Status Changed",
+                    value = Convert.ToString(dev.current) + " A",
+                    status = (dev.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
+                });
+                Save_Rows();
             }
-            rows.Add(new Logsrow()
-            {
-                datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                name = dev.name,
-                action = "Status Changed",
-                value = Convert.ToString(dev.current) + " A",
-                status = (dev.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
-            });
-            Save_Rows();
-
         }
 
         private void labelColor(Device device)
@@ -1877,7 +1906,7 @@ namespace Home
             {
                 txtVoltage.Text = "-1";
                 checkform = false;
-              NotificationModel notificationModel = new NotificationModel()
+                NotificationModel notificationModel = new NotificationModel()
                 {
                     content = arduinoCommunication.transfererrormessage,
                     title = "Arduino Error",
@@ -2184,7 +2213,7 @@ namespace Home
                 controlp.Visible = true;
                 editbtn.Visible = true;
                 logsbtn.Visible = true;
-                button2.Visible = true;
+                //button2.Visible = true;
                 settingsbtn.Visible = true;
                 loginbtn.Image = global::Home.Properties.Resources.logout;
             }
@@ -2259,8 +2288,8 @@ namespace Home
 
         private void Editbtn_Click(object sender, MouseEventArgs e)
         {
-            startbtn.Visible = true;
-            stopbtn.Visible = true;
+            editdevices = true;
+            devices.ForEach(device => { device.area.areaLabel.Enabled = true; });
         }
 
         private void Displaybtn_Click(object sender, MouseEventArgs e)
@@ -2283,12 +2312,19 @@ namespace Home
             label12.Text = DateTime.Now.ToString();
             weather();
             sendDateTime();
+            NotificationModel notificationModel = new NotificationModel()
+            {
+                content = "Test notification",
+                title = "Notification",
+                alertLevel = NotificaionLevel.WARNING
+            };
+            mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
         }
         private void Exitbtn_Click(object sender, MouseEventArgs e)
         {
             Exitlogin displayform = new Exitlogin(logged);
             displayform.ShowDialog();
-            if(logged.isExited == true)
+            if (logged.isExited == true)
             {
                 this.Close();
                 process.Kill();
@@ -2321,14 +2357,9 @@ namespace Home
         }
         private void Label12_Click(object sender, EventArgs e)
         {
-           
-            NotificationModel notificationModel = new NotificationModel()
-            {
-                content = "Test notification",
-                title = "Notification",
-                alertLevel = NotificaionLevel.WARNING
-            };
-            mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
+            //editdevices = true;
+            //devices.ForEach(device => { device.area.areaLabel.Enabled = true; });
+            
         }
         private void labelclick(List<Device> devices)
         {
@@ -2361,6 +2392,8 @@ namespace Home
             //displayform.ShowDialog();
             //logsform form = new logsform(devices, rows, this, deviceampers, hourlyGraphs);
             //form.ShowDialog();
+            //editdevices = false;
+            //editlabelPos = false;
             
             Productinfo displayform = new Productinfo();
             displayform.ShowDialog();
@@ -2372,11 +2405,11 @@ namespace Home
             IntPtr handle = process.MainWindowHandle;
             SetForegroundWindow(handle);
         }
-        public static void BringProcessToFrontTwo(Process processtwo)
-        {
-            IntPtr hWndtwo = processtwo.MainWindowHandle;
-            SetForegroundWindow(hWndtwo);
-        }
+        //public static void BringProcessToFrontTwo(Process processtwo)
+        //{
+        //    IntPtr hWndtwo = processtwo.MainWindowHandle;
+        //    SetForegroundWindow(hWndtwo);
+        //}
 
         public async void weather()
         {
@@ -2421,44 +2454,42 @@ namespace Home
         }
         private void Button2_Click(object sender, EventArgs e)
         {
-            processtwo.StartInfo.FileName = ("C:\\WatchPower\\WatchPower.exe");
-            if (processCheckTwo == false)
+            if (editlabelPos)
             {
-                processtwo.StartInfo.WindowStyle = ProcessWindowStyle.Normal;
-                try
+                editlabelPos = false;
+                Save_Devices();
+                
+            }
+            devices.ForEach(device =>
+            {
+                if (device.dawleEnable == false && currentElecState == ElecStates.Dawle)
                 {
-                    processCheckTwo = true;
-                    processtwo.Start();
+                    device.area.areaLabel.Enabled = false;
+                    device.area.areaLabel.Font = new System.Drawing.Font("Times New Roman", 14F, FontStyle.Bold);
+                    device.area.areaLabel.BackColor = Color.FromArgb(5, 0, 0, 0);
+                    device.area.areaLabel.TextAlign = ContentAlignment.MiddleCenter;
+                    device.area.areaLabel.Text = device.name + "\nDisabled";
                 }
-                catch (Exception ex)
+                if (device.moteurEnable == false && currentElecState == ElecStates.Motor)
                 {
-                    if (warnings == null)
-                    {
-                        warnings = new List<warnings>();
+                    device.area.areaLabel.Enabled = false;
+                    device.area.areaLabel.Font = new System.Drawing.Font("Times New Roman", 14F, FontStyle.Bold);
+                    device.area.areaLabel.BackColor = Color.FromArgb(5, 0, 0, 0);
+                    device.area.areaLabel.TextAlign = ContentAlignment.MiddleCenter;
+                    device.area.areaLabel.Text = device.name + "\nDisabled";
+                }
+                if (device.solarEnable == false && currentElecState == ElecStates.Solar)
+                {
+                    device.area.areaLabel.Enabled = false;
+                    device.area.areaLabel.Font = new System.Drawing.Font("Times New Roman", 14F, FontStyle.Bold);
+                    device.area.areaLabel.BackColor = Color.FromArgb(5, 0, 0, 0);
+                    device.area.areaLabel.TextAlign = ContentAlignment.MiddleCenter;
+                    device.area.areaLabel.Text = device.name + "\nDisabled";
+                }
 
-                    }
-                    warnings.Add(new warnings()
-                    {
-                        datetime = DateTime.Now,
-                        Warningnumb = warnings.Count,
-                        WarningMessage = ex.Message,
-                    });
-                    processCheckTwo = false;
-                }
-            }
-            else if (processCheckTwo == true)
-            {
-                if (processtwo.HasExited)
-                {
-                    processCheckTwo = false;
-                    processtwo.StartInfo.WindowStyle = ProcessWindowStyle.Normal;
-                    processtwo.Start();
-                }
-                else
-                {
-                    BringProcessToFrontTwo(processtwo);
-                }
-            }
+            });
+            button2.Visible = false;
+            editwireless.Visible = false;
         }
         private void Button1_Click(object sender, EventArgs e, Process process)
         {

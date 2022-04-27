@@ -569,7 +569,7 @@ namespace Home
                 }
                 
             });
-            hourBox1.Checked = false;
+            //hourBox1.Checked = false;
         }
 
         private void Label3_Click(object sender, EventArgs e)
@@ -609,6 +609,11 @@ namespace Home
         {
             mainform.StopBackgroundworker = true;
             mainform.customBackgroundWorker = true;
+
+        }
+
+        private void Chart1_Click(object sender, EventArgs e)
+        {
 
         }
     }

@@ -19,7 +19,7 @@ namespace Home
         public bool status { get; set; }
         [JsonIgnore]
         public float current { get; set; }
-        
+
         public Timer timer { get; set; }
         public string topic { get; set; }
 
@@ -49,10 +49,10 @@ namespace Home
         public bool btnclicked { get; set; }
         [JsonIgnore]
         public Button btnDetails { get; set; }
-        
+
         [JsonIgnore]
         public Form form { get; set; }
-        
+
 
 
         public Area area { get; set; }
@@ -66,18 +66,34 @@ namespace Home
         // public List<Logsrow> rows { get; set; }
 
 
-        public void initDevice(List<Device>devices,List<Logsrow>rows,Mainform mainform)
+        public void initDevice(List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
             btnOnOff.Click += BtnOnOff_Click;
             //btnDetails.Click += BtnDetails_Click;
-            btnDetails.Click += new EventHandler((sender, e) => BtnDetails_Click(sender, e, devices,rows,mainform));
-            
+            btnDetails.Click += new EventHandler((sender, e) => BtnDetails_Click(sender, e, devices, rows, mainform));
+
+        }
+        public void initTest(Mainform mainform, List<Device> devices)
+        {
+            area.areaLabel.Click += new EventHandler((sender, e) => AreaLabel_Click(sender, e, mainform, devices)); ;
+        }
+
+        private void AreaLabel_Click(object sender, EventArgs e, Mainform mainform, List<Device> devices)
+        {
+            if (mainform.editdevices)
+            {
+                Editdevice form = new Editdevice(this, devices, mainform);
+                form.ShowDialog();
+                mainform.button2.Visible = true;
+                mainform.editwireless.Visible = true;
+                mainform.editwireless.Text = "Press Save button";
+            }
         }
 
         public int CalculatePinState()
         {
             //int firstResult = (int)Math.Pow(2, deviceid + 1) + (status ? 1 : 0);
-          // Debug.WriteLine("Device "+deviceid+" status "+status+" Sending " + (deviceid * 2 + (status ? 0 : 1)));
+            // Debug.WriteLine("Device "+deviceid+" status "+status+" Sending " + (deviceid * 2 + (status ? 0 : 1)));
             return deviceid * 2 + (status ? 0 : 1);
             //if(firstResult>=256)
             //{
@@ -86,10 +102,10 @@ namespace Home
             //return new int[] { firstResult, 64 };
         }
 
-        private void BtnDetails_Click(object sender, EventArgs e,List<Device>devices,List<Logsrow>rows,Mainform mainform)
+        private void BtnDetails_Click(object sender, EventArgs e, List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
             this.form.Hide();
-            detailform f = new detailform(this,devices,rows,mainform);
+            detailform f = new detailform(this, devices, rows, mainform);
             f.ShowDialog();
 
 
@@ -97,7 +113,7 @@ namespace Home
 
         private void Form_FormClosed(object sender, FormClosedEventArgs e)
         {
-            
+
         }
 
         private void BtnOnOff_Click(object sender, EventArgs e)
@@ -110,7 +126,7 @@ namespace Home
             string topic = "stat/wired/{0}/POWER";
             mqttCommunication.publishWiredTopic(String.Format(topic, deviceid), status ? "on" : "off");
         }
-        
+
         public void toggleWirelessDevice(MqttCommunication mqttCmmunication)
         {
             status = !status;
@@ -122,5 +138,5 @@ namespace Home
         }
 
     }
-    
+
 }

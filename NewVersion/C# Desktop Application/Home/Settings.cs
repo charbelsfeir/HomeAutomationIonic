@@ -26,10 +26,8 @@ namespace Home
             label6.Text = DateTime.Now.ToString();
             if (config == null)
             {
-                button2.Enabled = false;
+                label4.Enabled = false;
                 groupBox1.Visible = false;
-                editdevices.Visible = false;
-                //tabControl1.Visible = false;
             }
             else
             {
@@ -38,13 +36,10 @@ namespace Home
                 dawlebox.Text = Convert.ToString(config.EdlCurrentLimit);
                 heatertempbox.Text = Convert.ToString(config.HeaterTempLimit);
             }
-            // groupBox3.Visible = true;
             CenterToScreen();
             Loginsaveclicked(logged);
-            editclicked(devices);
             saveclicked(logged);
-            editdeviceStatus(devices, mainform);
-            Cleanscreenbtn(mainform);
+            
         }
 
         public void encrypt(string encryptString, LoginClass logged)
@@ -296,7 +291,7 @@ namespace Home
             }
             if (isAllConfigEntered)
             {
-                button2.Enabled = true;
+                label4.Enabled = true;
                 Dump_Config();
                 label12.Visible = true;
                 label12.Text = "Saved";
@@ -317,13 +312,6 @@ namespace Home
         private void Loginsaveclicked(LoginClass logged)
         {
             button1.Click += new EventHandler((sender, e) => Button1_Click(sender, e, logged));
-        }
-        private void editdeviceStatus(List<Device>devices,Mainform mainform)
-        {
-           button3.Click += new EventHandler((sender, e) => Button3_Click(sender, e, mainform, devices));
-        } private void Cleanscreenbtn(Mainform mainform)
-        {
-           button4.Click += new EventHandler((sender, e) => Button4_Click(sender, e, mainform));
         }
         private void Button1_Click(object sender, EventArgs e, LoginClass logged)
         {
@@ -352,18 +340,8 @@ namespace Home
                 MessageBox.Show("You didn't enter a username");
             }
         }
-        private void editclicked(List<Device> devices)
-        {
-            editdevices.Click += new EventHandler((sender, e) => Editdevices_Click(sender, e, devices));
-        }
-        private void Editdevices_Click(object sender, EventArgs e, List<Device> devices)
-        {
-            Process myprocess = Process.Start("C:\\windows\\system32\\osk.exe");
-            Editdevices otherForm = new Editdevices(devices);
-
-            otherForm.ShowDialog();
-            myprocess.Kill();
-        }
+        
+        
 
         private void Editdevices_Click(object sender, EventArgs e)
         {
@@ -414,18 +392,9 @@ namespace Home
         {
 
         }
-        private void Button4_Click(object sender, EventArgs e,Mainform mainform)
+        private void Label4_Click(object sender, EventArgs e)
         {
-            mainform.cleanscreen();
+            this.Close();
         }
-        private void Button3_Click(object sender, EventArgs e,Mainform mainform,List<Device>devices)
-        {
-            DevicesSettings form = new DevicesSettings(devices, mainform);
-            form.ShowDialog();
-        }
-
-        
-
-        
     }
 }

@@ -84,7 +84,7 @@
             this.BackColor = System.Drawing.Color.PaleGreen;
             this.BackgroundImage = global::Home.Properties.Resources.LoginCap;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.ClientSize = new System.Drawing.Size(344, 291);
+            this.ClientSize = new System.Drawing.Size(347, 292);
             this.ControlBox = false;
             this.Controls.Add(this.log);
             this.Controls.Add(this.label1);

@@ -35,7 +35,6 @@
             this.moteurbox = new System.Windows.Forms.RichTextBox();
             this.dawlebox = new System.Windows.Forms.RichTextBox();
             this.heatertempbox = new System.Windows.Forms.RichTextBox();
-            this.button2 = new System.Windows.Forms.Button();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.three = new System.Windows.Forms.Label();
             this.one = new System.Windows.Forms.Label();
@@ -63,9 +62,7 @@
             this.label14 = new System.Windows.Forms.Label();
             this.username = new System.Windows.Forms.RichTextBox();
             this.label13 = new System.Windows.Forms.Label();
-            this.editdevices = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
+            this.label4 = new System.Windows.Forms.Label();
             this.groupBox3.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
@@ -95,7 +92,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(31, 194);
+            this.label5.Location = new System.Drawing.Point(31, 186);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(97, 19);
             this.label5.TabIndex = 4;
@@ -137,26 +134,13 @@
             // 
             // heatertempbox
             // 
-            this.heatertempbox.Location = new System.Drawing.Point(136, 194);
+            this.heatertempbox.Location = new System.Drawing.Point(136, 186);
             this.heatertempbox.Name = "heatertempbox";
             this.heatertempbox.Size = new System.Drawing.Size(100, 22);
             this.heatertempbox.TabIndex = 8;
             this.heatertempbox.Text = "";
             this.heatertempbox.MouseClick += new System.Windows.Forms.MouseEventHandler(this.heaterlimit);
             this.heatertempbox.TextChanged += new System.EventHandler(this.Heatertempbox_TextChanged);
-            // 
-            // button2
-            // 
-            this.button2.BackColor = System.Drawing.Color.RosyBrown;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button2.Location = new System.Drawing.Point(444, 376);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(75, 23);
-            this.button2.TabIndex = 12;
-            this.button2.Text = "Exit";
-            this.button2.UseVisualStyleBackColor = false;
-            this.button2.Click += new System.EventHandler(this.Button2_Click);
             // 
             // groupBox3
             // 
@@ -393,7 +377,7 @@
             // 
             // solarbox
             // 
-            this.solarbox.Location = new System.Drawing.Point(136, 139);
+            this.solarbox.Location = new System.Drawing.Point(136, 135);
             this.solarbox.Name = "solarbox";
             this.solarbox.Size = new System.Drawing.Size(100, 22);
             this.solarbox.TabIndex = 88;
@@ -404,7 +388,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(31, 142);
+            this.label3.Location = new System.Drawing.Point(31, 138);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(83, 19);
             this.label3.TabIndex = 87;
@@ -413,7 +397,7 @@
             // savelimit
             // 
             this.savelimit.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.savelimit.Location = new System.Drawing.Point(90, 234);
+            this.savelimit.Location = new System.Drawing.Point(90, 230);
             this.savelimit.Name = "savelimit";
             this.savelimit.Size = new System.Drawing.Size(75, 23);
             this.savelimit.TabIndex = 90;
@@ -499,63 +483,31 @@
             this.label13.TabIndex = 94;
             this.label13.Text = "User-name";
             // 
-            // editdevices
+            // label4
             // 
-            this.editdevices.BackColor = System.Drawing.Color.RosyBrown;
-            this.editdevices.FlatAppearance.BorderSize = 0;
-            this.editdevices.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.editdevices.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.editdevices.Location = new System.Drawing.Point(17, 376);
-            this.editdevices.Name = "editdevices";
-            this.editdevices.Size = new System.Drawing.Size(97, 23);
-            this.editdevices.TabIndex = 94;
-            this.editdevices.Text = "Edit Devices";
-            this.editdevices.UseVisualStyleBackColor = false;
-            this.editdevices.Click += new System.EventHandler(this.Editdevices_Click);
-            // 
-            // button3
-            // 
-            this.button3.BackColor = System.Drawing.Color.RosyBrown;
-            this.button3.FlatAppearance.BorderSize = 0;
-            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button3.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button3.Location = new System.Drawing.Point(277, 376);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(117, 23);
-            this.button3.TabIndex = 95;
-            this.button3.Text = "Devices Startup";
-            this.button3.UseVisualStyleBackColor = false;
-            // 
-            // button4
-            // 
-            this.button4.BackColor = System.Drawing.Color.RosyBrown;
-            this.button4.Enabled = false;
-            this.button4.FlatAppearance.BorderSize = 0;
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button4.Location = new System.Drawing.Point(143, 376);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(97, 23);
-            this.button4.TabIndex = 96;
-            this.button4.Text = "Clean Screen";
-            this.button4.UseVisualStyleBackColor = false;
+            this.label4.BackColor = System.Drawing.Color.RosyBrown;
+            this.label4.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(501, 5);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(25, 23);
+            this.label4.TabIndex = 94;
+            this.label4.Text = "X";
+            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label4.Click += new System.EventHandler(this.Label4_Click);
             // 
             // Settings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(531, 407);
+            this.ClientSize = new System.Drawing.Size(531, 372);
             this.ControlBox = false;
-            this.Controls.Add(this.button4);
-            this.Controls.Add(this.button3);
+            this.Controls.Add(this.label4);
             this.Controls.Add(this.groupBox3);
-            this.Controls.Add(this.editdevices);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.label12);
             this.Controls.Add(this.savelimit);
             this.Controls.Add(this.solarbox);
             this.Controls.Add(this.label3);
-            this.Controls.Add(this.button2);
             this.Controls.Add(this.heatertempbox);
             this.Controls.Add(this.dawlebox);
             this.Controls.Add(this.moteurbox);
@@ -589,7 +541,6 @@
         private System.Windows.Forms.RichTextBox moteurbox;
         private System.Windows.Forms.RichTextBox dawlebox;
         private System.Windows.Forms.RichTextBox heatertempbox;
-        private System.Windows.Forms.Button button2;
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.Label one;
         private System.Windows.Forms.Label slash;
@@ -617,8 +568,6 @@
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.RichTextBox username;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.Button editdevices;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Label label4;
     }
 }
