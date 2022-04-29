@@ -23,7 +23,7 @@ namespace Home
         {
             InitializeComponent();
             this.config = config;
-            label6.Text = DateTime.Now.ToString();
+            //label6.Text = DateTime.Now.ToString();
             if (config == null)
             {
                 label4.Enabled = false;

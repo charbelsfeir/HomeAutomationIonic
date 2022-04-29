@@ -111,13 +111,13 @@ void processReceviedMessage(uint8_t receivedNumber)
   if (receivedNumber % 2 == 0)
   {
     int x = getPinNumber(receivedNumber);
-    Serial2.println(x);
+//    Serial2.println(x);
     turnPin(getPinNumber(receivedNumber), 1);
   }
   else
   {
     int x = getPinNumber(receivedNumber - 1);
-    Serial2.println(x);
+//    Serial2.println(x);
     turnPin(getPinNumber(receivedNumber - 1), 0);
   }
 }
@@ -135,8 +135,8 @@ void displayTime()
 {
   char lcdMessageToPrint[6];
   strcpy(lcdMessageToPrint, ((myRTC.hours <= 9 ? "0" + String(myRTC.hours) : String(myRTC.hours)) + ":" + (myRTC.minutes <= 9 ? "0" + String(myRTC.minutes) : String(myRTC.minutes))).c_str());
-  Serial2.print("Time: ");
-  Serial2.println(lcdMessageToPrint);
+//  Serial2.print("Time: ");
+//  Serial2.println(lcdMessageToPrint);
   // Serial.print("Time: ");Serial.println(lcdMessageToPrint);
   //  Serial.print(myRTC.hours); Serial.print(":");Serial.println(myRTC.minutes);
   // Serial.println(((myRTC.hours <= 9 ? "0" + String(myRTC.hours) : String(myRTC.hours)) + ":" + (myRTC.minutes <= 9 ? "0" + String(myRTC.minutes) : String(myRTC.minutes))).c_str());
@@ -148,7 +148,7 @@ void setup()
   Serial.begin(115200, SERIAL_8O1);
   // Serial.begin(115200, Serial.Mode_8E1);
   // Serial2.begin(115200, SERIAL_8E2);
-  Serial2.begin(115200);
+//  Serial2.begin(115200);
   for (int i = 0; i <= sizeof(out_pins) / sizeof(int8_t); i++)
   {
     pinMode(out_pins[i], OUTPUT);
@@ -175,13 +175,13 @@ void loop()
     if (c == '!')
     {
       // message_received = "";
-      Serial2.println("Message Received");
+//      Serial2.println("Message Received");
       uint8_t numberReceived = 255; //[2]={50, 50};
       uint8_t idx = 0;
       while ((c = (char)Serial.read()) != '@')
       {
         numberReceived = c;
-        Serial2.println((uint8_t)c);
+//        Serial2.println((uint8_t)c);
         break;
         //              ++idx;
         //              if(idx==2)
@@ -193,11 +193,12 @@ void loop()
       if (numberReceived != 255)
       {
         processReceviedMessage(numberReceived); // message_fields[0] = ctoi(message_received[0]);
-        Serial2.println();
+//        Serial2.println();
       }
       // message_fields[1] = ctoi(message_received[2]);
       // turnPin(message_fields[0], message_fields[1]);
     }
+    
     else if (c == '(')
     {
       int dateElements[3];

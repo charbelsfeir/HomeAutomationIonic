@@ -53,7 +53,7 @@ namespace Home.Repositories.Implementations
             }
             catch(Exception ex)
             {
-                Debug.WriteLine(ex.Message);
+                Debug.WriteLine("wiresless not connected : "+ex.Message);
             }
             mqttClient.MqttMsgPublishReceived += MqttClient_MqttMsgPublishReceived;
             mqttClient.Subscribe(new string[] { FirstConnectionTopic }, new byte[] { MqttMsgBase.QOS_LEVEL_AT_MOST_ONCE });

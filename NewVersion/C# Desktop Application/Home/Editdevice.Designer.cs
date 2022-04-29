@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.label1 = new System.Windows.Forms.Label();
             this.devyMin = new System.Windows.Forms.TextBox();
             this.devyMax = new System.Windows.Forms.TextBox();
             this.devxMin = new System.Windows.Forms.TextBox();
@@ -39,7 +38,6 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.saveall = new System.Windows.Forms.Button();
             this.editlabelPos = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.label7 = new System.Windows.Forms.Label();
@@ -103,23 +101,13 @@
             this.label62 = new System.Windows.Forms.Label();
             this.label63 = new System.Windows.Forms.Label();
             this.label64 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
+            this.exitLabel = new System.Windows.Forms.Label();
+            this.saveall = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.groupBox3.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox4.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // label1
-            // 
-            this.label1.BackColor = System.Drawing.Color.RosyBrown;
-            this.label1.Font = new System.Drawing.Font("Times New Roman", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(3, 4);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(794, 26);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "label1";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // devyMin
             // 
@@ -221,22 +209,16 @@
             this.label2.TabIndex = 12;
             this.label2.Text = "Device Name";
             // 
-            // saveall
-            // 
-            this.saveall.Location = new System.Drawing.Point(713, 455);
-            this.saveall.Name = "saveall";
-            this.saveall.Size = new System.Drawing.Size(75, 23);
-            this.saveall.TabIndex = 22;
-            this.saveall.Text = "Save";
-            this.saveall.UseVisualStyleBackColor = true;
-            // 
             // editlabelPos
             // 
-            this.editlabelPos.Location = new System.Drawing.Point(519, 454);
+            this.editlabelPos.FlatAppearance.BorderSize = 0;
+            this.editlabelPos.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.editlabelPos.Image = global::Home.Properties.Resources.edit;
+            this.editlabelPos.Location = new System.Drawing.Point(516, 366);
             this.editlabelPos.Name = "editlabelPos";
-            this.editlabelPos.Size = new System.Drawing.Size(75, 23);
+            this.editlabelPos.Size = new System.Drawing.Size(85, 84);
             this.editlabelPos.TabIndex = 23;
-            this.editlabelPos.Text = "Edit label pos";
+            this.editlabelPos.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.editlabelPos.UseVisualStyleBackColor = true;
             // 
             // groupBox1
@@ -253,7 +235,7 @@
             this.groupBox1.Controls.Add(this.devxMax);
             this.groupBox1.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.ForeColor = System.Drawing.Color.Orange;
-            this.groupBox1.Location = new System.Drawing.Point(12, 33);
+            this.groupBox1.Location = new System.Drawing.Point(12, 5);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(243, 177);
             this.groupBox1.TabIndex = 24;
@@ -263,105 +245,124 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(439, 61);
+            this.label7.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label7.Location = new System.Drawing.Point(425, 30);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(48, 19);
+            this.label7.Size = new System.Drawing.Size(51, 19);
             this.label7.TabIndex = 25;
             this.label7.Text = "Dawle";
             // 
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(556, 61);
+            this.label8.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label8.Location = new System.Drawing.Point(544, 30);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(48, 19);
+            this.label8.Size = new System.Drawing.Size(52, 19);
             this.label8.TabIndex = 26;
             this.label8.Text = "Motor";
             // 
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(681, 61);
+            this.label9.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label9.Location = new System.Drawing.Point(669, 30);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(41, 19);
+            this.label9.Size = new System.Drawing.Size(44, 19);
             this.label9.TabIndex = 27;
             this.label9.Text = "Solar";
             // 
             // Denablelabel
             // 
+            this.Denablelabel.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Denablelabel.Image = global::Home.Properties.Resources.DisableEdited;
-            this.Denablelabel.Location = new System.Drawing.Point(431, 96);
+            this.Denablelabel.Location = new System.Drawing.Point(419, 65);
             this.Denablelabel.Name = "Denablelabel";
             this.Denablelabel.Size = new System.Drawing.Size(62, 47);
             this.Denablelabel.TabIndex = 28;
+            this.Denablelabel.Text = "Disabled";
+            this.Denablelabel.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             // 
             // Menablelabel
             // 
+            this.Menablelabel.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Menablelabel.Image = global::Home.Properties.Resources.EnableEdited;
-            this.Menablelabel.Location = new System.Drawing.Point(551, 96);
+            this.Menablelabel.Location = new System.Drawing.Point(539, 65);
             this.Menablelabel.Name = "Menablelabel";
             this.Menablelabel.Size = new System.Drawing.Size(62, 47);
             this.Menablelabel.TabIndex = 29;
+            this.Menablelabel.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             // 
             // Senablelabel
             // 
+            this.Senablelabel.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Senablelabel.Image = global::Home.Properties.Resources.DisableEdited;
-            this.Senablelabel.Location = new System.Drawing.Point(672, 96);
+            this.Senablelabel.Location = new System.Drawing.Point(660, 65);
             this.Senablelabel.Name = "Senablelabel";
             this.Senablelabel.Size = new System.Drawing.Size(62, 47);
             this.Senablelabel.TabIndex = 30;
+            this.Senablelabel.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             // 
             // SstartupLabel
             // 
+            this.SstartupLabel.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.SstartupLabel.Image = global::Home.Properties.Resources.DisableEdited;
-            this.SstartupLabel.Location = new System.Drawing.Point(672, 153);
+            this.SstartupLabel.Location = new System.Drawing.Point(660, 122);
             this.SstartupLabel.Name = "SstartupLabel";
             this.SstartupLabel.Size = new System.Drawing.Size(62, 47);
             this.SstartupLabel.TabIndex = 33;
+            this.SstartupLabel.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             // 
             // MstartupLabel
             // 
+            this.MstartupLabel.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.MstartupLabel.Image = global::Home.Properties.Resources.EnableEdited;
-            this.MstartupLabel.Location = new System.Drawing.Point(551, 153);
+            this.MstartupLabel.Location = new System.Drawing.Point(539, 122);
             this.MstartupLabel.Name = "MstartupLabel";
             this.MstartupLabel.Size = new System.Drawing.Size(62, 47);
             this.MstartupLabel.TabIndex = 32;
+            this.MstartupLabel.Text = "ON";
+            this.MstartupLabel.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             // 
             // DstartupLabel
             // 
+            this.DstartupLabel.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.DstartupLabel.Image = global::Home.Properties.Resources.DisableEdited;
-            this.DstartupLabel.Location = new System.Drawing.Point(431, 153);
+            this.DstartupLabel.Location = new System.Drawing.Point(419, 122);
             this.DstartupLabel.Name = "DstartupLabel";
             this.DstartupLabel.Size = new System.Drawing.Size(62, 47);
             this.DstartupLabel.TabIndex = 31;
+            this.DstartupLabel.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             // 
             // label16
             // 
             this.label16.AutoSize = true;
-            this.label16.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label16.Location = new System.Drawing.Point(289, 106);
+            this.label16.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label16.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label16.Location = new System.Drawing.Point(277, 78);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(99, 19);
+            this.label16.Size = new System.Drawing.Size(110, 19);
             this.label16.TabIndex = 34;
             this.label16.Text = "Enable/Disable";
             // 
             // label17
             // 
             this.label17.AutoSize = true;
-            this.label17.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label17.Location = new System.Drawing.Point(284, 165);
+            this.label17.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label17.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label17.Location = new System.Drawing.Point(270, 137);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(117, 19);
+            this.label17.Size = new System.Drawing.Size(128, 19);
             this.label17.TabIndex = 35;
             this.label17.Text = "On Startup Status";
             // 
             // label18
             // 
             this.label18.BackColor = System.Drawing.Color.RosyBrown;
-            this.label18.Location = new System.Drawing.Point(276, 140);
+            this.label18.Location = new System.Drawing.Point(264, 113);
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(486, 5);
             this.label18.TabIndex = 36;
@@ -369,7 +370,7 @@
             // label19
             // 
             this.label19.BackColor = System.Drawing.Color.RosyBrown;
-            this.label19.Location = new System.Drawing.Point(279, 86);
+            this.label19.Location = new System.Drawing.Point(267, 58);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(483, 5);
             this.label19.TabIndex = 37;
@@ -377,7 +378,7 @@
             // label20
             // 
             this.label20.BackColor = System.Drawing.Color.RosyBrown;
-            this.label20.Location = new System.Drawing.Point(276, 200);
+            this.label20.Location = new System.Drawing.Point(264, 172);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(486, 5);
             this.label20.TabIndex = 38;
@@ -385,7 +386,7 @@
             // label21
             // 
             this.label21.BackColor = System.Drawing.Color.RosyBrown;
-            this.label21.Location = new System.Drawing.Point(410, 43);
+            this.label21.Location = new System.Drawing.Point(398, 15);
             this.label21.Name = "label21";
             this.label21.Size = new System.Drawing.Size(352, 5);
             this.label21.TabIndex = 39;
@@ -393,7 +394,7 @@
             // label22
             // 
             this.label22.BackColor = System.Drawing.Color.RosyBrown;
-            this.label22.Location = new System.Drawing.Point(513, 43);
+            this.label22.Location = new System.Drawing.Point(503, 15);
             this.label22.Name = "label22";
             this.label22.Size = new System.Drawing.Size(5, 157);
             this.label22.TabIndex = 40;
@@ -401,7 +402,7 @@
             // label23
             // 
             this.label23.BackColor = System.Drawing.Color.RosyBrown;
-            this.label23.Location = new System.Drawing.Point(407, 43);
+            this.label23.Location = new System.Drawing.Point(395, 15);
             this.label23.Name = "label23";
             this.label23.Size = new System.Drawing.Size(5, 157);
             this.label23.TabIndex = 41;
@@ -409,7 +410,7 @@
             // label24
             // 
             this.label24.BackColor = System.Drawing.Color.RosyBrown;
-            this.label24.Location = new System.Drawing.Point(641, 43);
+            this.label24.Location = new System.Drawing.Point(629, 15);
             this.label24.Name = "label24";
             this.label24.Size = new System.Drawing.Size(5, 157);
             this.label24.TabIndex = 42;
@@ -417,7 +418,7 @@
             // label25
             // 
             this.label25.BackColor = System.Drawing.Color.RosyBrown;
-            this.label25.Location = new System.Drawing.Point(757, 43);
+            this.label25.Location = new System.Drawing.Point(745, 15);
             this.label25.Name = "label25";
             this.label25.Size = new System.Drawing.Size(5, 157);
             this.label25.TabIndex = 43;
@@ -425,7 +426,7 @@
             // label26
             // 
             this.label26.BackColor = System.Drawing.Color.RosyBrown;
-            this.label26.Location = new System.Drawing.Point(275, 86);
+            this.label26.Location = new System.Drawing.Point(263, 58);
             this.label26.Name = "label26";
             this.label26.Size = new System.Drawing.Size(5, 119);
             this.label26.TabIndex = 44;
@@ -452,7 +453,7 @@
             this.groupBox3.Controls.Add(this.label38);
             this.groupBox3.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox3.ForeColor = System.Drawing.Color.Orange;
-            this.groupBox3.Location = new System.Drawing.Point(12, 217);
+            this.groupBox3.Location = new System.Drawing.Point(12, 189);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(233, 261);
             this.groupBox3.TabIndex = 49;
@@ -651,6 +652,7 @@
             // 
             // groupBox2
             // 
+            this.groupBox2.BackColor = System.Drawing.Color.White;
             this.groupBox2.Controls.Add(this.label45);
             this.groupBox2.Controls.Add(this.label46);
             this.groupBox2.Controls.Add(this.label47);
@@ -665,7 +667,7 @@
             this.groupBox2.Controls.Add(this.label56);
             this.groupBox2.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox2.ForeColor = System.Drawing.Color.Orange;
-            this.groupBox2.Location = new System.Drawing.Point(254, 235);
+            this.groupBox2.Location = new System.Drawing.Point(254, 187);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(233, 151);
             this.groupBox2.TabIndex = 48;
@@ -811,7 +813,7 @@
             this.groupBox4.Controls.Add(this.label63);
             this.groupBox4.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox4.ForeColor = System.Drawing.Color.Orange;
-            this.groupBox4.Location = new System.Drawing.Point(493, 236);
+            this.groupBox4.Location = new System.Drawing.Point(254, 336);
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Size = new System.Drawing.Size(227, 114);
             this.groupBox4.TabIndex = 47;
@@ -900,32 +902,44 @@
             this.label64.AutoSize = true;
             this.label64.Font = new System.Drawing.Font("Times New Roman", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label64.ForeColor = System.Drawing.Color.OrangeRed;
-            this.label64.Location = new System.Drawing.Point(301, 408);
+            this.label64.Location = new System.Drawing.Point(553, 257);
             this.label64.Name = "label64";
             this.label64.Size = new System.Drawing.Size(142, 45);
             this.label64.TabIndex = 93;
             this.label64.Text = "label64";
             this.label64.Visible = false;
             // 
-            // label10
+            // exitLabel
             // 
-            this.label10.AutoSize = true;
-            this.label10.BackColor = System.Drawing.Color.RosyBrown;
-            this.label10.Font = new System.Drawing.Font("Times New Roman", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(771, 6);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(23, 22);
-            this.label10.TabIndex = 94;
-            this.label10.Text = "X";
-            this.label10.Click += new System.EventHandler(this.Label10_Click);
+            this.exitLabel.AutoSize = true;
+            this.exitLabel.BackColor = System.Drawing.Color.RosyBrown;
+            this.exitLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.exitLabel.Location = new System.Drawing.Point(771, 6);
+            this.exitLabel.Name = "exitLabel";
+            this.exitLabel.Size = new System.Drawing.Size(25, 24);
+            this.exitLabel.TabIndex = 94;
+            this.exitLabel.Text = "X";
+            // 
+            // saveall
+            // 
+            this.saveall.FlatAppearance.BorderSize = 0;
+            this.saveall.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.saveall.Image = global::Home.Properties.Resources.saveimage1;
+            this.saveall.Location = new System.Drawing.Point(665, 366);
+            this.saveall.Name = "saveall";
+            this.saveall.Size = new System.Drawing.Size(85, 84);
+            this.saveall.TabIndex = 95;
+            this.saveall.UseVisualStyleBackColor = true;
             // 
             // Editdevice
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 482);
+            this.BackColor = System.Drawing.Color.White;
+            this.ClientSize = new System.Drawing.Size(800, 456);
             this.ControlBox = false;
-            this.Controls.Add(this.label10);
+            this.Controls.Add(this.saveall);
+            this.Controls.Add(this.exitLabel);
             this.Controls.Add(this.label64);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox2);
@@ -952,8 +966,6 @@
             this.Controls.Add(this.label7);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.editlabelPos);
-            this.Controls.Add(this.saveall);
-            this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "Editdevice";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -973,8 +985,6 @@
         }
 
         #endregion
-
-        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox devyMin;
         private System.Windows.Forms.TextBox devyMax;
         private System.Windows.Forms.TextBox devxMin;
@@ -985,7 +995,6 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Button saveall;
         private System.Windows.Forms.Button editlabelPos;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Label label7;
@@ -1049,6 +1058,7 @@
         public System.Windows.Forms.Label label62;
         public System.Windows.Forms.Label label63;
         private System.Windows.Forms.Label label64;
-        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Label exitLabel;
+        private System.Windows.Forms.Button saveall;
     }
 }

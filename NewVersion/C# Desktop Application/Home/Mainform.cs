@@ -96,10 +96,10 @@ namespace Home
         public Mainform()
         {
             InitializeComponent();
-            RunCMD();
-            Process.Start("C:\\Program Files\\OpenVPN\\bin\\openvpn-gui.exe");
-            Process.Start("C:\\Program Files\\OpenVPN\\bin\\openvpnserv.exe");
-            this.Icon = Properties.Resources.experpng_N2C_icon;
+            //RunCMD();
+            //Process.Start("C:\\Program Files\\OpenVPN\\bin\\openvpn-gui.exe");
+            //Process.Start("C:\\Program Files\\OpenVPN\\bin\\openvpnserv.exe");
+            //this.Icon = Properties.Resources.experpng_N2C_icon;
             this.Height = 1024;
             this.Width = 1280;
             ReceivedMqttMessage receivedMqttMessage = ProcessMqttMessage;
@@ -1155,59 +1155,50 @@ namespace Home
 
         private void Overload_Audio(Device device)
         {
-            bool stopAudio = false;
-            if (device.deviceid == 1 && stopAudio == false)
+            if (device.deviceid == 1)
             {
-                stopAudio = true;
                 SoundPlayer sndplayr = new
                 SoundPlayer(Home.Properties.Resources.Ta2AC12);
                 sndplayr.Play();
             }
-            else if (device.deviceid == 2 && stopAudio == false)
+            else if (device.deviceid == 2)
             {
-                stopAudio = true;
                 SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2HD);
                 sndplayr.Play();
             }
-            else if (device.deviceid == 3 && stopAudio == false)
+            else if (device.deviceid == 3)
             {
-                stopAudio = true;
                 SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2HM);
                 sndplayr.Play();
             }
-            else if (device.deviceid == 4 && stopAudio == false)
+            else if (device.deviceid == 4)
             {
-                stopAudio = true;
                 SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2LR);
                 sndplayr.Play();
             }
-            else if (device.deviceid == 5 && stopAudio == false)
+            else if (device.deviceid == 5)
             {
-                stopAudio = true;
                 SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2Beds);
                 sndplayr.Play();
             }
-            else if (device.deviceid == 6 && stopAudio == false)
+            else if (device.deviceid == 6)
             {
-                stopAudio = true;
                 SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2Kit);
                 sndplayr.Play();
             }
-            else if (device.deviceid == 7 && stopAudio == false)
+            else if (device.deviceid == 7)
             {
-                stopAudio = true;
                 SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2WM);
                 sndplayr.Play();
             }
-            else if (device.deviceid == 8 && stopAudio == false)
+            else if (device.deviceid == 8)
             {
-                stopAudio = true;
                 SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2LRef);
                 sndplayr.Play();
@@ -1234,6 +1225,7 @@ namespace Home
                     SoundPlayer(Home.Properties.Resources.EjitLD);
                     sndplayr.Play();
                     changeimage(currentElecState);
+                    //arduinoCommunication.sendElec("Dawle");
                 }
                 if (!devices.ElementAt(0).status)
                 {
@@ -1258,7 +1250,7 @@ namespace Home
                     SoundPlayer(Home.Properties.Resources.EjaLM);
                     sndplayr.Play();
                     changeimage(currentElecState);
-
+                    //arduinoCommunication.sendElec("Motor");
                 }
                 if (!devices.ElementAt(0).status)
                 {
@@ -1284,7 +1276,7 @@ namespace Home
                         SoundPlayer sndplayr = new
                         SoundPlayer(Home.Properties.Resources.Ra7itLD);
                         sndplayr.Play();
-
+                        //arduinoCommunication.sendLastElec("Dawle");
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = "Ra7it l Dawle",
@@ -1298,7 +1290,7 @@ namespace Home
                         SoundPlayer sndplayr = new
                         SoundPlayer(Home.Properties.Resources.Ra7LM);
                         sndplayr.Play();
-
+                        //arduinoCommunication.sendLastElec("Motor");
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = "Ra7 l Motor",
@@ -1904,7 +1896,7 @@ namespace Home
                 }
             if (arduinoCommunication.transfererrormessage != null && checkform == true)
             {
-                txtVoltage.Text = "-1";
+                //txtVoltage.Text = "-1";
                 checkform = false;
                 NotificationModel notificationModel = new NotificationModel()
                 {
@@ -1948,7 +1940,7 @@ namespace Home
 
         }
 
-        private void displaygraph()
+       /* private void displaygraph()
         {
 
             deviceampers.ForEach(deviceamper =>
@@ -1978,7 +1970,7 @@ namespace Home
                     }
                 }
             });
-        }
+        }*/
 
 
         public void Starttimer(List<Device> devices)
@@ -2012,6 +2004,7 @@ namespace Home
             });
             Thread.Sleep(1000);
         }
+        private bool processDeviceAmper = false;
         private void UpdatedateHourly()
         {
             devices.ForEach(device =>
@@ -2035,11 +2028,12 @@ namespace Home
                                      if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && deviceamper.DINFO_Name == "Total Amper" && info == true)
                                      {
                                          CalculateEachStep++;
+                                         processDeviceAmper = true;
                                          calculatehourly += deviceamper.deviceAmper;
+                                         tempID = deviceamper.DINFO_Name;
+                                         newdatetime = deviceamper.deviceDateTime;
                                          for (z = 0; z <= CalculateEachStep; z++)
                                          {
-                                             tempID = deviceamper.DINFO_Name;
-                                             newdatetime = deviceamper.deviceDateTime;
                                          }
                                      }
                                  }
@@ -2048,11 +2042,12 @@ namespace Home
                                      if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && device.deviceid == Convert.ToInt32(deviceamper.DINFO_Name) && info == false)
                                      {
                                          CalculateEachStep++;
+                                         processDeviceAmper = true;
                                          calculatehourly += deviceamper.deviceAmper;
+                                         tempID = deviceamper.DINFO_Name;
+                                         newdatetime = deviceamper.deviceDateTime;
                                          for (z = 0; z <= CalculateEachStep; z++)
                                          {
-                                             tempID = deviceamper.DINFO_Name;
-                                             newdatetime = deviceamper.deviceDateTime;
                                          }
                                      }
                                  }
@@ -2062,7 +2057,34 @@ namespace Home
                     }
                     else if (x == x1 && x < 25)
                     {
-                        displaygraph();
+                        //displaygraph();
+                        //if (deviceamper.deviceDateTime.ToString("yyyy/MM/dd") == DateTime.Now.ToString("yyyy/MM/dd"))
+                        //{
+                        //    if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x)
+                        //    {
+                        if (processDeviceAmper == true)
+                        {
+                            processDeviceAmper = false;
+                            if (z == CalculateEachStep + 1 && NextStep == false)
+                            {
+                                NextStep = true;
+                                float calculatehourlySecond = 0;
+                                calculatehourlySecond = calculatehourly / CalculateEachStep;
+                                if (hourlyGraphs == null)
+                                {
+                                    hourlyGraphs = new List<HourlyGraph>();
+                                }
+                                hourlyGraphs.Add(new HourlyGraph()
+                                {
+                                    HINFO_Name = tempID,
+                                    HdeviceDateTime = newdatetime,
+                                    HdeviceAmper = calculatehourlySecond,
+                                });
+                                Save_HourlyGraph();
+                            }
+                        }
+                            //}
+                        //}
                         x += 1;
                         Debug.WriteLine("x = " + x);
                     }
@@ -2328,6 +2350,7 @@ namespace Home
             {
                 this.Close();
                 process.Kill();
+                Environment.Exit(1);
             }
         }
 
@@ -2359,7 +2382,7 @@ namespace Home
         {
             //editdevices = true;
             //devices.ForEach(device => { device.area.areaLabel.Enabled = true; });
-            
+
         }
         private void labelclick(List<Device> devices)
         {
@@ -2394,7 +2417,9 @@ namespace Home
             //form.ShowDialog();
             //editdevices = false;
             //editlabelPos = false;
-            
+            //Graph form = new Graph(deviceampers, devices, hourlyGraphs, this);
+            //form.ShowDialog();
+
             Productinfo displayform = new Productinfo();
             displayform.ShowDialog();
         }
@@ -2454,12 +2479,10 @@ namespace Home
         }
         private void Button2_Click(object sender, EventArgs e)
         {
-            if (editlabelPos)
-            {
-                editlabelPos = false;
-                Save_Devices();
-                
-            }
+
+            editlabelPos = false;
+            Save_Devices();
+
             devices.ForEach(device =>
             {
                 if (device.dawleEnable == false && currentElecState == ElecStates.Dawle)
@@ -2490,6 +2513,7 @@ namespace Home
             });
             button2.Visible = false;
             editwireless.Visible = false;
+            editdevices = false;
         }
         private void Button1_Click(object sender, EventArgs e, Process process)
         {

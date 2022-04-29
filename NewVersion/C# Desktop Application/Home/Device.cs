@@ -82,11 +82,15 @@ namespace Home
         {
             if (mainform.editdevices)
             {
+                mainform.editdevices = false;
                 Editdevice form = new Editdevice(this, devices, mainform);
                 form.ShowDialog();
-                mainform.button2.Visible = true;
-                mainform.editwireless.Visible = true;
-                mainform.editwireless.Text = "Press Save button";
+                if (mainform.editlabelPos)
+                {
+                    mainform.button2.Visible = true;
+                    mainform.editwireless.Visible = true;
+                    mainform.editwireless.Text = "Press Save button";
+                }
             }
         }
 

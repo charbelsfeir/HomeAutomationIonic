@@ -31,7 +31,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
             this.moteurbox = new System.Windows.Forms.RichTextBox();
             this.dawlebox = new System.Windows.Forms.RichTextBox();
             this.heatertempbox = new System.Windows.Forms.RichTextBox();
@@ -71,7 +70,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(31, 42);
+            this.label1.Location = new System.Drawing.Point(31, 8);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(99, 19);
             this.label1.TabIndex = 0;
@@ -81,7 +80,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(31, 92);
+            this.label2.Location = new System.Drawing.Point(31, 58);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(90, 19);
             this.label2.TabIndex = 1;
@@ -92,29 +91,17 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(31, 186);
+            this.label5.Location = new System.Drawing.Point(31, 148);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(97, 19);
             this.label5.TabIndex = 4;
             this.label5.Text = "Heater Temp";
             this.label5.Click += new System.EventHandler(this.Label5_Click);
             // 
-            // label6
-            // 
-            this.label6.BackColor = System.Drawing.Color.RosyBrown;
-            this.label6.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.label6.Location = new System.Drawing.Point(3, 5);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(518, 23);
-            this.label6.TabIndex = 5;
-            this.label6.Text = "Limit Settings";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.label6.Click += new System.EventHandler(this.Label6_Click);
-            // 
             // moteurbox
             // 
             this.moteurbox.Font = new System.Drawing.Font("Times New Roman", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.moteurbox.Location = new System.Drawing.Point(136, 42);
+            this.moteurbox.Location = new System.Drawing.Point(136, 8);
             this.moteurbox.Name = "moteurbox";
             this.moteurbox.Size = new System.Drawing.Size(100, 22);
             this.moteurbox.TabIndex = 6;
@@ -124,7 +111,7 @@
             // 
             // dawlebox
             // 
-            this.dawlebox.Location = new System.Drawing.Point(136, 89);
+            this.dawlebox.Location = new System.Drawing.Point(136, 55);
             this.dawlebox.Name = "dawlebox";
             this.dawlebox.Size = new System.Drawing.Size(100, 22);
             this.dawlebox.TabIndex = 7;
@@ -134,7 +121,7 @@
             // 
             // heatertempbox
             // 
-            this.heatertempbox.Location = new System.Drawing.Point(136, 186);
+            this.heatertempbox.Location = new System.Drawing.Point(136, 148);
             this.heatertempbox.Name = "heatertempbox";
             this.heatertempbox.Size = new System.Drawing.Size(100, 22);
             this.heatertempbox.TabIndex = 8;
@@ -160,7 +147,7 @@
             this.groupBox3.Controls.Add(this.enter);
             this.groupBox3.Controls.Add(this.dot);
             this.groupBox3.Controls.Add(this.doubledot);
-            this.groupBox3.Location = new System.Drawing.Point(252, 158);
+            this.groupBox3.Location = new System.Drawing.Point(252, 124);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(258, 210);
             this.groupBox3.TabIndex = 80;
@@ -377,7 +364,7 @@
             // 
             // solarbox
             // 
-            this.solarbox.Location = new System.Drawing.Point(136, 135);
+            this.solarbox.Location = new System.Drawing.Point(136, 101);
             this.solarbox.Name = "solarbox";
             this.solarbox.Size = new System.Drawing.Size(100, 22);
             this.solarbox.TabIndex = 88;
@@ -388,7 +375,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(31, 138);
+            this.label3.Location = new System.Drawing.Point(31, 104);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(83, 19);
             this.label3.TabIndex = 87;
@@ -397,7 +384,7 @@
             // savelimit
             // 
             this.savelimit.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.savelimit.Location = new System.Drawing.Point(90, 230);
+            this.savelimit.Location = new System.Drawing.Point(90, 195);
             this.savelimit.Name = "savelimit";
             this.savelimit.Size = new System.Drawing.Size(75, 23);
             this.savelimit.TabIndex = 90;
@@ -409,7 +396,7 @@
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Times New Roman", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.ForeColor = System.Drawing.Color.OrangeRed;
-            this.label12.Location = new System.Drawing.Point(67, 274);
+            this.label12.Location = new System.Drawing.Point(67, 240);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(142, 45);
             this.label12.TabIndex = 91;
@@ -436,7 +423,7 @@
             this.groupBox1.Controls.Add(this.button1);
             this.groupBox1.Controls.Add(this.label13);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(277, 42);
+            this.groupBox1.Location = new System.Drawing.Point(277, 8);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(200, 117);
             this.groupBox1.TabIndex = 93;
@@ -486,7 +473,7 @@
             // label4
             // 
             this.label4.BackColor = System.Drawing.Color.RosyBrown;
-            this.label4.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.Location = new System.Drawing.Point(501, 5);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(25, 23);
@@ -499,7 +486,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(531, 372);
+            this.ClientSize = new System.Drawing.Size(531, 347);
             this.ControlBox = false;
             this.Controls.Add(this.label4);
             this.Controls.Add(this.groupBox3);
@@ -511,7 +498,6 @@
             this.Controls.Add(this.heatertempbox);
             this.Controls.Add(this.dawlebox);
             this.Controls.Add(this.moteurbox);
-            this.Controls.Add(this.label6);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
@@ -537,7 +523,6 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label6;
         private System.Windows.Forms.RichTextBox moteurbox;
         private System.Windows.Forms.RichTextBox dawlebox;
         private System.Windows.Forms.RichTextBox heatertempbox;
