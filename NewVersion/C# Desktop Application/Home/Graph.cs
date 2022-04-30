@@ -44,8 +44,6 @@ namespace Home
             InitializeComponent();
             this.FormClosing += Graph_FormClosing;
             Firsttext.Text = DateTime.Now.ToString("yyyy/MM/dd");
-            label5clicks(mainform);
-            label6clicks(mainform);
             Secondtext.Text = DateTime.Now.ToString("yyyy/MM/dd");
             hourlytextbox.Text = DateTime.Now.ToString("yyyy/MM/dd");
             delgateCountdown = new UpdateCountdownFunc(UpdateCountdown);
@@ -606,36 +604,6 @@ namespace Home
         private void EditmaxY_Click(object sender, EventArgs e)
         {
             groupBox3.Visible = true;
-        }
-
-        private void label5clicks(Mainform mainform)
-        {
-            label5.Click += new EventHandler((sender, e) => Label5_Click(sender, e, mainform));
-        }
-        private void Label5_Click(object sender, EventArgs e, Mainform mainform)
-        {
-            mainform.StopBackgroundworker = false;
-            object[] parametersDailyalarm = new object[] { mainform.devices, mainform.isClosing };
-            mainform.backgroundWorkerDailyalarm.RunWorkerAsync(parametersDailyalarm);
-            object[] parameters = new object[] { mainform.devices, mainform.isClosing };
-            mainform.backgroundWorker.RunWorkerAsync(parameters);
-            object[] alarmparameters = new object[] { mainform.devices, mainform.isClosing };
-            mainform.backgroundWorkers.RunWorkerAsync(alarmparameters);
-            object[] datetimeparameters = new object[] { mainform.devices, mainform.isClosing };
-            mainform.updatetime.RunWorkerAsync(datetimeparameters);
-            mainform.customBackgroundWorker = false;
-            object[] parametersAmper = new object[] { mainform.devices, mainform.isClosing };
-            mainform.backgroundWorkerAmper.RunWorkerAsync(parametersAmper);
-        }
-        private void label6clicks(Mainform mainform)
-        {
-            label6.Click += new EventHandler((sender, e) => Label6_Click(sender, e, mainform));
-        }
-        private void Label6_Click(object sender, EventArgs e, Mainform mainform)
-        {
-            mainform.StopBackgroundworker = true;
-            mainform.customBackgroundWorker = true;
-
         }
 
         private void Chart1_Click(object sender, EventArgs e)

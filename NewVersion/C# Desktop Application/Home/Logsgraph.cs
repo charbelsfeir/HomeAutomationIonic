@@ -42,7 +42,16 @@ namespace Home
             comboBox1.Items.AddRange(ItemObject);
             comboBox1.Items.Add("Mode");
             comboBox1.Items.Add("All");
-
+            nametextbox.Items.AddRange(ItemObject);
+            nametextbox.Items.Add("Alarm");
+            nametextbox.Items.Add("Overload");
+            nametextbox.Items.Add("Timer");
+            nametextbox.Items.Add("Total Ampere");
+            nametextbox.Items.Add("Power");
+            nametextbox.Items.Add("Voltage");
+            nametextbox.Items.Add("Mode Changed");
+            nametextbox.Items.Add("Status Changed");
+            nametextbox.Items.Add("Daily Alarm");
             dataGridView2.Visible = false;
             emptygrid.Visible = false;
             progresspercen.Visible = false;
@@ -57,7 +66,7 @@ namespace Home
                 {
                     Thread.Sleep(100);
                     backgroundWorker1.ReportProgress(i);
-                    if (i == 15)
+                    if (i == 20)
                     {
                         mainform.StopBackgroundworker = false;
                         object[] parametersDailyalarm = new object[] { mainform.devices, mainform.isClosing };
@@ -199,7 +208,6 @@ namespace Home
             {
                 var combotwo = comboBox1.FindStringExact(comboBox1.Text);
                 var combothree = comboBox2.FindStringExact(comboBox2.Text);
-                string getRowValue = "";
                 if (combotwo > -1)
                 {
                     label9.Hide();
@@ -236,9 +244,9 @@ namespace Home
                                     }
                                     else if (todaylogs.Checked == true)
                                     {
-                                        DateTime startdate = Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd"));
-                                        DateTime enddatetime = Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd"));
-                                        DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("yyyy-MM-dd"));
+                                        DateTime startdate = Convert.ToDateTime(DateTime.Now.ToString("s")).AddHours(-24);
+                                        DateTime enddatetime = Convert.ToDateTime(DateTime.Now.ToString("s"));
+                                        DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("s"));
                                         if (rowstart >= startdate && rowstart <= enddatetime)
                                         {
                                             this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
@@ -263,12 +271,12 @@ namespace Home
                                     }
                                     else if (todaylogs.Checked == true)
                                     {
-                                        DateTime startdate = Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd"));
-                                        DateTime enddatetime = Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd"));
-                                        DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("yyyy-MM-dd"));
+                                        DateTime startdate = Convert.ToDateTime(DateTime.Now.ToString("s")).AddHours(-24);
+                                        DateTime enddatetime = Convert.ToDateTime(DateTime.Now.ToString("s"));
+                                        DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("s"));
                                         if (rowstart >= startdate && rowstart <= enddatetime)
                                         {
-                                            this.dataGridView2.Rows.Add(row.datetime, row.action, row.value);
+                                            this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                         }
                                     }
                                     else
@@ -299,9 +307,9 @@ namespace Home
                                 }
                                 else if (todaylogs.Checked == true)
                                 {
-                                    DateTime startdate = Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd"));
-                                    DateTime enddatetime = Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd"));
-                                    DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("yyyy-MM-dd"));
+                                    DateTime startdate = Convert.ToDateTime(DateTime.Now.ToString("s")).AddHours(-24);
+                                    DateTime enddatetime = Convert.ToDateTime(DateTime.Now.ToString("s"));
+                                    DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("s"));
                                     if (rowstart >= startdate && rowstart <= enddatetime)
                                     {
                                         if (comboBox2.Text == row.action)
@@ -326,39 +334,10 @@ namespace Home
                                     }
                                 }
                             }
-                            bool ElecstateLogs = false;
-                            string comboboxstring = "";
-                            for (int i = 0; i <= comboBox1.Items.Count - 1; i++)
-                            {
-                                comboboxstring += comboBox1.GetItemText(comboBox1.Items[i]);
-                            }
-                            for (int i = 0; i <= comboBox2.Items.Count - 1; i++)
-                            {
-                                comboboxstring += comboBox2.GetItemText(comboBox2.Items[i]);
-                            }
-                            foreach (DataGridViewRow rowdata in dataGridView2.Rows)
-                            {
-                                foreach (DataGridViewCell cell in rowdata.Cells)
-                                {
-                                if (cell.Value.ToString().Contains("Dawle") && ElecstateLogs == false || cell.Value.ToString().Contains("Motor") && ElecstateLogs == false  || cell.Value.ToString().Contains("Solar") && ElecstateLogs == false)
-                                    {
-                                        ElecstateLogs = true;
-                                        nametextbox.Items.Add("Dawle");
-                                        nametextbox.Items.Add("Motor");
-                                        nametextbox.Items.Add("Solar");
-                                    }
-                                    if (comboboxstring.Contains(cell.Value.ToString()))
-                                    {
-                                        
-                                        if (!getRowValue.Contains(cell.Value.ToString()))
-                                        {
-                                            getRowValue += cell.Value.ToString();
-                                            nametextbox.Items.Add(cell.Value.ToString());
-                                        }
-                                    }
-                                }
-
-                            }
+                            //bool ElecstateLogs = false;
+                            //comboboxstring = "";
+                            //getRowValue = "";
+                            //test();
                         });
                         label7.Hide();
                     }
@@ -379,8 +358,45 @@ namespace Home
                 MessageBox.Show("Searching !!! please wait until it finishes");
             }
         }
+        private string comboboxstring;
+        private string getRowValue;
+        private void test()
+        {
 
+            for (int i = 0; i <= comboBox1.Items.Count - 1; i++)
+            {
+                comboboxstring += comboBox1.GetItemText(comboBox1.Items[i]);
+            }
+            for (int x = 0; x <= comboBox2.Items.Count - 1; x++)
+            {
+                comboboxstring += comboBox2.GetItemText(comboBox2.Items[x]);
+            }
+            foreach (DataGridViewRow rowdata in dataGridView2.Rows)
+            {
+                foreach (DataGridViewCell cell in rowdata.Cells)
+                {
+                    /*if (cell.Value.ToString().Contains("Dawle")|| cell.Value.ToString().Contains("Motor") || cell.Value.ToString().Contains("Solar"))
+                    {
+                        if (ElecstateLogs == false)
+                        {
+                            ElecstateLogs = true;
+                            nametextbox.Items.Add("Dawle");
+                            nametextbox.Items.Add("Motor");
+                            nametextbox.Items.Add("Solar");
+                        }
+                    }*/
+                    if (cell.Value != null)
+                        if (comboboxstring.Contains(cell.Value.ToString()))
+                            if (!getRowValue.Contains(cell.Value.ToString()))
+                            {
+                                getRowValue += cell.Value.ToString() + " ";
+                                Debug.WriteLine(getRowValue);
+                                nametextbox.Items.Add(cell.Value.ToString());
+                            }
+                }
 
+            }
+        }
         private void ComboBox4_SelectedIndexChanged(object sender, EventArgs e)
         {
 

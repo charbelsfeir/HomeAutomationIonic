@@ -90,8 +90,8 @@ namespace Home
         private bool NextStep = false;
         private bool info = false;
         // ------------------------------------------- GRAPH --------------------------------------------------- //
-        //private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
-        private string Load_Save_Path = @""; // my pc
+        private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
+        //private string Load_Save_Path = @""; // my pc
 
         public Mainform()
         {
@@ -231,7 +231,7 @@ namespace Home
                     Save_Devices();
                     tempArea = new Area();
                     labelColor(tempDevice);
-
+                    button2.Visible = false;
                 }
             }
         }
@@ -254,7 +254,8 @@ namespace Home
                     BeginInvoke(new Action(() =>
                         {
                             editwireless.Visible = true;
-                            editwireless.Text = "Set Wireless Device Position";
+                            editwireless.Text = "Press Enter or Save button";
+                            button2.Visible = true;
                         }));
                 }
             }
@@ -516,18 +517,11 @@ namespace Home
         {
             if (File.Exists(Load_Save_Path + "AreaInfo.json"))
             {
-                try
+                string jsonStr = File.ReadAllText(Load_Save_Path + "AreaInfo.json");
+                this.devices = JsonConvert.DeserializeObject<List<Device>>(jsonStr);
+                foreach (Device dev in devices)
                 {
-                    string jsonStr = File.ReadAllText(Load_Save_Path + "AreaInfo.json");
-                    this.devices = JsonConvert.DeserializeObject<List<Device>>(jsonStr);
-                    foreach (Device dev in devices)
-                    {
-                        drawLabel(dev.area, dev);
-                    }
-                }
-                catch(Exception ex)
-                {
-
+                    drawLabel(dev.area, dev);
                 }
             }
             if (File.Exists(Load_Save_Path + "Login.json"))
@@ -545,16 +539,17 @@ namespace Home
                     string jsonStr = File.ReadAllText(Load_Save_Path + "LogsRows.json");
                     this.rows = JsonConvert.DeserializeObject<List<Logsrow>>(jsonStr);
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
-                    arduinoCommunication.transfererrormessage = "Error #007 "+ex.Message;
+                    arduinoCommunication.transfererrormessage = "Error #007 " + ex.Message;
                 }
             }
             if (File.Exists(Load_Save_Path + "DeviceAmper.json"))
             {
-                try { 
-                string jsonStr = File.ReadAllText(Load_Save_Path + "DeviceAmper.json");
-                this.deviceampers = JsonConvert.DeserializeObject<List<deviceamper>>(jsonStr);
+                try
+                {
+                    string jsonStr = File.ReadAllText(Load_Save_Path + "DeviceAmper.json");
+                    this.deviceampers = JsonConvert.DeserializeObject<List<deviceamper>>(jsonStr);
                 }
                 catch (Exception ex)
                 {
@@ -568,7 +563,7 @@ namespace Home
                     string jsonStr = File.ReadAllText(Load_Save_Path + "OverLoadlogs.json");
                     this.overloadlogs = JsonConvert.DeserializeObject<List<OverLoad_logs>>(jsonStr);
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     arduinoCommunication.transfererrormessage = "Error #009 " + ex.Message;
 
@@ -1975,37 +1970,37 @@ namespace Home
 
         }
 
-       /* private void displaygraph()
-        {
+        /* private void displaygraph()
+         {
 
-            deviceampers.ForEach(deviceamper =>
-            {
-                if (deviceamper.deviceDateTime.ToString("yyyy/MM/dd") == DateTime.Now.ToString("yyyy/MM/dd"))
-                {
-                    if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x)
-                    {
-                        if (z == CalculateEachStep + 1 && NextStep == false)
-                        {
-                            NextStep = true;
-                            float calculatehourlySecond = 0;
-                            calculatehourlySecond = calculatehourly / CalculateEachStep;
-                            if (hourlyGraphs == null)
-                            {
-                                hourlyGraphs = new List<HourlyGraph>();
-                            }
-                            hourlyGraphs.Add(new HourlyGraph()
-                            {
-                                HINFO_Name = tempID,
-                                HdeviceDateTime = newdatetime,
-                                HdeviceAmper = calculatehourlySecond,
-                            });
-                            Save_HourlyGraph();
-                        }
+             deviceampers.ForEach(deviceamper =>
+             {
+                 if (deviceamper.deviceDateTime.ToString("yyyy/MM/dd") == DateTime.Now.ToString("yyyy/MM/dd"))
+                 {
+                     if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x)
+                     {
+                         if (z == CalculateEachStep + 1 && NextStep == false)
+                         {
+                             NextStep = true;
+                             float calculatehourlySecond = 0;
+                             calculatehourlySecond = calculatehourly / CalculateEachStep;
+                             if (hourlyGraphs == null)
+                             {
+                                 hourlyGraphs = new List<HourlyGraph>();
+                             }
+                             hourlyGraphs.Add(new HourlyGraph()
+                             {
+                                 HINFO_Name = tempID,
+                                 HdeviceDateTime = newdatetime,
+                                 HdeviceAmper = calculatehourlySecond,
+                             });
+                             Save_HourlyGraph();
+                         }
 
-                    }
-                }
-            });
-        }*/
+                     }
+                 }
+             });
+         }*/
 
 
         public void Starttimer(List<Device> devices)
@@ -2118,7 +2113,7 @@ namespace Home
                                 Save_HourlyGraph();
                             }
                         }
-                            //}
+                        //}
                         //}
                         x += 1;
                         Debug.WriteLine("x = " + x);
@@ -2514,8 +2509,6 @@ namespace Home
         {
 
             editlabelPos = false;
-            Save_Devices();
-
             devices.ForEach(device =>
             {
                 if (device.dawleEnable == false && currentElecState == ElecStates.Dawle)
@@ -2544,9 +2537,24 @@ namespace Home
                 }
 
             });
+            if (wirlessediting == true)
+            {
+                tempDevice.area = tempArea;
+                tempArea.calculateBoundries(this.Width, this.Height);
+                wirlessediting = false;
+                this.drawLabel(tempArea, tempDevice);
+                editwireless.Visible = false;
+                this.areas.Add(tempArea);
+                Debug.WriteLine(tempDevice.name);
+                this.devices.Add(tempDevice);
+                Save_Devices();
+                tempArea = new Area();
+                labelColor(tempDevice);
+            }
             button2.Visible = false;
             editwireless.Visible = false;
             editdevices = false;
+            Save_Devices();
         }
         private void Button1_Click(object sender, EventArgs e, Process process)
         {

@@ -439,9 +439,9 @@
             this.editwireless.Font = new System.Drawing.Font("Times New Roman", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.editwireless.Location = new System.Drawing.Point(501, 2);
             this.editwireless.Name = "editwireless";
-            this.editwireless.Size = new System.Drawing.Size(325, 31);
+            this.editwireless.Size = new System.Drawing.Size(304, 31);
             this.editwireless.TabIndex = 119;
-            this.editwireless.Text = "Set Wireless Device Position";
+            this.editwireless.Text = "Press Enter or Save button";
             this.editwireless.Visible = false;
             // 
             // warningNumber
