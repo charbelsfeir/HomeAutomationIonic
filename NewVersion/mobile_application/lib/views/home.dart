@@ -77,7 +77,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   ReceivePort? _receivePort;
-  static const platform = const MethodChannel('notification');
+  static const platform = MethodChannel('notification');
 
   void initializeMqtt() async {
     Constants.MQTT_CLIENT.onDisconnected = onDisconnected;
@@ -85,9 +85,10 @@ class _HomePageState extends State<HomePage> {
     Constants.MQTT_CLIENT.onSubscribed = onSubscribed;
     final SecurityContext context = SecurityContext.defaultContext;
     final connMessage = MqttConnectMessage()
+        .withWillRetain()
         .withClientIdentifier("mobile_client")
         .startClean()
-        .withWillQos(MqttQos.atLeastOnce);
+        .withWillQos(MqttQos.exactlyOnce);
     Constants.MQTT_CLIENT.keepAlivePeriod = 60;
     Constants.MQTT_CLIENT.autoReconnect = true;
     Constants.MQTT_CLIENT.connectionMessage = connMessage;
@@ -133,6 +134,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _startService() async {
     try {
       final result = await platform.invokeMethod('startExampleService');
+
       print(result);
       // setState(() {
       // _serverState = result;
@@ -213,6 +215,7 @@ class _HomePageState extends State<HomePage> {
             importance: Importance.max,
             priority: Priority.high,
             ticker: 'ticker',
+            playSound: true,
             additionalFlags: Int32List.fromList(<int>[insistentFlag]));
     final NotificationDetails platformChannelSpecifics =
         NotificationDetails(android: androidPlatformChannelSpecifics);
