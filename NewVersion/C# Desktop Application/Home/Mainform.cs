@@ -90,8 +90,8 @@ namespace Home
         private bool NextStep = false;
         private bool info = false;
         // ------------------------------------------- GRAPH --------------------------------------------------- //
-        private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
-        //private string Load_Save_Path = @""; // my pc
+        //private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
+        private string Load_Save_Path = @""; // my pc
 
         public Mainform()
         {
@@ -516,11 +516,18 @@ namespace Home
         {
             if (File.Exists(Load_Save_Path + "AreaInfo.json"))
             {
-                string jsonStr = File.ReadAllText(Load_Save_Path + "AreaInfo.json");
-                this.devices = JsonConvert.DeserializeObject<List<Device>>(jsonStr);
-                foreach (Device dev in devices)
+                try
                 {
-                    drawLabel(dev.area, dev);
+                    string jsonStr = File.ReadAllText(Load_Save_Path + "AreaInfo.json");
+                    this.devices = JsonConvert.DeserializeObject<List<Device>>(jsonStr);
+                    foreach (Device dev in devices)
+                    {
+                        drawLabel(dev.area, dev);
+                    }
+                }
+                catch(Exception ex)
+                {
+
                 }
             }
             if (File.Exists(Load_Save_Path + "Login.json"))
@@ -533,23 +540,51 @@ namespace Home
         {
             if (File.Exists(Load_Save_Path + "LogsRows.json"))
             {
-                string jsonStr = File.ReadAllText(Load_Save_Path + "LogsRows.json");
-                this.rows = JsonConvert.DeserializeObject<List<Logsrow>>(jsonStr);
+                try
+                {
+                    string jsonStr = File.ReadAllText(Load_Save_Path + "LogsRows.json");
+                    this.rows = JsonConvert.DeserializeObject<List<Logsrow>>(jsonStr);
+                }
+                catch(Exception ex)
+                {
+                    arduinoCommunication.transfererrormessage = "Error #007 "+ex.Message;
+                }
             }
             if (File.Exists(Load_Save_Path + "DeviceAmper.json"))
             {
+                try { 
                 string jsonStr = File.ReadAllText(Load_Save_Path + "DeviceAmper.json");
                 this.deviceampers = JsonConvert.DeserializeObject<List<deviceamper>>(jsonStr);
+                }
+                catch (Exception ex)
+                {
+                    arduinoCommunication.transfererrormessage = "Error #008 " + ex.Message;
+                }
             }
             if (File.Exists(Load_Save_Path + "OverLoadlogs.json"))
             {
-                string jsonStr = File.ReadAllText(Load_Save_Path + "OverLoadlogs.json");
-                this.overloadlogs = JsonConvert.DeserializeObject<List<OverLoad_logs>>(jsonStr);
+                try
+                {
+                    string jsonStr = File.ReadAllText(Load_Save_Path + "OverLoadlogs.json");
+                    this.overloadlogs = JsonConvert.DeserializeObject<List<OverLoad_logs>>(jsonStr);
+                }
+                catch(Exception ex)
+                {
+                    arduinoCommunication.transfererrormessage = "Error #009 " + ex.Message;
+
+                }
             }
             if (File.Exists(Load_Save_Path + "Hourly.json"))
             {
-                string jsonStr = File.ReadAllText(Load_Save_Path + "Hourly.json");
-                this.hourlyGraphs = JsonConvert.DeserializeObject<List<HourlyGraph>>(jsonStr);
+                try
+                {
+                    string jsonStr = File.ReadAllText(Load_Save_Path + "Hourly.json");
+                    this.hourlyGraphs = JsonConvert.DeserializeObject<List<HourlyGraph>>(jsonStr);
+                }
+                catch (Exception ex)
+                {
+                    arduinoCommunication.transfererrormessage = "Error #010 " + ex.Message;
+                }
             }
         }
         private void drawLabel(Area area, Device device)
@@ -2408,7 +2443,6 @@ namespace Home
             process.Start();
             process.StandardInput.WriteLine("mosquitto -c mosquitto.conf");
         }
-
         private void Label13_Click(object sender, EventArgs e, List<Device> devices)
         {
             //Displayform displayform = new Displayform(devices, currentElecState, rows, this, config);
@@ -2419,7 +2453,6 @@ namespace Home
             //editlabelPos = false;
             //Graph form = new Graph(deviceampers, devices, hourlyGraphs, this);
             //form.ShowDialog();
-
             Productinfo displayform = new Productinfo();
             displayform.ShowDialog();
         }
