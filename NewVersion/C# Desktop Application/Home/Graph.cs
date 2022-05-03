@@ -43,6 +43,8 @@ namespace Home
         {
             InitializeComponent();
             this.FormClosing += Graph_FormClosing;
+            label3.MouseEnter += Label3_MouseEnter;
+            label3.MouseLeave += Label3_MouseLeave;
             Firsttext.Text = DateTime.Now.ToString("yyyy/MM/dd");
             Secondtext.Text = DateTime.Now.ToString("yyyy/MM/dd");
             hourlytextbox.Text = DateTime.Now.ToString("yyyy/MM/dd");
@@ -76,6 +78,17 @@ namespace Home
             hourboxclicked(deviceampers);
             clickbtn(deviceampers, devices, hourlyGraphs, mainform);
         }
+
+        private void Label3_MouseLeave(object sender, EventArgs e)
+        {
+            label3.ForeColor = Color.Black;
+        }
+
+        private void Label3_MouseEnter(object sender, EventArgs e)
+        {
+            label3.ForeColor = Color.Red;
+        }
+
         private void Graph_FormClosing(object sender, FormClosingEventArgs e)
         {
             isClosing = true;

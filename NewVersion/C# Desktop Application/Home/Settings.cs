@@ -23,6 +23,8 @@ namespace Home
         {
             InitializeComponent();
             this.config = config;
+            label4.MouseEnter += Label4_MouseEnter;
+            label4.MouseLeave += Label4_MouseLeave;
             //label6.Text = DateTime.Now.ToString();
             if (config == null)
             {
@@ -40,6 +42,16 @@ namespace Home
             Loginsaveclicked(logged);
             saveclicked(logged);
             
+        }
+
+        private void Label4_MouseLeave(object sender, EventArgs e)
+        {
+            label4.ForeColor = Color.Black;
+        }
+
+        private void Label4_MouseEnter(object sender, EventArgs e)
+        {
+            label4.ForeColor = Color.Red;
         }
 
         public void encrypt(string encryptString, LoginClass logged)

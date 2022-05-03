@@ -676,13 +676,15 @@
             // 
             // minimize
             // 
-            this.minimize.BackColor = System.Drawing.Color.DarkOrange;
-            this.minimize.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.minimize.ForeColor = System.Drawing.Color.Yellow;
-            this.minimize.Location = new System.Drawing.Point(1210, 12);
+            this.minimize.AutoSize = true;
+            this.minimize.BackColor = System.Drawing.Color.RosyBrown;
+            this.minimize.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.minimize.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.minimize.Location = new System.Drawing.Point(1217, 6);
             this.minimize.Name = "minimize";
-            this.minimize.Size = new System.Drawing.Size(22, 10);
+            this.minimize.Size = new System.Drawing.Size(27, 25);
             this.minimize.TabIndex = 125;
+            this.minimize.Text = "X";
             this.minimize.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.minimize.Click += new System.EventHandler(this.Minimize_Click);
             // 

@@ -112,6 +112,8 @@ namespace Home
             this.label1.Click += Label1_Click1;
             this.label1.MouseMove += Mainform_MouseMove;
             this.FormClosing += Mainform_FormClosing;
+            minimize.MouseEnter += Minimize_MouseEnter;
+            minimize.MouseLeave += Minimize_MouseLeave;
             Load_Devices();
             label12.Text = DateTime.Now.ToString();
             delgateCountdownDailyAlarm = new UpdateCountdownFunc(UpdateCountdownDaily);
@@ -166,6 +168,16 @@ namespace Home
                 alertLevel = NotificaionLevel.WARNING
             };
             mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
+        }
+
+        private void Minimize_MouseLeave(object sender, EventArgs e)
+        {
+            minimize.ForeColor = Color.Black;
+        }
+
+        private void Minimize_MouseEnter(object sender, EventArgs e)
+        {
+            minimize.ForeColor = Color.Red;
         }
 
         private void Label1_Click1(object sender, EventArgs e)
@@ -379,13 +391,14 @@ namespace Home
                             if (device.deviceid >= 9)
                                 return;
                             device.current = receivedMessage.Current[device.deviceid];
-
-                            if (device.deviceid > 3)
+                            if (device.deviceid > 3 && device.deviceid != 7)
                             {
+                                //Debug.WriteLine("without washer " + device.deviceid);
                                 totalConsumedPowerWithoutInverter += receivedMessage.Current[device.deviceid];
                             }
-                            else if (device.deviceid > 0)
+                            else if (device.deviceid > 0 || device.deviceid == 7)
                             {
+                                //Debug.WriteLine("with washer " + device.deviceid);
                                 totalCurrentConsumed += receivedMessage.Current[device.deviceid];
                             }
                             if (IsHandleCreated)
@@ -1636,6 +1649,7 @@ namespace Home
         {
             this.Invoke(delgateCountdownDailyAlarm, new Object[] { device });
         }
+        //private bool ChangeDeviceStatus_DailyAlarm = false;
         private void UpdateCountdownDaily(Device device)
         {
             DateTime theDate = DateTime.Parse(device.dailyalarm.starttime.ToString("T"));
@@ -1648,18 +1662,16 @@ namespace Home
                 label23.Visible = true;
                 if (device.dailyalarm.DayName.Contains("Today"))
                 {
-
-                    if (remaining.TotalSeconds == 0)
+                    if (remaining.TotalSeconds < 1 && device.ChangeDeviceStatus_DailyAlarm == false)
                     {
-
                         if (currentElecState == device.dailyalarm.elecstate)
                         {
+                            device.ChangeDeviceStatus_DailyAlarm = true;
                             device.status = device.dailyalarm.startstatus;
                             Save_Devices();
                             labelColor(device);
                         }
                     }
-
                     if (remaining.TotalSeconds < 1)
                     {
                         DateTime endDate = DateTime.Parse(device.dailyalarm.endtime.ToString("T"));
@@ -1692,6 +1704,7 @@ namespace Home
                             device.dailyalarm.endstatus = false;
                             device.dailyalarm.DayName = "";
                             device.dailyalarm.elecstate = -1;
+                            label23.Visible = false;
                             Save_Devices();
                         }
                     }
@@ -1699,17 +1712,16 @@ namespace Home
                 else if (device.dailyalarm.DayName.Contains(datetime))
                 {
 
-                    if (remaining.TotalSeconds == 0)
+                    if (remaining.TotalSeconds < 1 && device.ChangeDeviceStatus_DailyAlarm == false)
                     {
-
                         if (currentElecState == device.dailyalarm.elecstate)
                         {
+                            device.ChangeDeviceStatus_DailyAlarm = true;
                             device.status = device.dailyalarm.startstatus;
                             Save_Devices();
                             labelColor(device);
                         }
                     }
-
                     if (remaining.TotalSeconds < 1)
                     {
                         DateTime endDate = DateTime.Parse(device.dailyalarm.endtime.ToString("T"));
@@ -1735,9 +1747,7 @@ namespace Home
                                 });
                             }
                         }
-
                     }
-
                 }
             }
         }

@@ -16,7 +16,44 @@ namespace Home
         {
             InitializeComponent();
             clickbtns(editdevice);
+            button2.MouseEnter += Button2_MouseEnter;
+            button2.MouseLeave += Button2_MouseLeave;
+            button1.MouseEnter += Button1_MouseEnter;
+            button1.MouseLeave += Button1_MouseLeave;
+            button3.MouseEnter += Button3_MouseEnter;
+            button3.MouseLeave += Button3_MouseLeave;
         }
+
+        private void Button3_MouseLeave(object sender, EventArgs e)
+        {
+            button3.ForeColor = Color.Black;
+        }
+
+        private void Button3_MouseEnter(object sender, EventArgs e)
+        {
+            button3.ForeColor = Color.BlueViolet;
+        }
+
+        private void Button1_MouseLeave(object sender, EventArgs e)
+        {
+            button1.ForeColor = Color.Black;
+        }
+
+        private void Button1_MouseEnter(object sender, EventArgs e)
+        {
+            button1.ForeColor = Color.ForestGreen;
+        }
+
+        private void Button2_MouseLeave(object sender, EventArgs e)
+        {
+            button2.ForeColor = Color.Black;
+        }
+
+        private void Button2_MouseEnter(object sender, EventArgs e)
+        {
+            button2.ForeColor = Color.Red;
+        }
+
         private void clickbtns(Editdevice editdevice)
         {
             button1.Click += new EventHandler((sender, e) => Yesbtn_clicked(sender, e, editdevice));

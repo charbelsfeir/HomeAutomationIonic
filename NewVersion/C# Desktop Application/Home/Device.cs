@@ -27,18 +27,18 @@ namespace Home
         public DailyAlarm dailyalarm { get; set; }
         [JsonIgnore]
         public RadioButton deviceRadiobtn { get; set; }
-        [JsonIgnore]
-        public CheckBox devicecheckbox { get; set; } // dawle checkbox
-        [JsonIgnore]
-        public CheckBox devicestartup { get; set; } // dawle startup checkbox 
-        [JsonIgnore]
-        public CheckBox deviceMcheckbox { get; set; } // moteur checkbox
-        [JsonIgnore]
-        public CheckBox deviceMstartup { get; set; } // moteur startup checkbox
-        [JsonIgnore]
-        public CheckBox deviceScheckbox { get; set; } // solar checkbox
-        [JsonIgnore]
-        public CheckBox deviceSstartup { get; set; } // solar startup checkbox
+        //[JsonIgnore]
+        //public CheckBox devicecheckbox { get; set; } // dawle checkbox
+        //[JsonIgnore]
+        //public CheckBox devicestartup { get; set; } // dawle startup checkbox 
+        //[JsonIgnore]
+        //public CheckBox deviceMcheckbox { get; set; } // moteur checkbox
+        //[JsonIgnore]
+        //public CheckBox deviceMstartup { get; set; } // moteur startup checkbox
+        //[JsonIgnore]
+        //public CheckBox deviceScheckbox { get; set; } // solar checkbox
+        //[JsonIgnore]
+        //public CheckBox deviceSstartup { get; set; } // solar startup checkbox
         [JsonIgnore]
         public Label Disabledlabel { get; set; }
         [JsonIgnore]
@@ -52,8 +52,9 @@ namespace Home
 
         [JsonIgnore]
         public Form form { get; set; }
-
-
+        [JsonIgnore]
+        public bool ChangeDeviceStatus_DailyAlarm { get; set; }
+        //public bool ChangeDeviceStatusSecond_DailyAlarm { get; set; }
 
         public Area area { get; set; }
         public bool dawleEnable { get; set; }

@@ -584,7 +584,7 @@
             this.deviceannounce.BackColor = System.Drawing.Color.Black;
             this.deviceannounce.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.deviceannounce.ForeColor = System.Drawing.Color.White;
-            this.deviceannounce.Location = new System.Drawing.Point(7, 184);
+            this.deviceannounce.Location = new System.Drawing.Point(4, 315);
             this.deviceannounce.Name = "deviceannounce";
             this.deviceannounce.Size = new System.Drawing.Size(668, 20);
             this.deviceannounce.TabIndex = 81;

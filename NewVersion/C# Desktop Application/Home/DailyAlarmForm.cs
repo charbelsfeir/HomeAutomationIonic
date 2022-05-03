@@ -20,7 +20,9 @@ namespace Home
         {
             InitializeComponent();
             groupBox3.Visible = true;
-            label3.Text = DateTime.Now.ToString();
+            exitdailyalarm.MouseEnter += Exitdailyalarm_MouseEnter;
+            exitdailyalarm.MouseLeave += Exitdailyalarm_MouseLeave;
+            //label3.Text = DateTime.Now.ToString();
             startalarm.Text = DateTime.Now.ToString("T");
             endalarm.Text = DateTime.Now.ToString("T");
             labelclick(devices, rows);
@@ -33,6 +35,17 @@ namespace Home
             }
             comboBox1.Items.AddRange(ItemObject);
         }
+
+        private void Exitdailyalarm_MouseLeave(object sender, EventArgs e)
+        {
+            exitdailyalarm.ForeColor = Color.Black;
+        }
+
+        private void Exitdailyalarm_MouseEnter(object sender, EventArgs e)
+        {
+            exitdailyalarm.ForeColor = Color.Red;
+        }
+
         private void labelclick(List<Device> devices, List<Logsrow> rows)
         {
             savedaily.Click += new EventHandler((sender, e) => Adddaily(sender, e, devices, rows));
@@ -153,6 +166,8 @@ namespace Home
                 {
                     dev.dailyalarm.elecstate = elecstate;
                     dev.dailyalarm.DayName = Dayname;
+                    dev.ChangeDeviceStatus_DailyAlarm = false;
+                    //dev.ChangeDeviceStatusSecond_DailyAlarm = false;
                     Save_Devices(devices);
                     label6.Text = "Saved";
                     label6.Visible = true;
