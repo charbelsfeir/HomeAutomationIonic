@@ -31,6 +31,9 @@
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.hourBox1 = new System.Windows.Forms.CheckBox();
             this.button1 = new System.Windows.Forms.Button();
@@ -42,7 +45,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.hourlytextbox = new System.Windows.Forms.TextBox();
+            this.Daytextbox = new System.Windows.Forms.TextBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.label10 = new System.Windows.Forms.Label();
             this.one = new System.Windows.Forms.Label();
@@ -50,10 +53,12 @@
             this.two = new System.Windows.Forms.Label();
             this.eight = new System.Windows.Forms.Label();
             this.nine = new System.Windows.Forms.Label();
+            this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.am = new System.Windows.Forms.Label();
             this.four = new System.Windows.Forms.Label();
             this.seven = new System.Windows.Forms.Label();
             this.zero = new System.Windows.Forms.Label();
+            this.chart2 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.pm = new System.Windows.Forms.Label();
             this.five = new System.Windows.Forms.Label();
             this.three = new System.Windows.Forms.Label();
@@ -64,10 +69,18 @@
             this.label3 = new System.Windows.Forms.Label();
             this.editmaxY = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
+            this.monthbox = new System.Windows.Forms.CheckBox();
+            this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.label6 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.hourbox = new System.Windows.Forms.TextBox();
+            this.DayhourBox1 = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chart2)).BeginInit();
+            this.groupBox4.SuspendLayout();
             this.SuspendLayout();
             // 
             // chart1
@@ -75,27 +88,42 @@
             this.chart1.BackColor = System.Drawing.Color.PaleGreen;
             this.chart1.BackSecondaryColor = System.Drawing.Color.White;
             this.chart1.BorderlineColor = System.Drawing.Color.DarkRed;
-            this.chart1.BorderlineWidth = 10;
-            chartArea1.AxisX.MaximumAutoSize = 10F;
+            this.chart1.BorderlineWidth = 5;
+            chartArea1.AxisX.MaximumAutoSize = 2F;
+            chartArea1.InnerPlotPosition.Auto = false;
+            chartArea1.InnerPlotPosition.Height = 94.275F;
+            chartArea1.InnerPlotPosition.Width = 80F;
+            chartArea1.InnerPlotPosition.X = 20F;
+            chartArea1.InnerPlotPosition.Y = 2.1F;
             chartArea1.Name = "ChartArea1";
+            chartArea1.Position.Auto = false;
+            chartArea1.Position.Height = 100F;
+            chartArea1.Position.Width = 100F;
             this.chart1.ChartAreas.Add(chartArea1);
+            legend1.Enabled = false;
             legend1.Name = "Legend1";
             this.chart1.Legends.Add(legend1);
-            this.chart1.Location = new System.Drawing.Point(-31, 44);
+            this.chart1.Location = new System.Drawing.Point(-278, 90);
             this.chart1.Name = "chart1";
             series1.BackSecondaryColor = System.Drawing.Color.White;
             series1.BorderColor = System.Drawing.Color.White;
             series1.BorderWidth = 5;
             series1.ChartArea = "ChartArea1";
             series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StepLine;
+            series1.IsVisibleInLegend = false;
             series1.Legend = "Legend1";
             series1.MarkerBorderColor = System.Drawing.Color.Red;
             series1.MarkerBorderWidth = 50;
             series1.MarkerColor = System.Drawing.Color.Red;
-            series1.MarkerSize = 10;
             series1.Name = "Series1";
+            series1.SmartLabelStyle.AllowOutsidePlotArea = System.Windows.Forms.DataVisualization.Charting.LabelOutsidePlotAreaStyle.No;
+            series1.SmartLabelStyle.CalloutLineAnchorCapStyle = System.Windows.Forms.DataVisualization.Charting.LineAnchorCapStyle.None;
+            series1.SmartLabelStyle.CalloutLineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.NotSet;
+            series1.SmartLabelStyle.CalloutLineWidth = 0;
+            series1.SmartLabelStyle.CalloutStyle = System.Windows.Forms.DataVisualization.Charting.LabelCalloutStyle.None;
+            series1.SmartLabelStyle.Enabled = false;
             this.chart1.Series.Add(series1);
-            this.chart1.Size = new System.Drawing.Size(1213, 520);
+            this.chart1.Size = new System.Drawing.Size(1556, 586);
             this.chart1.TabIndex = 1;
             this.chart1.Text = "chart1";
             this.chart1.Click += new System.EventHandler(this.Chart1_Click);
@@ -104,11 +132,11 @@
             // 
             this.hourBox1.AutoSize = true;
             this.hourBox1.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.hourBox1.Location = new System.Drawing.Point(175, 22);
+            this.hourBox1.Location = new System.Drawing.Point(156, 12);
             this.hourBox1.Name = "hourBox1";
-            this.hourBox1.Size = new System.Drawing.Size(69, 23);
+            this.hourBox1.Size = new System.Drawing.Size(59, 23);
             this.hourBox1.TabIndex = 2;
-            this.hourBox1.Text = "Hourly";
+            this.hourBox1.Text = "Hour";
             this.hourBox1.UseVisualStyleBackColor = true;
             this.hourBox1.CheckedChanged += new System.EventHandler(this.HourBox1_CheckedChanged);
             // 
@@ -118,7 +146,7 @@
             this.button1.BackColor = System.Drawing.Color.RosyBrown;
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(808, 20);
+            this.button1.Location = new System.Drawing.Point(1047, 44);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 29);
             this.button1.TabIndex = 3;
@@ -129,7 +157,7 @@
             // 
             this.comboBox1.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(32, 19);
+            this.comboBox1.Location = new System.Drawing.Point(11, 26);
             this.comboBox1.Name = "comboBox1";
             this.comboBox1.Size = new System.Drawing.Size(121, 25);
             this.comboBox1.TabIndex = 4;
@@ -139,7 +167,7 @@
             // 
             this.DailyBox.AutoSize = true;
             this.DailyBox.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.DailyBox.Location = new System.Drawing.Point(256, 22);
+            this.DailyBox.Location = new System.Drawing.Point(156, 44);
             this.DailyBox.Name = "DailyBox";
             this.DailyBox.Size = new System.Drawing.Size(53, 23);
             this.DailyBox.TabIndex = 5;
@@ -191,33 +219,33 @@
             this.groupBox1.Controls.Add(this.Secondtext);
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(459, 3);
+            this.groupBox1.Location = new System.Drawing.Point(672, 26);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(335, 57);
             this.groupBox1.TabIndex = 10;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Day";
+            this.groupBox1.Text = "Month";
             this.groupBox1.Visible = false;
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.hourlytextbox);
+            this.groupBox2.Controls.Add(this.Daytextbox);
             this.groupBox2.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(324, 3);
+            this.groupBox2.Location = new System.Drawing.Point(530, 26);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(126, 57);
             this.groupBox2.TabIndex = 11;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Hourly";
+            this.groupBox2.Text = "Day";
             this.groupBox2.Visible = false;
             // 
-            // hourlytextbox
+            // Daytextbox
             // 
-            this.hourlytextbox.Location = new System.Drawing.Point(15, 22);
-            this.hourlytextbox.Name = "hourlytextbox";
-            this.hourlytextbox.Size = new System.Drawing.Size(100, 23);
-            this.hourlytextbox.TabIndex = 10;
-            this.hourlytextbox.Click += new System.EventHandler(this.Hourlytextbox);
+            this.Daytextbox.Location = new System.Drawing.Point(15, 22);
+            this.Daytextbox.Name = "Daytextbox";
+            this.Daytextbox.Size = new System.Drawing.Size(100, 23);
+            this.Daytextbox.TabIndex = 10;
+            this.Daytextbox.Click += new System.EventHandler(this.Hourlytextbox);
             // 
             // groupBox3
             // 
@@ -227,10 +255,12 @@
             this.groupBox3.Controls.Add(this.two);
             this.groupBox3.Controls.Add(this.eight);
             this.groupBox3.Controls.Add(this.nine);
+            this.groupBox3.Controls.Add(this.checkBox1);
             this.groupBox3.Controls.Add(this.am);
             this.groupBox3.Controls.Add(this.four);
             this.groupBox3.Controls.Add(this.seven);
             this.groupBox3.Controls.Add(this.zero);
+            this.groupBox3.Controls.Add(this.chart2);
             this.groupBox3.Controls.Add(this.pm);
             this.groupBox3.Controls.Add(this.five);
             this.groupBox3.Controls.Add(this.three);
@@ -324,6 +354,19 @@
             this.nine.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.nine.Click += new System.EventHandler(this.Nine_Click);
             // 
+            // checkBox1
+            // 
+            this.checkBox1.AutoSize = true;
+            this.checkBox1.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkBox1.Location = new System.Drawing.Point(-320, -533);
+            this.checkBox1.Name = "checkBox1";
+            this.checkBox1.Size = new System.Drawing.Size(53, 23);
+            this.checkBox1.TabIndex = 5;
+            this.checkBox1.Text = "Day";
+            this.checkBox1.UseVisualStyleBackColor = true;
+            this.checkBox1.CheckedChanged += new System.EventHandler(this.DailyBox_CheckedChanged);
+            this.checkBox1.Click += new System.EventHandler(this.DailyBox_Click);
+            // 
             // am
             // 
             this.am.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
@@ -375,6 +418,36 @@
             this.zero.Text = "0";
             this.zero.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.zero.Click += new System.EventHandler(this.Zero_Click);
+            // 
+            // chart2
+            // 
+            this.chart2.BackColor = System.Drawing.Color.PaleGreen;
+            this.chart2.BackSecondaryColor = System.Drawing.Color.White;
+            this.chart2.BorderlineColor = System.Drawing.Color.DarkRed;
+            this.chart2.BorderlineWidth = 10;
+            chartArea2.AxisX.MaximumAutoSize = 10F;
+            chartArea2.Name = "ChartArea1";
+            this.chart2.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            this.chart2.Legends.Add(legend2);
+            this.chart2.Location = new System.Drawing.Point(-571, -511);
+            this.chart2.Name = "chart2";
+            series2.BackSecondaryColor = System.Drawing.Color.White;
+            series2.BorderColor = System.Drawing.Color.White;
+            series2.BorderWidth = 5;
+            series2.ChartArea = "ChartArea1";
+            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StepLine;
+            series2.Legend = "Legend1";
+            series2.MarkerBorderColor = System.Drawing.Color.Red;
+            series2.MarkerBorderWidth = 50;
+            series2.MarkerColor = System.Drawing.Color.Red;
+            series2.MarkerSize = 10;
+            series2.Name = "Series1";
+            this.chart2.Series.Add(series2);
+            this.chart2.Size = new System.Drawing.Size(1213, 520);
+            this.chart2.TabIndex = 1;
+            this.chart2.Text = "chart1";
+            this.chart2.Click += new System.EventHandler(this.Chart1_Click);
             // 
             // pm
             // 
@@ -472,7 +545,7 @@
             this.label3.AutoSize = true;
             this.label3.BackColor = System.Drawing.Color.RosyBrown;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(1151, 6);
+            this.label3.Location = new System.Drawing.Point(1243, 9);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(25, 24);
             this.label3.TabIndex = 82;
@@ -481,7 +554,7 @@
             // 
             // editmaxY
             // 
-            this.editmaxY.Location = new System.Drawing.Point(992, 25);
+            this.editmaxY.Location = new System.Drawing.Point(102, 56);
             this.editmaxY.Name = "editmaxY";
             this.editmaxY.Size = new System.Drawing.Size(32, 20);
             this.editmaxY.TabIndex = 83;
@@ -491,18 +564,81 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(900, 28);
+            this.label4.Location = new System.Drawing.Point(10, 59);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(86, 13);
             this.label4.TabIndex = 84;
             this.label4.Text = "Axis(Y) Maximum";
+            // 
+            // monthbox
+            // 
+            this.monthbox.AutoSize = true;
+            this.monthbox.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.monthbox.Location = new System.Drawing.Point(156, 74);
+            this.monthbox.Name = "monthbox";
+            this.monthbox.Size = new System.Drawing.Size(68, 23);
+            this.monthbox.TabIndex = 85;
+            this.monthbox.Text = "Month";
+            this.monthbox.UseVisualStyleBackColor = true;
+            this.monthbox.Click += new System.EventHandler(this.Monthbox_Click);
+            // 
+            // groupBox4
+            // 
+            this.groupBox4.Controls.Add(this.label6);
+            this.groupBox4.Controls.Add(this.label5);
+            this.groupBox4.Controls.Add(this.hourbox);
+            this.groupBox4.Controls.Add(this.DayhourBox1);
+            this.groupBox4.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox4.Location = new System.Drawing.Point(260, 26);
+            this.groupBox4.Name = "groupBox4";
+            this.groupBox4.Size = new System.Drawing.Size(250, 58);
+            this.groupBox4.TabIndex = 12;
+            this.groupBox4.TabStop = false;
+            this.groupBox4.Text = "Hour";
+            this.groupBox4.Visible = false;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(161, 25);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(36, 16);
+            this.label6.TabIndex = 13;
+            this.label6.Text = "Hour";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(7, 25);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(31, 16);
+            this.label5.TabIndex = 12;
+            this.label5.Text = "Day";
+            // 
+            // hourbox
+            // 
+            this.hourbox.Location = new System.Drawing.Point(198, 22);
+            this.hourbox.Name = "hourbox";
+            this.hourbox.Size = new System.Drawing.Size(33, 23);
+            this.hourbox.TabIndex = 11;
+            this.hourbox.Click += new System.EventHandler(this.Hourbox_Click);
+            // 
+            // DayhourBox1
+            // 
+            this.DayhourBox1.Location = new System.Drawing.Point(47, 22);
+            this.DayhourBox1.Name = "DayhourBox1";
+            this.DayhourBox1.Size = new System.Drawing.Size(100, 23);
+            this.DayhourBox1.TabIndex = 10;
+            this.DayhourBox1.Click += new System.EventHandler(this.DayhourBox1_Click);
             // 
             // Graph
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.PaleGreen;
-            this.ClientSize = new System.Drawing.Size(1184, 557);
+            this.ClientSize = new System.Drawing.Size(1280, 700);
+            this.Controls.Add(this.groupBox4);
+            this.Controls.Add(this.monthbox);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.editmaxY);
             this.Controls.Add(this.label3);
@@ -525,6 +661,10 @@
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             this.groupBox3.ResumeLayout(false);
+            this.groupBox3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chart2)).EndInit();
+            this.groupBox4.ResumeLayout(false);
+            this.groupBox4.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -542,7 +682,7 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.TextBox hourlytextbox;
+        private System.Windows.Forms.TextBox Daytextbox;
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label one;
@@ -564,5 +704,13 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox editmaxY;
         private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.CheckBox monthbox;
+        private System.Windows.Forms.CheckBox checkBox1;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chart2;
+        private System.Windows.Forms.GroupBox groupBox4;
+        private System.Windows.Forms.TextBox DayhourBox1;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.TextBox hourbox;
     }
 }

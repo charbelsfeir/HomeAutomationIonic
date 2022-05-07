@@ -146,6 +146,7 @@ void displayTime()
 void setup()
 {
   Serial.begin(115200, SERIAL_8O1);
+  analogReadResolution(8);
   // Serial.begin(115200, Serial.Mode_8E1);
   // Serial2.begin(115200, SERIAL_8E2);
 //  Serial2.begin(115200);

@@ -1697,6 +1697,7 @@ namespace Home
                                     WarningMessage = "Daily Alarm for : " + device.name + " has ended for today",
                                 });
                             }
+                            device.ChangeDeviceStatus_DailyAlarm = false;
                             device.dailyalarm.status = false;
                             device.dailyalarm.starttime = new DateTime();
                             device.dailyalarm.startstatus = false;
@@ -1729,6 +1730,7 @@ namespace Home
                         TimeSpan endremaining = endDate - enddaate;
                         if (endremaining.TotalSeconds == 0)
                         {
+                            device.ChangeDeviceStatus_DailyAlarm = false;
                             if (currentElecState == device.dailyalarm.elecstate)
                             {
                                 device.status = device.dailyalarm.endstatus;
@@ -2456,10 +2458,10 @@ namespace Home
             //form.ShowDialog();
             //editdevices = false;
             //editlabelPos = false;
-            //Graph form = new Graph(deviceampers, devices, hourlyGraphs, this);
-            //form.ShowDialog();
-            Productinfo displayform = new Productinfo();
-            displayform.ShowDialog();
+            Graph form = new Graph(deviceampers, devices, hourlyGraphs, this);
+            form.ShowDialog();
+            //Productinfo displayform = new Productinfo();
+            //displayform.ShowDialog();
         }
         [DllImport("user32.dll")]
         static extern bool SetForegroundWindow(IntPtr hWnd);

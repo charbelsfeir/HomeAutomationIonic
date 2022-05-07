@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -84,13 +85,46 @@ namespace Home
             if (mainform.editdevices)
             {
                 mainform.editdevices = false;
+                mainform.editwireless.Visible = true;
+                mainform.editwireless.Text = "Press Save button";
                 Editdevice form = new Editdevice(this, devices, mainform);
                 form.ShowDialog();
                 if (mainform.editlabelPos)
                 {
                     mainform.button2.Visible = true;
-                    mainform.editwireless.Visible = true;
-                    mainform.editwireless.Text = "Press Save button";
+                    
+                }
+                else
+                {
+                    mainform.editwireless.Visible = false;
+                    devices.ForEach(device =>
+                    {
+                        if (device.dawleEnable == false && mainform.currentElecState == ElecStates.Dawle)
+                        {
+                            device.area.areaLabel.Enabled = false;
+                            device.area.areaLabel.Font = new System.Drawing.Font("Times New Roman", 14F, FontStyle.Bold);
+                            device.area.areaLabel.BackColor = Color.FromArgb(5, 0, 0, 0);
+                            device.area.areaLabel.TextAlign = ContentAlignment.MiddleCenter;
+                            device.area.areaLabel.Text = device.name + "\nDisabled";
+                        }
+                        if (device.moteurEnable == false && mainform.currentElecState == ElecStates.Motor)
+                        {
+                            device.area.areaLabel.Enabled = false;
+                            device.area.areaLabel.Font = new System.Drawing.Font("Times New Roman", 14F, FontStyle.Bold);
+                            device.area.areaLabel.BackColor = Color.FromArgb(5, 0, 0, 0);
+                            device.area.areaLabel.TextAlign = ContentAlignment.MiddleCenter;
+                            device.area.areaLabel.Text = device.name + "\nDisabled";
+                        }
+                        if (device.solarEnable == false && mainform.currentElecState == ElecStates.Solar)
+                        {
+                            device.area.areaLabel.Enabled = false;
+                            device.area.areaLabel.Font = new System.Drawing.Font("Times New Roman", 14F, FontStyle.Bold);
+                            device.area.areaLabel.BackColor = Color.FromArgb(5, 0, 0, 0);
+                            device.area.areaLabel.TextAlign = ContentAlignment.MiddleCenter;
+                            device.area.areaLabel.Text = device.name + "\nDisabled";
+                        }
+
+                    });
                 }
             }
         }

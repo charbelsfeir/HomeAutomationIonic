@@ -46,7 +46,7 @@ namespace Home
                     this.Close();
                     logged.isExited = true;
                     process.Kill();
-                    Environment.Exit(1);
+                    //Environment.Exit(1);
                 }
             }
         }
