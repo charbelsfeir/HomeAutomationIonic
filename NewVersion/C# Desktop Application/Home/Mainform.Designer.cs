@@ -706,7 +706,6 @@
             this.closecleanscreen.Size = new System.Drawing.Size(38, 10);
             this.closecleanscreen.TabIndex = 127;
             this.closecleanscreen.Visible = false;
-            this.closecleanscreen.Click += new System.EventHandler(this.Closecleanscreen_Click_1);
             // 
             // Mainform
             // 
@@ -832,7 +831,7 @@
         public System.Windows.Forms.Label label23;
         public System.Windows.Forms.Button button2;
         private System.Windows.Forms.Label minimize;
-        private System.Windows.Forms.Label cleanscreenLabel;
+        public System.Windows.Forms.Label cleanscreenLabel;
         private System.Windows.Forms.Label closecleanscreen;
     }
 }

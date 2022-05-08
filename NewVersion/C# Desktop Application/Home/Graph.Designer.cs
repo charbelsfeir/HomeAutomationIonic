@@ -28,12 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea5 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend5 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series5 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea6 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend6 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series6 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.hourBox1 = new System.Windows.Forms.CheckBox();
             this.button1 = new System.Windows.Forms.Button();
@@ -75,6 +75,7 @@
             this.label5 = new System.Windows.Forms.Label();
             this.hourbox = new System.Windows.Forms.TextBox();
             this.DayhourBox1 = new System.Windows.Forms.TextBox();
+            this.cleanscreenLabel = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -89,41 +90,41 @@
             this.chart1.BackSecondaryColor = System.Drawing.Color.White;
             this.chart1.BorderlineColor = System.Drawing.Color.DarkRed;
             this.chart1.BorderlineWidth = 5;
-            chartArea1.AxisX.MaximumAutoSize = 2F;
-            chartArea1.InnerPlotPosition.Auto = false;
-            chartArea1.InnerPlotPosition.Height = 94.275F;
-            chartArea1.InnerPlotPosition.Width = 80F;
-            chartArea1.InnerPlotPosition.X = 20F;
-            chartArea1.InnerPlotPosition.Y = 2.1F;
-            chartArea1.Name = "ChartArea1";
-            chartArea1.Position.Auto = false;
-            chartArea1.Position.Height = 100F;
-            chartArea1.Position.Width = 100F;
-            this.chart1.ChartAreas.Add(chartArea1);
-            legend1.Enabled = false;
-            legend1.Name = "Legend1";
-            this.chart1.Legends.Add(legend1);
-            this.chart1.Location = new System.Drawing.Point(-278, 90);
+            chartArea5.AxisX.MaximumAutoSize = 3F;
+            chartArea5.InnerPlotPosition.Auto = false;
+            chartArea5.InnerPlotPosition.Height = 94.275F;
+            chartArea5.InnerPlotPosition.Width = 80F;
+            chartArea5.InnerPlotPosition.X = 20F;
+            chartArea5.InnerPlotPosition.Y = 2.1F;
+            chartArea5.Name = "ChartArea1";
+            chartArea5.Position.Auto = false;
+            chartArea5.Position.Height = 100F;
+            chartArea5.Position.Width = 100F;
+            this.chart1.ChartAreas.Add(chartArea5);
+            legend5.Enabled = false;
+            legend5.Name = "Legend1";
+            this.chart1.Legends.Add(legend5);
+            this.chart1.Location = new System.Drawing.Point(-276, 90);
             this.chart1.Name = "chart1";
-            series1.BackSecondaryColor = System.Drawing.Color.White;
-            series1.BorderColor = System.Drawing.Color.White;
-            series1.BorderWidth = 5;
-            series1.ChartArea = "ChartArea1";
-            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StepLine;
-            series1.IsVisibleInLegend = false;
-            series1.Legend = "Legend1";
-            series1.MarkerBorderColor = System.Drawing.Color.Red;
-            series1.MarkerBorderWidth = 50;
-            series1.MarkerColor = System.Drawing.Color.Red;
-            series1.Name = "Series1";
-            series1.SmartLabelStyle.AllowOutsidePlotArea = System.Windows.Forms.DataVisualization.Charting.LabelOutsidePlotAreaStyle.No;
-            series1.SmartLabelStyle.CalloutLineAnchorCapStyle = System.Windows.Forms.DataVisualization.Charting.LineAnchorCapStyle.None;
-            series1.SmartLabelStyle.CalloutLineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.NotSet;
-            series1.SmartLabelStyle.CalloutLineWidth = 0;
-            series1.SmartLabelStyle.CalloutStyle = System.Windows.Forms.DataVisualization.Charting.LabelCalloutStyle.None;
-            series1.SmartLabelStyle.Enabled = false;
-            this.chart1.Series.Add(series1);
-            this.chart1.Size = new System.Drawing.Size(1556, 586);
+            series5.BackSecondaryColor = System.Drawing.Color.White;
+            series5.BorderColor = System.Drawing.Color.White;
+            series5.BorderWidth = 5;
+            series5.ChartArea = "ChartArea1";
+            series5.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StepLine;
+            series5.IsVisibleInLegend = false;
+            series5.Legend = "Legend1";
+            series5.MarkerBorderColor = System.Drawing.Color.Red;
+            series5.MarkerBorderWidth = 50;
+            series5.MarkerColor = System.Drawing.Color.Red;
+            series5.Name = "Series1";
+            series5.SmartLabelStyle.AllowOutsidePlotArea = System.Windows.Forms.DataVisualization.Charting.LabelOutsidePlotAreaStyle.No;
+            series5.SmartLabelStyle.CalloutLineAnchorCapStyle = System.Windows.Forms.DataVisualization.Charting.LineAnchorCapStyle.None;
+            series5.SmartLabelStyle.CalloutLineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.NotSet;
+            series5.SmartLabelStyle.CalloutLineWidth = 0;
+            series5.SmartLabelStyle.CalloutStyle = System.Windows.Forms.DataVisualization.Charting.LabelCalloutStyle.None;
+            series5.SmartLabelStyle.Enabled = false;
+            this.chart1.Series.Add(series5);
+            this.chart1.Size = new System.Drawing.Size(1555, 586);
             this.chart1.TabIndex = 1;
             this.chart1.Text = "chart1";
             this.chart1.Click += new System.EventHandler(this.Chart1_Click);
@@ -425,25 +426,25 @@
             this.chart2.BackSecondaryColor = System.Drawing.Color.White;
             this.chart2.BorderlineColor = System.Drawing.Color.DarkRed;
             this.chart2.BorderlineWidth = 10;
-            chartArea2.AxisX.MaximumAutoSize = 10F;
-            chartArea2.Name = "ChartArea1";
-            this.chart2.ChartAreas.Add(chartArea2);
-            legend2.Name = "Legend1";
-            this.chart2.Legends.Add(legend2);
+            chartArea6.AxisX.MaximumAutoSize = 10F;
+            chartArea6.Name = "ChartArea1";
+            this.chart2.ChartAreas.Add(chartArea6);
+            legend6.Name = "Legend1";
+            this.chart2.Legends.Add(legend6);
             this.chart2.Location = new System.Drawing.Point(-571, -511);
             this.chart2.Name = "chart2";
-            series2.BackSecondaryColor = System.Drawing.Color.White;
-            series2.BorderColor = System.Drawing.Color.White;
-            series2.BorderWidth = 5;
-            series2.ChartArea = "ChartArea1";
-            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StepLine;
-            series2.Legend = "Legend1";
-            series2.MarkerBorderColor = System.Drawing.Color.Red;
-            series2.MarkerBorderWidth = 50;
-            series2.MarkerColor = System.Drawing.Color.Red;
-            series2.MarkerSize = 10;
-            series2.Name = "Series1";
-            this.chart2.Series.Add(series2);
+            series6.BackSecondaryColor = System.Drawing.Color.White;
+            series6.BorderColor = System.Drawing.Color.White;
+            series6.BorderWidth = 5;
+            series6.ChartArea = "ChartArea1";
+            series6.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StepLine;
+            series6.Legend = "Legend1";
+            series6.MarkerBorderColor = System.Drawing.Color.Red;
+            series6.MarkerBorderWidth = 50;
+            series6.MarkerColor = System.Drawing.Color.Red;
+            series6.MarkerSize = 10;
+            series6.Name = "Series1";
+            this.chart2.Series.Add(series6);
             this.chart2.Size = new System.Drawing.Size(1213, 520);
             this.chart2.TabIndex = 1;
             this.chart2.Text = "chart1";
@@ -631,12 +632,23 @@
             this.DayhourBox1.TabIndex = 10;
             this.DayhourBox1.Click += new System.EventHandler(this.DayhourBox1_Click);
             // 
+            // cleanscreenLabel
+            // 
+            this.cleanscreenLabel.BackColor = System.Drawing.Color.White;
+            this.cleanscreenLabel.Location = new System.Drawing.Point(0, 0);
+            this.cleanscreenLabel.Name = "cleanscreenLabel";
+            this.cleanscreenLabel.Size = new System.Drawing.Size(100, 23);
+            this.cleanscreenLabel.TabIndex = 127;
+            this.cleanscreenLabel.Visible = false;
+            //this.cleanscreenLabel.Click += new System.EventHandler(this.CleanscreenLabel/*_Click);*/
+            // 
             // Graph
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.PaleGreen;
             this.ClientSize = new System.Drawing.Size(1280, 700);
+            this.Controls.Add(this.cleanscreenLabel);
             this.Controls.Add(this.groupBox4);
             this.Controls.Add(this.monthbox);
             this.Controls.Add(this.label4);
@@ -712,5 +724,6 @@
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.TextBox hourbox;
+        private System.Windows.Forms.Label cleanscreenLabel;
     }
 }

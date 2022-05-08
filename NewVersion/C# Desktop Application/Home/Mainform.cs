@@ -79,6 +79,8 @@ namespace Home
         public bool StopBackgroundworker = false;
         private bool stopbackgroundSecond = true;
         public bool customBackgroundWorker = false;
+        private Form form;
+        public System.Windows.Forms.Timer Showlabel = new System.Windows.Forms.Timer();
         // ------------------------------------------- GRAPH --------------------------------------------------- //
         private int z;
         private float calculatehourly;
@@ -92,6 +94,7 @@ namespace Home
         // ------------------------------------------- GRAPH --------------------------------------------------- //
         private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
         //private string Load_Save_Path = @""; // my pc
+        
 
         public Mainform()
         {
@@ -102,6 +105,8 @@ namespace Home
             //this.Icon = Properties.Resources.experpng_N2C_icon;
             this.Height = 1024;
             this.Width = 1280;
+            cleanscreenLabel.Size = new System.Drawing.Size(this.Width, this.Height);
+            cleanscreenLabel.Visible = false;
             ReceivedMqttMessage receivedMqttMessage = ProcessMqttMessage;
             ReceivedArduinoMessage receivedArduinoMessage = ProcessArduinoMessage;
             arduinoCommunication = new ArduinoCommunication(receivedArduinoMessage);
@@ -168,6 +173,15 @@ namespace Home
                 alertLevel = NotificaionLevel.WARNING
             };
             mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
+        }
+
+        private void Form_MouseMove(object sender, MouseEventArgs e)
+        {
+            Showlabel.Stop();
+            mousePosition = e.Location;
+            Showlabel.Interval = 60010; // 3 seconds.
+            Showlabel.Tick += Showlabel_Ticks;
+            Showlabel.Start();
         }
 
         private void Minimize_MouseLeave(object sender, EventArgs e)
@@ -315,23 +329,12 @@ namespace Home
             }
             else
             {
-                Settings settingsForm = new Settings(devices, logged, config, this);
-                settingsForm.ShowDialog();
+                 form = new Settings(devices, logged, config, this);
+                form.MouseMove += Form_MouseMove;
+                form.ShowDialog();
             }
         }
-        public void cleanscreen()
-        {
-            cleanscreenLabel.Size = new System.Drawing.Size(1280, 1024);
-            cleanscreenLabel.Visible = true;
-            closecleanscreen.Location = new System.Drawing.Point(1210, 12);
-            closecleanscreen.Visible = true;
-        }
-        private void Closecleanscreen_Click_1(object sender, EventArgs e)
-        {
-            cleanscreenLabel.Visible = false;
-            closecleanscreen.Visible = false;
-
-        }
+       
         public void UpdateSecondaryValues(int heaterTemp, int houseTemp, int waterLevel, int voltage)
         {
             heatertemp.Text = Convert.ToString(heaterTemp);
@@ -521,7 +524,11 @@ namespace Home
 
         private void Mainform_MouseMove(object sender, MouseEventArgs e)
         {
+            Showlabel.Stop();
             mousePosition = e.Location;
+            Showlabel.Interval = 60010; // 3 seconds.
+            Showlabel.Tick += Showlabel_Ticks;
+            Showlabel.Start();
         }
 
 
@@ -763,7 +770,7 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
-                            title = "Over-Load",
+                            title = "Over-Load " + DateTime.Now.ToString(),
                             alertLevel = NotificaionLevel.WARNING
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -775,7 +782,7 @@ namespace Home
                         {
                             datetime = Convert.ToDateTime(DateTime.Now.ToString()),
                             name = deviceToBeTurnedOff.name,
-                            action = "Overload",
+                            action = "Overload " + DateTime.Now.ToString(),
                             value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + TotalAmper + " A",
                             status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
                         });
@@ -825,7 +832,7 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
-                            title = "Over-Load",
+                            title = "Over-Load " + DateTime.Now.ToString(),
                             alertLevel = NotificaionLevel.WARNING
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -928,7 +935,7 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
-                            title = "Over-Load",
+                            title = "Over-Load " + DateTime.Now.ToString(),
                             alertLevel = NotificaionLevel.WARNING
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -991,7 +998,7 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
-                            title = "Over-Load",
+                            title = "Over-Load " + DateTime.Now.ToString(),
                             alertLevel = NotificaionLevel.WARNING
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -1080,7 +1087,7 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
-                            title = "Over-Load",
+                            title = "Over-Load " + DateTime.Now.ToString(),
                             alertLevel = NotificaionLevel.WARNING
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -1143,7 +1150,7 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
-                            title = "Over-Load",
+                            title = "Over-Load " + DateTime.Now.ToString(),
                             alertLevel = NotificaionLevel.WARNING
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -1323,7 +1330,7 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = "Ra7it l Dawle",
-                            title = "Mode Changed",
+                            title = "Mode Changed " + DateTime.Now.ToString(),
                             alertLevel = NotificaionLevel.INFO
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -1337,7 +1344,7 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = "Ra7 l Motor",
-                            title = "Mode Changed",
+                            title = "Mode Changed " + DateTime.Now.ToString(),
                             alertLevel = NotificaionLevel.INFO
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -1448,7 +1455,7 @@ namespace Home
                 NotificationModel notificationModel = new NotificationModel()
                 {
                     content = "Ejit l Dawle",
-                    title = "Mode Changed",
+                    title = "Mode Changed " + DateTime.Now.ToString(),
                     alertLevel = NotificaionLevel.INFO
                 };
                 mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -1487,7 +1494,7 @@ namespace Home
                 NotificationModel notificationModel = new NotificationModel()
                 {
                     content = "Eja L Motor",
-                    title = "Mode Changed",
+                    title = "Mode Changed " + DateTime.Now.ToString(),
                     alertLevel = NotificaionLevel.INFO
                 };
                 mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -1540,9 +1547,14 @@ namespace Home
             devicename.Visible = false;
             timerHideLabel.Stop();
         }
+        public void Showlabel_Ticks(object sender, EventArgs e)
+        {
+            cleanscreenLabel.Visible = true;
+            Debug.WriteLine("SHOW LABEL");
+            Showlabel.Stop();
+        }
         System.Windows.Forms.Timer timerHideLabel = new System.Windows.Forms.Timer();
         System.Windows.Forms.Timer timerHideLabels = new System.Windows.Forms.Timer();
-
         private void btn_click(object sender, EventArgs e)
         {
             if (!editdevices)
@@ -1943,11 +1955,12 @@ namespace Home
                 NotificationModel notificationModel = new NotificationModel()
                 {
                     content = arduinoCommunication.transfererrormessage,
-                    title = "Arduino Error",
+                    title = "Arduino Error " + DateTime.Now.ToString(),
                     alertLevel = NotificaionLevel.ERROR
                 };
                 mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                ErrorForm form = new ErrorForm(this);
+                form = new ErrorForm(this);
+                form.MouseMove += Form_MouseMove;
                 form.ShowDialog();
             }
             else
@@ -2312,9 +2325,9 @@ namespace Home
         {
 
             isEditing = false;
-            ControlP ControlForm = new ControlP(devices, rows);
-
-            ControlForm.ShowDialog();
+            form = new ControlP(devices, rows);
+            form.MouseMove += Form_MouseMove;
+            form.ShowDialog();
             Device dev = devices.Where(device => device.dailyalarm.status == true).FirstOrDefault();
             if (dev != null)
             {
@@ -2329,8 +2342,9 @@ namespace Home
         private void Logsbtn_Click(object sender, MouseEventArgs e)
         {
             isEditing = false;
-            logsform displayform = new logsform(devices, rows, this, deviceampers, hourlyGraphs);
-            displayform.ShowDialog();
+            form = new logsform(devices, rows, this, deviceampers, hourlyGraphs);
+            form.MouseMove += Form_MouseMove;
+            form.ShowDialog();
         }
 
         private void Loginbtn_Click(object sender, MouseEventArgs e)
@@ -2339,8 +2353,10 @@ namespace Home
             if (logged.islogged == false)
             {
                 Process myprocess = Process.Start("C:\\windows\\system32\\osk.exe");
-                Login otherForm = new Login(logged);
-                otherForm.ShowDialog();
+                 form = new Login(logged);
+                form.MouseMove += Form_MouseMove;
+               
+                form.ShowDialog();
                 myprocess.Kill();
             }
             else if (logged.islogged == true)
@@ -2359,15 +2375,17 @@ namespace Home
         private void Displaybtn_Click(object sender, MouseEventArgs e)
         {
             isEditing = false;
-            Displayform displayform = new Displayform(devices, currentElecState, rows, this, config);
-            displayform.ShowDialog();
+             form = new Displayform(devices, currentElecState, rows, this, config);
+            form.MouseMove += Form_MouseMove;
+            form.ShowDialog();
         }
 
         private void Settingsbtn_Click(object sender, MouseEventArgs e)
         {
             isEditing = false;
-            Settings settingsForm = new Settings(devices, logged, config, this);
-            settingsForm.ShowDialog();
+             form = new Settings(devices, logged, config, this);
+            form.MouseMove += Form_MouseMove;
+            form.ShowDialog();
             updatesettings();
         }
 
@@ -2379,15 +2397,16 @@ namespace Home
             NotificationModel notificationModel = new NotificationModel()
             {
                 content = "Test notification",
-                title = "Notification",
+                title = "Notification" + DateTime.Now.ToString(),
                 alertLevel = NotificaionLevel.WARNING
             };
             mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
         }
         private void Exitbtn_Click(object sender, MouseEventArgs e)
         {
-            Exitlogin displayform = new Exitlogin(logged);
-            displayform.ShowDialog();
+             form = new Exitlogin(logged);
+            form.MouseMove += Form_MouseMove;
+            form.ShowDialog();
             if (logged.isExited == true)
             {
                 this.Close();
@@ -2458,10 +2477,11 @@ namespace Home
             //form.ShowDialog();
             //editdevices = false;
             //editlabelPos = false;
-            Graph form = new Graph(deviceampers, devices, hourlyGraphs, this);
+            //Graph form = new Graph(deviceampers, devices, hourlyGraphs, this);
+            //form.ShowDialog();
+             form = new Productinfo();
+            form.MouseMove += Form_MouseMove;
             form.ShowDialog();
-            //Productinfo displayform = new Productinfo();
-            //displayform.ShowDialog();
         }
         [DllImport("user32.dll")]
         static extern bool SetForegroundWindow(IntPtr hWnd);
@@ -2613,14 +2633,16 @@ namespace Home
         private void PictureBox1_Click(object sender, EventArgs e)
         {
             weather();
-            Weatherform formcon = new Weatherform(warnings);
-            formcon.ShowDialog();
+             form = new Weatherform(warnings);
+            form.MouseMove += Form_MouseMove;
+            form.ShowDialog();
             weather();
         }
 
         private void Warninglabel_Click(object sender, EventArgs e)
         {
-            Warningform form = new Warningform(warnings);
+             form = new Warningform(warnings);
+            form.MouseMove += Form_MouseMove;
             form.ShowDialog();
             warnings.Clear();
             warninglabel.Visible = false;
@@ -2628,8 +2650,10 @@ namespace Home
         }
         private void Label23_Click(object sender, EventArgs e)
         {
-            Displayform displayform = new Displayform(devices, currentElecState, rows, this, config);
-            displayform.ShowDialog();
+            form = new Displayform(devices, currentElecState, rows, this, config);
+            form.MouseMove += Form_MouseMove;
+            
+            form.ShowDialog();
         }
 
         private void Minimize_Click(object sender, EventArgs e)
@@ -2638,17 +2662,19 @@ namespace Home
         }
         private void CleanscreenLabel_Click(object sender, EventArgs e)
         {
-
+            cleanscreenLabel.Visible = false;
         }
 
         private void Label2_Click(object sender, EventArgs e)
         {
-            DailyElecLogs form = new DailyElecLogs(this, rows);
+             form = new DailyElecLogs(this, rows);
+            form.MouseMove += Form_MouseMove;
             form.ShowDialog();
         }
         private void Label3_Click(object sender, EventArgs e)
         {
-            DailyElecLogs form = new DailyElecLogs(this, rows);
+             form = new DailyElecLogs(this, rows);
+            form.MouseMove += Form_MouseMove;
             form.ShowDialog();
         }
         private void Label13_Click(object sender, EventArgs e)

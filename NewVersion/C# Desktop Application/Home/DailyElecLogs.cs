@@ -38,7 +38,14 @@ namespace Home
                     DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("s"));
                     if (rowstart >= startdate && rowstart <= enddatetime)
                     {
-                        this.dataGridView1.Rows.Add(row.datetime, row.action, row.value);
+                        if (rowstart.ToString("dd") != DateTime.Now.ToString("dd"))
+                        {
+                            this.dataGridView1.Rows.Add("Yesterday " + row.datetime.ToString("HH:mm:ss"), row.action, row.value);
+                        }
+                        if (rowstart.ToString("dd") == DateTime.Now.ToString("dd"))
+                        {
+                            this.dataGridView1.Rows.Add("Today " + row.datetime.ToString("HH:mm:ss"), row.action, row.value);
+                        }
                     }
                 }
             });
@@ -112,6 +119,8 @@ namespace Home
 
         private void label2_Click(object sender, EventArgs e, List<Logsrow> rows)
         {
+            dataGridView1.Rows.Clear();
+            dataGridView1.Refresh();
             rows.ForEach(row =>
             {
                 if ("Mode Changed" == row.action)
@@ -121,7 +130,14 @@ namespace Home
                     DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("s"));
                     if (rowstart >= startdate && rowstart <= enddatetime)
                     {
-                        this.dataGridView1.Rows.Add(row.datetime, row.action, row.value);
+                        if (rowstart.ToString("dd") != DateTime.Now.ToString("dd"))
+                        {
+                            this.dataGridView1.Rows.Add("Yesterday " + row.datetime.ToString("HH:mm:ss"), row.action, row.value);
+                        }
+                        if (rowstart.ToString("dd") == DateTime.Now.ToString("dd"))
+                        {
+                            this.dataGridView1.Rows.Add("Today " + row.datetime.ToString("HH:mm:ss"), row.action, row.value);
+                        }
                     }
                 }
             });
@@ -143,7 +159,14 @@ namespace Home
                         DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("s"));
                         if (rowstart >= startdate && rowstart <= enddatetime)
                         {
-                            this.dataGridView1.Rows.Add(row.datetime, row.action, row.value);
+                            if (rowstart.ToString("dd") != DateTime.Now.ToString("dd"))
+                            {
+                                this.dataGridView1.Rows.Add("Yesterday " + row.datetime.ToString("HH:mm:ss"), row.action, row.value);
+                            }
+                            if (rowstart.ToString("dd") == DateTime.Now.ToString("dd"))
+                            {
+                                this.dataGridView1.Rows.Add("Today " + row.datetime.ToString("HH:mm:ss"), row.action, row.value);
+                            }
                         }
                     }
                 }
@@ -166,7 +189,14 @@ namespace Home
                         DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("s"));
                         if (rowstart >= startdate && rowstart <= enddatetime)
                         {
-                            this.dataGridView1.Rows.Add(row.datetime, row.action, row.value);
+                            if (rowstart.ToString("dd") != DateTime.Now.ToString("dd"))
+                            {
+                                this.dataGridView1.Rows.Add("Yesterday " + row.datetime.ToString("HH:mm:ss"), row.action, row.value);
+                            }
+                            if (rowstart.ToString("dd") == DateTime.Now.ToString("dd"))
+                            {
+                                this.dataGridView1.Rows.Add("Today " + row.datetime.ToString("HH:mm:ss"), row.action, row.value);
+                            }
                         }
                     }
                 }
@@ -188,7 +218,14 @@ namespace Home
                         DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("s"));
                         if (rowstart >= startdate && rowstart <= enddatetime)
                         {
-                            this.dataGridView1.Rows.Add(row.datetime, row.action, row.value);
+                            if (rowstart.ToString("dd") != DateTime.Now.ToString("dd"))
+                            {
+                                this.dataGridView1.Rows.Add("Yesterday " + row.datetime.ToString("HH:mm:ss"), row.action, row.value);
+                            }
+                            if (rowstart.ToString("dd") == DateTime.Now.ToString("dd"))
+                            {
+                                this.dataGridView1.Rows.Add("Today " + row.datetime.ToString("HH:mm:ss"), row.action, row.value);
+                            }
                         }
                     }
                 }

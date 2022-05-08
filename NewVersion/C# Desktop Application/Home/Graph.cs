@@ -45,8 +45,12 @@ namespace Home
         {
             InitializeComponent();
             this.FormClosing += Graph_FormClosing;
+            this.MouseMove += new MouseEventHandler ((sender,e) => Graph_MouseMove(sender,e,mainform));
+            cleanscreenLabel.Click += new EventHandler((sender, e) => CleanscreenLabel_Click(sender, e, mainform));
             label3.MouseEnter += Label3_MouseEnter;
             label3.MouseLeave += Label3_MouseLeave;
+            cleanscreenLabel.Size = new System.Drawing.Size(this.Width, this.Height);
+            cleanscreenLabel.Visible = false;
             Firsttext.Text = DateTime.Now.ToString("yyyy/MM/dd");
             Secondtext.Text = DateTime.Now.ToString("yyyy/MM/dd");
             Daytextbox.Text = DateTime.Now.ToString("yyyy/MM/dd");
@@ -79,11 +83,36 @@ namespace Home
             objChart.AxisX.ScrollBar.Enabled = true;
             objChart.CursorX.IsUserSelectionEnabled = true;
             objChart.AxisY.Minimum = 0;
-            objChart.AxisY.Maximum = 30;
+            objChart.AxisY.Maximum = 15;
             objChart.AxisX.Minimum = 0;
-            objChart.AxisX.Maximum = 24;
+            newdatetime = DateTime.Now;
+            objChart.AxisX.Maximum = 23.2;
+            chart1.Series.Add(Convert.ToString(newdatetime));
+            chart1.Series[Convert.ToString(newdatetime)].ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StepLine;
+            chart1.Series[Convert.ToString(newdatetime)].Color = Color.Red;
+            chart1.Series[Convert.ToString(newdatetime)].Points.AddXY(x, 0);
             hourboxclicked(deviceampers);
             clickbtn(deviceampers, devices, hourlyGraphs, mainform);
+        }
+        System.Windows.Forms.Timer Showlabel = new System.Windows.Forms.Timer();
+        private void Graph_MouseMove(object sender, MouseEventArgs e,Mainform mainform)
+        {
+            mainform.Showlabel.Stop();
+            Showlabel.Stop();
+            mainform.Showlabel.Interval = 60010; // 3 seconds.
+            mainform.Showlabel.Tick += mainform.Showlabel_Ticks;
+            mainform.Showlabel.Start();
+            //mousePosition = e.Location;
+            Showlabel.Interval = 60010; // 3 seconds.
+            Showlabel.Tick += Showlabel_Ticks;
+            Showlabel.Start();
+        }
+
+        private void Showlabel_Ticks(object sender, EventArgs e)
+        {
+            cleanscreenLabel.Visible = true;
+            Showlabel.Stop();
+
         }
 
         private void Label3_MouseLeave(object sender, EventArgs e)
@@ -258,7 +287,7 @@ namespace Home
             DateTime enddatetime = Convert.ToDateTime(Secondtext.Text);
 
             HourlyGraph hourly = hourlyGraphs.Find(hgraph => hgraph.HdeviceDateTime.ToString("yyyy/MM/dd") == xString && x == Convert.ToInt32(hgraph.HdeviceDateTime.ToString("%d")) && hgraph.HINFO_Name == select_INFO);
-            if (x < 32 && x != x1)
+            if (x < 33 && x != x1)
             {
                 x1 = x;
                 //Debug.WriteLine("okay");
@@ -266,10 +295,6 @@ namespace Home
                 testbool = false;
                 testx2 = false;
                 calculatehourly = 0;
-
-
-
-
                 if (hourly != null)
                 {
                     hourlyGraphs.ForEach(hours =>
@@ -319,7 +344,7 @@ namespace Home
 
             }
 
-            else if (x == x1 && x < 32)
+            else if (x == x1 && x < 33)
             {
                 if (hourly != null)
                 {
@@ -348,7 +373,7 @@ namespace Home
                 newtime = newtime.AddDays(1);
                 xString = newtime.ToString("yyyy/MM/dd");
             }
-            if (x == 31)
+            if (x == 32 )
             {
                 StopBackgroundworkers = true;
                 this.Cursor = Cursors.Default;
@@ -784,6 +809,12 @@ namespace Home
         private void Hourbox_Click(object sender, EventArgs e)
         {
             groupBox3.Visible = true;
+        }
+
+        private void CleanscreenLabel_Click(object sender, EventArgs e,Mainform mainform)
+        {
+            cleanscreenLabel.Visible = false;
+            mainform.cleanscreenLabel.Visible = false;
         }
     }
 }
