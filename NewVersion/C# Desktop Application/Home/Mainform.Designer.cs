@@ -690,7 +690,7 @@
             // 
             // cleanscreenLabel
             // 
-            this.cleanscreenLabel.BackColor = System.Drawing.Color.White;
+            this.cleanscreenLabel.BackColor = System.Drawing.Color.Black;
             this.cleanscreenLabel.Location = new System.Drawing.Point(0, 0);
             this.cleanscreenLabel.Name = "cleanscreenLabel";
             this.cleanscreenLabel.Size = new System.Drawing.Size(100, 23);

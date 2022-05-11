@@ -92,8 +92,8 @@ namespace Home
         private bool NextStep = false;
         private bool info = false;
         // ------------------------------------------- GRAPH --------------------------------------------------- //
-        private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
-        //private string Load_Save_Path = @""; // my pc
+        //private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
+        private string Load_Save_Path = @""; // my pc
         
 
         public Mainform()
@@ -403,6 +403,10 @@ namespace Home
                             {
                                 //Debug.WriteLine("with washer " + device.deviceid);
                                 totalCurrentConsumed += receivedMessage.Current[device.deviceid];
+                            }
+                            else if(device.deviceid == 0)
+                            {
+                                Debug.WriteLine("Device current : "+device.current);
                             }
                             if (IsHandleCreated)
                                 BeginInvoke(new Action(() =>

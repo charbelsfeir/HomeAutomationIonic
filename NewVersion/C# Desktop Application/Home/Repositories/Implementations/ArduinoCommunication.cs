@@ -17,8 +17,8 @@ namespace Home.Repositories.Implementations
 
         private const string VID = "2341";
         private const string PID = "003D";
-        private const string DID = "55736313337351110112"; // using to test
-        //private const string DID = "55838323935351503240";// main one 
+        //private const string DID = "55736313337351110112"; // using to test
+        private const string DID = "55838323935351503240";// main one 
         private ReceivedArduinoMessage callback;
         private delegate void ProcessMessage(string message);
         public string transfererrormessage;
