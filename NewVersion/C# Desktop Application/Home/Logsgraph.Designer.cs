@@ -85,6 +85,7 @@
             this.dataGridViewTextBoxColumn7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label4 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.colorcombobox = new System.Windows.Forms.ComboBox();
             this.button3 = new System.Windows.Forms.Button();
             this.nametextbox = new System.Windows.Forms.ComboBox();
             this.button2 = new System.Windows.Forms.Button();
@@ -92,7 +93,7 @@
             this.label9 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
+            this.actionCombobox = new System.Windows.Forms.ComboBox();
             this.label6 = new System.Windows.Forms.Label();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.label5 = new System.Windows.Forms.Label();
@@ -103,7 +104,7 @@
             this.timebox = new System.Windows.Forms.CheckBox();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.todaylogs = new System.Windows.Forms.CheckBox();
-            this.colorcombobox = new System.Windows.Forms.ComboBox();
+            this.cleanscreenLabel = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.tabControl1.SuspendLayout();
             this.logspage.SuspendLayout();
@@ -778,7 +779,7 @@
             this.groupBox1.Controls.Add(this.label9);
             this.groupBox1.Controls.Add(this.label7);
             this.groupBox1.Controls.Add(this.label12);
-            this.groupBox1.Controls.Add(this.comboBox2);
+            this.groupBox1.Controls.Add(this.actionCombobox);
             this.groupBox1.Controls.Add(this.label6);
             this.groupBox1.Controls.Add(this.comboBox1);
             this.groupBox1.Controls.Add(this.label5);
@@ -789,6 +790,15 @@
             this.groupBox1.TabIndex = 65;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Logs";
+            // 
+            // colorcombobox
+            // 
+            this.colorcombobox.FormattingEnabled = true;
+            this.colorcombobox.Location = new System.Drawing.Point(70, 163);
+            this.colorcombobox.Name = "colorcombobox";
+            this.colorcombobox.Size = new System.Drawing.Size(126, 23);
+            this.colorcombobox.TabIndex = 74;
+            this.colorcombobox.Click += new System.EventHandler(this.Colorcombobox_Click);
             // 
             // button3
             // 
@@ -869,11 +879,11 @@
             this.label12.TabIndex = 0;
             this.label12.Text = "C Name";
             // 
-            // comboBox2
+            // actionCombobox
             // 
-            this.comboBox2.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Items.AddRange(new object[] {
+            this.actionCombobox.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.actionCombobox.FormattingEnabled = true;
+            this.actionCombobox.Items.AddRange(new object[] {
             "Alarm",
             "Overload",
             "Timer",
@@ -883,12 +893,13 @@
             "Mode Changed",
             "Status Changed",
             "Daily Alarm",
+            "Restarted",
             "All"});
-            this.comboBox2.Location = new System.Drawing.Point(75, 59);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(121, 23);
-            this.comboBox2.TabIndex = 3;
-            this.comboBox2.SelectedIndexChanged += new System.EventHandler(this.ComboBox2_SelectedIndexChanged);
+            this.actionCombobox.Location = new System.Drawing.Point(75, 59);
+            this.actionCombobox.Name = "actionCombobox";
+            this.actionCombobox.Size = new System.Drawing.Size(121, 23);
+            this.actionCombobox.TabIndex = 3;
+            this.actionCombobox.SelectedIndexChanged += new System.EventHandler(this.ComboBox2_SelectedIndexChanged);
             // 
             // label6
             // 
@@ -988,14 +999,14 @@
             this.todaylogs.Text = "Logs of today";
             this.todaylogs.UseVisualStyleBackColor = true;
             // 
-            // colorcombobox
+            // cleanscreenLabel
             // 
-            this.colorcombobox.FormattingEnabled = true;
-            this.colorcombobox.Location = new System.Drawing.Point(70, 163);
-            this.colorcombobox.Name = "colorcombobox";
-            this.colorcombobox.Size = new System.Drawing.Size(126, 23);
-            this.colorcombobox.TabIndex = 74;
-            this.colorcombobox.Click += new System.EventHandler(this.Colorcombobox_Click);
+            this.cleanscreenLabel.BackColor = System.Drawing.Color.Black;
+            this.cleanscreenLabel.Location = new System.Drawing.Point(0, 0);
+            this.cleanscreenLabel.Name = "cleanscreenLabel";
+            this.cleanscreenLabel.Size = new System.Drawing.Size(100, 23);
+            this.cleanscreenLabel.TabIndex = 128;
+            this.cleanscreenLabel.Visible = false;
             // 
             // logsform
             // 
@@ -1003,6 +1014,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(811, 456);
             this.ControlBox = false;
+            this.Controls.Add(this.cleanscreenLabel);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.todaylogs);
             this.Controls.Add(this.timebox);
@@ -1050,7 +1062,7 @@
         private System.Windows.Forms.ComboBox comboBox1;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Button cancellog;
-        private System.Windows.Forms.ComboBox comboBox2;
+        private System.Windows.Forms.ComboBox actionCombobox;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Label label9;
@@ -1108,5 +1120,6 @@
         private System.Windows.Forms.ComboBox nametextbox;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.ComboBox colorcombobox;
+        private System.Windows.Forms.Label cleanscreenLabel;
     }
 }

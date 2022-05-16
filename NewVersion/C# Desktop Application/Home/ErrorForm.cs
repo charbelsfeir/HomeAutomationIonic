@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Diagnostics;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Text;
@@ -24,9 +25,11 @@ namespace Home
         private HttpClient client = new HttpClient();
         private readonly BackgroundWorker updatetime = new BackgroundWorker();
         private bool isClosing = false;
-        public ErrorForm(Mainform mainform)
+        private List<Logsrow> rows;
+        public ErrorForm(Mainform mainform,List<Logsrow> logsrows)
         {
             InitializeComponent();
+            this.rows = logsrows;
             delgateupdatedatetime = new UpdateCountdownFuncSecond(Updatedatetime);
             updatetime.DoWork += new DoWorkEventHandler(updatetime_BgWorker);
             object[] datetimeparameters = new object[] { mainform, isClosing };
@@ -79,39 +82,45 @@ namespace Home
                 }
                 if(mainform.TransferErrormsg != null)
                 {
-
                     mainform.weather();
                 }
                 if (mainform.arduinoCommunication.isConnected() && mainform.TransferErrormsg == null)
                 {
-
-                    // mainform.arduinoCommunication.openConnection();
-                    //Mainform form = new Mainform();
                     weather(mainform);
                     mainform.Visible = false;
                     mainform.Show();
+                    saveLogs();
                     this.Close();
                     appReloader();
-                    //if (mainform.TransferErrormsg == null)
-                    //{
-                    //    mainform.Visible = false;
-                    //    mainform.ShowDialog();
-                    //    this.Close();
-                    //}
                 }
-
             }
-            //  Debug.WriteLine("worked");
+        }
+        private void saveLogs()
+        {
+            if (rows == null)
+            {
+                rows = new List<Logsrow>();
+            }
+            rows.Add(new Logsrow()
+            {
+                datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                name = "Application",
+                action = "Restarted",
+                value = "",
+                status = ""
+            });
+            string strResulatJson = JsonConvert.SerializeObject(rows);
+            File.WriteAllText("D:\\shared\\C# Desktop Application\\LogsRows.json", strResulatJson);
         }
         public static void appReloader()
         {
             //Start a new instance of the current program
             Process.Start(Application.ExecutablePath);
-
             //close the current application process
             Process.GetCurrentProcess().Close();
             Process.GetCurrentProcess().Kill();
         }
+        
         private async void weather(Mainform mainform)
         {
             HttpResponseMessage response = await client.GetAsync("https://api.weatherapi.com/v1/forecast.json?key=8510e874ebb4400db9a203331220102&q=Lebanon&days=6&aqi=no&alerts=no");

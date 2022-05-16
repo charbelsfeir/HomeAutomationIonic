@@ -164,7 +164,7 @@ void setup()
   matrix.setTextColor(colors[0]);
   setDate(9, 4, 2022);
   setTime(11, 22);
-  createAmmeters(50.1);
+  createAmmeters(33.1);
 }
 
 void loop()

@@ -32,6 +32,7 @@ namespace Home.Repositories.Implementations
         private const string NotificationTopic = "stat/notification";
         private MqttClient mqttClient;
         private ReceivedMqttMessage callback;
+        public bool MqqtIsConnected = false;
 
         public MqttCommunication(ReceivedMqttMessage callback, int port = 1883, string broker = "192.168.16.170")
         {
@@ -50,9 +51,11 @@ namespace Home.Repositories.Implementations
             try
             {
                 mqttClient.Connect(clientid);
+                MqqtIsConnected = true;
             }
             catch(Exception ex)
             {
+                MqqtIsConnected = false;
                 Debug.WriteLine("wiresless not connected : "+ex.Message);
             }
             mqttClient.MqttMsgPublishReceived += MqttClient_MqttMsgPublishReceived;

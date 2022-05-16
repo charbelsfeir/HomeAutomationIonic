@@ -46,7 +46,7 @@ namespace InverterControlGUI
                 }
                 catch(Exception ex)
                 {
-                    MessageBox.Show(ex.Message);
+                    MessageBox.Show("Error 002" + ex.Message);
                 }
             }
         }
@@ -60,7 +60,7 @@ namespace InverterControlGUI
             }
             catch(Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show("Error 003" + ex.Message);
             }
         }
 
@@ -123,7 +123,7 @@ namespace InverterControlGUI
 
             }
             MessageBox.Show(Convert.ToInt32(MainWindow.ComputeCrc(Encoding.ASCII.GetBytes(message))).ToString());
-            hexOutput += "\x0D";
+            hexOutput += "x0D";
             MessageBox.Show(hexOutput);
             serialPort.Write(hexOutput);
         }
@@ -135,16 +135,17 @@ namespace InverterControlGUI
 
         private void btnSendMessage_Click(object sender, RoutedEventArgs e)
         {
-            if(txtMessage.Text.Length>0)
+            //serialPort.Write("QPIGS");
+            if (txtMessage.Text.Length>0)
             {
                 try
                 {
                     sendMessage(txtMessage.Text);
-
+                   
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
-                    MessageBox.Show(ex.Message);
+                    MessageBox.Show("Error 001 "+ex.Message);
                 }
             }
         }

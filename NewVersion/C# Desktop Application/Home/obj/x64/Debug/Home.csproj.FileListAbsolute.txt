@@ -104,3 +104,4 @@ C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Deskt
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\bin\x64\Debug\LiveCharts.Wpf.xml
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.Editdevice.resources
 C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.ConfirmSave.resources
+C:\Users\Jadro\Documents\New folder (2)\HomeAutomationServer\NewVersion\C# Desktop Application\Home\obj\x64\Debug\Home.LoadApplication.resources

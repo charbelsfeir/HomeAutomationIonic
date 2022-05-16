@@ -28,6 +28,10 @@ namespace Home
             clickbtn1(deviceampers, devices, hourlyGraphs, mainform);
             groupBox3.Visible = false;
             this.FormClosing += Logsgraph_FormClosing;
+            cleanscreenLabel.Click += new EventHandler((sender, e) => CleanscreenLabel_Click(sender, e, mainform));
+            this.tabControl1.MouseMove +=new MouseEventHandler((sender,e) => TabControl1_MouseMove(sender,e,mainform));
+            cleanscreenLabel.Size = new System.Drawing.Size(this.Width, this.Height);
+            cleanscreenLabel.Visible = false;
             applyclicked(devices, rows, mainform);
             dataGridView2.Visible = true;
             backgroundWorker1.WorkerSupportsCancellation = true;
@@ -41,6 +45,7 @@ namespace Home
 
             comboBox1.Items.AddRange(ItemObject);
             comboBox1.Items.Add("Mode");
+            comboBox1.Items.Add("Application");
             comboBox1.Items.Add("All");
             nametextbox.Items.AddRange(ItemObject);
             nametextbox.Items.Add("Alarm");
@@ -57,6 +62,26 @@ namespace Home
             progresspercen.Visible = false;
             progressBar1.Visible = false;
             dataGridView3.Visible = true;
+        }
+        System.Windows.Forms.Timer Showlabel = new System.Windows.Forms.Timer();
+
+        private void TabControl1_MouseMove(object sender, MouseEventArgs e,Mainform mainform)
+        {
+            mainform.Showlabel.Stop();
+            Showlabel.Stop();
+            mainform.Showlabel.Interval = 60010; // 3 seconds.
+            mainform.Showlabel.Tick += mainform.Showlabel_Ticks;
+            mainform.Showlabel.Start();
+            //mousePosition = e.Location;
+            Showlabel.Interval = 60010; // 3 seconds.
+            Showlabel.Tick += Showlabel_Ticks;
+            Showlabel.Start();
+        }
+        private void Showlabel_Ticks(object sender, EventArgs e)
+        {
+            cleanscreenLabel.Visible = true;
+            Showlabel.Stop();
+
         }
         private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e, Mainform mainform)
         {
@@ -207,7 +232,7 @@ namespace Home
             if (clicked == false)
             {
                 var combotwo = comboBox1.FindStringExact(comboBox1.Text);
-                var combothree = comboBox2.FindStringExact(comboBox2.Text);
+                var combothree = actionCombobox.FindStringExact(actionCombobox.Text);
                 if (combotwo > -1)
                 {
                     label9.Hide();
@@ -230,7 +255,7 @@ namespace Home
                         {
                             if (comboBox1.Text == "All")
                             {
-                                if (comboBox2.Text == "All")
+                                if (actionCombobox.Text == "All")
                                 {
                                     if (timebox.Checked == true)
                                     {
@@ -257,7 +282,7 @@ namespace Home
                                         this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                     }
                                 }
-                                else if (comboBox2.Text == row.action)
+                                else if (actionCombobox.Text == row.action)
                                 {
                                     if (timebox.Checked == true)
                                     {
@@ -294,11 +319,11 @@ namespace Home
                                     DateTime enddatetime = Convert.ToDateTime(endtime.Text);
                                     if (row.datetime >= startdatetime && row.datetime <= enddatetime)
                                     {
-                                        if (comboBox2.Text == row.action)
+                                        if (actionCombobox.Text == row.action)
                                         {
                                             this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                         }
-                                        else if (comboBox2.Text == "All")
+                                        else if (actionCombobox.Text == "All")
                                         {
                                             this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                         }
@@ -312,11 +337,11 @@ namespace Home
                                     DateTime rowstart = Convert.ToDateTime(row.datetime.ToString("s"));
                                     if (rowstart >= startdate && rowstart <= enddatetime)
                                     {
-                                        if (comboBox2.Text == row.action)
+                                        if (actionCombobox.Text == row.action)
                                         {
                                             this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                         }
-                                        else if (comboBox2.Text == "All")
+                                        else if (actionCombobox.Text == "All")
                                         {
                                             this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                         }
@@ -324,11 +349,11 @@ namespace Home
                                 }
                                 else
                                 {
-                                    if (comboBox2.Text == row.action)
+                                    if (actionCombobox.Text == row.action)
                                     {
                                         this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                     }
-                                    else if (comboBox2.Text == "All")
+                                    else if (actionCombobox.Text == "All")
                                     {
                                         this.dataGridView2.Rows.Add(row.datetime, row.name, row.action, row.value, row.status);
                                     }
@@ -367,9 +392,9 @@ namespace Home
             {
                 comboboxstring += comboBox1.GetItemText(comboBox1.Items[i]);
             }
-            for (int x = 0; x <= comboBox2.Items.Count - 1; x++)
+            for (int x = 0; x <= actionCombobox.Items.Count - 1; x++)
             {
-                comboboxstring += comboBox2.GetItemText(comboBox2.Items[x]);
+                comboboxstring += actionCombobox.GetItemText(actionCombobox.Items[x]);
             }
             foreach (DataGridViewRow rowdata in dataGridView2.Rows)
             {
@@ -608,6 +633,12 @@ namespace Home
         private void Colorcombobox_Click(object sender, EventArgs e)
         {
             Process.Start("C:\\windows\\system32\\osk.exe");
+        }
+
+        private void CleanscreenLabel_Click(object sender, EventArgs e,Mainform mainform)
+        {
+            cleanscreenLabel.Visible = false;
+            mainform.cleanscreenLabel.Visible = false;
         }
     }
 }

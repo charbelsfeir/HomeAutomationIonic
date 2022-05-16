@@ -81,6 +81,7 @@ namespace Home
         public bool customBackgroundWorker = false;
         private Form form;
         public System.Windows.Forms.Timer Showlabel = new System.Windows.Forms.Timer();
+        public bool LoadFrormRunning = true;
         // ------------------------------------------- GRAPH --------------------------------------------------- //
         private int z;
         private float calculatehourly;
@@ -92,8 +93,8 @@ namespace Home
         private bool NextStep = false;
         private bool info = false;
         // ------------------------------------------- GRAPH --------------------------------------------------- //
-        //private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
-        private string Load_Save_Path = @""; // my pc
+        private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
+        //private string Load_Save_Path = @""; // my pc
         
 
         public Mainform()
@@ -178,6 +179,7 @@ namespace Home
         private void Form_MouseMove(object sender, MouseEventArgs e)
         {
             Showlabel.Stop();
+            cleanscreenLabel.Visible = false;
             mousePosition = e.Location;
             Showlabel.Interval = 60010; // 3 seconds.
             Showlabel.Tick += Showlabel_Ticks;
@@ -200,6 +202,7 @@ namespace Home
             int ymin;
             int newXmax;
             int newYmax;
+            Showlabel.Stop();
             if (editlabelPos)
             {
                 devices[editdeviceID].area.areaLabel.Location = new System.Drawing.Point(mousePosition.X, mousePosition.Y);
@@ -326,6 +329,9 @@ namespace Home
                 string configStr = File.ReadAllText(Load_Save_Path + "Config.json");
                 config = JsonConvert.DeserializeObject<Config>(configStr);
 
+                form = new LoadApplication(this);
+                form.ShowDialog();
+
             }
             else
             {
@@ -404,10 +410,10 @@ namespace Home
                                 //Debug.WriteLine("with washer " + device.deviceid);
                                 totalCurrentConsumed += receivedMessage.Current[device.deviceid];
                             }
-                            else if(device.deviceid == 0)
-                            {
-                                Debug.WriteLine("Device current : "+device.current);
-                            }
+                            //else if(device.deviceid == 0)
+                            //{
+                            //    Debug.WriteLine("Device current : "+device.current + " status : " + device.status);
+                            //}
                             if (IsHandleCreated)
                                 BeginInvoke(new Action(() =>
                                 {
@@ -755,12 +761,24 @@ namespace Home
                 if (deviceToBeTurnedOff.deviceid < 8 && refrigeratorTimerIsUp && deviceToBeTurnedOff.deviceid > 1)
                 {
                     refrigeratorTimerIsUp = false;
-
                 }
                 if (deviceToBeTurnedOff.deviceid == 8 || deviceToBeTurnedOff.deviceid == 1)
                 {
                     if (refrigeratorTimerIsUp)
                     {
+                        if (rows == null)
+                        {
+                            rows = new List<Logsrow>();
+                        }
+                        rows.Add(new Logsrow()
+                        {
+                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                            name = deviceToBeTurnedOff.name,
+                            action = "Overload " + DateTime.Now.ToString(),
+                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + TotalAmper + " A",
+                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
+                        });
+                        Save_Rows();
                         deviceToBeTurnedOff.status = false;
                         deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
                         deviceToBeTurnedOff.area.areaLabel.Enabled = false;
@@ -778,19 +796,6 @@ namespace Home
                             alertLevel = NotificaionLevel.WARNING
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                        if (rows == null)
-                        {
-                            rows = new List<Logsrow>();
-                        }
-                        rows.Add(new Logsrow()
-                        {
-                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                            name = deviceToBeTurnedOff.name,
-                            action = "Overload " + DateTime.Now.ToString(),
-                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + TotalAmper + " A",
-                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
-                        });
-                        Save_Rows();
                         Overload_Audio(deviceToBeTurnedOff);
                         if (overloadlogs == null)
                         {
@@ -809,7 +814,7 @@ namespace Home
                             }
                         });
                         Save_OverLoad_logs();
-                        deviceToBeTurnedOff.current = 0;
+                        //deviceToBeTurnedOff.current = 0;
                     }
                     else if (!isRefrigeratorTimerOn)
                     {
@@ -823,6 +828,20 @@ namespace Home
                 {
                     if (otherTimerisUp && devicetoberturnedoff_ID == deviceToBeTurnedOff.deviceid)
                     {
+
+                        if (rows == null)
+                        {
+                            rows = new List<Logsrow>();
+                        }
+                        rows.Add(new Logsrow()
+                        {
+                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                            name = deviceToBeTurnedOff.name,
+                            action = "Overload",
+                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + TotalAmper + " A",
+                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
+                        });
+                        Save_Rows();
                         deviceToBeTurnedOff.status = false;
                         deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
                         deviceToBeTurnedOff.area.areaLabel.Enabled = false;
@@ -840,19 +859,7 @@ namespace Home
                             alertLevel = NotificaionLevel.WARNING
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                        if (rows == null)
-                        {
-                            rows = new List<Logsrow>();
-                        }
-                        rows.Add(new Logsrow()
-                        {
-                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                            name = deviceToBeTurnedOff.name,
-                            action = "Overload",
-                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + TotalAmper + " A",
-                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
-                        });
-                        Save_Rows();
+                        
                         Overload_Audio(deviceToBeTurnedOff);
                         if (overloadlogs == null)
                         {
@@ -872,14 +879,14 @@ namespace Home
                         });
                         Save_OverLoad_logs();
 
-                        deviceToBeTurnedOff.current = 0;
+                        //deviceToBeTurnedOff.current = 0;
 
                     }
                     else if (!isOtherTimerOn && !otherTimerisUp)
                     {
                         isOtherTimerOn = true;
                         devicetoberturnedoff_ID = deviceToBeTurnedOff.deviceid;
-                        timerHideLabels.Interval = 2000; // 3 seconds.
+                        timerHideLabels.Interval = 3000; // 3 seconds.
                         timerHideLabels.Tick += TimerTurnoff_Tick;
                         timerHideLabels.Start();
                     }
@@ -927,6 +934,19 @@ namespace Home
                 {
                     if (refrigeratorTimerIsUp)
                     {
+                        if (rows == null)
+                        {
+                            rows = new List<Logsrow>();
+                        }
+                        rows.Add(new Logsrow()
+                        {
+                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                            name = deviceToBeTurnedOff.name,
+                            action = "Overload",
+                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + TotalAmper + " A",
+                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
+                        });
+                        Save_Rows();
                         deviceToBeTurnedOff.status = false;
                         deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
                         deviceToBeTurnedOff.area.areaLabel.Enabled = false;
@@ -943,19 +963,7 @@ namespace Home
                             alertLevel = NotificaionLevel.WARNING
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                        if (rows == null)
-                        {
-                            rows = new List<Logsrow>();
-                        }
-                        rows.Add(new Logsrow()
-                        {
-                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                            name = deviceToBeTurnedOff.name,
-                            action = "Overload",
-                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + TotalAmper + " A",
-                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
-                        });
-                        Save_Rows();
+                        
                         Overload_Audio(deviceToBeTurnedOff);
                         if (overloadlogs == null)
                         {
@@ -989,6 +997,19 @@ namespace Home
                 {
                     if (otherTimerisUp && devicetoberturnedoff_ID == deviceToBeTurnedOff.deviceid)
                     {
+                        if (rows == null)
+                        {
+                            rows = new List<Logsrow>();
+                        }
+                        rows.Add(new Logsrow()
+                        {
+                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                            name = deviceToBeTurnedOff.name,
+                            action = "Overload",
+                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + TotalAmper + " A",
+                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
+                        });
+                        Save_Rows();
                         deviceToBeTurnedOff.status = false;
                         deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
                         deviceToBeTurnedOff.area.areaLabel.Enabled = false;
@@ -1006,19 +1027,7 @@ namespace Home
                             alertLevel = NotificaionLevel.WARNING
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                        if (rows == null)
-                        {
-                            rows = new List<Logsrow>();
-                        }
-                        rows.Add(new Logsrow()
-                        {
-                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                            name = deviceToBeTurnedOff.name,
-                            action = "Overload",
-                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + TotalAmper + " A",
-                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
-                        });
-                        Save_Rows();
+                        
                         Overload_Audio(deviceToBeTurnedOff);
                         if (overloadlogs == null)
                         {
@@ -1044,7 +1053,7 @@ namespace Home
                     {
                         isOtherTimerOn = true;
                         devicetoberturnedoff_ID = deviceToBeTurnedOff.deviceid;
-                        timerHideLabels.Interval = 2000; // 3 seconds.
+                        timerHideLabels.Interval = 3000; // 3 seconds.
                         timerHideLabels.Tick += TimerTurnoff_Tick;
                         timerHideLabels.Start();
                     }
@@ -1079,6 +1088,19 @@ namespace Home
                 {
                     if (refrigeratorTimerIsUp)
                     {
+                        if (rows == null)
+                        {
+                            rows = new List<Logsrow>();
+                        }
+                        rows.Add(new Logsrow()
+                        {
+                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                            name = deviceToBeTurnedOff.name,
+                            action = "Overload",
+                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + TotalAmper + " A",
+                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
+                        });
+                        Save_Rows();
                         deviceToBeTurnedOff.status = false;
                         deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
                         deviceToBeTurnedOff.area.areaLabel.Enabled = false;
@@ -1095,19 +1117,7 @@ namespace Home
                             alertLevel = NotificaionLevel.WARNING
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                        if (rows == null)
-                        {
-                            rows = new List<Logsrow>();
-                        }
-                        rows.Add(new Logsrow()
-                        {
-                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                            name = deviceToBeTurnedOff.name,
-                            action = "Overload",
-                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + TotalAmper + " A",
-                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
-                        });
-                        Save_Rows();
+                        
                         Overload_Audio(deviceToBeTurnedOff);
                         if (overloadlogs == null)
                         {
@@ -1136,11 +1146,23 @@ namespace Home
                         timerHideLabel.Start();
                     }
                 }
-
                 else
                 {
                     if (otherTimerisUp && devicetoberturnedoff_ID == deviceToBeTurnedOff.deviceid)
                     {
+                        if (rows == null)
+                        {
+                            rows = new List<Logsrow>();
+                        }
+                        rows.Add(new Logsrow()
+                        {
+                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                            name = deviceToBeTurnedOff.name,
+                            action = "Overload",
+                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + TotalAmper + " A",
+                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
+                        });
+                        Save_Rows();
                         deviceToBeTurnedOff.status = false;
                         deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
                         deviceToBeTurnedOff.area.areaLabel.Enabled = false;
@@ -1158,19 +1180,7 @@ namespace Home
                             alertLevel = NotificaionLevel.WARNING
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                        if (rows == null)
-                        {
-                            rows = new List<Logsrow>();
-                        }
-                        rows.Add(new Logsrow()
-                        {
-                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                            name = deviceToBeTurnedOff.name,
-                            action = "Overload",
-                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + TotalAmper + " A",
-                            status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
-                        });
-                        Save_Rows();
+                        
                         Overload_Audio(deviceToBeTurnedOff);
                         if (overloadlogs == null)
                         {
@@ -1195,7 +1205,7 @@ namespace Home
                     {
                         isOtherTimerOn = true;
                         devicetoberturnedoff_ID = deviceToBeTurnedOff.deviceid;
-                        timerHideLabels.Interval = 2000; // 3 seconds.
+                        timerHideLabels.Interval = 3000; // 3 seconds.
                         timerHideLabels.Tick += TimerTurnoff_Tick;
                         timerHideLabels.Start();
                     }
@@ -1943,8 +1953,6 @@ namespace Home
         {
             label12.Text = DateTime.Now.ToString();
             CheckElecState();
-
-
             if (warnings != null)
                 if (warnings.Count > 0)
                 {
@@ -1952,7 +1960,7 @@ namespace Home
                     warningNumber.Visible = true;
                     warninglabel.Visible = true;
                 }
-            if (arduinoCommunication.transfererrormessage != null && checkform == true)
+            if (arduinoCommunication.transfererrormessage != null && checkform == true && LoadFrormRunning == false)
             {
                 //txtVoltage.Text = "-1";
                 checkform = false;
@@ -1963,7 +1971,7 @@ namespace Home
                     alertLevel = NotificaionLevel.ERROR
                 };
                 mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                form = new ErrorForm(this);
+                form = new ErrorForm(this,rows);
                 form.MouseMove += Form_MouseMove;
                 form.ShowDialog();
             }
@@ -2221,7 +2229,7 @@ namespace Home
                     else if (receivedMessage.HeaterTemp < config.HeaterTempLimit)
                         isHeaterTempReachedLimit = false;
                 }
-                Thread.Sleep(500);
+                Thread.Sleep(450);
             }
         }
 
@@ -2483,6 +2491,7 @@ namespace Home
             //editlabelPos = false;
             //Graph form = new Graph(deviceampers, devices, hourlyGraphs, this);
             //form.ShowDialog();
+            Showlabel.Stop();
              form = new Productinfo();
             form.MouseMove += Form_MouseMove;
             form.ShowDialog();
@@ -2545,6 +2554,7 @@ namespace Home
         {
 
             editlabelPos = false;
+            Showlabel.Stop();
             devices.ForEach(device =>
             {
                 if (device.dawleEnable == false && currentElecState == ElecStates.Dawle)
@@ -2595,6 +2605,7 @@ namespace Home
         private void Button1_Click(object sender, EventArgs e, Process process)
         {
             process.StartInfo.FileName = ("C:\\Program Files (x86)\\Eye4\\SuperIPCam.exe");
+            Showlabel.Stop();
             if (processCheck == false)
             {
                 process.StartInfo.WindowStyle = ProcessWindowStyle.Normal;
@@ -2637,7 +2648,8 @@ namespace Home
         private void PictureBox1_Click(object sender, EventArgs e)
         {
             weather();
-             form = new Weatherform(warnings);
+            Showlabel.Stop();
+            form = new Weatherform(warnings);
             form.MouseMove += Form_MouseMove;
             form.ShowDialog();
             weather();
@@ -2645,7 +2657,8 @@ namespace Home
 
         private void Warninglabel_Click(object sender, EventArgs e)
         {
-             form = new Warningform(warnings);
+            Showlabel.Stop();
+            form = new Warningform(warnings);
             form.MouseMove += Form_MouseMove;
             form.ShowDialog();
             warnings.Clear();
@@ -2654,6 +2667,7 @@ namespace Home
         }
         private void Label23_Click(object sender, EventArgs e)
         {
+            Showlabel.Stop();
             form = new Displayform(devices, currentElecState, rows, this, config);
             form.MouseMove += Form_MouseMove;
             
@@ -2662,6 +2676,7 @@ namespace Home
 
         private void Minimize_Click(object sender, EventArgs e)
         {
+            Showlabel.Stop();
             this.WindowState = FormWindowState.Minimized;
         }
         private void CleanscreenLabel_Click(object sender, EventArgs e)
@@ -2671,13 +2686,15 @@ namespace Home
 
         private void Label2_Click(object sender, EventArgs e)
         {
-             form = new DailyElecLogs(this, rows);
+            Showlabel.Stop();
+            form = new DailyElecLogs(this, rows);
             form.MouseMove += Form_MouseMove;
             form.ShowDialog();
         }
         private void Label3_Click(object sender, EventArgs e)
         {
-             form = new DailyElecLogs(this, rows);
+            Showlabel.Stop();
+            form = new DailyElecLogs(this, rows);
             form.MouseMove += Form_MouseMove;
             form.ShowDialog();
         }
