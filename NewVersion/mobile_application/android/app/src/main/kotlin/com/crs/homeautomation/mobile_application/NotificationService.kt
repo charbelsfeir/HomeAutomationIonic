@@ -11,7 +11,9 @@ import android.graphics.Color
 import android.media.AudioAttributes
 import android.net.Uri
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.util.Log
 import android.widget.Toast
@@ -30,6 +32,7 @@ import manager.MQTTConnectionParams
 import manager.MQTTmanager
 import org.eclipse.paho.android.service.MqttAndroidClient
 import org.eclipse.paho.client.mqttv3.*
+import java.time.LocalDateTime
 import java.util.*
 
 //import kotlinx.serialization.*
@@ -59,6 +62,7 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
     private var eventSink: EventChannel.EventSink? = null
     private var messageChannel: EventChannel? = null
     private var tts: TextToSpeech? = null
+    private var isHourSpoken = false
 
     override fun onCreate() {
         super.onCreate()
@@ -67,17 +71,63 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
         serviceRunning = true
         startForeground()
         createMethodChannel()
-        Timer().schedule(object : TimerTask() {
+        val mainHandler = Handler(Looper.getMainLooper())
+
+        mainHandler.post(object : Runnable {
             override fun run() {
                 if (serviceRunning == true) {
                     if(mqttManager?.isConnected()==false)
                     {
                         connectToMqtt()
                     }
-//                    updateNotification("I got updated!")
+                    if(!isHourSpoken && Calendar.getInstance().time.minutes==0)
+                    {
+                        isHourSpoken = true
+                        val currentHour = Calendar.getInstance().time.hours
+                        if(currentHour <= 7)
+                        {
+//                            val hourToBeSpoken : String
+                            /*if(currentHour<=12)
+                            {*/
+                              val  hourToBeSpoken = "It's "+Calendar.getInstance().time.hours.toString()+" O'clock"
+                            //}
+                            /*else{
+                                hourToBeSpoken = "It's "+(Calendar.getInstance().time.hours -12).toString()+" PM"
+                            }*/
+                            speakOut(hourToBeSpoken)
+                        }
+                    }
+                    if(Calendar.getInstance().time.minutes!=0)
+                    {
+                        isHourSpoken = false
+                    }
+                    //                    updateNotification("I got updated!")
                 }
+                Log.e("Timer", "Running")
+                mainHandler.postDelayed(this, 5000)
             }
-        }, 5000)
+        })
+        /*Timer().schedule(object : TimerTask() {
+            override fun run() {
+                if (serviceRunning == true) {
+                    if(mqttManager?.isConnected()==false)
+                    {
+                        connectToMqtt()
+                    }
+                    if(!isHourSpoken && Calendar.getInstance().time.minutes==0)
+                    {
+                        isHourSpoken = true
+                        speakOut("It's "+Calendar.getInstance().time.hours.toString()+" O'clock")
+                    }
+                    if(Calendar.getInstance().time.hours!=0)
+                    {
+                        isHourSpoken = false
+                    }
+                //                    updateNotification("I got updated!")
+                }
+                Log.e("Timer", "Running")
+            }
+        }, 5000)*/
         // val notificationBuilder=NotificationCompat.Builder(this,"notification")
         //             .setContentText("Notificaiton from background Service - Flutter")
         //             .setContentTitle("Background Service")
@@ -106,6 +156,7 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
 
     private fun speakOut(textToSpeak: String) {
 //        val text = editText!!.text.toString()
+        Log.e("Speaking ", textToSpeak)
         tts!!.speak(textToSpeak, TextToSpeech.QUEUE_FLUSH, null,"")
     }
 

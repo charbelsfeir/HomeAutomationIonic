@@ -27,7 +27,7 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
             }
             override fun messageArrived(topic:String, mqttMessage: MqttMessage) {
                 Log.w("Mqtt", mqttMessage.toString())
-                Toast.makeText(context, "Connected to MQTT!", Toast.LENGTH_LONG).show()
+//                Toast.makeText(context, "Connected to MQTT!", Toast.LENGTH_LONG).show()
                 myCallback.invoke(mqttMessage.toString())
 //                uiUpdater?.update(mqttMessage.toString())
             }
