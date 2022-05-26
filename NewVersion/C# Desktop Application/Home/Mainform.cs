@@ -171,7 +171,8 @@ namespace Home
             {
                 content = "Test notification",
                 title = "Notification",
-                alertLevel = NotificaionLevel.WARNING
+                alertLevel = NotificaionLevel.WARNING,
+                dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
             };
             mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
         }
@@ -792,8 +793,9 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
-                            title = "Over-Load " + DateTime.Now.ToString(),
-                            alertLevel = NotificaionLevel.WARNING
+                            title = "Overload ",// + DateTime.Now.ToString(),
+                            alertLevel = NotificaionLevel.WARNING,
+                            dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                         Overload_Audio(deviceToBeTurnedOff);
@@ -855,8 +857,9 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
-                            title = "Over-Load " + DateTime.Now.ToString(),
-                            alertLevel = NotificaionLevel.WARNING
+                            title = "Overload ",// + DateTime.Now.ToString(),
+                            alertLevel = NotificaionLevel.WARNING,
+                            dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                         
@@ -959,8 +962,9 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
-                            title = "Over-Load " + DateTime.Now.ToString(),
-                            alertLevel = NotificaionLevel.WARNING
+                            title = "Overload ",// + DateTime.Now.ToString(),
+                            alertLevel = NotificaionLevel.WARNING,
+                            dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                         
@@ -1023,8 +1027,9 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
-                            title = "Over-Load " + DateTime.Now.ToString(),
-                            alertLevel = NotificaionLevel.WARNING
+                            title = "Overload ",// + DateTime.Now.ToString(),
+                            alertLevel = NotificaionLevel.WARNING,
+                            dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                         
@@ -1113,8 +1118,9 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
-                            title = "Over-Load " + DateTime.Now.ToString(),
-                            alertLevel = NotificaionLevel.WARNING
+                            title = "Overload ",// + DateTime.Now.ToString(),
+                            alertLevel = NotificaionLevel.WARNING,
+                            dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                         
@@ -1176,8 +1182,9 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned OFF" + deviceToBeTurnedOff.current + " (A) while it's " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
-                            title = "Over-Load " + DateTime.Now.ToString(),
-                            alertLevel = NotificaionLevel.WARNING
+                            title = "Overload ",// + DateTime.Now.ToString(),
+                            alertLevel = NotificaionLevel.WARNING,
+                            dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
                         
@@ -1344,7 +1351,8 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = "Ra7it l Dawle",
-                            title = "Mode Changed " + DateTime.Now.ToString(),
+                            title = "Mode Changed ",// + DateTime.Now.ToString(),
+                            dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
                             alertLevel = NotificaionLevel.INFO
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -1358,7 +1366,8 @@ namespace Home
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = "Ra7 l Motor",
-                            title = "Mode Changed " + DateTime.Now.ToString(),
+                            title = "Mode Changed ",// + DateTime.Now.ToString(),
+                            dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
                             alertLevel = NotificaionLevel.INFO
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -1469,7 +1478,8 @@ namespace Home
                 NotificationModel notificationModel = new NotificationModel()
                 {
                     content = "Ejit l Dawle",
-                    title = "Mode Changed " + DateTime.Now.ToString(),
+                    title = "Mode Changed ",// + DateTime.Now.ToString(),
+                    dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
                     alertLevel = NotificaionLevel.INFO
                 };
                 mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -1508,7 +1518,8 @@ namespace Home
                 NotificationModel notificationModel = new NotificationModel()
                 {
                     content = "Eja L Motor",
-                    title = "Mode Changed " + DateTime.Now.ToString(),
+                    title = "Mode Changed ",// + DateTime.Now.ToString(),
+                    dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
                     alertLevel = NotificaionLevel.INFO
                 };
                 mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -1967,7 +1978,8 @@ namespace Home
                 NotificationModel notificationModel = new NotificationModel()
                 {
                     content = arduinoCommunication.transfererrormessage,
-                    title = "Arduino Error " + DateTime.Now.ToString(),
+                    title = "Arduino Error ",// + DateTime.Now.ToString(),
+                    dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
                     alertLevel = NotificaionLevel.ERROR
                 };
                 mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
@@ -2409,7 +2421,8 @@ namespace Home
             NotificationModel notificationModel = new NotificationModel()
             {
                 content = "Test notification",
-                title = "Notification" + DateTime.Now.ToString(),
+                title = "Notification",// + DateTime.Now.ToString(),
+                dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
                 alertLevel = NotificaionLevel.WARNING
             };
             mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
