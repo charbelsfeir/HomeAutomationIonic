@@ -50,7 +50,7 @@ namespace Home.Repositories.Implementations
             mqttClient = new MqttClient(broker, port, false, MqttSslProtocols.SSLv3, null, null);
             try
             {
-                mqttClient.Connect(clientid);
+                mqttClient.Connect(clientid, "", "", true, 2, true, "stat/will", "will message", true, 60);
                 MqqtIsConnected = true;
             }
             catch(Exception ex)
@@ -59,9 +59,10 @@ namespace Home.Repositories.Implementations
                 Debug.WriteLine("wiresless not connected : "+ex.Message);
             }
             mqttClient.MqttMsgPublishReceived += MqttClient_MqttMsgPublishReceived;
-            mqttClient.Subscribe(new string[] { FirstConnectionTopic }, new byte[] { MqttMsgBase.QOS_LEVEL_AT_MOST_ONCE });
-            mqttClient.Subscribe(new string[] { StatTopic }, new byte[] { MqttMsgBase.QOS_LEVEL_AT_MOST_ONCE });
-            mqttClient.Subscribe(new string[] { CmndWiredTopic }, new byte[] { MqttMsgBase.QOS_LEVEL_AT_MOST_ONCE });
+            //mqttClient.
+            mqttClient.Subscribe(new string[] { FirstConnectionTopic }, new byte[] { MqttMsgBase.QOS_LEVEL_EXACTLY_ONCE });
+            mqttClient.Subscribe(new string[] { StatTopic }, new byte[] { MqttMsgBase.QOS_LEVEL_EXACTLY_ONCE });
+            mqttClient.Subscribe(new string[] { CmndWiredTopic }, new byte[] { MqttMsgBase.QOS_LEVEL_EXACTLY_ONCE });
         }
         
         
