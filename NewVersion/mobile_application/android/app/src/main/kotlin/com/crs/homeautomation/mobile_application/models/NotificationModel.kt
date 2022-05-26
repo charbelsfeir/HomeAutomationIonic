@@ -11,6 +11,8 @@ class NotificationModel /*(val content:String, val title:String, val alertLevel:
     lateinit var title: String
 
     @JsonProperty("alertLevel")
-    lateinit var alertLevel: String
+    var alertLevel: Int = -1
 
+    @JsonProperty("dateTime")
+    var dateTime: Long = 0
 }
