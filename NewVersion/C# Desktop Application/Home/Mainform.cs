@@ -1350,7 +1350,7 @@ namespace Home
                         //arduinoCommunication.sendLastElec("Dawle");
                         NotificationModel notificationModel = new NotificationModel()
                         {
-                            content = "Ra7it l Dawle",
+                            content = "E D L electricity was cut",
                             title = "Mode Changed ",// + DateTime.Now.ToString(),
                             dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
                             alertLevel = NotificaionLevel.INFO
@@ -1365,7 +1365,7 @@ namespace Home
                         //arduinoCommunication.sendLastElec("Motor");
                         NotificationModel notificationModel = new NotificationModel()
                         {
-                            content = "Ra7 l Motor",
+                            content = "Motor electricity was cut",
                             title = "Mode Changed ",// + DateTime.Now.ToString(),
                             dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
                             alertLevel = NotificaionLevel.INFO
@@ -1477,7 +1477,7 @@ namespace Home
                 DawleStats();
                 NotificationModel notificationModel = new NotificationModel()
                 {
-                    content = "Ejit l Dawle",
+                    content = "It's E D L electricity now",
                     title = "Mode Changed ",// + DateTime.Now.ToString(),
                     dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
                     alertLevel = NotificaionLevel.INFO
@@ -1517,7 +1517,7 @@ namespace Home
                 Save_Rows();
                 NotificationModel notificationModel = new NotificationModel()
                 {
-                    content = "Eja L Motor",
+                    content = "It's Motor electrecity now",
                     title = "Mode Changed ",// + DateTime.Now.ToString(),
                     dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
                     alertLevel = NotificaionLevel.INFO
