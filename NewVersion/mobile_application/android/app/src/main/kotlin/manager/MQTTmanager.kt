@@ -13,6 +13,7 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
     private var client = MqttAndroidClient(context,connectionParams.host,connectionParams.clientId+ context?.let { id(it) })
     private var uniqueID:String? = null
     private val PREF_UNIQUE_ID = "PREF_UNIQUE_ID"
+//    public var isConnected = true
 
     init {
         Log.e("MQTT Manager", "Trying to connect to mqtt server")
@@ -34,6 +35,11 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
             }
         })
     }
+
+    fun isConnected():Boolean {
+        return client.isConnected
+    }
+
     fun connect(){
         val mqttConnectOptions = MqttConnectOptions()
         mqttConnectOptions.setAutomaticReconnect(true)
@@ -109,6 +115,7 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
                 }
                 override fun onFailure(asyncActionToken:IMqttToken, exception:Throwable) {
                     Log.w("Mqtt", "Subscription fail!")
+//                    isConnected = false
 //                    uiUpdater?.updateStatusViewWith("Falied to Subscribe to Topic")
                 }
             })

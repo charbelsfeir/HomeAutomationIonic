@@ -67,13 +67,17 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
         serviceRunning = true
         startForeground()
         createMethodChannel()
-//        Timer().schedule(object : TimerTask() {
-//            override fun run() {
-//                if (serviceRunning == true) {
-////                    updateNotification("I got updated!")
-//                }
-//            }
-//        }, 5000)
+        Timer().schedule(object : TimerTask() {
+            override fun run() {
+                if (serviceRunning == true) {
+                    if(mqttManager?.isConnected()==false)
+                    {
+                        connectToMqtt()
+                    }
+//                    updateNotification("I got updated!")
+                }
+            }
+        }, 5000)
         // val notificationBuilder=NotificationCompat.Builder(this,"notification")
         //             .setContentText("Notificaiton from background Service - Flutter")
         //             .setContentTitle("Background Service")
@@ -87,6 +91,7 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
     override fun onDestroy() {
         super.onDestroy()
         serviceRunning = false
+        mqttManager?.disconnect()
     }
 
     override fun onListen(arguments: Any?, eventSink: EventChannel.EventSink?) {
@@ -135,11 +140,12 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
             val notificationContent: NotificationModel = mapper.readValue(mqttMessage)
             Log.e("Notification content", notificationContent.content)
             Log.e("Notification title   ", notificationContent.title)
-            Log.e("Notification alertLevel", notificationContent.alertLevel)
+            Log.e("Notification alertLevel", notificationContent.alertLevel.toString())
 //            Toast.makeText(this, "Second Received a message :"+notificationContent.content+"\t"+notificationContent.title, Toast.LENGTH_LONG).show()
             val notificationBuilder = NotificationCompat.Builder(this, "notification")
                     .setContentText(notificationContent.content)
                     .setContentTitle(notificationContent.title)
+                    .setWhen(notificationContent.dateTime)
 //                    .setSound(Uri.parse("android.resource://" + packageName + "/raw/notification_sound"))
                     .setSmallIcon(R.mipmap.app_icon)
                     .setVibrate(longArrayOf(100, 200, 300, 400, 500, 400, 300, 200, 400))
@@ -231,18 +237,27 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
 
         startService()
-        val serverURI = "tcp://" + mqttURL + ":" + mqttPort;
-        val topic = "stat/notification"
+
         try {
             messageChannel = EventChannel(MainActivity._flutterEngine!!.dartExecutor.binaryMessenger, NOTIF_CHANNEL)
             messageChannel?.setStreamHandler(this)
         } catch (ex: Exception) {
         }
+        if(mqttManager==null)
+        {
+            connectToMqtt()
+        }
+
+        Log.d("TAG", "On start command")
+        return START_STICKY
+    }
+
+    private fun connectToMqtt() {
+        val serverURI = "tcp://" + mqttURL + ":" + mqttPort;
+        val topic = "stat/notification"
         var connectionParams = MQTTConnectionParams("MQTTSample", serverURI, topic, "", "")
         mqttManager = MQTTmanager(connectionParams, this, { result -> nativeToFlutter(result) })
         mqttManager?.connect()
-        Log.d("TAG", "On start command")
-        return START_STICKY
     }
 
     override fun onBind(intent: Intent?): IBinder? {
