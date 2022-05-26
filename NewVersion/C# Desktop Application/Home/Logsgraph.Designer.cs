@@ -32,8 +32,6 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -57,8 +55,6 @@
             this.dataGridViewTextBoxColumn10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn11 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn12 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.graphpage = new System.Windows.Forms.TabPage();
-            this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.keyboard = new System.Windows.Forms.TabPage();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.label10 = new System.Windows.Forms.Label();
@@ -89,47 +85,42 @@
             this.dataGridViewTextBoxColumn7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label4 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.colorcombobox = new System.Windows.Forms.TextBox();
+            this.colorcombobox = new System.Windows.Forms.ComboBox();
+            this.button3 = new System.Windows.Forms.Button();
+            this.nametextbox = new System.Windows.Forms.ComboBox();
             this.button2 = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
-            this.nametextbox = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
+            this.actionCombobox = new System.Windows.Forms.ComboBox();
             this.label6 = new System.Windows.Forms.Label();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.label5 = new System.Windows.Forms.Label();
             this.cancellog = new System.Windows.Forms.Button();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.Error1 = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
-            this.comboBox4 = new System.Windows.Forms.ComboBox();
-            this.label8 = new System.Windows.Forms.Label();
             this.startime = new System.Windows.Forms.RichTextBox();
             this.endtime = new System.Windows.Forms.RichTextBox();
             this.timebox = new System.Windows.Forms.CheckBox();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.todaylogs = new System.Windows.Forms.CheckBox();
+            this.cleanscreenLabel = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.tabControl1.SuspendLayout();
             this.logspage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView3)).BeginInit();
-            this.graphpage.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             this.keyboard.SuspendLayout();
             this.groupBox3.SuspendLayout();
             this.reporttab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.groupBox1.SuspendLayout();
-            this.groupBox2.SuspendLayout();
             this.SuspendLayout();
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(6, 67);
+            this.label1.Location = new System.Drawing.Point(6, 62);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(45, 21);
             this.label1.TabIndex = 59;
@@ -139,7 +130,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(6, 100);
+            this.label2.Location = new System.Drawing.Point(6, 95);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(40, 21);
             this.label2.TabIndex = 60;
@@ -245,10 +236,9 @@
             // tabControl1
             // 
             this.tabControl1.Controls.Add(this.logspage);
-            this.tabControl1.Controls.Add(this.graphpage);
             this.tabControl1.Controls.Add(this.keyboard);
             this.tabControl1.Controls.Add(this.reporttab);
-            this.tabControl1.Location = new System.Drawing.Point(347, 39);
+            this.tabControl1.Location = new System.Drawing.Point(242, 40);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
             this.tabControl1.Size = new System.Drawing.Size(561, 408);
@@ -385,33 +375,6 @@
             this.dataGridViewTextBoxColumn12.ReadOnly = true;
             this.dataGridViewTextBoxColumn12.Resizable = System.Windows.Forms.DataGridViewTriState.False;
             this.dataGridViewTextBoxColumn12.Width = 90;
-            // 
-            // graphpage
-            // 
-            this.graphpage.Controls.Add(this.chart1);
-            this.graphpage.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.graphpage.Location = new System.Drawing.Point(4, 22);
-            this.graphpage.Name = "graphpage";
-            this.graphpage.Padding = new System.Windows.Forms.Padding(3);
-            this.graphpage.Size = new System.Drawing.Size(553, 382);
-            this.graphpage.TabIndex = 1;
-            this.graphpage.Text = "Graph";
-            this.graphpage.UseVisualStyleBackColor = true;
-            this.graphpage.Click += new System.EventHandler(this.TabPage2_Click);
-            // 
-            // chart1
-            // 
-            chartArea2.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea2);
-            this.chart1.Dock = System.Windows.Forms.DockStyle.Fill;
-            legend2.Name = "Legend1";
-            this.chart1.Legends.Add(legend2);
-            this.chart1.Location = new System.Drawing.Point(3, 3);
-            this.chart1.Name = "chart1";
-            this.chart1.Size = new System.Drawing.Size(547, 376);
-            this.chart1.TabIndex = 0;
-            this.chart1.Text = "chart1";
-            this.chart1.Click += new System.EventHandler(this.Chart1_Click);
             // 
             // keyboard
             // 
@@ -802,44 +765,65 @@
             this.label4.Font = new System.Drawing.Font("Times New Roman", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.Location = new System.Drawing.Point(4, 5);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(901, 31);
+            this.label4.Size = new System.Drawing.Size(799, 31);
             this.label4.TabIndex = 64;
             this.label4.Click += new System.EventHandler(this.Label4_Click);
             // 
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.colorcombobox);
+            this.groupBox1.Controls.Add(this.button3);
+            this.groupBox1.Controls.Add(this.nametextbox);
             this.groupBox1.Controls.Add(this.button2);
             this.groupBox1.Controls.Add(this.label11);
             this.groupBox1.Controls.Add(this.label9);
-            this.groupBox1.Controls.Add(this.nametextbox);
             this.groupBox1.Controls.Add(this.label7);
             this.groupBox1.Controls.Add(this.label12);
-            this.groupBox1.Controls.Add(this.comboBox2);
+            this.groupBox1.Controls.Add(this.actionCombobox);
             this.groupBox1.Controls.Add(this.label6);
             this.groupBox1.Controls.Add(this.comboBox1);
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(10, 126);
+            this.groupBox1.Location = new System.Drawing.Point(10, 187);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(217, 197);
+            this.groupBox1.Size = new System.Drawing.Size(217, 228);
             this.groupBox1.TabIndex = 65;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Logs";
             // 
             // colorcombobox
             // 
-            this.colorcombobox.Location = new System.Drawing.Point(70, 133);
+            this.colorcombobox.FormattingEnabled = true;
+            this.colorcombobox.Location = new System.Drawing.Point(70, 163);
             this.colorcombobox.Name = "colorcombobox";
             this.colorcombobox.Size = new System.Drawing.Size(126, 23);
-            this.colorcombobox.TabIndex = 70;
+            this.colorcombobox.TabIndex = 74;
+            this.colorcombobox.Click += new System.EventHandler(this.Colorcombobox_Click);
+            // 
+            // button3
+            // 
+            this.button3.Location = new System.Drawing.Point(76, 196);
+            this.button3.Name = "button3";
+            this.button3.Size = new System.Drawing.Size(112, 23);
+            this.button3.TabIndex = 73;
+            this.button3.Text = "Color Cells";
+            this.button3.UseVisualStyleBackColor = true;
+            this.button3.Click += new System.EventHandler(this.Button3_Click);
+            // 
+            // nametextbox
+            // 
+            this.nametextbox.FormattingEnabled = true;
+            this.nametextbox.Location = new System.Drawing.Point(70, 134);
+            this.nametextbox.Name = "nametextbox";
+            this.nametextbox.Size = new System.Drawing.Size(126, 23);
+            this.nametextbox.TabIndex = 72;
             // 
             // button2
             // 
             this.button2.BackColor = System.Drawing.SystemColors.ControlLight;
             this.button2.FlatAppearance.BorderSize = 0;
             this.button2.Font = new System.Drawing.Font("Times New Roman", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button2.Location = new System.Drawing.Point(70, 162);
+            this.button2.Location = new System.Drawing.Point(95, 101);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(64, 27);
             this.button2.TabIndex = 70;
@@ -851,7 +835,7 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(6, 133);
+            this.label11.Location = new System.Drawing.Point(6, 165);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(44, 19);
             this.label11.TabIndex = 69;
@@ -871,14 +855,6 @@
             this.label9.Visible = false;
             this.label9.Click += new System.EventHandler(this.Label9_Click);
             // 
-            // nametextbox
-            // 
-            this.nametextbox.Location = new System.Drawing.Point(70, 103);
-            this.nametextbox.Name = "nametextbox";
-            this.nametextbox.Size = new System.Drawing.Size(126, 23);
-            this.nametextbox.TabIndex = 68;
-            this.nametextbox.Click += new System.EventHandler(this.nameclicked);
-            // 
             // label7
             // 
             this.label7.AutoSize = true;
@@ -897,17 +873,17 @@
             // 
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(6, 103);
+            this.label12.Location = new System.Drawing.Point(6, 135);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(61, 19);
             this.label12.TabIndex = 0;
             this.label12.Text = "C Name";
             // 
-            // comboBox2
+            // actionCombobox
             // 
-            this.comboBox2.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Items.AddRange(new object[] {
+            this.actionCombobox.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.actionCombobox.FormattingEnabled = true;
+            this.actionCombobox.Items.AddRange(new object[] {
             "Alarm",
             "Overload",
             "Timer",
@@ -917,12 +893,13 @@
             "Mode Changed",
             "Status Changed",
             "Daily Alarm",
+            "Restarted",
             "All"});
-            this.comboBox2.Location = new System.Drawing.Point(75, 59);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(121, 23);
-            this.comboBox2.TabIndex = 3;
-            this.comboBox2.SelectedIndexChanged += new System.EventHandler(this.ComboBox2_SelectedIndexChanged);
+            this.actionCombobox.Location = new System.Drawing.Point(75, 59);
+            this.actionCombobox.Name = "actionCombobox";
+            this.actionCombobox.Size = new System.Drawing.Size(121, 23);
+            this.actionCombobox.TabIndex = 3;
+            this.actionCombobox.SelectedIndexChanged += new System.EventHandler(this.ComboBox2_SelectedIndexChanged);
             // 
             // label6
             // 
@@ -960,7 +937,7 @@
             this.cancellog.FlatAppearance.BorderSize = 0;
             this.cancellog.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.cancellog.Font = new System.Drawing.Font("Times New Roman", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cancellog.Location = new System.Drawing.Point(257, 420);
+            this.cancellog.Location = new System.Drawing.Point(164, 421);
             this.cancellog.Name = "cancellog";
             this.cancellog.Size = new System.Drawing.Size(63, 27);
             this.cancellog.TabIndex = 66;
@@ -968,89 +945,22 @@
             this.cancellog.UseVisualStyleBackColor = false;
             this.cancellog.Click += new System.EventHandler(this.Cancellog_Click);
             // 
-            // groupBox2
-            // 
-            this.groupBox2.Controls.Add(this.Error1);
-            this.groupBox2.Controls.Add(this.button1);
-            this.groupBox2.Controls.Add(this.comboBox4);
-            this.groupBox2.Controls.Add(this.label8);
-            this.groupBox2.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(12, 329);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(217, 98);
-            this.groupBox2.TabIndex = 68;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Graph";
-            // 
-            // Error1
-            // 
-            this.Error1.AutoSize = true;
-            this.Error1.BackColor = System.Drawing.Color.Transparent;
-            this.Error1.Font = new System.Drawing.Font("Microsoft Sans Serif", 7F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Error1.ForeColor = System.Drawing.Color.DarkRed;
-            this.Error1.Location = new System.Drawing.Point(72, 46);
-            this.Error1.Name = "Error1";
-            this.Error1.Size = new System.Drawing.Size(87, 13);
-            this.Error1.TabIndex = 69;
-            this.Error1.Text = "Select a name";
-            this.Error1.Visible = false;
-            this.Error1.Click += new System.EventHandler(this.Error1_Click);
-            // 
             // button1
             // 
-            this.button1.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.button1.BackColor = System.Drawing.Color.Sienna;
             this.button1.FlatAppearance.BorderSize = 0;
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.Font = new System.Drawing.Font("Times New Roman", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(75, 66);
+            this.button1.Location = new System.Drawing.Point(27, 421);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(64, 27);
             this.button1.TabIndex = 67;
-            this.button1.Text = "Apply";
+            this.button1.Text = "Graph";
             this.button1.UseVisualStyleBackColor = false;
-            //this.button1.Click += new System.EventHandler(this.Button1_Click);
-            // 
-            // comboBox4
-            // 
-            this.comboBox4.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.comboBox4.FormattingEnabled = true;
-            this.comboBox4.Items.AddRange(new object[] {
-            "Invertor",
-            "AC-12",
-            "Heater E",
-            "Heater M",
-            "Living Room",
-            "Bed Room",
-            "Kitchen",
-            "Washer",
-            "Refrigerator",
-            "Heater Temp",
-            "House temp",
-            "Humidity",
-            "Power",
-            "Total Ampere",
-            "Voltage",
-            "Dawle",
-            "Moteur",
-            "Solar"});
-            this.comboBox4.Location = new System.Drawing.Point(75, 20);
-            this.comboBox4.Name = "comboBox4";
-            this.comboBox4.Size = new System.Drawing.Size(121, 23);
-            this.comboBox4.TabIndex = 1;
-            this.comboBox4.SelectedIndexChanged += new System.EventHandler(this.ComboBox4_SelectedIndexChanged);
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(6, 23);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(46, 19);
-            this.label8.TabIndex = 0;
-            this.label8.Text = "Name";
             // 
             // startime
             // 
-            this.startime.Location = new System.Drawing.Point(57, 67);
+            this.startime.Location = new System.Drawing.Point(57, 62);
             this.startime.Name = "startime";
             this.startime.Size = new System.Drawing.Size(149, 21);
             this.startime.TabIndex = 69;
@@ -1060,7 +970,7 @@
             // 
             // endtime
             // 
-            this.endtime.Location = new System.Drawing.Point(57, 102);
+            this.endtime.Location = new System.Drawing.Point(57, 97);
             this.endtime.Name = "endtime";
             this.endtime.Size = new System.Drawing.Size(149, 21);
             this.endtime.TabIndex = 70;
@@ -1071,7 +981,7 @@
             // 
             this.timebox.AutoSize = true;
             this.timebox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.timebox.Location = new System.Drawing.Point(221, 85);
+            this.timebox.Location = new System.Drawing.Point(27, 132);
             this.timebox.Name = "timebox";
             this.timebox.Size = new System.Drawing.Size(125, 20);
             this.timebox.TabIndex = 71;
@@ -1082,24 +992,34 @@
             // 
             this.todaylogs.AutoSize = true;
             this.todaylogs.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.todaylogs.Location = new System.Drawing.Point(233, 145);
+            this.todaylogs.Location = new System.Drawing.Point(27, 165);
             this.todaylogs.Name = "todaylogs";
             this.todaylogs.Size = new System.Drawing.Size(106, 20);
             this.todaylogs.TabIndex = 72;
             this.todaylogs.Text = "Logs of today";
             this.todaylogs.UseVisualStyleBackColor = true;
             // 
+            // cleanscreenLabel
+            // 
+            this.cleanscreenLabel.BackColor = System.Drawing.Color.Black;
+            this.cleanscreenLabel.Location = new System.Drawing.Point(0, 0);
+            this.cleanscreenLabel.Name = "cleanscreenLabel";
+            this.cleanscreenLabel.Size = new System.Drawing.Size(100, 23);
+            this.cleanscreenLabel.TabIndex = 128;
+            this.cleanscreenLabel.Visible = false;
+            // 
             // logsform
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(909, 456);
+            this.ClientSize = new System.Drawing.Size(811, 456);
             this.ControlBox = false;
+            this.Controls.Add(this.cleanscreenLabel);
+            this.Controls.Add(this.button1);
             this.Controls.Add(this.todaylogs);
             this.Controls.Add(this.timebox);
             this.Controls.Add(this.endtime);
             this.Controls.Add(this.startime);
-            this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.cancellog);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.label3);
@@ -1119,16 +1039,12 @@
             this.logspage.ResumeLayout(false);
             this.logspage.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView3)).EndInit();
-            this.graphpage.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
             this.keyboard.ResumeLayout(false);
             this.groupBox3.ResumeLayout(false);
             this.reporttab.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
-            this.groupBox2.ResumeLayout(false);
-            this.groupBox2.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1141,22 +1057,16 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TabControl tabControl1;
         private System.Windows.Forms.TabPage logspage;
-        private System.Windows.Forms.TabPage graphpage;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.ComboBox comboBox1;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Button cancellog;
-        private System.Windows.Forms.ComboBox comboBox2;
+        private System.Windows.Forms.ComboBox actionCombobox;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.ComboBox comboBox4;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label Error1;
         private System.Windows.Forms.RichTextBox startime;
         private System.Windows.Forms.RichTextBox endtime;
         private System.Windows.Forms.TabPage keyboard;
@@ -1195,9 +1105,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn7;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.TextBox nametextbox;
         private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.TextBox colorcombobox;
         private System.Windows.Forms.DataGridView dataGridView3;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn8;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn9;
@@ -1209,5 +1117,9 @@
         private System.Windows.Forms.Label progresspercen;
         private System.Windows.Forms.Label emptygrid;
         private System.Windows.Forms.CheckBox todaylogs;
+        private System.Windows.Forms.ComboBox nametextbox;
+        private System.Windows.Forms.Button button3;
+        private System.Windows.Forms.ComboBox colorcombobox;
+        private System.Windows.Forms.Label cleanscreenLabel;
     }
 }

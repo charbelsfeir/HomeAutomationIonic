@@ -509,7 +509,7 @@
             this.groupBox3.Controls.Add(this.six);
             this.groupBox3.Controls.Add(this.enter);
             this.groupBox3.Controls.Add(this.doubledot);
-            this.groupBox3.Location = new System.Drawing.Point(196, 193);
+            this.groupBox3.Location = new System.Drawing.Point(196, 206);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(269, 210);
             this.groupBox3.TabIndex = 79;
@@ -536,7 +536,7 @@
             this.deletetimeralarm.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.deletetimeralarm.Font = new System.Drawing.Font("Times New Roman", 13F);
             this.deletetimeralarm.Image = global::Home.Properties.Resources.delete;
-            this.deletetimeralarm.Location = new System.Drawing.Point(89, 318);
+            this.deletetimeralarm.Location = new System.Drawing.Point(89, 334);
             this.deletetimeralarm.Name = "deletetimeralarm";
             this.deletetimeralarm.Size = new System.Drawing.Size(83, 86);
             this.deletetimeralarm.TabIndex = 59;
@@ -549,7 +549,7 @@
             this.canceltimer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.canceltimer.Font = new System.Drawing.Font("Times New Roman", 13F);
             this.canceltimer.Image = global::Home.Properties.Resources.exit_76x7;
-            this.canceltimer.Location = new System.Drawing.Point(537, 318);
+            this.canceltimer.Location = new System.Drawing.Point(537, 334);
             this.canceltimer.Name = "canceltimer";
             this.canceltimer.Size = new System.Drawing.Size(81, 86);
             this.canceltimer.TabIndex = 35;
@@ -584,7 +584,7 @@
             this.deviceannounce.BackColor = System.Drawing.Color.Black;
             this.deviceannounce.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.deviceannounce.ForeColor = System.Drawing.Color.White;
-            this.deviceannounce.Location = new System.Drawing.Point(4, 406);
+            this.deviceannounce.Location = new System.Drawing.Point(4, 315);
             this.deviceannounce.Name = "deviceannounce";
             this.deviceannounce.Size = new System.Drawing.Size(668, 20);
             this.deviceannounce.TabIndex = 81;
@@ -595,7 +595,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(676, 437);
+            this.ClientSize = new System.Drawing.Size(676, 423);
             this.ControlBox = false;
             this.Controls.Add(this.deviceannounce);
             this.Controls.Add(this.dailyalarm);

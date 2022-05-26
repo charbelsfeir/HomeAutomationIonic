@@ -33,13 +33,13 @@ namespace Home
             endalarm.Text = DateTime.Now.ToString();
             groupBox3.Visible = false;
             int xlocation = 65;
-            this.Height = 403;
+            //this.Height = 403;
             Delete_TimerAlarm(rows);
             int ylocation = 195;
             savealarms(rows);
             savetimers(rows);
             savedaily(rows);
-            deviceannounce.BackColor = Color.FromArgb(90, 0, 0, 0);
+            deviceannounce.BackColor = Color.Black;
             deviceannounce.Visible = false;
             this.devices.ForEach(device =>
             {
@@ -171,8 +171,8 @@ namespace Home
                             if (on.Checked == true)
                             {
                                 device.alarm.status = true;
-                                device.alarm.startstatus = false;
-                                device.alarm.endstatus = true;
+                                device.alarm.startstatus = true;
+                                device.alarm.endstatus = false;
                                 if (Convert.ToDateTime(startalarm.Text) < Convert.ToDateTime(endalarm.Text))
                                 {
                                     if (Convert.ToDateTime(startalarm.Text) > new DateTime())
@@ -190,8 +190,8 @@ namespace Home
                             {
 
                                 device.alarm.status = true;
-                                device.alarm.startstatus = true;
-                                device.alarm.endstatus = false;
+                                device.alarm.startstatus = false;
+                                device.alarm.endstatus =true;
                                 if (Convert.ToDateTime(startalarm.Text) < Convert.ToDateTime(endalarm.Text))
                                 {
                                     if (Convert.ToDateTime(startalarm.Text) > new DateTime())
@@ -226,7 +226,7 @@ namespace Home
 
                                 AlarmDate = Convert.ToDateTime(endalarm.Text);
                                 TimeSpan endremaining = AlarmDate - DateTime.Now;
-                                this.Height = 437;
+                                //this.Height = 437;
                                 if (remaining.Hours > 0)
                                 {
                                     // device.area.areaLabel.Text = device.name + "\nStart Alarm: " + remaining.Hours + ":" + remaining.Minutes + " Hours";
@@ -413,7 +413,7 @@ namespace Home
                                 timerHideLabel.Tick += TimerHideLabel_Tick;
                                 timerHideLabel.Start();
                                 deviceannounce.Visible = true;
-                                this.Height = 437;
+                                //this.Height = 437;
                                 deviceannounce.Text = device.name + " will turn " + (device.timer.onoff ? "ON" : "OFF") + " after " + device.timer.time + " " + device.timer.timeMode;
                                 timerHideLabel2.Interval = 8000; // Five seconds.
                                 timerHideLabel2.Tick += TimerHideLabel_Tick2;
@@ -447,7 +447,7 @@ namespace Home
             private void TimerHideLabel_Tick2(object sender, EventArgs e)
             {
                 deviceannounce.Visible = false;
-                this.Height = 403;
+                //this.Height = 403;
                 timerHideLabel2.Stop();
             }
 

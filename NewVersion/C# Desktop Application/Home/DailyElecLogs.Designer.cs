@@ -41,16 +41,18 @@
             this.Solarbtn = new System.Windows.Forms.Label();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.progressBar1 = new System.Windows.Forms.ProgressBar();
+            this.label2 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
             // 
+            this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.RosyBrown;
-            this.label1.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(355, 13);
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(362, 7);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(41, 19);
+            this.label1.Size = new System.Drawing.Size(25, 24);
             this.label1.TabIndex = 3;
             this.label1.Text = "X";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -125,7 +127,7 @@
             this.Motorbtn.AutoSize = true;
             this.Motorbtn.BackColor = System.Drawing.Color.RosyBrown;
             this.Motorbtn.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Motorbtn.Location = new System.Drawing.Point(352, 96);
+            this.Motorbtn.Location = new System.Drawing.Point(352, 93);
             this.Motorbtn.Name = "Motorbtn";
             this.Motorbtn.Size = new System.Drawing.Size(43, 16);
             this.Motorbtn.TabIndex = 5;
@@ -136,7 +138,7 @@
             this.Solarbtn.AutoSize = true;
             this.Solarbtn.BackColor = System.Drawing.Color.RosyBrown;
             this.Solarbtn.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Solarbtn.Location = new System.Drawing.Point(354, 143);
+            this.Solarbtn.Location = new System.Drawing.Point(354, 135);
             this.Solarbtn.Name = "Solarbtn";
             this.Solarbtn.Size = new System.Drawing.Size(37, 16);
             this.Solarbtn.TabIndex = 6;
@@ -144,18 +146,30 @@
             // 
             // progressBar1
             // 
-            this.progressBar1.Location = new System.Drawing.Point(109, 96);
+            this.progressBar1.Location = new System.Drawing.Point(112, 96);
             this.progressBar1.Name = "progressBar1";
             this.progressBar1.Size = new System.Drawing.Size(100, 23);
             this.progressBar1.TabIndex = 7;
             this.progressBar1.Value = 15;
             this.progressBar1.Visible = false;
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.Color.RosyBrown;
+            this.label2.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(360, 175);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(23, 16);
+            this.label2.TabIndex = 8;
+            this.label2.Text = "All";
+            // 
             // DailyElecLogs
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(401, 211);
+            this.Controls.Add(this.label2);
             this.Controls.Add(this.progressBar1);
             this.Controls.Add(this.Solarbtn);
             this.Controls.Add(this.Motorbtn);
@@ -185,5 +199,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Warningmsg;
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private System.Windows.Forms.ProgressBar progressBar1;
+        private System.Windows.Forms.Label label2;
     }
 }

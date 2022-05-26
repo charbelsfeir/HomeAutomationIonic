@@ -34,8 +34,6 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
             this.voltage = new System.Windows.Forms.Label();
             this.ampere = new System.Windows.Forms.Label();
             this.power = new System.Windows.Forms.Label();
@@ -63,6 +61,7 @@
             this.label24 = new System.Windows.Forms.Label();
             this.label25 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
+            this.button1 = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.SuspendLayout();
@@ -133,32 +132,6 @@
             this.label1.Size = new System.Drawing.Size(178, 22);
             this.label1.TabIndex = 35;
             this.label1.Text = "Heater Temperature :";
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.BackColor = System.Drawing.Color.RosyBrown;
-            this.label4.Font = new System.Drawing.Font("Times New Roman", 20.25F);
-            this.label4.Location = new System.Drawing.Point(309, 5);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(82, 31);
-            this.label4.TabIndex = 53;
-            this.label4.Text = "label4";
-            this.label4.Click += new System.EventHandler(this.Label4_Click);
-            // 
-            // button1
-            // 
-            this.button1.BackColor = System.Drawing.Color.RosyBrown;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("Times New Roman", 11F);
-            this.button1.Location = new System.Drawing.Point(558, 89);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 22);
-            this.button1.TabIndex = 54;
-            this.button1.Text = "Exit";
-            this.button1.UseVisualStyleBackColor = false;
-            this.button1.Click += new System.EventHandler(this.Button1_Click);
             // 
             // voltage
             // 
@@ -452,6 +425,7 @@
             this.label29.Name = "label29";
             this.label29.Size = new System.Drawing.Size(869, 31);
             this.label29.TabIndex = 78;
+            this.label29.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label24
             // 
@@ -459,7 +433,7 @@
             this.label24.BackColor = System.Drawing.Color.Tomato;
             this.label24.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.label24.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label24.Location = new System.Drawing.Point(572, 121);
+            this.label24.Location = new System.Drawing.Point(572, 103);
             this.label24.Name = "label24";
             this.label24.Size = new System.Drawing.Size(43, 19);
             this.label24.TabIndex = 79;
@@ -472,7 +446,7 @@
             this.label25.BackColor = System.Drawing.Color.LightSeaGreen;
             this.label25.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.label25.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label25.Location = new System.Drawing.Point(572, 60);
+            this.label25.Location = new System.Drawing.Point(572, 62);
             this.label25.Name = "label25";
             this.label25.Size = new System.Drawing.Size(46, 19);
             this.label25.TabIndex = 80;
@@ -484,24 +458,37 @@
             this.label8.BackColor = System.Drawing.Color.DarkOrange;
             this.label8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.label8.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(559, 148);
+            this.label8.Location = new System.Drawing.Point(559, 147);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(80, 19);
             this.label8.TabIndex = 81;
             this.label8.Text = "Daily Alarm";
+            // 
+            // button1
+            // 
+            this.button1.AutoSize = true;
+            this.button1.BackColor = System.Drawing.Color.RosyBrown;
+            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.ForeColor = System.Drawing.Color.Black;
+            this.button1.Location = new System.Drawing.Point(843, 5);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(33, 31);
+            this.button1.TabIndex = 82;
+            this.button1.Text = "X";
+            this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.button1.Click += new System.EventHandler(this.Button1_Click_1);
             // 
             // Displayform
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(883, 401);
+            this.Controls.Add(this.button1);
             this.Controls.Add(this.label8);
             this.Controls.Add(this.label25);
             this.Controls.Add(this.label24);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.button1);
-            this.Controls.Add(this.label4);
             this.Controls.Add(this.label29);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "Displayform";
@@ -524,8 +511,6 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Label voltage;
         private System.Windows.Forms.Label ampere;
         private System.Windows.Forms.Label power;
@@ -553,5 +538,6 @@
         private System.Windows.Forms.Label label24;
         private System.Windows.Forms.Label label25;
         private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label button1;
     }
 }

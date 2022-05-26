@@ -23,7 +23,9 @@ namespace Home
             InitializeComponent();
             int xLocation = 16;
             int xLocationInt = 16;
-            label4.Text = DateTime.Now.ToString();
+            label29.Text = DateTime.Now.ToString();
+            button1.MouseEnter += Button1_MouseEnter;
+            button1.MouseLeave += Button1_MouseLeave;
             if (config != null)
             {
                 solarlimit.Text = Convert.ToString(config.SolarCurrentLimit);
@@ -139,10 +141,16 @@ namespace Home
             checkmode(elecState);
 
         }
-        private void BtnOnClick(object sender, EventArgs eventArg)
+
+        private void Button1_MouseLeave(object sender, EventArgs e)
         {
+            button1.ForeColor = Color.Black;
         }
 
+        private void Button1_MouseEnter(object sender, EventArgs e)
+        {
+            button1.ForeColor = Color.Red;
+        }
         public Displayform()
         {
             InitializeComponent();
@@ -233,8 +241,25 @@ namespace Home
             if (dev.topic == null)
             {
                 mainform.arduinoCommunication.sendMessage(dev.CalculatePinState());
-                dev.status = !dev.status;
                 dev.updateWiredDeviceMqtt(mainform.mqttCommunication);
+                if (dev.deviceid == 9 && dev.status == true)
+                {
+                    devices.ElementAt(2).status = false;
+                    devices.ElementAt(3).status = false;
+                    devices.ElementAt(7).status = false;
+                    devices.ElementAt(7).btnOnOff.BackgroundImage = dev.status ? global::Home.Properties.Resources.Updated_Disj_On : global::Home.Properties.Resources.Updated_Disj_Off;
+                    devices.ElementAt(7).area.areaLabel.BackColor = dev.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                    devices.ElementAt(7).area.labelCurrentValue.BackColor = dev.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                    //
+                    devices.ElementAt(2).btnOnOff.BackgroundImage = dev.status ? global::Home.Properties.Resources.Updated_Disj_On : global::Home.Properties.Resources.Updated_Disj_Off;
+                    devices.ElementAt(2).area.areaLabel.BackColor = dev.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                    devices.ElementAt(2).area.labelCurrentValue.BackColor = dev.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                    ///
+                    devices.ElementAt(3).btnOnOff.BackgroundImage = dev.status ? global::Home.Properties.Resources.Updated_Disj_On : global::Home.Properties.Resources.Updated_Disj_Off;
+                    devices.ElementAt(3).area.areaLabel.BackColor = dev.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                    devices.ElementAt(3).area.labelCurrentValue.BackColor = dev.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
+                }
+                dev.status = !dev.status;
             }
             else
             {
@@ -260,11 +285,6 @@ namespace Home
             });
             Save_Logs(rows);
             //Save_Devices();
-        }
-        private void Save_Devices()
-        {
-            string strResulatJson = JsonConvert.SerializeObject(devices);
-            File.WriteAllText(@"AreaInfo.json", strResulatJson);
         }
         private void Save_Logs(List<Logsrow> rows)
         {
@@ -348,6 +368,11 @@ namespace Home
         private void Label24_Click_1(object sender, EventArgs e)
         {
 
+        }
+
+        private void Button1_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

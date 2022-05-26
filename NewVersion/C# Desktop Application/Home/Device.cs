@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -19,7 +20,7 @@ namespace Home
         public bool status { get; set; }
         [JsonIgnore]
         public float current { get; set; }
-        
+
         public Timer timer { get; set; }
         public string topic { get; set; }
 
@@ -27,18 +28,18 @@ namespace Home
         public DailyAlarm dailyalarm { get; set; }
         [JsonIgnore]
         public RadioButton deviceRadiobtn { get; set; }
-        [JsonIgnore]
-        public CheckBox devicecheckbox { get; set; } // dawle checkbox
-        [JsonIgnore]
-        public CheckBox devicestartup { get; set; } // dawle startup checkbox 
-        [JsonIgnore]
-        public CheckBox deviceMcheckbox { get; set; } // moteur checkbox
-        [JsonIgnore]
-        public CheckBox deviceMstartup { get; set; } // moteur startup checkbox
-        [JsonIgnore]
-        public CheckBox deviceScheckbox { get; set; } // solar checkbox
-        [JsonIgnore]
-        public CheckBox deviceSstartup { get; set; } // solar startup checkbox
+        //[JsonIgnore]
+        //public CheckBox devicecheckbox { get; set; } // dawle checkbox
+        //[JsonIgnore]
+        //public CheckBox devicestartup { get; set; } // dawle startup checkbox 
+        //[JsonIgnore]
+        //public CheckBox deviceMcheckbox { get; set; } // moteur checkbox
+        //[JsonIgnore]
+        //public CheckBox deviceMstartup { get; set; } // moteur startup checkbox
+        //[JsonIgnore]
+        //public CheckBox deviceScheckbox { get; set; } // solar checkbox
+        //[JsonIgnore]
+        //public CheckBox deviceSstartup { get; set; } // solar startup checkbox
         [JsonIgnore]
         public Label Disabledlabel { get; set; }
         [JsonIgnore]
@@ -49,11 +50,12 @@ namespace Home
         public bool btnclicked { get; set; }
         [JsonIgnore]
         public Button btnDetails { get; set; }
-        
+
         [JsonIgnore]
         public Form form { get; set; }
-        
-
+        [JsonIgnore]
+        public bool ChangeDeviceStatus_DailyAlarm { get; set; }
+        //public bool ChangeDeviceStatusSecond_DailyAlarm { get; set; }
 
         public Area area { get; set; }
         public bool dawleEnable { get; set; }
@@ -66,18 +68,71 @@ namespace Home
         // public List<Logsrow> rows { get; set; }
 
 
-        public void initDevice(List<Device>devices,List<Logsrow>rows,Mainform mainform)
+        public void initDevice(List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
             btnOnOff.Click += BtnOnOff_Click;
             //btnDetails.Click += BtnDetails_Click;
-            btnDetails.Click += new EventHandler((sender, e) => BtnDetails_Click(sender, e, devices,rows,mainform));
-            
+            btnDetails.Click += new EventHandler((sender, e) => BtnDetails_Click(sender, e, devices, rows, mainform));
+
+        }
+        public void initTest(Mainform mainform, List<Device> devices)
+        {
+            area.areaLabel.Click += new EventHandler((sender, e) => AreaLabel_Click(sender, e, mainform, devices)); ;
+        }
+
+        private void AreaLabel_Click(object sender, EventArgs e, Mainform mainform, List<Device> devices)
+        {
+            if (mainform.editdevices)
+            {
+                mainform.editdevices = false;
+                mainform.editwireless.Visible = true;
+                mainform.editwireless.Text = "Press Save button";
+                Editdevice form = new Editdevice(this, devices, mainform);
+                form.ShowDialog();
+                if (mainform.editlabelPos)
+                {
+                    mainform.button2.Visible = true;
+                    
+                }
+                else
+                {
+                    mainform.editwireless.Visible = false;
+                    devices.ForEach(device =>
+                    {
+                        if (device.dawleEnable == false && mainform.currentElecState == ElecStates.Dawle)
+                        {
+                            device.area.areaLabel.Enabled = false;
+                            device.area.areaLabel.Font = new System.Drawing.Font("Times New Roman", 14F, FontStyle.Bold);
+                            device.area.areaLabel.BackColor = Color.FromArgb(5, 0, 0, 0);
+                            device.area.areaLabel.TextAlign = ContentAlignment.MiddleCenter;
+                            device.area.areaLabel.Text = device.name + "\nDisabled";
+                        }
+                        if (device.moteurEnable == false && mainform.currentElecState == ElecStates.Motor)
+                        {
+                            device.area.areaLabel.Enabled = false;
+                            device.area.areaLabel.Font = new System.Drawing.Font("Times New Roman", 14F, FontStyle.Bold);
+                            device.area.areaLabel.BackColor = Color.FromArgb(5, 0, 0, 0);
+                            device.area.areaLabel.TextAlign = ContentAlignment.MiddleCenter;
+                            device.area.areaLabel.Text = device.name + "\nDisabled";
+                        }
+                        if (device.solarEnable == false && mainform.currentElecState == ElecStates.Solar)
+                        {
+                            device.area.areaLabel.Enabled = false;
+                            device.area.areaLabel.Font = new System.Drawing.Font("Times New Roman", 14F, FontStyle.Bold);
+                            device.area.areaLabel.BackColor = Color.FromArgb(5, 0, 0, 0);
+                            device.area.areaLabel.TextAlign = ContentAlignment.MiddleCenter;
+                            device.area.areaLabel.Text = device.name + "\nDisabled";
+                        }
+
+                    });
+                }
+            }
         }
 
         public int CalculatePinState()
         {
             //int firstResult = (int)Math.Pow(2, deviceid + 1) + (status ? 1 : 0);
-          // Debug.WriteLine("Device "+deviceid+" status "+status+" Sending " + (deviceid * 2 + (status ? 0 : 1)));
+            // Debug.WriteLine("Device "+deviceid+" status "+status+" Sending " + (deviceid * 2 + (status ? 0 : 1)));
             return deviceid * 2 + (status ? 0 : 1);
             //if(firstResult>=256)
             //{
@@ -86,10 +141,10 @@ namespace Home
             //return new int[] { firstResult, 64 };
         }
 
-        private void BtnDetails_Click(object sender, EventArgs e,List<Device>devices,List<Logsrow>rows,Mainform mainform)
+        private void BtnDetails_Click(object sender, EventArgs e, List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
             this.form.Hide();
-            detailform f = new detailform(this,devices,rows,mainform);
+            detailform f = new detailform(this, devices, rows, mainform);
             f.ShowDialog();
 
 
@@ -97,7 +152,7 @@ namespace Home
 
         private void Form_FormClosed(object sender, FormClosedEventArgs e)
         {
-            
+
         }
 
         private void BtnOnOff_Click(object sender, EventArgs e)
@@ -110,7 +165,7 @@ namespace Home
             string topic = "stat/wired/{0}/POWER";
             mqttCommunication.publishWiredTopic(String.Format(topic, deviceid), status ? "on" : "off");
         }
-        
+
         public void toggleWirelessDevice(MqttCommunication mqttCmmunication)
         {
             status = !status;
@@ -122,5 +177,5 @@ namespace Home
         }
 
     }
-    
+
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +9,11 @@ namespace Home
 {
     public class deviceamper
     {
+
         public DateTime deviceDateTime { get; set; }
-        public int deviceAmper { get; set; }
+        public string DINFO_Name { get; set; }
+        public float deviceAmper { get; set; }
+        [JsonIgnore]
+        public List<HourlyGraph> hourlyGraphs { get; set; }
     }
 }

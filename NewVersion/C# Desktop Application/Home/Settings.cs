@@ -8,6 +8,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -22,13 +23,13 @@ namespace Home
         {
             InitializeComponent();
             this.config = config;
-            label6.Text = DateTime.Now.ToString();
+            label4.MouseEnter += Label4_MouseEnter;
+            label4.MouseLeave += Label4_MouseLeave;
+            //label6.Text = DateTime.Now.ToString();
             if (config == null)
             {
-                button2.Enabled = false;
+                label4.Enabled = false;
                 groupBox1.Visible = false;
-                editdevices.Visible = false;
-                //tabControl1.Visible = false;
             }
             else
             {
@@ -37,16 +38,72 @@ namespace Home
                 dawlebox.Text = Convert.ToString(config.EdlCurrentLimit);
                 heatertempbox.Text = Convert.ToString(config.HeaterTempLimit);
             }
-            // groupBox3.Visible = true;
             CenterToScreen();
             Loginsaveclicked(logged);
-            editclicked(devices);
             saveclicked(logged);
-            editdeviceStatus(devices, mainform);
-            Cleanscreenbtn(mainform);
+            
         }
 
+        private void Label4_MouseLeave(object sender, EventArgs e)
+        {
+            label4.ForeColor = Color.Black;
+        }
 
+        private void Label4_MouseEnter(object sender, EventArgs e)
+        {
+            label4.ForeColor = Color.Red;
+        }
+
+        public void encrypt(string encryptString, LoginClass logged)
+        {
+            string EncryptionKey = "012312d56789ABM1OOAHIJKLMNOPQRSTUVWXYZ";
+            byte[] clearBytes = Encoding.Unicode.GetBytes(encryptString);
+            using (Aes encryptor = Aes.Create())
+            {
+                Rfc2898DeriveBytes pdb = new Rfc2898DeriveBytes(EncryptionKey, new byte[] {
+            0x49, 0x76, 0x61, 0x6e, 0x20, 0x4d, 0x65, 0x64, 0x76, 0x65, 0x64, 0x65, 0x76
+        });
+                encryptor.Key = pdb.GetBytes(32);
+                encryptor.IV = pdb.GetBytes(16);
+              using (MemoryStream ms = new MemoryStream())
+                {
+                    using (CryptoStream cs = new CryptoStream(ms, encryptor.CreateEncryptor(), CryptoStreamMode.Write))
+                    {
+                        cs.Write(clearBytes, 0, clearBytes.Length);
+                        cs.Close();
+                    }
+                    encryptString = Convert.ToBase64String(ms.ToArray());
+                }
+            }
+            logged.username = encryptString;
+            string strResulatJson = JsonConvert.SerializeObject(logged);
+            File.WriteAllText("D:\\shared\\C# Desktop Application\\Login.json", strResulatJson);
+        }
+        public void encryptSecond(string encryptString, LoginClass logged)
+        {
+            string EncryptionKey = "012312d56789ABM1OOAHIJKLMNOPQRSTUVWXYZ";
+            byte[] clearBytes = Encoding.Unicode.GetBytes(encryptString);
+          using (Aes encryptor = Aes.Create())
+           {
+                Rfc2898DeriveBytes pdb = new Rfc2898DeriveBytes(EncryptionKey, new byte[] {
+            0x49, 0x76, 0x61, 0x6e, 0x20, 0x4d, 0x65, 0x64, 0x76, 0x65, 0x64, 0x65, 0x76
+        });
+                encryptor.Key = pdb.GetBytes(32);
+                encryptor.IV = pdb.GetBytes(16);
+                using (MemoryStream ms = new MemoryStream())
+                {
+                    using (CryptoStream cs = new CryptoStream(ms, encryptor.CreateEncryptor(), CryptoStreamMode.Write))
+                    {
+                      cs.Write(clearBytes, 0, clearBytes.Length);
+                        cs.Close();
+                   }
+                    encryptString = Convert.ToBase64String(ms.ToArray());
+               }
+            }
+            logged.password = encryptString;
+            string strResulatJson = JsonConvert.SerializeObject(logged);
+            File.WriteAllText("D:\\shared\\C# Desktop Application\\Login.json", strResulatJson);
+        }
         private void Settings_Load(object sender, EventArgs e)
         {
 
@@ -196,14 +253,6 @@ namespace Home
         {
 
         }
-        private void Save_Devices(List<Device> devices)
-        {
-            //  var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
-            string strResulatJson = JsonConvert.SerializeObject(devices);
-            File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
-        }
-
-
         private void TabPage1_Click(object sender, EventArgs e)
         {
 
@@ -254,7 +303,7 @@ namespace Home
             }
             if (isAllConfigEntered)
             {
-                button2.Enabled = true;
+                label4.Enabled = true;
                 Dump_Config();
                 label12.Visible = true;
                 label12.Text = "Saved";
@@ -276,28 +325,22 @@ namespace Home
         {
             button1.Click += new EventHandler((sender, e) => Button1_Click(sender, e, logged));
         }
-        private void editdeviceStatus(List<Device>devices,Mainform mainform)
-        {
-           button3.Click += new EventHandler((sender, e) => Button3_Click(sender, e, mainform, devices));
-        } private void Cleanscreenbtn(Mainform mainform)
-        {
-           button4.Click += new EventHandler((sender, e) => Button4_Click(sender, e, mainform));
-        }
         private void Button1_Click(object sender, EventArgs e, LoginClass logged)
         {
             if (username.Text != "")
             {
-                logged.username = username.Text;
+                //logged.username = username.Text;
                 if (password.Text != "")
                 {
-                    logged.password = password.Text;
+                    //logged.password = password.Text;
+                    encrypt(username.Text, logged);
+                    encryptSecond(password.Text, logged);
                     label12.Visible = true;
                     label12.Text = "Saved";
                     timerHideLabel.Interval = 2000; // Five seconds.
                     timerHideLabel.Tick += TimerHideLabel_Tick;
                     timerHideLabel.Start();
-                    string strResulatJson = JsonConvert.SerializeObject(logged);
-                    File.WriteAllText("D:\\shared\\C# Desktop Application\\Login.json", strResulatJson);
+                    
                 }
                 else
                 {
@@ -309,18 +352,8 @@ namespace Home
                 MessageBox.Show("You didn't enter a username");
             }
         }
-        private void editclicked(List<Device> devices)
-        {
-            editdevices.Click += new EventHandler((sender, e) => Editdevices_Click(sender, e, devices));
-        }
-        private void Editdevices_Click(object sender, EventArgs e, List<Device> devices)
-        {
-            Process myprocess = Process.Start("C:\\windows\\system32\\osk.exe");
-            Editdevices otherForm = new Editdevices(devices);
-
-            otherForm.ShowDialog();
-            myprocess.Kill();
-        }
+        
+        
 
         private void Editdevices_Click(object sender, EventArgs e)
         {
@@ -371,18 +404,9 @@ namespace Home
         {
 
         }
-        private void Button4_Click(object sender, EventArgs e,Mainform mainform)
+        private void Label4_Click(object sender, EventArgs e)
         {
-            mainform.cleanscreen();
+            this.Close();
         }
-        private void Button3_Click(object sender, EventArgs e,Mainform mainform,List<Device>devices)
-        {
-            DevicesSettings form = new DevicesSettings(devices, mainform);
-            form.ShowDialog();
-        }
-
-        
-
-        
     }
 }

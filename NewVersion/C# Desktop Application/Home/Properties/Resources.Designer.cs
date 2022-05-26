@@ -113,6 +113,16 @@ namespace Home.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap DisableEdited {
+            get {
+                object obj = ResourceManager.GetObject("DisableEdited", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap display {
             get {
                 object obj = ResourceManager.GetObject("display", resourceCulture);
@@ -155,6 +165,16 @@ namespace Home.Properties {
         internal static System.IO.UnmanagedMemoryStream EjitLD {
             get {
                 return ResourceManager.GetStream("EjitLD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap EnableEdited {
+            get {
+                object obj = ResourceManager.GetObject("EnableEdited", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
             }
         }
         
@@ -204,6 +224,16 @@ namespace Home.Properties {
         internal static System.Drawing.Bitmap exit_76x7 {
             get {
                 object obj = ResourceManager.GetObject("exit_76x7", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Exitcap {
+            get {
+                object obj = ResourceManager.GetObject("Exitcap", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -274,6 +304,16 @@ namespace Home.Properties {
         internal static System.Drawing.Bitmap logimage {
             get {
                 object obj = ResourceManager.GetObject("logimage", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap LoginCap {
+            get {
+                object obj = ResourceManager.GetObject("LoginCap", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -392,6 +432,26 @@ namespace Home.Properties {
         internal static System.Drawing.Bitmap refresh_76x76 {
             get {
                 object obj = ResourceManager.GetObject("refresh_76x76", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap saveimage {
+            get {
+                object obj = ResourceManager.GetObject("saveimage", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap saveimage1 {
+            get {
+                object obj = ResourceManager.GetObject("saveimage1", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

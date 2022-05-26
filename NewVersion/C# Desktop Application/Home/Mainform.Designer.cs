@@ -437,11 +437,11 @@
             this.editwireless.AutoSize = true;
             this.editwireless.BackColor = System.Drawing.Color.Red;
             this.editwireless.Font = new System.Drawing.Font("Times New Roman", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.editwireless.Location = new System.Drawing.Point(459, 2);
+            this.editwireless.Location = new System.Drawing.Point(501, 2);
             this.editwireless.Name = "editwireless";
-            this.editwireless.Size = new System.Drawing.Size(325, 31);
+            this.editwireless.Size = new System.Drawing.Size(304, 31);
             this.editwireless.TabIndex = 119;
-            this.editwireless.Text = "Set Wireless Device Position";
+            this.editwireless.Text = "Press Enter or Save button";
             this.editwireless.Visible = false;
             // 
             // warningNumber
@@ -459,12 +459,13 @@
             this.button2.BackColor = System.Drawing.Color.Transparent;
             this.button2.FlatAppearance.BorderSize = 0;
             this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Image = global::Home.Properties.Resources.serverdesk;
-            this.button2.Location = new System.Drawing.Point(1196, 872);
+            this.button2.Image = global::Home.Properties.Resources.saveimage;
+            this.button2.Location = new System.Drawing.Point(1196, 932);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(75, 78);
+            this.button2.Size = new System.Drawing.Size(90, 78);
             this.button2.TabIndex = 124;
             this.button2.UseVisualStyleBackColor = false;
+            this.button2.Visible = false;
             this.button2.Click += new System.EventHandler(this.Button2_Click);
             // 
             // label23
@@ -675,19 +676,21 @@
             // 
             // minimize
             // 
-            this.minimize.BackColor = System.Drawing.Color.DarkOrange;
-            this.minimize.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.minimize.ForeColor = System.Drawing.Color.Yellow;
-            this.minimize.Location = new System.Drawing.Point(1210, 12);
+            this.minimize.AutoSize = true;
+            this.minimize.BackColor = System.Drawing.Color.RosyBrown;
+            this.minimize.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.minimize.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.minimize.Location = new System.Drawing.Point(1217, 6);
             this.minimize.Name = "minimize";
-            this.minimize.Size = new System.Drawing.Size(22, 10);
+            this.minimize.Size = new System.Drawing.Size(27, 25);
             this.minimize.TabIndex = 125;
+            this.minimize.Text = "X";
             this.minimize.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.minimize.Click += new System.EventHandler(this.Minimize_Click);
             // 
             // cleanscreenLabel
             // 
-            this.cleanscreenLabel.BackColor = System.Drawing.Color.White;
+            this.cleanscreenLabel.BackColor = System.Drawing.Color.Black;
             this.cleanscreenLabel.Location = new System.Drawing.Point(0, 0);
             this.cleanscreenLabel.Name = "cleanscreenLabel";
             this.cleanscreenLabel.Size = new System.Drawing.Size(100, 23);
@@ -703,7 +706,6 @@
             this.closecleanscreen.Size = new System.Drawing.Size(38, 10);
             this.closecleanscreen.TabIndex = 127;
             this.closecleanscreen.Visible = false;
-            this.closecleanscreen.Click += new System.EventHandler(this.Closecleanscreen_Click_1);
             // 
             // Mainform
             // 
@@ -823,13 +825,13 @@
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.Label weatherupdate;
         private System.Windows.Forms.Label devicename;
-        private System.Windows.Forms.Label editwireless;
+        public System.Windows.Forms.Label editwireless;
         private System.Windows.Forms.Label warninglabel;
         private System.Windows.Forms.Label warningNumber;
         public System.Windows.Forms.Label label23;
-        private System.Windows.Forms.Button button2;
+        public System.Windows.Forms.Button button2;
         private System.Windows.Forms.Label minimize;
-        private System.Windows.Forms.Label cleanscreenLabel;
+        public System.Windows.Forms.Label cleanscreenLabel;
         private System.Windows.Forms.Label closecleanscreen;
     }
 }

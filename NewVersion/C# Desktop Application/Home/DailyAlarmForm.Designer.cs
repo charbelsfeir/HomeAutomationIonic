@@ -68,10 +68,10 @@
             this.deletedaily = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.label3 = new System.Windows.Forms.Label();
             this.exitdailyalarm = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
+            this.onedaybox = new System.Windows.Forms.CheckBox();
             this.groupBox3.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -80,7 +80,7 @@
             // Mondaybox
             // 
             this.Mondaybox.AutoSize = true;
-            this.Mondaybox.Location = new System.Drawing.Point(12, 86);
+            this.Mondaybox.Location = new System.Drawing.Point(12, 57);
             this.Mondaybox.Name = "Mondaybox";
             this.Mondaybox.Size = new System.Drawing.Size(64, 17);
             this.Mondaybox.TabIndex = 0;
@@ -90,7 +90,7 @@
             // Tuesdaybox
             // 
             this.Tuesdaybox.AutoSize = true;
-            this.Tuesdaybox.Location = new System.Drawing.Point(12, 119);
+            this.Tuesdaybox.Location = new System.Drawing.Point(12, 90);
             this.Tuesdaybox.Name = "Tuesdaybox";
             this.Tuesdaybox.Size = new System.Drawing.Size(67, 17);
             this.Tuesdaybox.TabIndex = 1;
@@ -100,7 +100,7 @@
             // Thursdaybox
             // 
             this.Thursdaybox.AutoSize = true;
-            this.Thursdaybox.Location = new System.Drawing.Point(82, 119);
+            this.Thursdaybox.Location = new System.Drawing.Point(82, 90);
             this.Thursdaybox.Name = "Thursdaybox";
             this.Thursdaybox.Size = new System.Drawing.Size(70, 17);
             this.Thursdaybox.TabIndex = 3;
@@ -110,7 +110,7 @@
             // WednesdayBox
             // 
             this.WednesdayBox.AutoSize = true;
-            this.WednesdayBox.Location = new System.Drawing.Point(82, 86);
+            this.WednesdayBox.Location = new System.Drawing.Point(82, 57);
             this.WednesdayBox.Name = "WednesdayBox";
             this.WednesdayBox.Size = new System.Drawing.Size(83, 17);
             this.WednesdayBox.TabIndex = 2;
@@ -120,7 +120,7 @@
             // SundayBox
             // 
             this.SundayBox.AutoSize = true;
-            this.SundayBox.Location = new System.Drawing.Point(247, 86);
+            this.SundayBox.Location = new System.Drawing.Point(247, 57);
             this.SundayBox.Name = "SundayBox";
             this.SundayBox.Size = new System.Drawing.Size(62, 17);
             this.SundayBox.TabIndex = 6;
@@ -130,7 +130,7 @@
             // Saturdaybox
             // 
             this.Saturdaybox.AutoSize = true;
-            this.Saturdaybox.Location = new System.Drawing.Point(173, 119);
+            this.Saturdaybox.Location = new System.Drawing.Point(173, 90);
             this.Saturdaybox.Name = "Saturdaybox";
             this.Saturdaybox.Size = new System.Drawing.Size(68, 17);
             this.Saturdaybox.TabIndex = 5;
@@ -140,7 +140,7 @@
             // Fridaybox
             // 
             this.Fridaybox.AutoSize = true;
-            this.Fridaybox.Location = new System.Drawing.Point(173, 86);
+            this.Fridaybox.Location = new System.Drawing.Point(173, 57);
             this.Fridaybox.Name = "Fridaybox";
             this.Fridaybox.Size = new System.Drawing.Size(54, 17);
             this.Fridaybox.TabIndex = 4;
@@ -150,7 +150,7 @@
             // comboBox1
             // 
             this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(109, 39);
+            this.comboBox1.Location = new System.Drawing.Point(109, 10);
             this.comboBox1.Name = "comboBox1";
             this.comboBox1.Size = new System.Drawing.Size(121, 21);
             this.comboBox1.TabIndex = 7;
@@ -158,7 +158,7 @@
             // SelectAllbox
             // 
             this.SelectAllbox.AutoSize = true;
-            this.SelectAllbox.Location = new System.Drawing.Point(247, 119);
+            this.SelectAllbox.Location = new System.Drawing.Point(247, 90);
             this.SelectAllbox.Name = "SelectAllbox";
             this.SelectAllbox.Size = new System.Drawing.Size(75, 17);
             this.SelectAllbox.TabIndex = 8;
@@ -172,7 +172,7 @@
             this.savedaily.AutoSize = true;
             this.savedaily.BackColor = System.Drawing.Color.RosyBrown;
             this.savedaily.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.savedaily.Location = new System.Drawing.Point(16, 289);
+            this.savedaily.Location = new System.Drawing.Point(16, 291);
             this.savedaily.Name = "savedaily";
             this.savedaily.Size = new System.Drawing.Size(114, 19);
             this.savedaily.TabIndex = 9;
@@ -198,7 +198,7 @@
             this.groupBox3.Controls.Add(this.six);
             this.groupBox3.Controls.Add(this.enter);
             this.groupBox3.Controls.Add(this.doubledot);
-            this.groupBox3.Location = new System.Drawing.Point(339, 141);
+            this.groupBox3.Location = new System.Drawing.Point(339, 112);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(265, 204);
             this.groupBox3.TabIndex = 80;
@@ -428,7 +428,7 @@
             // endalarm
             // 
             this.endalarm.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.endalarm.Location = new System.Drawing.Point(405, 118);
+            this.endalarm.Location = new System.Drawing.Point(400, 89);
             this.endalarm.Name = "endalarm";
             this.endalarm.Size = new System.Drawing.Size(160, 25);
             this.endalarm.TabIndex = 84;
@@ -439,7 +439,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Times New Roman", 13F);
             this.label1.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label1.Location = new System.Drawing.Point(347, 84);
+            this.label1.Location = new System.Drawing.Point(342, 55);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(43, 20);
             this.label1.TabIndex = 81;
@@ -450,7 +450,7 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Times New Roman", 13F);
             this.label2.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label2.Location = new System.Drawing.Point(347, 118);
+            this.label2.Location = new System.Drawing.Point(342, 89);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(42, 20);
             this.label2.TabIndex = 82;
@@ -459,7 +459,7 @@
             // startalarm
             // 
             this.startalarm.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.startalarm.Location = new System.Drawing.Point(405, 84);
+            this.startalarm.Location = new System.Drawing.Point(400, 55);
             this.startalarm.Name = "startalarm";
             this.startalarm.Size = new System.Drawing.Size(160, 25);
             this.startalarm.TabIndex = 83;
@@ -532,7 +532,7 @@
             this.deletedaily.AutoSize = true;
             this.deletedaily.BackColor = System.Drawing.Color.RosyBrown;
             this.deletedaily.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.deletedaily.Location = new System.Drawing.Point(203, 289);
+            this.deletedaily.Location = new System.Drawing.Point(203, 291);
             this.deletedaily.Name = "deletedaily";
             this.deletedaily.Size = new System.Drawing.Size(123, 19);
             this.deletedaily.TabIndex = 90;
@@ -543,7 +543,7 @@
             this.groupBox1.Controls.Add(this.MotorCheckbox);
             this.groupBox1.Controls.Add(this.Dawlebox);
             this.groupBox1.Controls.Add(this.Solarbox);
-            this.groupBox1.Location = new System.Drawing.Point(169, 154);
+            this.groupBox1.Location = new System.Drawing.Point(173, 157);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(76, 113);
             this.groupBox1.TabIndex = 91;
@@ -554,40 +554,29 @@
             // 
             this.groupBox2.Controls.Add(this.Oncheckbox);
             this.groupBox2.Controls.Add(this.offcheckbox);
-            this.groupBox2.Location = new System.Drawing.Point(53, 160);
+            this.groupBox2.Location = new System.Drawing.Point(57, 163);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(99, 100);
             this.groupBox2.TabIndex = 92;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Device status";
             // 
-            // label3
-            // 
-            this.label3.BackColor = System.Drawing.Color.RosyBrown;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(4, 4);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(602, 23);
-            this.label3.TabIndex = 93;
-            this.label3.Text = "label3";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // exitdailyalarm
             // 
             this.exitdailyalarm.AutoSize = true;
             this.exitdailyalarm.BackColor = System.Drawing.Color.RosyBrown;
-            this.exitdailyalarm.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.exitdailyalarm.Location = new System.Drawing.Point(149, 321);
+            this.exitdailyalarm.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.exitdailyalarm.Location = new System.Drawing.Point(570, 9);
             this.exitdailyalarm.Name = "exitdailyalarm";
-            this.exitdailyalarm.Size = new System.Drawing.Size(32, 19);
+            this.exitdailyalarm.Size = new System.Drawing.Size(28, 26);
             this.exitdailyalarm.TabIndex = 94;
-            this.exitdailyalarm.Text = "Exit";
+            this.exitdailyalarm.Text = "X";
             this.exitdailyalarm.Click += new System.EventHandler(this.Exitdailyalarm_Click);
             // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(25, 43);
+            this.label4.Location = new System.Drawing.Point(25, 14);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(72, 13);
             this.label4.TabIndex = 95;
@@ -598,23 +587,34 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Times New Roman", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.ForeColor = System.Drawing.Color.OrangeRed;
-            this.label6.Location = new System.Drawing.Point(257, 34);
+            this.label6.Location = new System.Drawing.Point(257, 5);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(122, 45);
             this.label6.TabIndex = 96;
             this.label6.Text = "label6";
             this.label6.Visible = false;
             // 
+            // onedaybox
+            // 
+            this.onedaybox.AutoSize = true;
+            this.onedaybox.Location = new System.Drawing.Point(12, 122);
+            this.onedaybox.Name = "onedaybox";
+            this.onedaybox.Size = new System.Drawing.Size(96, 17);
+            this.onedaybox.TabIndex = 97;
+            this.onedaybox.Text = "One Time Only";
+            this.onedaybox.UseVisualStyleBackColor = true;
+            this.onedaybox.Click += new System.EventHandler(this.Onedaybox_Click);
+            // 
             // DailyAlarmForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(610, 350);
+            this.ClientSize = new System.Drawing.Size(610, 323);
             this.ControlBox = false;
+            this.Controls.Add(this.onedaybox);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.exitdailyalarm);
-            this.Controls.Add(this.label3);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.groupBox3);
@@ -691,9 +691,9 @@
         private System.Windows.Forms.Label deletedaily;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label exitdailyalarm;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.CheckBox onedaybox;
     }
 }

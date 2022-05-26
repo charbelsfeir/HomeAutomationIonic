@@ -150,6 +150,12 @@
     <Compile Include="Alarm.cs" />
     <Compile Include="Astro.cs" />
     <Compile Include="Condition.cs" />
+    <Compile Include="ConfirmSave.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ConfirmSave.Designer.cs">
+      <DependentUpon>ConfirmSave.cs</DependentUpon>
+    </Compile>
     <Compile Include="DailyAlarm.cs" />
     <Compile Include="DailyAlarmForm.cs">
       <SubType>Form</SubType>
@@ -157,19 +163,19 @@
     <Compile Include="DailyAlarmForm.Designer.cs">
       <DependentUpon>DailyAlarmForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="DailyCheckups.cs" />
     <Compile Include="DailyElecLogs.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="DailyElecLogs.Designer.cs">
       <DependentUpon>DailyElecLogs.cs</DependentUpon>
     </Compile>
+    <Compile Include="DailyGraph.cs" />
     <Compile Include="deviceamper.cs" />
-    <Compile Include="DevicesSettings.cs">
+    <Compile Include="Editdevice.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="DevicesSettings.Designer.cs">
-      <DependentUpon>DevicesSettings.cs</DependentUpon>
+    <Compile Include="Editdevice.Designer.cs">
+      <DependentUpon>Editdevice.cs</DependentUpon>
     </Compile>
     <Compile Include="ErrorForm.cs">
       <SubType>Form</SubType>
@@ -184,6 +190,12 @@
       <DependentUpon>Graph.cs</DependentUpon>
     </Compile>
     <Compile Include="HourlyGraph.cs" />
+    <Compile Include="LoadApplication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LoadApplication.Designer.cs">
+      <DependentUpon>LoadApplication.cs</DependentUpon>
+    </Compile>
     <Compile Include="Models\Config.cs" />
     <Compile Include="ControlP.cs">
       <SubType>Form</SubType>
@@ -207,12 +219,6 @@
       <DependentUpon>Detailform.cs</DependentUpon>
     </Compile>
     <Compile Include="Area.cs" />
-    <Compile Include="Editdevices.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Editdevices.Designer.cs">
-      <DependentUpon>Editdevices.cs</DependentUpon>
-    </Compile>
     <Compile Include="Editlabel.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -290,6 +296,9 @@
       <DependentUpon>Settings.cs</DependentUpon>
     </Compile>
     <Compile Include="Timer.cs" />
+    <EmbeddedResource Include="ConfirmSave.resx">
+      <DependentUpon>ConfirmSave.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ControlP.resx">
       <DependentUpon>ControlP.cs</DependentUpon>
     </EmbeddedResource>
@@ -299,17 +308,14 @@
     <EmbeddedResource Include="DailyElecLogs.resx">
       <DependentUpon>DailyElecLogs.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="DevicesSettings.resx">
-      <DependentUpon>DevicesSettings.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Displayform.resx">
       <DependentUpon>Displayform.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Detailform.resx">
       <DependentUpon>Detailform.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Editdevices.resx">
-      <DependentUpon>Editdevices.cs</DependentUpon>
+    <EmbeddedResource Include="Editdevice.resx">
+      <DependentUpon>Editdevice.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Editlabel.resx">
       <DependentUpon>Editlabel.cs</DependentUpon>
@@ -322,6 +328,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Graph.resx">
       <DependentUpon>Graph.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LoadApplication.resx">
+      <DependentUpon>LoadApplication.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Productinfo.resx">
       <DependentUpon>Productinfo.cs</DependentUpon>
@@ -527,6 +536,24 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\experpng_N2C_icon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LoginCap.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Exitcap.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DisableEdited.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\EnableEdited.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\saveimage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\saveimage1.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
