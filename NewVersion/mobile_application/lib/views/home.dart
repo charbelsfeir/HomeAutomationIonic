@@ -78,6 +78,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   ReceivePort? _receivePort;
   static const platform = MethodChannel('notification');
+  static const EventChannel _notificationChannel = EventChannel('notif_channel');
 
   void initializeMqtt() async {
     Constants.MQTT_CLIENT.onDisconnected = onDisconnected;
@@ -113,35 +114,67 @@ class _HomePageState extends State<HomePage> {
             MqttPublishPayload.bytesToStringAsString(message.payload.message);
         // print(c[0].payload);
         print('Received message: $payload topic: ${c[0].topic}>');
-        NotificationModel notificationModel =
-            NotificationModel.fromMqtt(jsonDecode(payload));
-        _showInsistentNotification(notificationModel.title,
-            notificationModel.content, notificationModel.alertLevel.toString());
+
       });
       // Constants.MQTT_CLIENT
       // .subscribe("stat/wired/0/POWER", MqttQos.atLeastOnce);
       Constants.MQTT_CLIENT.subscribe("stat/notification", MqttQos.atLeastOnce);
     } catch (e) {
       print('Exception: $e');
-      Fluttertoast.showToast(
-        msg: e.toString(),
-        backgroundColor: Colors.red.shade900,
-        textColor: Colors.black,
-      );
+      // Fluttertoast.showToast(
+      //   msg: e.toString(),
+      //   backgroundColor: Colors.red.shade900,
+      //   textColor: Colors.black,
+      // );
     }
   }
+
+  Future<dynamic> handlePlatformChannelMethods() async {
+    print("Waiting service response");
+    platform.setMethodCallHandler((methodCall) async {
+      if (methodCall.method == "nativeToFlutter") {
+        String mqttMessage = methodCall.arguments;
+        // List<String> result = text.split(' ');
+        // String user = result[0];
+        // String message = result[1];
+
+        // print(message);
+      }
+    });
+        }
+
+        _displayNotification(message)
+        {
+          print(message);
+          NotificationModel notificationModel =
+          NotificationModel.fromMqtt(jsonDecode(message));
+          _showInsistentNotification(notificationModel.title,
+              notificationModel.content, notificationModel.alertLevel.toString());
+        }
 
   Future<void> _startService() async {
     try {
       final result = await platform.invokeMethod('startExampleService');
+      print("Resule $result");
 
-      print(result);
+      handlePlatformChannelMethods();
       // setState(() {
       // _serverState = result;
       // });
     } on PlatformException catch (e) {
       print("Failed to invoke method: '${e.message}'.");
     }
+    _notificationChannel.receiveBroadcastStream().listen((message) {
+      _displayNotification(message);
+    });
+    /*StreamBuilder<String>(stream: _notificationChannel.receiveBroadcastStream().cast(),builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
+      if(snapshot.hasData)
+      {
+        print("got data");
+        _displayNotification(snapshot.data);
+      }
+      return Container();
+    });*/
   }
 
   void onSubscribed(String topic) {
@@ -163,9 +196,9 @@ class _HomePageState extends State<HomePage> {
   void onConnected() {
     print(
         'EXAMPLE::OnConnected client callback - Client connection was successful');
-    Fluttertoast.showToast(
-      msg: "MQTT Client connected",
-    );
+    // Fluttertoast.showToast(
+    //   msg: "MQTT Client connected",
+    // );
   }
 
   void goToControlPage() {
@@ -221,11 +254,11 @@ class _HomePageState extends State<HomePage> {
         NotificationDetails(android: androidPlatformChannelSpecifics);
     await flutterLocalNotificationsPlugin
         .show(0, title, body, platformChannelSpecifics, payload: payload);
-    Fluttertoast.showToast(
-      msg: "Showing Notification",
-      backgroundColor: Colors.red.shade900,
-      textColor: Colors.black,
-    );
+    // Fluttertoast.showToast(
+    //   msg: "Showing Notification",
+    //   backgroundColor: Colors.red.shade900,
+    //   textColor: Colors.black,
+    // );
   }
 
   void selectNotification(String? payload) async {
@@ -416,10 +449,10 @@ class _HomePageState extends State<HomePage> {
     _requestPermissions();
     _configureDidReceiveLocalNotificationSubject();
     _configureSelectNotificationSubject();
-    initializeMqtt();
-    Fluttertoast.showToast(
-      msg: "Home page",
-    );
+    // initializeMqtt();
+    // Fluttertoast.showToast(
+    //   msg: "Home page",
+    // );
     _startService();
     // startForegroundService();
   }
