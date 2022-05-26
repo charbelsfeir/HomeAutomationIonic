@@ -5,5 +5,6 @@ namespace Home.Models
         public string title { get; set; }
         public string content { get; set; }
         public int alertLevel { get; set; }
+        public string dateTime { get; set; }
     }
 }
