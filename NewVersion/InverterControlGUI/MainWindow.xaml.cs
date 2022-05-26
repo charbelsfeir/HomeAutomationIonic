@@ -27,7 +27,7 @@ namespace InverterControlGUI
         {
             InitializeComponent();
             string[] portNames = SerialPort.GetPortNames();
-            foreach(string portName in portNames)
+            foreach (string portName in portNames)
             {
                 comboCOMDevices.Items.Add(portName);
             }
@@ -36,7 +36,7 @@ namespace InverterControlGUI
         private void btnOpenDevice_Click(object sender, RoutedEventArgs e)
         {
             string deviceSelected = comboCOMDevices.SelectedItem.ToString();
-            if(deviceSelected.Length>0)
+            if (deviceSelected.Length > 0)
             {
                 try
                 {
@@ -44,7 +44,7 @@ namespace InverterControlGUI
                     serialPort.Open();
                     serialPort.DataReceived += SerialPort_DataReceived;
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     MessageBox.Show("Error 002" + ex.Message);
                 }
@@ -58,13 +58,13 @@ namespace InverterControlGUI
                 MessageBox.Show(serialPort.ReadTo(")"));
 
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show("Error 003" + ex.Message);
             }
         }
 
-        private static ushort[] CrcTable = {
+        /*private static ushort[] CrcTable = {
         0X0000, 0XC0C1, 0XC181, 0X0140, 0XC301, 0X03C0, 0X0280, 0XC241,
         0XC601, 0X06C0, 0X0780, 0XC741, 0X0500, 0XC5C1, 0XC481, 0X0440,
         0XCC01, 0X0CC0, 0X0D80, 0XCD41, 0X0F00, 0XCFC1, 0XCE81, 0X0E40,
@@ -106,7 +106,97 @@ namespace InverterControlGUI
                 crc = (ushort)((crc >> 8) ^ CrcTable[(crc ^ datum) & 0xFF]);
 
             return BitConverter.GetBytes(crc);
+        }*/
+        public static byte Compute_CRC8_Simple_OneByte(byte byteVal)
+        {
+            const byte generator = 0x1D;
+            byte crc = byteVal; /* init crc directly with input byte instead of 0, avoid useless 8 bitshifts until input byte is in crc register */
+
+            for (int i = 0; i < 8; i++)
+            {
+                if ((crc & 0x80) != 0)
+                { /* most significant bit set, shift crc register and perform XOR operation, taking not-saved 9th set bit into account */
+                    crc = (byte)((crc << 1) ^ generator);
+                }
+                else
+                { /* most significant bit not set, go to next bit */
+                    crc <<= 1;
+                }
+            }
+
+            return crc;
         }
+
+        private static byte[] table { get; set; } = new byte[256];
+
+        public static byte Checksum(params byte[] val)
+        {
+            if (val == null)
+                throw new ArgumentNullException("val");
+
+            byte c = 0;
+
+            foreach (byte b in val)
+            {
+                c = table[c ^ b];
+            }
+
+            return c;
+        }
+
+        //public byte[] Table
+        //{
+        //    get
+        //    {
+        //        return this.table;
+        //    }
+        //    set
+        //    {
+        //        this.table = value;
+        //    }
+        //}
+
+        public byte[] GenerateTable(CRC8_POLY polynomial)
+        {
+            byte[] csTable = new byte[256];
+
+            for (int i = 0; i < 256; ++i)
+            {
+                int curr = i;
+
+                for (int j = 0; j < 8; ++j)
+                {
+                    if ((curr & 0x80) != 0)
+                    {
+                        curr = (curr << 1) ^ (int)polynomial;
+                    }
+                    else
+                    {
+                        curr <<= 1;
+                    }
+                }
+
+                csTable[i] = (byte)curr;
+            }
+
+            return csTable;
+        }
+
+        //public void CRC8Calc(CRC8_POLY polynomial)
+        //{
+        //    this.table = this.GenerateTable(polynomial);
+        //}
+        public enum CRC8_POLY
+        {
+            CRC8 = 0xd5,
+            CRC8_CCITT = 0x07,
+            CRC8_DALLAS_MAXIM = 0x31,
+            CRC8_SAE_J1850 = 0x1D,
+            CRC_8_WCDMA = 0x9b,
+        };
+
+
+
 
         private void sendMessage(string message)
         {
@@ -122,7 +212,7 @@ namespace InverterControlGUI
                 //  hexOutput +=" "+ String.Format("{0:X}", value);
 
             }
-            MessageBox.Show(Convert.ToInt32(MainWindow.ComputeCrc(Encoding.ASCII.GetBytes(message))).ToString());
+            MessageBox.Show(Convert.ToInt32(MainWindow.Checksum(Encoding.ASCII.GetBytes(message))).ToString());
             hexOutput += "x0D";
             MessageBox.Show(hexOutput);
             serialPort.Write(hexOutput);
@@ -136,18 +226,25 @@ namespace InverterControlGUI
         private void btnSendMessage_Click(object sender, RoutedEventArgs e)
         {
             //serialPort.Write("QPIGS");
-            if (txtMessage.Text.Length>0)
+            if (txtMessage.Text.Length > 0)
             {
                 try
                 {
                     sendMessage(txtMessage.Text);
-                   
+
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Error 001 "+ex.Message);
+                    MessageBox.Show("Error 001 " + ex.Message);
                 }
             }
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+
+            //MessageBox.Show(Convert.ToInt32(MainWindow.Compute_CRC8_Simple_OneByte(Encoding.ASCII.(""))).ToString());
+
         }
     }
 }

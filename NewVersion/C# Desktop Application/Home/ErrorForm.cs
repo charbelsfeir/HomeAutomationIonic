@@ -70,6 +70,7 @@ namespace Home
             }
             Thread.Sleep(1000);
         }
+        private string Errormessage;
         private void Updatedatetime(Mainform mainform)
         {
             if (IsHandleCreated)
@@ -78,6 +79,7 @@ namespace Home
                 if (mainform.arduinoCommunication.transfererrormessage != null)
                 {
                     ErrorLabelmsg.Text = mainform.arduinoCommunication.transfererrormessage;
+                    Errormessage = mainform.arduinoCommunication.transfererrormessage;
 
                 }
                 if(mainform.TransferErrormsg != null)
@@ -106,7 +108,7 @@ namespace Home
                 datetime = Convert.ToDateTime(DateTime.Now.ToString()),
                 name = "Application",
                 action = "Restarted",
-                value = "",
+                value = Errormessage,
                 status = ""
             });
             string strResulatJson = JsonConvert.SerializeObject(rows);

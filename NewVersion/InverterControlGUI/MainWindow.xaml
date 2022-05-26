@@ -12,6 +12,7 @@
         <ListBox HorizontalAlignment="Left" Height="287" Margin="30,84,0,0" VerticalAlignment="Top" Width="530" AutomationProperties.Name="listDataReceived" Name="listDataReceived"/>
         <ComboBox HorizontalAlignment="Left" Margin="30,19,0,0" VerticalAlignment="Top" Width="120" AutomationProperties.Name="comboCOMDevices" Name="comboCOMDevices"/>
         <Button Content="Open Device" HorizontalAlignment="Left" Margin="168,21,0,0" VerticalAlignment="Top" Width="75" AutomationProperties.Name="btnOpenDevice" Name="btnOpenDevice" Click="btnOpenDevice_Click"/>
+        <Button Content="Button" HorizontalAlignment="Left" Margin="418,19,0,0" VerticalAlignment="Top" Width="75" Click="Button_Click"/>
 
     </Grid>
 </Window>
