@@ -94,8 +94,8 @@ namespace Home
         private bool info = false;
         // ------------------------------------------- GRAPH --------------------------------------------------- //
         private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
-        //private string Load_Save_Path = @""; // my pc
-        
+                                                                                //private string Load_Save_Path = @""; // my pc
+
 
         public Mainform()
         {
@@ -122,6 +122,8 @@ namespace Home
             minimize.MouseLeave += Minimize_MouseLeave;
             Load_Devices();
             label12.Text = DateTime.Now.ToString();
+            Load_Configuration();
+            Load_Logs();
             delgateCountdownDailyAlarm = new UpdateCountdownFunc(UpdateCountdownDaily);
             backgroundWorkerDailyalarm.DoWork += new DoWorkEventHandler(mode3_BgWorker);
             object[] parametersDailyalarm = new object[] { devices, isClosing };
@@ -164,8 +166,7 @@ namespace Home
             cameraclick(process);
             //processCheck = false;
             processCheckTwo = false;
-            Load_Configuration();
-            Load_Logs();
+
             button2.Visible = false;
             NotificationModel notificationModel = new NotificationModel()
             {
@@ -336,12 +337,12 @@ namespace Home
             }
             else
             {
-                 form = new Settings(devices, logged, config, this);
+                form = new Settings(devices, logged, config, this);
                 form.MouseMove += Form_MouseMove;
                 form.ShowDialog();
             }
         }
-       
+
         public void UpdateSecondaryValues(int heaterTemp, int houseTemp, int waterLevel, int voltage)
         {
             heatertemp.Text = Convert.ToString(heaterTemp);
@@ -574,53 +575,56 @@ namespace Home
                 }
                 catch (Exception ex)
                 {
-                    arduinoCommunication.transfererrormessage = "Error #007 " + ex.Message;
+                    arduinoCommunication.transfererrormessage = "Error #007 Logs file couldn't be loaded";
                     JsonError = true;
                 }
             }
-            if (File.Exists(Load_Save_Path + "DeviceAmper.json"))
-            {
-                try
+            if (JsonError == false)
+                if (File.Exists(Load_Save_Path + "DeviceAmper.json"))
                 {
-                    string jsonStr = File.ReadAllText(Load_Save_Path + "DeviceAmper.json");
-                    this.deviceampers = JsonConvert.DeserializeObject<List<deviceamper>>(jsonStr);
-                    JsonError = false ;
+                    try
+                    {
+                        string jsonStr = File.ReadAllText(Load_Save_Path + "DeviceAmper.json");
+                        this.deviceampers = JsonConvert.DeserializeObject<List<deviceamper>>(jsonStr);
+                        JsonError = false;
+                    }
+                    catch (Exception ex)
+                    {
+                        arduinoCommunication.transfererrormessage = "Error #008  Device Amp file couldn't be loaded";
+                        JsonError = true;
+                    }
                 }
-                catch (Exception ex)
+            if (JsonError == false)
+                if (File.Exists(Load_Save_Path + "OverLoadlogs.json"))
                 {
-                    arduinoCommunication.transfererrormessage = "Error #008 " + ex.Message;
-                    JsonError = true;
-                }
-            }
-            if (File.Exists(Load_Save_Path + "OverLoadlogs.json"))
-            {
-                try
-                {
-                    string jsonStr = File.ReadAllText(Load_Save_Path + "OverLoadlogs.json");
-                    this.overloadlogs = JsonConvert.DeserializeObject<List<OverLoad_logs>>(jsonStr);
-                    JsonError = false;
-                }
-                catch (Exception ex)
-                {
-                    arduinoCommunication.transfererrormessage = "Error #009 " + ex.Message;
-                    JsonError = true;
+                    try
+                    {
+                        string jsonStr = File.ReadAllText(Load_Save_Path + "OverLoadlogs.json");
+                        this.overloadlogs = JsonConvert.DeserializeObject<List<OverLoad_logs>>(jsonStr);
+                        JsonError = false;
+                    }
+                    catch (Exception ex)
+                    {
+                        arduinoCommunication.transfererrormessage = "Error #009 Over-Load logs file couldn't be loaded";
+                        JsonError = true;
 
+                    }
                 }
-            }
-            if (File.Exists(Load_Save_Path + "Hourly.json"))
-            {
-                try
+            if (JsonError == false)
+                if (File.Exists(Load_Save_Path + "Hourly.json"))
                 {
-                    string jsonStr = File.ReadAllText(Load_Save_Path + "Hourly.json");
-                    this.hourlyGraphs = JsonConvert.DeserializeObject<List<HourlyGraph>>(jsonStr);
-                    JsonError = false;
+                    try
+                    {
+                        string jsonStr = File.ReadAllText(Load_Save_Path + "Hourly.json");
+                        this.hourlyGraphs = JsonConvert.DeserializeObject<List<HourlyGraph>>(jsonStr);
+                        JsonError = false;
+                    }
+                    catch (Exception ex)
+                    {
+                        arduinoCommunication.transfererrormessage = "Error #010  Hourly file couldn't be loaded";
+                        JsonError = true;
+                    }
                 }
-                catch (Exception ex)
-                {
-                    arduinoCommunication.transfererrormessage = "Error #010 " + ex.Message;
-                    JsonError = true;
-                }
-            }
         }
         private void drawLabel(Area area, Device device)
         {
@@ -871,7 +875,7 @@ namespace Home
                             dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                        
+
                         Overload_Audio(deviceToBeTurnedOff);
                         if (overloadlogs == null)
                         {
@@ -976,7 +980,7 @@ namespace Home
                             dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                        
+
                         Overload_Audio(deviceToBeTurnedOff);
                         if (overloadlogs == null)
                         {
@@ -1041,7 +1045,7 @@ namespace Home
                             dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                        
+
                         Overload_Audio(deviceToBeTurnedOff);
                         if (overloadlogs == null)
                         {
@@ -1132,7 +1136,7 @@ namespace Home
                             dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                        
+
                         Overload_Audio(deviceToBeTurnedOff);
                         if (overloadlogs == null)
                         {
@@ -1196,7 +1200,7 @@ namespace Home
                             dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                        
+
                         Overload_Audio(deviceToBeTurnedOff);
                         if (overloadlogs == null)
                         {
@@ -1992,7 +1996,7 @@ namespace Home
                     alertLevel = NotificaionLevel.ERROR
                 };
                 mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                form = new ErrorForm(this,rows);
+                form = new ErrorForm(this, rows);
                 form.MouseMove += Form_MouseMove;
                 form.ShowDialog();
             }
@@ -2386,9 +2390,9 @@ namespace Home
             if (logged.islogged == false)
             {
                 Process myprocess = Process.Start("C:\\windows\\system32\\osk.exe");
-                 form = new Login(logged);
+                form = new Login(logged);
                 form.MouseMove += Form_MouseMove;
-               
+
                 form.ShowDialog();
                 myprocess.Kill();
             }
@@ -2408,7 +2412,7 @@ namespace Home
         private void Displaybtn_Click(object sender, MouseEventArgs e)
         {
             isEditing = false;
-             form = new Displayform(devices, currentElecState, rows, this, config);
+            form = new Displayform(devices, currentElecState, rows, this, config);
             form.MouseMove += Form_MouseMove;
             form.ShowDialog();
         }
@@ -2416,7 +2420,7 @@ namespace Home
         private void Settingsbtn_Click(object sender, MouseEventArgs e)
         {
             isEditing = false;
-             form = new Settings(devices, logged, config, this);
+            form = new Settings(devices, logged, config, this);
             form.MouseMove += Form_MouseMove;
             form.ShowDialog();
             updatesettings();
@@ -2438,7 +2442,7 @@ namespace Home
         }
         private void Exitbtn_Click(object sender, MouseEventArgs e)
         {
-             form = new Exitlogin(logged);
+            form = new Exitlogin(logged);
             form.MouseMove += Form_MouseMove;
             form.ShowDialog();
             if (logged.isExited == true)
@@ -2514,7 +2518,7 @@ namespace Home
             //Graph form = new Graph(deviceampers, devices, hourlyGraphs, this);
             //form.ShowDialog();
             Showlabel.Stop();
-             form = new Productinfo();
+            form = new Productinfo();
             form.MouseMove += Form_MouseMove;
             form.ShowDialog();
         }
@@ -2692,7 +2696,7 @@ namespace Home
             Showlabel.Stop();
             form = new Displayform(devices, currentElecState, rows, this, config);
             form.MouseMove += Form_MouseMove;
-            
+
             form.ShowDialog();
         }
 
