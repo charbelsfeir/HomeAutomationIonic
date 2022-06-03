@@ -561,6 +561,7 @@ namespace Home
                 this.logged = JsonConvert.DeserializeObject<LoginClass>(jsonStr);
             }
         }
+        public bool JsonError = false;
         private void Load_Logs()
         {
             if (File.Exists(Load_Save_Path + "LogsRows.json"))
@@ -569,10 +570,12 @@ namespace Home
                 {
                     string jsonStr = File.ReadAllText(Load_Save_Path + "LogsRows.json");
                     this.rows = JsonConvert.DeserializeObject<List<Logsrow>>(jsonStr);
+                    JsonError = false;
                 }
                 catch (Exception ex)
                 {
                     arduinoCommunication.transfererrormessage = "Error #007 " + ex.Message;
+                    JsonError = true;
                 }
             }
             if (File.Exists(Load_Save_Path + "DeviceAmper.json"))
@@ -581,10 +584,12 @@ namespace Home
                 {
                     string jsonStr = File.ReadAllText(Load_Save_Path + "DeviceAmper.json");
                     this.deviceampers = JsonConvert.DeserializeObject<List<deviceamper>>(jsonStr);
+                    JsonError = false ;
                 }
                 catch (Exception ex)
                 {
                     arduinoCommunication.transfererrormessage = "Error #008 " + ex.Message;
+                    JsonError = true;
                 }
             }
             if (File.Exists(Load_Save_Path + "OverLoadlogs.json"))
@@ -593,10 +598,12 @@ namespace Home
                 {
                     string jsonStr = File.ReadAllText(Load_Save_Path + "OverLoadlogs.json");
                     this.overloadlogs = JsonConvert.DeserializeObject<List<OverLoad_logs>>(jsonStr);
+                    JsonError = false;
                 }
                 catch (Exception ex)
                 {
                     arduinoCommunication.transfererrormessage = "Error #009 " + ex.Message;
+                    JsonError = true;
 
                 }
             }
@@ -606,10 +613,12 @@ namespace Home
                 {
                     string jsonStr = File.ReadAllText(Load_Save_Path + "Hourly.json");
                     this.hourlyGraphs = JsonConvert.DeserializeObject<List<HourlyGraph>>(jsonStr);
+                    JsonError = false;
                 }
                 catch (Exception ex)
                 {
                     arduinoCommunication.transfererrormessage = "Error #010 " + ex.Message;
+                    JsonError = true;
                 }
             }
         }

@@ -26,7 +26,7 @@ namespace Home
         private readonly BackgroundWorker updatetime = new BackgroundWorker();
         private bool isClosing = false;
         private List<Logsrow> rows;
-        public ErrorForm(Mainform mainform,List<Logsrow> logsrows)
+        public ErrorForm(Mainform mainform, List<Logsrow> logsrows)
         {
             InitializeComponent();
             this.rows = logsrows;
@@ -76,24 +76,28 @@ namespace Home
             if (IsHandleCreated)
             {
                 datetimelabel.Text = DateTime.Now.ToString();
+
                 if (mainform.arduinoCommunication.transfererrormessage != null)
                 {
                     ErrorLabelmsg.Text = mainform.arduinoCommunication.transfererrormessage;
                     Errormessage = mainform.arduinoCommunication.transfererrormessage;
 
                 }
-                if(mainform.TransferErrormsg != null)
+                if (mainform.TransferErrormsg != null)
                 {
                     mainform.weather();
                 }
-                if (mainform.arduinoCommunication.isConnected() && mainform.TransferErrormsg == null)
+                if (mainform.JsonError == false)
                 {
-                    weather(mainform);
-                    mainform.Visible = false;
-                    mainform.Show();
-                    saveLogs();
-                    this.Close();
-                    appReloader();
+                    if (mainform.arduinoCommunication.isConnected() && mainform.TransferErrormsg == null)
+                    {
+                        weather(mainform);
+                        mainform.Visible = false;
+                        mainform.Show();
+                        saveLogs();
+                        this.Close();
+                        appReloader();
+                    }
                 }
             }
         }
@@ -122,7 +126,7 @@ namespace Home
             Process.GetCurrentProcess().Close();
             Process.GetCurrentProcess().Kill();
         }
-        
+
         private async void weather(Mainform mainform)
         {
             HttpResponseMessage response = await client.GetAsync("https://api.weatherapi.com/v1/forecast.json?key=8510e874ebb4400db9a203331220102&q=Lebanon&days=6&aqi=no&alerts=no");
