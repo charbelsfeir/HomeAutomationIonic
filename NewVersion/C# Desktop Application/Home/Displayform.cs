@@ -247,6 +247,13 @@ namespace Home
                     devices.ElementAt(2).status = false;
                     devices.ElementAt(3).status = false;
                     devices.ElementAt(7).status = false;
+                    mainform.arduinoCommunication.sendMessage(devices.ElementAt(2).CalculatePinState());
+                    mainform.arduinoCommunication.sendMessage(devices.ElementAt(3).CalculatePinState());
+                    mainform.arduinoCommunication.sendMessage(devices.ElementAt(7).CalculatePinState());
+                    devices.ElementAt(7).updateWiredDeviceMqtt(mainform.mqttCommunication);
+                    devices.ElementAt(2).updateWiredDeviceMqtt(mainform.mqttCommunication);
+                    devices.ElementAt(3).updateWiredDeviceMqtt(mainform.mqttCommunication);
+
                     devices.ElementAt(7).btnOnOff.BackgroundImage = dev.status ? global::Home.Properties.Resources.Updated_Disj_On : global::Home.Properties.Resources.Updated_Disj_Off;
                     devices.ElementAt(7).area.areaLabel.BackColor = dev.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
                     devices.ElementAt(7).area.labelCurrentValue.BackColor = dev.status ? Color.FromArgb(80, 124, 252, 92) : Color.FromArgb(100, 250, 0, 0);
