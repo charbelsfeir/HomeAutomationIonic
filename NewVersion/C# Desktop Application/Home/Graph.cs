@@ -41,14 +41,22 @@ namespace Home
         private string xString1 = "";
         private string select_INFO;
         private bool testbool = false;
+
+        private Mainform mainform;
         public Graph(List<deviceamper> deviceampers, List<Device> devices, List<HourlyGraph> hourlyGraphs, Mainform mainform)
         {
             InitializeComponent();
+            this.mainform = mainform;
             this.FormClosing += Graph_FormClosing;
             this.MouseMove += new MouseEventHandler ((sender,e) => Graph_MouseMove(sender,e,mainform));
             cleanscreenLabel.Click += new EventHandler((sender, e) => CleanscreenLabel_Click(sender, e, mainform));
             label3.MouseEnter += Label3_MouseEnter;
             label3.MouseLeave += Label3_MouseLeave;
+            groupBox1.MouseMove += GroupBox1_MouseMove;
+            groupBox2.MouseMove += GroupBox2_MouseMove;
+            groupBox4.MouseMove += GroupBox4_MouseMove;
+            groupBox3.MouseMove += GroupBox3_MouseMove;
+            chart1.MouseMove += Chart1_MouseMove;
             cleanscreenLabel.Size = new System.Drawing.Size(this.Width, this.Height);
             cleanscreenLabel.Visible = false;
             Firsttext.Text = DateTime.Now.ToString("yyyy/MM/dd");
@@ -94,6 +102,72 @@ namespace Home
             hourboxclicked(deviceampers);
             clickbtn(deviceampers, devices, hourlyGraphs, mainform);
         }
+
+        private void GroupBox3_MouseMove(object sender, MouseEventArgs e)
+        {
+            mainform.Showlabel.Stop();
+            Showlabel.Stop();
+            mainform.Showlabel.Interval = 60010; // 3 seconds.
+            mainform.Showlabel.Tick += mainform.Showlabel_Ticks;
+            mainform.Showlabel.Start();
+            //mousePosition = e.Location;
+            Showlabel.Interval = 60010; // 3 seconds.
+            Showlabel.Tick += Showlabel_Ticks;
+            Showlabel.Start();
+        }
+
+        private void Chart1_MouseMove(object sender, MouseEventArgs e)
+        {
+            mainform.Showlabel.Stop();
+            Showlabel.Stop();
+            mainform.Showlabel.Interval = 60010; // 3 seconds.
+            mainform.Showlabel.Tick += mainform.Showlabel_Ticks;
+            mainform.Showlabel.Start();
+            //mousePosition = e.Location;
+            Showlabel.Interval = 60010; // 3 seconds.
+            Showlabel.Tick += Showlabel_Ticks;
+            Showlabel.Start();
+        }
+
+        private void GroupBox4_MouseMove(object sender, MouseEventArgs e)
+        {
+            mainform.Showlabel.Stop();
+            Showlabel.Stop();
+            mainform.Showlabel.Interval = 60010; // 3 seconds.
+            mainform.Showlabel.Tick += mainform.Showlabel_Ticks;
+            mainform.Showlabel.Start();
+            //mousePosition = e.Location;
+            Showlabel.Interval = 60010; // 3 seconds.
+            Showlabel.Tick += Showlabel_Ticks;
+            Showlabel.Start();
+        }
+
+        private void GroupBox2_MouseMove(object sender, MouseEventArgs e)
+        {
+            mainform.Showlabel.Stop();
+            Showlabel.Stop();
+            mainform.Showlabel.Interval = 60010; // 3 seconds.
+            mainform.Showlabel.Tick += mainform.Showlabel_Ticks;
+            mainform.Showlabel.Start();
+            //mousePosition = e.Location;
+            Showlabel.Interval = 60010; // 3 seconds.
+            Showlabel.Tick += Showlabel_Ticks;
+            Showlabel.Start();
+        }
+
+        private void GroupBox1_MouseMove(object sender, MouseEventArgs e)
+        {
+            mainform.Showlabel.Stop();
+            Showlabel.Stop();
+            mainform.Showlabel.Interval = 60010; // 3 seconds.
+            mainform.Showlabel.Tick += mainform.Showlabel_Ticks;
+            mainform.Showlabel.Start();
+            //mousePosition = e.Location;
+            Showlabel.Interval = 60010; // 3 seconds.
+            Showlabel.Tick += Showlabel_Ticks;
+            Showlabel.Start();
+        }
+
         System.Windows.Forms.Timer Showlabel = new System.Windows.Forms.Timer();
         private void Graph_MouseMove(object sender, MouseEventArgs e,Mainform mainform)
         {

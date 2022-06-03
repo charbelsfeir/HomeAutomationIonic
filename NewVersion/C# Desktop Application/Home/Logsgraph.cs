@@ -17,9 +17,11 @@ namespace Home
     public partial class logsform : Form
     {
         private bool clicked = false;
+        private Mainform mainform;
         public logsform(List<Device> devices, List<Logsrow> rows, Mainform mainform, List<deviceamper> deviceampers, List<HourlyGraph> hourlyGraphs)
         {
             InitializeComponent();
+            this.mainform = mainform;
             this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler((sender, e) => this.backgroundWorker1_DoWork(sender, e, mainform));
             this.backgroundWorker1.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backgroundWorker1_ProgressChanged);
             startime.Text = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
@@ -28,6 +30,7 @@ namespace Home
             clickbtn1(deviceampers, devices, hourlyGraphs, mainform);
             groupBox3.Visible = false;
             this.FormClosing += Logsgraph_FormClosing;
+            groupBox1.MouseMove += GroupBox1_MouseMove;
             cleanscreenLabel.Click += new EventHandler((sender, e) => CleanscreenLabel_Click(sender, e, mainform));
             this.tabControl1.MouseMove +=new MouseEventHandler((sender,e) => TabControl1_MouseMove(sender,e,mainform));
             cleanscreenLabel.Size = new System.Drawing.Size(this.Width, this.Height);
@@ -63,6 +66,20 @@ namespace Home
             progressBar1.Visible = false;
             dataGridView3.Visible = true;
         }
+
+        private void GroupBox1_MouseMove(object sender, MouseEventArgs e)
+        {
+            mainform.Showlabel.Stop();
+            Showlabel.Stop();
+            mainform.Showlabel.Interval = 60010; // 3 seconds.
+            mainform.Showlabel.Tick += mainform.Showlabel_Ticks;
+            mainform.Showlabel.Start();
+            //mousePosition = e.Location;
+            Showlabel.Interval = 60010; // 3 seconds.
+            Showlabel.Tick += Showlabel_Ticks;
+            Showlabel.Start();
+        }
+
         System.Windows.Forms.Timer Showlabel = new System.Windows.Forms.Timer();
 
         private void TabControl1_MouseMove(object sender, MouseEventArgs e,Mainform mainform)

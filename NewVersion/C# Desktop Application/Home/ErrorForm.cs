@@ -81,7 +81,6 @@ namespace Home
                 {
                     ErrorLabelmsg.Text = mainform.arduinoCommunication.transfererrormessage;
                     Errormessage = mainform.arduinoCommunication.transfererrormessage;
-
                 }
                 if (mainform.TransferErrormsg != null)
                 {
