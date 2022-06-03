@@ -125,30 +125,6 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
-  void onSubscribed(String topic) {
-    print('EXAMPLE::Subscription confirmed for topic $topic');
-  }
-
-  /// The unsolicited disconnect callback
-  void onDisconnected() {
-    print('EXAMPLE::OnDisconnected client callback - Client disconnection');
-    if (Constants.MQTT_CLIENT.connectionStatus!.disconnectionOrigin ==
-        MqttDisconnectionOrigin.solicited) {
-      print('EXAMPLE::OnDisconnected callback is solicited, this is correct');
-    } else {
-      print(
-          'EXAMPLE::OnDisconnected callback is unsolicited or none, this is incorrect - exiting');
-    }
-  }
-
-  void onConnected() {
-    print(
-        'EXAMPLE::OnConnected client callback - Client connection was successful');
-    // Fluttertoast.showToast(
-    //   msg: "MQTT Client connected",
-    // );
-  }
-
   void goToControlPage() {
     if (kDebugMode) {
       print("Control page");
@@ -185,29 +161,6 @@ class _HomePageState extends State<HomePage> {
   //   final String? timeZoneName = await FlutterNativeTimezone.getLocalTimezone();
   //   tz.setLocalLocation(tz.getLocation(timeZoneName!));
   // }
-
-  Future<void> _showInsistentNotification(
-      String title, String body, String payload) async {
-    // This value is from: https://developer.android.com/reference/android/app/Notification.html#FLAG_INSISTENT
-    const int insistentFlag = 4;
-    final AndroidNotificationDetails androidPlatformChannelSpecifics =
-        AndroidNotificationDetails('notification', 'notification',
-            channelDescription: 'your channel description',
-            importance: Importance.max,
-            priority: Priority.high,
-            ticker: 'ticker',
-            playSound: true,
-            additionalFlags: Int32List.fromList(<int>[insistentFlag]));
-    final NotificationDetails platformChannelSpecifics =
-        NotificationDetails(android: androidPlatformChannelSpecifics);
-    await flutterLocalNotificationsPlugin
-        .show(0, title, body, platformChannelSpecifics, payload: payload);
-    // Fluttertoast.showToast(
-    //   msg: "Showing Notification",
-    //   backgroundColor: Colors.red.shade900,
-    //   textColor: Colors.black,
-    // );
-  }
 
   void selectNotification(String? payload) async {
     if (payload != null) {

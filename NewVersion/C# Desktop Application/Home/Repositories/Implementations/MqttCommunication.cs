@@ -43,8 +43,8 @@ namespace Home.Repositories.Implementations
             string plainPasswd = "clientId" + productKey + "." + deviceName + "deviceName" +
                                  deviceName + "productKey" + productKey + "timestamp" + timestamp;
             string password = CryptoUtil.hmacSha256(plainPasswd, deviceSecret);
-            string clientid = productKey + "." + deviceName + "|" + "timestamp=" + timestamp +
-                              ",_v=paho-c#-1.0.0,securemode=2,signmethod=hmacsha256|";
+            string clientid = deviceName+productKey;/* + "." + deviceName + "|" + "timestamp=" + timestamp +
+                              ",_v=paho-c#-1.0.0,securemode=2,signmethod=hmacsha256|";*/
             this.callback = callback;
             //MqttSign sign = new MqttSign();
             mqttClient = new MqttClient(broker, port, false, MqttSslProtocols.SSLv3, null, null);
