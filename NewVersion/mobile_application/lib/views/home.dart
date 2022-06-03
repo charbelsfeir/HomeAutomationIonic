@@ -13,6 +13,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 // import 'package:foreground_service/foreground_service.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mobile_application/models/appliance_model.dart';
+import 'package:mobile_application/models/mqtt_generic_model.dart';
 import 'package:mobile_application/models/notification_model.dart';
 import 'package:mobile_application/services/notification_service.dart';
 import 'package:mobile_application/widgets/home_button.dart';
@@ -78,79 +80,33 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   ReceivePort? _receivePort;
   static const platform = MethodChannel('notification');
-  static const EventChannel _notificationChannel = EventChannel('notif_channel');
-
-  void initializeMqtt() async {
-    Constants.MQTT_CLIENT.onDisconnected = onDisconnected;
-    Constants.MQTT_CLIENT.onConnected = onConnected;
-    Constants.MQTT_CLIENT.onSubscribed = onSubscribed;
-    final SecurityContext context = SecurityContext.defaultContext;
-    final connMessage = MqttConnectMessage()
-        .withWillRetain()
-        .withClientIdentifier("mobile_client")
-        .startClean()
-        .withWillQos(MqttQos.exactlyOnce);
-    Constants.MQTT_CLIENT.keepAlivePeriod = 60;
-    Constants.MQTT_CLIENT.autoReconnect = true;
-    Constants.MQTT_CLIENT.connectionMessage = connMessage;
-    Constants.MQTT_CLIENT.secure = false;
-    Constants.MQTT_CLIENT.onBadCertificate = (dynamic a) => false;
-    Constants.MQTT_CLIENT.securityContext = context;
-    try {
-      await Constants.MQTT_CLIENT.connect();
-      // print(Constants.MQTT_CLIENT.connectionStatus?.state.name);
-      // Fluttertoast.showToast(
-      //   msg: Constants.MQTT_CLIENT.connectionStatus == null
-      //       ? "Not connected"
-      //       : Constants.MQTT_CLIENT.connectionStatus!.state.name,
-      //   backgroundColor: Colors.red.shade900,
-      //   textColor: Colors.black,
-      // );
-      Constants.MQTT_CLIENT.updates
-          ?.listen((List<MqttReceivedMessage<MqttMessage>> c) async {
-        final MqttPublishMessage message = c[0].payload as MqttPublishMessage;
-        // final payload =
-        final payload =
-            MqttPublishPayload.bytesToStringAsString(message.payload.message);
-        // print(c[0].payload);
-        print('Received message: $payload topic: ${c[0].topic}>');
-
-      });
-      // Constants.MQTT_CLIENT
-      // .subscribe("stat/wired/0/POWER", MqttQos.atLeastOnce);
-      Constants.MQTT_CLIENT.subscribe("stat/notification", MqttQos.atLeastOnce);
-    } catch (e) {
-      print('Exception: $e');
-      // Fluttertoast.showToast(
-      //   msg: e.toString(),
-      //   backgroundColor: Colors.red.shade900,
-      //   textColor: Colors.black,
-      // );
-    }
-  }
+  static const EventChannel _notificationChannel =
+      EventChannel('notif_channel');
 
   Future<dynamic> handlePlatformChannelMethods() async {
     print("Waiting service response");
     platform.setMethodCallHandler((methodCall) async {
       if (methodCall.method == "nativeToFlutter") {
         String mqttMessage = methodCall.arguments;
-        // List<String> result = text.split(' ');
-        // String user = result[0];
-        // String message = result[1];
-
-        // print(message);
       }
     });
-        }
+  }
 
-        _displayNotification(message)
-        {
-          print(message);
-          NotificationModel notificationModel =
-          NotificationModel.fromMqtt(jsonDecode(message));
-          _showInsistentNotification(notificationModel.title,
-              notificationModel.content, notificationModel.alertLevel.toString());
-        }
+  _processApplianceStatus(ApplianceModel applianceModel) {
+    print(
+        "Got the appliance ${applianceModel.id} with state ${applianceModel.state}");
+  }
+
+  _processMqttMessage(message) {
+    print(message);
+    MqttGenericModel genericModel =
+        MqttGenericModel.fromMqtt(jsonDecode(message));
+    if (genericModel.topic.contains("POWER")) {
+      ApplianceModel applianceModel =
+          ApplianceModel.fromMqtt(jsonDecode(genericModel.message));
+      _processApplianceStatus(applianceModel);
+    }
+  }
 
   Future<void> _startService() async {
     try {
@@ -165,16 +121,8 @@ class _HomePageState extends State<HomePage> {
       print("Failed to invoke method: '${e.message}'.");
     }
     _notificationChannel.receiveBroadcastStream().listen((message) {
-      _displayNotification(message);
+      _processMqttMessage(message);
     });
-    /*StreamBuilder<String>(stream: _notificationChannel.receiveBroadcastStream().cast(),builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
-      if(snapshot.hasData)
-      {
-        print("got data");
-        _displayNotification(snapshot.data);
-      }
-      return Container();
-    });*/
   }
 
   void onSubscribed(String topic) {
