@@ -10,13 +10,18 @@ import android.content.Intent
 import android.graphics.Color
 import android.media.AudioAttributes
 import android.net.Uri
+import android.net.wifi.WifiManager
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.util.Log
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
+import com.crs.homeautomation.mobile_application.models.ApplianceModel
+import com.crs.homeautomation.mobile_application.models.GenericModel
 import com.crs.homeautomation.mobile_application.models.NotificationModel
 import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.ObjectMapper
@@ -30,6 +35,7 @@ import manager.MQTTConnectionParams
 import manager.MQTTmanager
 import org.eclipse.paho.android.service.MqttAndroidClient
 import org.eclipse.paho.client.mqttv3.*
+import java.time.LocalDateTime
 import java.util.*
 
 //import kotlinx.serialization.*
@@ -59,6 +65,8 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
     private var eventSink: EventChannel.EventSink? = null
     private var messageChannel: EventChannel? = null
     private var tts: TextToSpeech? = null
+    private var isHourSpoken = false
+    private val topicsToBeSubscribed: ArrayList<String> = ArrayList<String>()
 
     override fun onCreate() {
         super.onCreate()
@@ -67,25 +75,42 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
         serviceRunning = true
         startForeground()
         createMethodChannel()
-        Timer().schedule(object : TimerTask() {
+val mainHandler = Handler(Looper.getMainLooper())
+
+        mainHandler.post(object : Runnable {
             override fun run() {
                 if (serviceRunning == true) {
                     if(mqttManager?.isConnected()==false)
                     {
                         connectToMqtt()
                     }
-//                    updateNotification("I got updated!")
+                    /*if(!isHourSpoken && Calendar.getInstance().time.minutes==0)
+                    {
+                        isHourSpoken = true
+                        val currentHour = Calendar.getInstance().time.hours
+                        if(currentHour <= 7)
+                        {
+//                            val hourToBeSpoken : String
+                            /*if(currentHour<=12)
+                            {*/
+                              val  hourToBeSpoken = "It's "+Calendar.getInstance().time.hours.toString()+" O'clock"
+                            //}
+                            /*else{
+                                hourToBeSpoken = "It's "+(Calendar.getInstance().time.hours -12).toString()+" PM"
+                            }*/
+                            speakOut(hourToBeSpoken)
+                        }
+                    }
+                    if(Calendar.getInstance().time.minutes!=0)
+                    {
+                        isHourSpoken = false
+                    }*/
+                    //                    updateNotification("I got updated!")
                 }
+                Log.e("Timer", "Running")
+                mainHandler.postDelayed(this, 5000)
             }
-        }, 5000)
-        // val notificationBuilder=NotificationCompat.Builder(this,"notification")
-        //             .setContentText("Notificaiton from background Service - Flutter")
-        //             .setContentTitle("Background Service")
-        //             .setSmallIcon(R.mipmap.ic_launcher)
-        //             .build()
-        //     Log.v("OnService","OnService1")
-        //     startForeground((System.currentTimeMillis()%10000).toInt(),notificationBuilder)
-        //     Log.v("OnService","OnService2")
+        })
     }
 
     override fun onDestroy() {
@@ -106,6 +131,7 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
 
     private fun speakOut(textToSpeak: String) {
 //        val text = editText!!.text.toString()
+        Log.e("Speaking ", textToSpeak)
         tts!!.speak(textToSpeak, TextToSpeech.QUEUE_FLUSH, null,"")
     }
 
@@ -138,9 +164,6 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
         try {
             mapper.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
             val notificationContent: NotificationModel = mapper.readValue(mqttMessage)
-            Log.e("Notification content", notificationContent.content)
-            Log.e("Notification title   ", notificationContent.title)
-            Log.e("Notification alertLevel", notificationContent.alertLevel.toString())
 //            Toast.makeText(this, "Second Received a message :"+notificationContent.content+"\t"+notificationContent.title, Toast.LENGTH_LONG).show()
             val notificationBuilder = NotificationCompat.Builder(this, "notification")
                     .setContentText(notificationContent.content)
@@ -165,15 +188,48 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
 //        notificationBuilder
     }
 
-    fun nativeToFlutter(mqttMessage: String) {
+    fun getMac(context: Context): String {
+        val manager = context.getSystemService(Context.WIFI_SERVICE) as WifiManager
+        val info = manager.connectionInfo
+        return info.macAddress.toUpperCase()
+    }
+
+    private fun connectToMqtt() {
+
+        val serverURI = "tcp://" + mqttURL + ":" + mqttPort;
+        val topic = "stat/notification"
+        topicsToBeSubscribed.add("stat/wired/+/POWER")
+        topicsToBeSubscribed.add(topic)
+        Log.e("MAC Address", getMac(this))
+        var connectionParams = MQTTConnectionParams("MQTTSample"+getMac(this), serverURI, topicsToBeSubscribed, "", "")
+        mqttManager = MQTTmanager(connectionParams, this, { topic, message -> nativeToFlutter(topic, message) })
+        mqttManager?.connect()
+    }
+
+    fun nativeToFlutter(topic: String, mqttMessage: String) {
         try {
             MethodChannel(MainActivity._flutterEngine!!.dartExecutor.binaryMessenger,
                     CHANNEL).invokeMethod("nativeToFlutter", mqttMessage)
         } catch (ex: Exception) {
         }
+        try{
+            if(topic.contains("notification"))
+                displayNotification(mqttMessage)
+            else {
+                val mapper = ObjectMapper().registerKotlinModule()
+                val genericModel: GenericModel = GenericModel();
+                genericModel.topic = topic;
+                genericModel.message = mqttMessage;
+                /*val applianceModel: ApplianceModel = ApplianceModel();
+                applianceModel.message = mapper.writeValueAsString(genericModel)
+                applianceModel.topic = topic*/
 
-//        eventSink?.success(mqttMessage)
-        displayNotification(mqttMessage)
+                eventSink?.success(mapper.writeValueAsString(genericModel))
+            }
+            Log.e("Event", "Sending $mqttMessage")
+        }
+        catch(ex: Exception) {}
+
 //        MethodChannel(MainActivity._flutterEngine!!.dartExecutor.binaryMessenger,
 //                NOTIF_CHANNEL).invokeMethod("nativeToFlutter",mqttMessage)
     }
@@ -252,13 +308,7 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
         return START_STICKY
     }
 
-    private fun connectToMqtt() {
-        val serverURI = "tcp://" + mqttURL + ":" + mqttPort;
-        val topic = "stat/notification"
-        var connectionParams = MQTTConnectionParams("MQTTSample", serverURI, topic, "", "")
-        mqttManager = MQTTmanager(connectionParams, this, { result -> nativeToFlutter(result) })
-        mqttManager?.connect()
-    }
+
 
     override fun onBind(intent: Intent?): IBinder? {
         return null;

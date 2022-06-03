@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Home.Models;
 
 namespace Home
 {
@@ -162,18 +163,37 @@ namespace Home
 
         public void updateWiredDeviceMqtt(MqttCommunication mqttCommunication)
         {
-            string topic = "stat/wired/{0}/POWER";
-            mqttCommunication.publishWiredTopic(String.Format(topic, deviceid), status ? "on" : "off");
+            string _topic = "stat/wired/{0}/POWER";
+            MobileApplianceModel mobileAppliance = new MobileApplianceModel()
+            {
+                id = deviceid,
+                name = this.name,
+                state = this.status,
+                current = this.current,
+                alarm = this.alarm,
+                timer = this.timer
+            };
+            string serializedModel = JsonConvert.SerializeObject(mobileAppliance);
+            mqttCommunication.publishWiredTopic(String.Format(_topic, deviceid), serializedModel);
         }
 
         public void toggleWirelessDevice(MqttCommunication mqttCmmunication)
         {
             status = !status;
-            Debug.WriteLine(status);
             string firstTopicArg = topic.Split('/')[1];
             string lastTopicArg = "POWER";
             string message = status ? "on" : "off";
-            mqttCmmunication.publishTopic(firstTopicArg, lastTopicArg, message);
+            MobileApplianceModel mobileAppliance = new MobileApplianceModel()
+            {
+                id = deviceid,
+                name = this.name,
+                state = this.status,
+                current = this.current,
+                alarm = this.alarm,
+                timer = this.timer
+            };
+            string serializedModel = JsonConvert.SerializeObject(mobileAppliance);
+            mqttCmmunication.publishTopic(firstTopicArg, lastTopicArg, serializedModel);
         }
 
     }

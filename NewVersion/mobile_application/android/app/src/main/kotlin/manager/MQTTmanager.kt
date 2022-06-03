@@ -8,9 +8,9 @@ import org.eclipse.paho.client.mqttv3.*
 import java.util.*
 import android.widget.Toast
 
-class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Context?,  myCallback: (result: String) -> Unit) {
+class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Context?,  myCallback: (topic:String, message: String) -> Unit) {
 
-    private var client = MqttAndroidClient(context,connectionParams.host,connectionParams.clientId+ context?.let { id(it) })
+    private var client = MqttAndroidClient(context,connectionParams.host,connectionParams.clientId)
     private var uniqueID:String? = null
     private val PREF_UNIQUE_ID = "PREF_UNIQUE_ID"
 //    public var isConnected = true
@@ -27,8 +27,8 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
             }
             override fun messageArrived(topic:String, mqttMessage: MqttMessage) {
                 Log.w("Mqtt", mqttMessage.toString())
-                Toast.makeText(context, "Connected to MQTT!", Toast.LENGTH_LONG).show()
-                myCallback.invoke(mqttMessage.toString())
+//                Toast.makeText(context, "Connected to MQTT!", Toast.LENGTH_LONG).show()
+                myCallback.invoke(topic,  mqttMessage.toString())
 //                uiUpdater?.update(mqttMessage.toString())
             }
             override fun deliveryComplete(iMqttDeliveryToken: IMqttDeliveryToken) {
@@ -57,7 +57,16 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
                     disconnectedBufferOptions.setPersistBuffer(false)
                     disconnectedBufferOptions.setDeleteOldestMessages(false)
                     client.setBufferOpts(disconnectedBufferOptions)
-                    subscribe(params.topic)
+                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
+                        params.topics.forEach{
+                            subscribe("$it")
+                        }
+                    }else {
+                        for(topic in params.topics) {
+                            subscribe(topic)
+                        }
+                    }
+
 //                    Toast.makeText(context, "Connected to MQTT!", Toast.LENGTH_LONG).show()
                 }
                 override fun onFailure(asyncActionToken:IMqttToken, exception:Throwable) {
@@ -107,6 +116,7 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
     fun subscribe(topic: String){
         try
         {
+
             client.subscribe(topic, 0, null, object:IMqttActionListener {
                 override fun onSuccess(asyncActionToken:IMqttToken) {
 //                    Toast.makeText(context, "Subscribed to "+topic, Toast.LENGTH_LONG).show()
@@ -153,7 +163,7 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
         try
         {
                 var msg = "Android says:" + message
-                client.publish(this.connectionParams.topic,msg.toByteArray(),0,false,null,object :IMqttActionListener{
+                /*client.publish(this.connectionParams.topic,msg.toByteArray(),0,false,null,object :IMqttActionListener{
                 override fun onSuccess(asyncActionToken: IMqttToken?) {
                     Log.w("Mqtt", "Publish Success!")
 //                    uiUpdater?.updateStatusViewWith("Published to Topic")
@@ -164,7 +174,7 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
 //                    uiUpdater?.updateStatusViewWith("Failed to Publish to Topic")
                 }
 
-            })
+            })*/
         }
         catch (ex:MqttException) {
             System.err.println("Exception publishing")
@@ -172,7 +182,7 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
         }
     }
 
-    @Synchronized fun id(context:Context):String {
+    fun id(context:Context):String {
         if (uniqueID == null)
         {
             val sharedPrefs = context.getSharedPreferences(
@@ -191,6 +201,6 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
 
 }
 
-data class MQTTConnectionParams(val clientId:String, val host: String, val topic: String, val username: String, val password: String){
+data class MQTTConnectionParams(val clientId:String, val host: String, val topics: ArrayList<String>, val username: String, val password: String){
 
 }
