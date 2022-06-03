@@ -75,7 +75,7 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
         serviceRunning = true
         startForeground()
         createMethodChannel()
-        val mainHandler = Handler(Looper.getMainLooper())
+val mainHandler = Handler(Looper.getMainLooper())
 
         mainHandler.post(object : Runnable {
             override fun run() {
