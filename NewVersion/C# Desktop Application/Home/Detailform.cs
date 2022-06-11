@@ -99,7 +99,7 @@ namespace Home
         private void Button2_Click(object sender, EventArgs e,List<Device>devices,List<Logsrow>rows,Mainform mainform)
         {
             this.Close();
-            ControlP form = new ControlP(devices, rows);
+            ControlP form = new ControlP(devices, rows,mainform);
             form.ShowDialog();
             Device dev = devices.Where(device => device.dailyalarm.status == true).FirstOrDefault();
             if(dev != null)

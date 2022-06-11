@@ -22,10 +22,12 @@ namespace Home
         public Action<Device> timerToShow;
         private DateTime EventDate { get; set; }
         private DateTime AlarmDate { get; set; }
+        private Mainform mainform;
 
-        public ControlP(List<Device> devices, List<Logsrow> rows)
+        public ControlP(List<Device> devices, List<Logsrow> rows,Mainform mainform)
         {
             this.devices = devices;
+            this.mainform = mainform;
             InitializeComponent();
             label8.Text = DateTime.Now.ToString("hh:mm:ss tt");
             label9.Text = DateTime.Now.ToLongDateString();
@@ -216,6 +218,14 @@ namespace Home
                             if (device.alarm.status == true)
                             {
                                 label6.Text = "Saved";
+                                if (mainform.stopspecificBackgroundworker_Alarm)
+                                {
+                                    mainform.stopspecificBackgroundworker_Alarm = false;
+                                    object[] alarmparameters = new object[] { devices, mainform.isClosing };
+                                    mainform.backgroundWorkers.RunWorkerAsync(alarmparameters);
+
+                                }
+                                mainform.notactive = false;
                                 label6.Visible = true;
                                 timerHideLabel.Interval = 2000; // Five seconds.
                                 timerHideLabel.Tick += TimerHideLabel_Tick;
@@ -409,6 +419,13 @@ namespace Home
                                 // device.area.areaLabel.Text = device.name + "\nTimer : " + (device.timer.status ? "On" : "Off");
                                 label6.Visible = true;
                                 label6.Text = "Saved";
+                                if (mainform.stopspecificBackgroundworker_Timer)
+                                {
+                                    mainform.stopspecificBackgroundworker_Timer = false;
+                                    object[] parameters = new object[] { devices, mainform.isClosing };
+                                    mainform.backgroundWorker.RunWorkerAsync(parameters);
+                                }
+                                mainform.notactive = false;
                                 timerHideLabel.Interval = 2000; // Five seconds.
                                 timerHideLabel.Tick += TimerHideLabel_Tick;
                                 timerHideLabel.Start();
@@ -734,7 +751,7 @@ namespace Home
 
             private void Dailyalarm_Click(object sender, EventArgs e, List<Logsrow> rows)
             {
-                DailyAlarmForm form = new DailyAlarmForm(devices, rows);
+                DailyAlarmForm form = new DailyAlarmForm(devices, rows,mainform);
                 form.ShowDialog();
             }
         }

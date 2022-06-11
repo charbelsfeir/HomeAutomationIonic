@@ -4,21 +4,24 @@
 #include <DHT.h>
 #include <virtuabotixRTC.h>
 #include <string.h>
+// #include <PZEM004Tv30.h>
 #include "led_lcd.h"
-
 #define EDL_PIN 28
 #define MOTOR_PIN 29
 #define SOLAR_STATE 0
 #define MOTOR_STATE 1
 #define EDL_STATE 2
-
+//#define PZEM_RX_PIN 16
+//#define PZEM_TX_PIN 17
 #define VOLTAGE_PIN A9
 #define HEATER_PIN A10
-uint8_t out_pins[10] = {30, 31, 32, 33, 34, 35, 36, 37, 38,39};
+uint8_t out_pins[10] = {30, 31, 32, 33, 34, 35, 36, 37, 38, 39};
 uint8_t in_pins[9] = {A0, A1, A2, A3, A4, A5, A6, A7, A8};
 uint8_t elecState = SOLAR_STATE;
 uint8_t message_fields[2];
 
+// PZEM004Tv30(SERIAL_PORT_HARDWARE3);
+// PZEM004Tv30 pzem;
 int houseTemp, heaterTemp, tankLevel, voltage;
 
 String message_received = "";
@@ -28,6 +31,7 @@ DHT dht(4, DHT11);
 MeasurementTools multimeter;
 Ammeter myAmmeter;
 virtuabotixRTC myRTC(6, 7, 8);
+// PZEM004Tv30 pzem(Serial3);
 
 char c;
 
@@ -85,6 +89,7 @@ void sendData()
     content += "\"Kitchen\":" + String(multimeter.ammeters[6].getPinPower()) + ",";
     content += "\"Washer\":" + String(multimeter.ammeters[7].getPinPower()) + ",";
     content += "\"Refrigerator\":" + String(multimeter.ammeters[8].getPinPower()) + "},";*/
+
   content += String(multimeter.ammeters[0].getPinPower()) + ",";
   content += String(multimeter.ammeters[1].getPinPower()) + ",";
   content += String(multimeter.ammeters[2].getPinPower()) + ",";
@@ -98,10 +103,17 @@ void sendData()
   content += "\"HouseTemp\":" + String(houseTemp) + ",";
   content += "\"HeaterTemp\":" + String(heaterTemp) + ",";
   content += "\"WaterLevel\":" + String(tankLevel) + ",";
-  content += "\"ElecState\":" + String(elecState) + ",";
-  content += "\"Voltage\":" + String(voltage) + "}";
+  // content += "\"Water\":" + String(pzem.current()) + ",";
+  content += "\"ElecState\":" + String(elecState) + "}";
+  // content += "\"Voltage\":" + String(voltage) + "}";
+
+  // content += "\"Voltage\":" + String(pzem.voltage()) + ",";
+
+  // content += "\"Power\":" + String(pzem.power()) + ",";
+  // content += "\"TotalAmp\":" + String(pzem.current()) + ",";
+  // content += "\"Energy\":" + String(pzem.energy()) + "}";
   // Serial2.println(content);
-  Serial.println(content);
+   Serial.println(content);
 }
 
 void processReceviedMessage(uint8_t receivedNumber)
@@ -111,13 +123,13 @@ void processReceviedMessage(uint8_t receivedNumber)
   if (receivedNumber % 2 == 0)
   {
     int x = getPinNumber(receivedNumber);
-//    Serial2.println(x);
+    //    Serial2.println(x);
     turnPin(getPinNumber(receivedNumber), 1);
   }
   else
   {
     int x = getPinNumber(receivedNumber - 1);
-//    Serial2.println(x);
+    //    Serial2.println(x);
     turnPin(getPinNumber(receivedNumber - 1), 0);
   }
 }
@@ -135,8 +147,8 @@ void displayTime()
 {
   char lcdMessageToPrint[6];
   strcpy(lcdMessageToPrint, ((myRTC.hours <= 9 ? "0" + String(myRTC.hours) : String(myRTC.hours)) + ":" + (myRTC.minutes <= 9 ? "0" + String(myRTC.minutes) : String(myRTC.minutes))).c_str());
-//  Serial2.print("Time: ");
-//  Serial2.println(lcdMessageToPrint);
+  //  Serial2.print("Time: ");
+  //  Serial2.println(lcdMessageToPrint);
   // Serial.print("Time: ");Serial.println(lcdMessageToPrint);
   //  Serial.print(myRTC.hours); Serial.print(":");Serial.println(myRTC.minutes);
   // Serial.println(((myRTC.hours <= 9 ? "0" + String(myRTC.hours) : String(myRTC.hours)) + ":" + (myRTC.minutes <= 9 ? "0" + String(myRTC.minutes) : String(myRTC.minutes))).c_str());
@@ -146,10 +158,12 @@ void displayTime()
 void setup()
 {
   Serial.begin(115200, SERIAL_8O1);
-  analogReadResolution(8);
+  // Serial3.begin(115200);
+  //  Serial3.begin(9600);
+  //  analogReadResolution(8);
   // Serial.begin(115200, Serial.Mode_8E1);
   // Serial2.begin(115200, SERIAL_8E2);
-//  Serial2.begin(115200);
+  //  Serial2.begin(115200);
   for (int i = 0; i <= sizeof(out_pins) / sizeof(int8_t); i++)
   {
     pinMode(out_pins[i], OUTPUT);
@@ -170,19 +184,20 @@ void setup()
 void loop()
 {
   myRTC.updateTime();
+
   while (Serial.available())
   {
     c = (char)Serial.read();
     if (c == '!')
     {
       // message_received = "";
-//      Serial2.println("Message Received");
+      //      Serial2.println("Message Received");
       uint8_t numberReceived = 255; //[2]={50, 50};
       uint8_t idx = 0;
       while ((c = (char)Serial.read()) != '@')
       {
         numberReceived = c;
-//        Serial2.println((uint8_t)c);
+        //        Serial2.println((uint8_t)c);
         break;
         //              ++idx;
         //              if(idx==2)
@@ -194,12 +209,12 @@ void loop()
       if (numberReceived != 255)
       {
         processReceviedMessage(numberReceived); // message_fields[0] = ctoi(message_received[0]);
-//        Serial2.println();
+                                                //        Serial2.println();
       }
       // message_fields[1] = ctoi(message_received[2]);
       // turnPin(message_fields[0], message_fields[1]);
     }
-    
+
     else if (c == '(')
     {
       int dateElements[3];
@@ -259,9 +274,10 @@ void loop()
   }
   houseTemp = (int)dht.readTemperature(false);
   heaterTemp = getHeaterTemp();
-  voltage = multimeter.getVoltage();
+  //  voltage = multimeter.getVoltage();
   tankLevel = tank.getWaterLevel();
   sendData();
+  // getdata();
   // printString("hi", 2, 0, 0);
   displayTime();
   delay(275);

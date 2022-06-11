@@ -111,6 +111,9 @@ namespace Home
                     if (i == 20)
                     {
                         mainform.StopBackgroundworker = false;
+                        mainform.stopspecificBackgroundworker_Timer = false;
+                        mainform.stopspecificBackgroundworker_Timer = false;
+                        mainform.stopspecificBackgroundworker_DailyAlarm = false;
                         object[] parametersDailyalarm = new object[] { mainform.devices, mainform.isClosing };
                         mainform.backgroundWorkerDailyalarm.RunWorkerAsync(parametersDailyalarm);
                         object[] parameters = new object[] { mainform.devices, mainform.isClosing };
@@ -262,6 +265,9 @@ namespace Home
                         this.dataGridView3.Visible = true;
                         this.dataGridView2.Visible = false;
                         mainform.StopBackgroundworker = true;
+                        mainform.stopspecificBackgroundworker_Timer = true;
+                        mainform.stopspecificBackgroundworker_Alarm = true;
+                        mainform.stopspecificBackgroundworker_DailyAlarm = true;
                         backgroundWorker1.WorkerReportsProgress = true;
                         backgroundWorker1.RunWorkerAsync();
                         tabControl1.SelectedTab = logspage;

@@ -38,7 +38,7 @@ namespace Home
                 heatertemp.Text = Convert.ToString(mainform.receivedMessage.HeaterTemp);
                 housetemp.Text = Convert.ToString(mainform.receivedMessage.HouseTemp);
                 ampere.Text = mainform.TotalAmper;
-                voltage.Text = Convert.ToString(mainform.receivedMessage.Voltage);
+                //voltage.Text = Convert.ToString(mainform.NanoreceivedMessage.voltage);
                 power.Text = mainform.power;
             }
             this.devices.ForEach(device =>

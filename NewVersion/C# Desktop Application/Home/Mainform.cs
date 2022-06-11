@@ -21,6 +21,7 @@ namespace Home
 {
     public delegate void ReceivedMqttMessage(string topic, string message);
     public delegate void ReceivedArduinoMessage(string message);
+    public delegate void NanoReceivedArduinoMessage(string message);
     public partial class Mainform : Form
     {
         public List<Device> devices = new List<Device>();
@@ -36,12 +37,14 @@ namespace Home
         private Device tempDevice;
         public List<Point> points = new List<Point>();
         public ArduinoReceivedMessage receivedMessage;
+        public ReceivedNanoArduinoMessage NanoreceivedMessage; // Nano messages
         public string TransferErrormsg;
         private List<warnings> warnings = new List<warnings>();
         private float totalCurrentConsumed = 0.0f;
         private delegate void UpdateCountdownFunc(Device device);
         private delegate void UpdateCountdownFuncSecond();
-        private delegate void UpdateSecondaryValuesDelegate(int heaterTemp, int houseTemp, int waterLevel, int voltage);
+        private delegate void UpdateSecondaryValuesDelegate(int heaterTemp, int houseTemp, int waterLevel);
+        private delegate void UpdateThirdValuesDelegate(float voltage, float current, float power, float energy);
         private Point mousePosition;
         private bool isEditing = false;
         public bool isClosing = false;
@@ -68,6 +71,7 @@ namespace Home
         private bool isHeaterTempReachedLimit = false;
         public ArduinoCommunication arduinoCommunication;
         public MqttCommunication mqttCommunication;
+        public NanoArduinoCommunication nanoArduinoCommunication;
         private bool wirlessediting = false;
         private bool checkform = false;
         public string TotalAmper { get; set; }
@@ -77,6 +81,7 @@ namespace Home
         private bool processCheckTwo { get; set; }
         private DateTime EventDate { get; set; }
         private DateTime AlarmDate { get; set; }
+
         public bool StopBackgroundworker = false;
         private bool stopbackgroundSecond = true;
         public bool customBackgroundWorker = false;
@@ -95,8 +100,10 @@ namespace Home
         private bool info = false;
         // ------------------------------------------- GRAPH --------------------------------------------------- //
         private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
-                                                                                //private string Load_Save_Path = @""; // my pc
-
+        //private string Load_Save_Path = @""; // my pc
+        public bool stopspecificBackgroundworker_Timer = true;
+        public bool stopspecificBackgroundworker_Alarm = true;
+        public bool stopspecificBackgroundworker_DailyAlarm = true;
 
         public Mainform()
         {
@@ -111,19 +118,21 @@ namespace Home
             cleanscreenLabel.Visible = false;
             ReceivedMqttMessage receivedMqttMessage = ProcessMqttMessage;
             ReceivedArduinoMessage receivedArduinoMessage = ProcessArduinoMessage;
+            NanoReceivedArduinoMessage receivedNanoMessage = ProcessNanoArduinoMessage;
             arduinoCommunication = new ArduinoCommunication(receivedArduinoMessage);
             mqttCommunication = new MqttCommunication(receivedMqttMessage);
+            nanoArduinoCommunication = new NanoArduinoCommunication(receivedNanoMessage);
             //wirelessCommunication = new WirelessCommunication(this, receivedWirelessMessage);
             this.KeyPreview = true;
             this.KeyUp += Label1_KeyUp;
-            this.label1.Click += Label1_Click1;
+            this.label1.Click += Label1_Click;
             this.label1.MouseMove += Mainform_MouseMove;
             this.FormClosing += Mainform_FormClosing;
             minimize.MouseEnter += Minimize_MouseEnter;
             minimize.MouseLeave += Minimize_MouseLeave;
             Load_Devices();
             label12.Text = DateTime.Now.ToString();
-            Load_Configuration();
+
             Load_Logs();
             delgateCountdownDailyAlarm = new UpdateCountdownFunc(UpdateCountdownDaily);
             backgroundWorkerDailyalarm.DoWork += new DoWorkEventHandler(mode3_BgWorker);
@@ -167,7 +176,6 @@ namespace Home
             cameraclick(process);
             //processCheck = false;
             processCheckTwo = false;
-
             button2.Visible = false;
             NotificationModel notificationModel = new NotificationModel()
             {
@@ -177,8 +185,11 @@ namespace Home
                 dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
             };
             mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
+            Load_Configuration();
+            //Device dev = devices.Find(device => device.timer.status == true);
+            //Device dev2 = devices.Find(device => device.alarm.status == true);
+            //checkdailyalarm();
         }
-
         private void Form_MouseMove(object sender, MouseEventArgs e)
         {
             Showlabel.Stop();
@@ -343,14 +354,25 @@ namespace Home
                 form.ShowDialog();
             }
         }
-
-        public void UpdateSecondaryValues(int heaterTemp, int houseTemp, int waterLevel, int voltage)
+        public void updateThirdValues(float voltage, float current, float powerPZM, float energy)
+        {
+            txtVoltage.Text = Convert.ToString(voltage);
+            MDtotalamp.Text = Convert.ToString(current);
+            txtPower.Text = Convert.ToString(powerPZM);
+            txtenergy.Text = Convert.ToString(energy);
+            power = txtPower.Text;
+        }
+        //public void UpdateSecondaryValues(int heaterTemp, int houseTemp, int waterLevel, int voltage,int powerInv,float totalamp,int energy)
+        public void UpdateSecondaryValues(int heaterTemp, int houseTemp, int waterLevel)
         {
             heatertemp.Text = Convert.ToString(heaterTemp);
             housetemp.Text = Convert.ToString(houseTemp);
-            txtVoltage.Text = Convert.ToString(voltage);
+            //txtVoltage.Text = Convert.ToString(voltage);
             // txtPower.Text = Convert.ToString(voltage * totalCurrentConsumed);
-            power = txtPower.Text;
+            /*txtPower.Text = Convert.ToString(powerInv);
+            MDtotalamp.Text = Convert.ToString(totalamp);
+            txtenergy.Text = Convert.ToString(energy);*/
+
             getvoltage = txtVoltage.Text;
             int yWaterloc = 535;
             int yWaterSize = waterLevel;
@@ -366,6 +388,45 @@ namespace Home
             else if (yWaterSize > 25)
             {
                 waterlabel.BackColor = Color.Blue;
+            }
+        }
+        public void ProcessNanoArduinoMessage(string message)
+        {
+            if (message.StartsWith("$"))
+            {
+                string filtered_message = message.TrimStart('$');
+                //Debug.WriteLine("message : " + message);
+                try
+                {
+                    NanoreceivedMessage = JsonConvert.DeserializeObject<ReceivedNanoArduinoMessage>(filtered_message);
+
+                    //if (warnings == null)
+                    //{
+                    //    warnings = new List<warnings>();
+                    //}
+                    //warnings.Add(new warnings()
+                    //{
+                    //    datetime = DateTime.Now,
+                    //    Warningnumb = warnings.Count,
+                    //    WarningMessage = message,
+                    //});
+                    //currentElecState = receivedMessage.ElecState;
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine("error here 3" + ex.Message);
+                    //if (warnings == null)
+                    //{
+                    //    warnings = new List<warnings>();
+
+                    //}
+                    //warnings.Add(new warnings()
+                    //{
+                    //    datetime = DateTime.Now,
+                    //    Warningnumb = warnings.Count,
+                    //    WarningMessage = "Warning #051 " + ex.Message,
+                    //});
+                }
             }
         }
         public void ProcessArduinoMessage(string message)
@@ -435,7 +496,7 @@ namespace Home
                                 {
                                     devices.ElementAt(0).area.labelCurrentValue.Text = devices.ElementAt(0).current.ToString("0.00") + " A";
                                     labelTotalAmper.Text = totalCurrentConsumed.ToString("0.00");
-                                    txtPower.Text = Convert.ToString(Convert.ToInt32(receivedMessage.Voltage * totalCurrentConsumed));
+                                    //txtPower.Text = Convert.ToString(Convert.ToInt32(receivedMessage.Voltage * totalCurrentConsumed));
                                 }));
                         }
                         else
@@ -445,7 +506,7 @@ namespace Home
                             {
                                 devices.ElementAt(0).area.labelCurrentValue.Text = "0 A";
                                 labelTotalAmper.Text = totalCurrentConsumed.ToString("0.00");
-                                txtPower.Text = Convert.ToString(Convert.ToInt32(receivedMessage.Voltage * totalCurrentConsumed));
+                                //txtPower.Text = Convert.ToString(Convert.ToInt32(receivedMessage.Voltage * totalCurrentConsumed));
 
                             }));
                         }
@@ -461,7 +522,7 @@ namespace Home
         private void mode3_BgWorker(object sender, DoWorkEventArgs e)
         {
             object[] parametersDailyalarm = e.Argument as object[];
-            while (!(bool)parametersDailyalarm[1] && StopBackgroundworker == false)
+            while (!(bool)parametersDailyalarm[1] && stopspecificBackgroundworker_DailyAlarm == false)
             {
                 Startdailyalarm((List<Device>)parametersDailyalarm[0]);
             }
@@ -481,7 +542,7 @@ namespace Home
         private void mode1_BgWorker(object sender, DoWorkEventArgs e)
         {
             object[] parameters = e.Argument as object[];
-            while (!(bool)parameters[1] && StopBackgroundworker == false)
+            while (!(bool)parameters[1] && stopspecificBackgroundworker_Timer == false)
             {
                 Starttimer((List<Device>)parameters[0]);
             }
@@ -490,7 +551,7 @@ namespace Home
         private void mode2_BgWorker(object sender, DoWorkEventArgs e)
         {
             object[] alarmparameters = e.Argument as object[];
-            while (!(bool)alarmparameters[1] && StopBackgroundworker == false)
+            while (!(bool)alarmparameters[1] && stopspecificBackgroundworker_Alarm == false)
             {
                 Startalarm((List<Device>)alarmparameters[0]);
             }
@@ -1610,6 +1671,7 @@ namespace Home
                             alertLevel = NotificaionLevel.INFO
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
+                        //nanoArduinoCommunication.sendMessage("reset energy");
                     }
                     else if (lastElecState == ElecStates.Motor)
                     {
@@ -1996,6 +2058,18 @@ namespace Home
                             device.dailyalarm.endstatus = false;
                             device.dailyalarm.DayName = "";
                             device.dailyalarm.elecstate = -1;
+                            Device dev = devices.Find(devf => devf.dailyalarm.status == true);
+                            if (dev == null)
+                            {
+                                stopspecificBackgroundworker_DailyAlarm = true;
+
+                                notactive = true;
+                            }
+                            if (warnings == null)
+                            {
+                                warnings = new List<warnings>();
+
+                            }
                             label23.Visible = false;
                             Save_Devices();
                         }
@@ -2078,6 +2152,7 @@ namespace Home
             });
             Save_Checkups();
         }
+
         private void UpdateCountdown(Device device)
         {
             if (device.timer.status)
@@ -2097,6 +2172,13 @@ namespace Home
                     Save_Devices();
                     labelColor(device);
                     device.area.areaLabel.Text = device.name;
+
+                    Device dev = devices.Find(devf => devf.timer.status == true);
+                    if (dev == null)
+                    {
+                        stopspecificBackgroundworker_Timer = true;
+                        notactive = true;
+                    }
                     if (warnings == null)
                     {
                         warnings = new List<warnings>();
@@ -2154,6 +2236,17 @@ namespace Home
                         device.alarm.endtime = new DateTime();
                         Save_Devices();
                         labelColor(device);
+                        Device dev = devices.Find(devf => devf.alarm.status == true);
+                        if (dev == null)
+                        {
+                            stopspecificBackgroundworker_Alarm = true;
+                            notactive = true;
+                        }
+                        if (warnings == null)
+                        {
+                            warnings = new List<warnings>();
+
+                        }
                         device.area.areaLabel.Text = device.name;
                         if (warnings == null)
                         {
@@ -2241,6 +2334,23 @@ namespace Home
                 form.MouseMove += Form_MouseMove;
                 form.ShowDialog();
             }
+            if (nanoArduinoCommunication.transfererrormessage != null && checkform == true && LoadFrormRunning == false)
+            {
+                //txtVoltage.Text = "-1";
+                checkform = false;
+                //arduinoCommunication.transfererrormessage = "Nano : " + nanoArduinoCommunication.transfererrormessage;
+                //NotificationModel notificationModel = new NotificationModel()
+                //{
+                //    content = arduinoCommunication.transfererrormessage,
+                //    title = "Arduino Error ",// + DateTime.Now.ToString(),
+                //    dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
+                //    alertLevel = NotificaionLevel.ERROR
+                //};
+                //mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
+                //form = new ErrorForm(this, rows);
+                //form.MouseMove += Form_MouseMove;
+                //form.ShowDialog();
+            }
             else
             {
                 checkform = true;
@@ -2258,8 +2368,12 @@ namespace Home
                 if (device.dailyalarm.status == true && IsHandleCreated)
                 {
                     DailyalarmTick(device);
+                    //stopspecificBackgroundworker_DailyAlarm = false;
                 }
-
+                if (notactive == true)
+                {
+                    stopspecificBackgroundworker_DailyAlarm = true;
+                }
             });
             DateTime datenow = DateTime.Parse("23:59:00");
             if (DateTime.Now.ToString("HH:mm:ss") == datenow.ToString("HH:mm:ss"))
@@ -2305,7 +2419,7 @@ namespace Home
              });
          }*/
 
-
+        public bool notactive = false;
         public void Starttimer(List<Device> devices)
         {
             devices.ForEach(device =>
@@ -2313,6 +2427,11 @@ namespace Home
                 if (device.timer.status == true && IsHandleCreated)
                 {
                     Tick(device);
+                    notactive = false;
+                }
+                if (notactive == true)
+                {
+                    stopspecificBackgroundworker_Timer = true;
                 }
             });
 
@@ -2334,6 +2453,10 @@ namespace Home
                 {
                     Tickalarm(device);
                 }
+                //else
+                //{
+                //    stopspecificBackgroundworker_Alarm = true;
+                //}
             });
             Thread.Sleep(1000);
         }
@@ -2463,11 +2586,23 @@ namespace Home
                 {
                     arduinoCommunication.openConnection();
                 }
+                if (!nanoArduinoCommunication.isNanoConnected())
+                {
+                    nanoArduinoCommunication.openNanoConnection();
+                }
+                if (NanoreceivedMessage != null)
+                {
+                    if (InvokeRequired)
+                    {
+                        this.BeginInvoke(new Action(() => updateThirdValues(NanoreceivedMessage.voltage, NanoreceivedMessage.current, NanoreceivedMessage.power, NanoreceivedMessage.energy)));
+                    }
+                }
                 if (receivedMessage != null)
                 {
                     if (InvokeRequired)
                     {
-                        this.BeginInvoke(new Action(() => UpdateSecondaryValues(receivedMessage.HeaterTemp, receivedMessage.HouseTemp, receivedMessage.WaterLevel, receivedMessage.Voltage)));
+                        //this.BeginInvoke(new Action(() => UpdateSecondaryValues(receivedMessage.HeaterTemp, receivedMessage.HouseTemp, receivedMessage.WaterLevel, receivedMessage.Voltage,receivedMessage.Power,receivedMessage.TotalAmp,receivedMessage.Energy)));
+                        this.BeginInvoke(new Action(() => UpdateSecondaryValues(receivedMessage.HeaterTemp, receivedMessage.HouseTemp, receivedMessage.WaterLevel)));
                     }
                     if (receivedMessage.HeaterTemp >= config.HeaterTempLimit && !isHeaterTempReachedLimit)
                     {
@@ -2603,7 +2738,7 @@ namespace Home
         {
 
             isEditing = false;
-            form = new ControlP(devices, rows);
+            form = new ControlP(devices, rows, this);
             form.MouseMove += Form_MouseMove;
             form.ShowDialog();
             Device dev = devices.Where(device => device.dailyalarm.status == true).FirstOrDefault();
@@ -2758,10 +2893,11 @@ namespace Home
             //editlabelPos = false;
             //Graph form = new Graph(deviceampers, devices, hourlyGraphs, this);
             //form.ShowDialog();
-            Showlabel.Stop();
-            form = new Productinfo();
-            form.MouseMove += Form_MouseMove;
-            form.ShowDialog();
+            /* Showlabel.Stop();
+             form = new Productinfo();
+             form.MouseMove += Form_MouseMove;
+             form.ShowDialog();*/
+            nanoArduinoCommunication.sendMessage("reset energy");
         }
         [DllImport("user32.dll")]
         static extern bool SetForegroundWindow(IntPtr hWnd);
@@ -2784,8 +2920,8 @@ namespace Home
                 Root root = JsonConvert.DeserializeObject<Root>(await response.Content.ReadAsStringAsync());
                 string weatherimage = "https:" + root.current.condition.icon;
                 weatherupdate.Text = root.current.last_updated;
-                humiditynum.Text = Convert.ToInt32(root.current.humidity).ToString();
-                outsidetemp.Text = Convert.ToInt32(root.current.temp_c).ToString();
+                //humiditynum.Text = Convert.ToInt32(root.current.humidity).ToString();
+                //outsidetemp.Text = Convert.ToInt32(root.current.temp_c).ToString();
                 pictureBox1.SizeMode = PictureBoxSizeMode.CenterImage;
                 pictureBox1.ImageLocation = weatherimage;
             }

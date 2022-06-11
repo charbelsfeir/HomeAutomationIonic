@@ -22,6 +22,9 @@ namespace Home
             // this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backgroundWorker1_DoWork);
             this.backgroundWorker1.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backgroundWorker1_ProgressChanged);
             mainform.StopBackgroundworker = true;
+            mainform.stopspecificBackgroundworker_DailyAlarm = true;
+            mainform.stopspecificBackgroundworker_Alarm = true;
+            mainform.stopspecificBackgroundworker_Timer = true;
             backgroundWorker1.WorkerReportsProgress = true;
             backgroundWorker1.RunWorkerAsync();
             dataGridView1.Rows.Clear();
@@ -83,6 +86,9 @@ namespace Home
                 if (i == 15)
                 {
                     mainform.StopBackgroundworker = false;
+                    mainform.stopspecificBackgroundworker_DailyAlarm = false;
+                    mainform.stopspecificBackgroundworker_Alarm = false;
+                    mainform.stopspecificBackgroundworker_Timer = false;
                     object[] parametersDailyalarm = new object[] { mainform.devices, mainform.isClosing };
                     mainform.backgroundWorkerDailyalarm.RunWorkerAsync(parametersDailyalarm);
                     object[] parameters = new object[] { mainform.devices, mainform.isClosing };

@@ -40,7 +40,7 @@
             this.label15 = new System.Windows.Forms.Label();
             this.txtVoltage = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
-            this.labelTotalAmper = new System.Windows.Forms.Label();
+            this.MDtotalamp = new System.Windows.Forms.Label();
             this.txtPower = new System.Windows.Forms.Label();
             this.housetemp = new System.Windows.Forms.Label();
             this.heatertemp = new System.Windows.Forms.Label();
@@ -50,12 +50,6 @@
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
-            this.label17 = new System.Windows.Forms.Label();
-            this.outsidetemp = new System.Windows.Forms.Label();
-            this.label20 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.humiditynum = new System.Windows.Forms.Label();
-            this.label22 = new System.Windows.Forms.Label();
             this.weatherupdate = new System.Windows.Forms.Label();
             this.devicename = new System.Windows.Forms.Label();
             this.editwireless = new System.Windows.Forms.Label();
@@ -81,6 +75,12 @@
             this.minimize = new System.Windows.Forms.Label();
             this.cleanscreenLabel = new System.Windows.Forms.Label();
             this.closecleanscreen = new System.Windows.Forms.Label();
+            this.labelTotalAmper = new System.Windows.Forms.Label();
+            this.label17 = new System.Windows.Forms.Label();
+            this.label20 = new System.Windows.Forms.Label();
+            this.txtenergy = new System.Windows.Forms.Label();
+            this.label21 = new System.Windows.Forms.Label();
+            this.label22 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -217,17 +217,17 @@
             this.label14.TabIndex = 79;
             this.label14.Text = "V";
             // 
-            // labelTotalAmper
+            // MDtotalamp
             // 
-            this.labelTotalAmper.AutoSize = true;
-            this.labelTotalAmper.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.labelTotalAmper.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.labelTotalAmper.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.labelTotalAmper.Location = new System.Drawing.Point(144, 70);
-            this.labelTotalAmper.Name = "labelTotalAmper";
-            this.labelTotalAmper.Size = new System.Drawing.Size(45, 23);
-            this.labelTotalAmper.TabIndex = 74;
-            this.labelTotalAmper.Text = "23.3";
+            this.MDtotalamp.AutoSize = true;
+            this.MDtotalamp.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.MDtotalamp.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.MDtotalamp.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.MDtotalamp.Location = new System.Drawing.Point(144, 70);
+            this.MDtotalamp.Name = "MDtotalamp";
+            this.MDtotalamp.Size = new System.Drawing.Size(45, 23);
+            this.MDtotalamp.TabIndex = 74;
+            this.MDtotalamp.Text = "23.3";
             // 
             // txtPower
             // 
@@ -338,78 +338,6 @@
             this.label13.TabIndex = 100;
             this.label13.Text = "Product Info";
             this.label13.Click += new System.EventHandler(this.Label13_Click);
-            // 
-            // label17
-            // 
-            this.label17.AutoSize = true;
-            this.label17.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label17.Font = new System.Drawing.Font("Times New Roman", 15F);
-            this.label17.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label17.Location = new System.Drawing.Point(12, 178);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(126, 22);
-            this.label17.TabIndex = 102;
-            this.label17.Text = "Outside Temp:";
-            // 
-            // outsidetemp
-            // 
-            this.outsidetemp.AutoSize = true;
-            this.outsidetemp.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.outsidetemp.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.outsidetemp.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.outsidetemp.Location = new System.Drawing.Point(151, 177);
-            this.outsidetemp.Name = "outsidetemp";
-            this.outsidetemp.Size = new System.Drawing.Size(30, 23);
-            this.outsidetemp.TabIndex = 103;
-            this.outsidetemp.Text = "23";
-            // 
-            // label20
-            // 
-            this.label20.AutoSize = true;
-            this.label20.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label20.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.label20.ForeColor = System.Drawing.Color.Red;
-            this.label20.Location = new System.Drawing.Point(189, 178);
-            this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(32, 23);
-            this.label20.TabIndex = 104;
-            this.label20.Text = "°C";
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label9.Font = new System.Drawing.Font("Times New Roman", 15F);
-            this.label9.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label9.Location = new System.Drawing.Point(16, 202);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(89, 22);
-            this.label9.TabIndex = 106;
-            this.label9.Text = "Humidity:";
-            // 
-            // humiditynum
-            // 
-            this.humiditynum.AutoSize = true;
-            this.humiditynum.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.humiditynum.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.humiditynum.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.humiditynum.Location = new System.Drawing.Point(151, 202);
-            this.humiditynum.Name = "humiditynum";
-            this.humiditynum.Size = new System.Drawing.Size(30, 23);
-            this.humiditynum.TabIndex = 107;
-            this.humiditynum.Text = "23";
-            // 
-            // label22
-            // 
-            this.label22.AutoSize = true;
-            this.label22.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label22.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
-            this.label22.ForeColor = System.Drawing.Color.Red;
-            this.label22.Location = new System.Drawing.Point(190, 202);
-            this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(28, 23);
-            this.label22.TabIndex = 108;
-            this.label22.Text = "%";
             // 
             // weatherupdate
             // 
@@ -707,6 +635,79 @@
             this.closecleanscreen.TabIndex = 127;
             this.closecleanscreen.Visible = false;
             // 
+            // labelTotalAmper
+            // 
+            this.labelTotalAmper.AutoSize = true;
+            this.labelTotalAmper.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.labelTotalAmper.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.labelTotalAmper.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.labelTotalAmper.Location = new System.Drawing.Point(144, 173);
+            this.labelTotalAmper.Name = "labelTotalAmper";
+            this.labelTotalAmper.Size = new System.Drawing.Size(45, 23);
+            this.labelTotalAmper.TabIndex = 129;
+            this.labelTotalAmper.Text = "23.3";
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.label17.Font = new System.Drawing.Font("Times New Roman", 15F);
+            this.label17.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label17.Location = new System.Drawing.Point(15, 173);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(129, 22);
+            this.label17.TabIndex = 128;
+            this.label17.Text = "Total Amp Inv:";
+            // 
+            // label20
+            // 
+            this.label20.AutoSize = true;
+            this.label20.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.label20.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.label20.ForeColor = System.Drawing.Color.Red;
+            this.label20.Location = new System.Drawing.Point(195, 173);
+            this.label20.Name = "label20";
+            this.label20.Size = new System.Drawing.Size(24, 23);
+            this.label20.TabIndex = 130;
+            this.label20.Text = "A";
+            // 
+            // txtenergy
+            // 
+            this.txtenergy.AutoSize = true;
+            this.txtenergy.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.txtenergy.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.txtenergy.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.txtenergy.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.txtenergy.Location = new System.Drawing.Point(147, 201);
+            this.txtenergy.Name = "txtenergy";
+            this.txtenergy.Size = new System.Drawing.Size(45, 23);
+            this.txtenergy.TabIndex = 132;
+            this.txtenergy.Text = "23.3";
+            // 
+            // label21
+            // 
+            this.label21.AutoSize = true;
+            this.label21.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.label21.Font = new System.Drawing.Font("Times New Roman", 15F);
+            this.label21.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label21.Location = new System.Drawing.Point(18, 201);
+            this.label21.Name = "label21";
+            this.label21.Size = new System.Drawing.Size(81, 22);
+            this.label21.TabIndex = 131;
+            this.label21.Text = "Energy : ";
+            // 
+            // label22
+            // 
+            this.label22.AutoSize = true;
+            this.label22.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.label22.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
+            this.label22.ForeColor = System.Drawing.Color.Red;
+            this.label22.Location = new System.Drawing.Point(195, 201);
+            this.label22.Name = "label22";
+            this.label22.Size = new System.Drawing.Size(45, 23);
+            this.label22.TabIndex = 133;
+            this.label22.Text = "kwh";
+            // 
             // Mainform
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -714,6 +715,12 @@
             this.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.ClientSize = new System.Drawing.Size(1278, 786);
             this.ControlBox = false;
+            this.Controls.Add(this.txtenergy);
+            this.Controls.Add(this.label21);
+            this.Controls.Add(this.label22);
+            this.Controls.Add(this.labelTotalAmper);
+            this.Controls.Add(this.label17);
+            this.Controls.Add(this.label20);
             this.Controls.Add(this.cleanscreenLabel);
             this.Controls.Add(this.closecleanscreen);
             this.Controls.Add(this.minimize);
@@ -725,13 +732,7 @@
             this.Controls.Add(this.label13);
             this.Controls.Add(this.devicename);
             this.Controls.Add(this.weatherupdate);
-            this.Controls.Add(this.label22);
-            this.Controls.Add(this.humiditynum);
-            this.Controls.Add(this.label9);
             this.Controls.Add(this.pictureBox1);
-            this.Controls.Add(this.label20);
-            this.Controls.Add(this.outsidetemp);
-            this.Controls.Add(this.label17);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.label12);
             this.Controls.Add(this.label11);
@@ -745,7 +746,7 @@
             this.Controls.Add(this.loginbtn);
             this.Controls.Add(this.logsbtn);
             this.Controls.Add(this.txtVoltage);
-            this.Controls.Add(this.labelTotalAmper);
+            this.Controls.Add(this.MDtotalamp);
             this.Controls.Add(this.txtPower);
             this.Controls.Add(this.housetemp);
             this.Controls.Add(this.heatertemp);
@@ -794,7 +795,7 @@
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Label txtVoltage;
         private System.Windows.Forms.Label label14;
-        private System.Windows.Forms.Label labelTotalAmper;
+        private System.Windows.Forms.Label MDtotalamp;
         private System.Windows.Forms.Label txtPower;
         private System.Windows.Forms.Label housetemp;
         private System.Windows.Forms.Label heatertemp;
@@ -816,13 +817,7 @@
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Label label17;
-        private System.Windows.Forms.Label outsidetemp;
-        private System.Windows.Forms.Label label20;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label humiditynum;
-        private System.Windows.Forms.Label label22;
         private System.Windows.Forms.Label weatherupdate;
         private System.Windows.Forms.Label devicename;
         public System.Windows.Forms.Label editwireless;
@@ -833,6 +828,12 @@
         private System.Windows.Forms.Label minimize;
         public System.Windows.Forms.Label cleanscreenLabel;
         private System.Windows.Forms.Label closecleanscreen;
+        private System.Windows.Forms.Label labelTotalAmper;
+        private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.Label label20;
+        private System.Windows.Forms.Label txtenergy;
+        private System.Windows.Forms.Label label21;
+        private System.Windows.Forms.Label label22;
     }
 }
 

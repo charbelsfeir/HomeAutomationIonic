@@ -186,7 +186,17 @@ namespace Home
                     label1.Text = "Server is Running";
                     nextCheck = 3;
                 }
-                if (mainform.arduinoCommunication.isConnected() && nextCheck == 3)
+                if(mainform.nanoArduinoCommunication.isNanoConnected() && nextCheck == 3)
+                {
+                    nextCheck = 4;
+                    label1.Text = "Nano arduino is connected";
+                }
+                if(!mainform.nanoArduinoCommunication.isNanoConnected() && nextCheck == 3)
+                {
+                    nextCheck = 4;
+                    label1.Text = "Nano is not connected";
+                }
+                if (mainform.arduinoCommunication.isConnected() && nextCheck == 4)
                 {
                     mainform.LoadFrormRunning = false;
                     mainform.Visible = false;

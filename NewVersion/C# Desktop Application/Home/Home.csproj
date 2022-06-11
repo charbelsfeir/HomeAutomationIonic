@@ -237,6 +237,7 @@
     <Compile Include="Models\MobileApplianceModel.cs" />
     <Compile Include="Models\NotificaionLevel.cs" />
     <Compile Include="Models\NotificationModel.cs" />
+    <Compile Include="Models\ReceivedNanoArduinoMessage.cs" />
     <Compile Include="OverLoad_logs.cs" />
     <Compile Include="Productinfo.cs">
       <SubType>Form</SubType>
@@ -246,6 +247,7 @@
     </Compile>
     <Compile Include="Repositories\Implementations\ArduinoCommunication.cs" />
     <Compile Include="Repositories\Implementations\MqttCommunication.cs" />
+    <Compile Include="Repositories\Implementations\NanoArduinoCommunication.cs" />
     <Compile Include="Repositories\Implementations\WirelessCommunication.cs" />
     <Compile Include="Root.cs" />
     <Compile Include="Warningform.cs">
