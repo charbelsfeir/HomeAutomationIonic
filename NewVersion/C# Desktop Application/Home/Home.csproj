@@ -250,6 +250,8 @@
     <Compile Include="Repositories\Implementations\NanoArduinoCommunication.cs" />
     <Compile Include="Repositories\Implementations\WirelessCommunication.cs" />
     <Compile Include="Root.cs" />
+    <Compile Include="SaveDailyEnergy.cs" />
+    <Compile Include="SaveEnergy.cs" />
     <Compile Include="Warningform.cs">
       <SubType>Form</SubType>
     </Compile>

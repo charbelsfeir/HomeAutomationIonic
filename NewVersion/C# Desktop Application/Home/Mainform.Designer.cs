@@ -199,11 +199,11 @@
             this.txtVoltage.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.txtVoltage.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.txtVoltage.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.txtVoltage.Location = new System.Drawing.Point(147, 44);
+            this.txtVoltage.Location = new System.Drawing.Point(140, 44);
             this.txtVoltage.Name = "txtVoltage";
-            this.txtVoltage.Size = new System.Drawing.Size(27, 23);
+            this.txtVoltage.Size = new System.Drawing.Size(65, 23);
             this.txtVoltage.TabIndex = 73;
-            this.txtVoltage.Text = "-1";
+            this.txtVoltage.Text = "222.22";
             // 
             // label14
             // 
@@ -211,7 +211,7 @@
             this.label14.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label14.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label14.ForeColor = System.Drawing.Color.Red;
-            this.label14.Location = new System.Drawing.Point(194, 44);
+            this.label14.Location = new System.Drawing.Point(204, 44);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(24, 23);
             this.label14.TabIndex = 79;
@@ -678,11 +678,11 @@
             this.txtenergy.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.txtenergy.ForeColor = System.Drawing.SystemColors.ControlText;
             this.txtenergy.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.txtenergy.Location = new System.Drawing.Point(147, 201);
+            this.txtenergy.Location = new System.Drawing.Point(140, 201);
             this.txtenergy.Name = "txtenergy";
-            this.txtenergy.Size = new System.Drawing.Size(45, 23);
+            this.txtenergy.Size = new System.Drawing.Size(55, 23);
             this.txtenergy.TabIndex = 132;
-            this.txtenergy.Text = "23.3";
+            this.txtenergy.Text = "232.2";
             // 
             // label21
             // 

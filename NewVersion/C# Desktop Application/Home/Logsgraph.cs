@@ -18,10 +18,14 @@ namespace Home
     {
         private bool clicked = false;
         private Mainform mainform;
-        public logsform(List<Device> devices, List<Logsrow> rows, Mainform mainform, List<deviceamper> deviceampers, List<HourlyGraph> hourlyGraphs)
+        private List<SaveEnergy> saveEnergies;
+        private List<SaveDailyEnergy> saveDailyEnergies;
+        public logsform(List<Device> devices, List<Logsrow> rows, Mainform mainform, List<deviceamper> deviceampers, List<HourlyGraph> hourlyGraphs,List<SaveEnergy> saveEnergies,List<SaveDailyEnergy> saveDailyEnergies)
         {
             InitializeComponent();
             this.mainform = mainform;
+            this.saveEnergies = saveEnergies;
+            this.saveDailyEnergies = saveDailyEnergies;
             this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler((sender, e) => this.backgroundWorker1_DoWork(sender, e, mainform));
             this.backgroundWorker1.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backgroundWorker1_ProgressChanged);
             startime.Text = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
@@ -32,7 +36,7 @@ namespace Home
             this.FormClosing += Logsgraph_FormClosing;
             groupBox1.MouseMove += GroupBox1_MouseMove;
             cleanscreenLabel.Click += new EventHandler((sender, e) => CleanscreenLabel_Click(sender, e, mainform));
-            this.tabControl1.MouseMove +=new MouseEventHandler((sender,e) => TabControl1_MouseMove(sender,e,mainform));
+            this.tabcontrol1.MouseMove +=new MouseEventHandler((sender,e) => TabControl1_MouseMove(sender,e,mainform));
             cleanscreenLabel.Size = new System.Drawing.Size(this.Width, this.Height);
             cleanscreenLabel.Visible = false;
             applyclicked(devices, rows, mainform);
@@ -270,7 +274,7 @@ namespace Home
                         mainform.stopspecificBackgroundworker_DailyAlarm = true;
                         backgroundWorker1.WorkerReportsProgress = true;
                         backgroundWorker1.RunWorkerAsync();
-                        tabControl1.SelectedTab = logspage;
+                        tabcontrol1.SelectedTab = logspage;
                         dataGridView2.Rows.Clear();
                         dataGridView2.Refresh();
                         Device dev = devices.Find(device => device.deviceid == combotwo);
@@ -515,14 +519,14 @@ namespace Home
 
         private void start(object sender, MouseEventArgs e)
         {
-            tabControl1.SelectedTab = keyboard;
+            tabcontrol1.SelectedTab = keyboard;
             groupBox3.Visible = true;
             startime.Select();
         }
 
         private void stopbox(object sender, MouseEventArgs e)
         {
-            tabControl1.SelectedTab = keyboard;
+            tabcontrol1.SelectedTab = keyboard;
             groupBox3.Visible = true;
             endtime.Select();
         }
@@ -545,7 +549,7 @@ namespace Home
         private void Enter_Click(object sender, EventArgs e)
         {
             groupBox3.Visible = false;
-            tabControl1.SelectedTab = logspage;
+            tabcontrol1.SelectedTab = logspage;
         }
 
         private void Pm_Click(object sender, EventArgs e)
@@ -662,6 +666,89 @@ namespace Home
         {
             cleanscreenLabel.Visible = false;
             mainform.cleanscreenLabel.Visible = false;
+        }
+
+        private void Energybtn_Click(object sender, EventArgs e)
+        {
+            if(monthtextbox.Text != "")
+            {
+                saveEnergies.ForEach(energylogs => {
+                    if(energylogs.monthdate.ToString("yyyy/MM") == monthtextbox.Text)
+                    {
+                        this.dataGridView4.Rows.Add(energylogs.monthdate.ToString("yyyy/MM"), energylogs.EnergyCount);
+                    }
+                });
+            }
+            else if(daytextbox.Text != "")
+            {
+                saveDailyEnergies.ForEach(energylogs => {
+                    if (energylogs.dayDate.ToString("yyyy/MM/dd") == daytextbox.Text)
+                    {
+                        this.dataGridView4.Rows.Add(energylogs.dayDate.ToString("yyyy/MM/dd"), energylogs.DailyEnergy);
+                    }
+                });
+            }
+        }
+
+        private void Add_Click(object sender, EventArgs e)
+        {
+            if(monthtextbox.Text != "")
+            {
+                DateTime datetime = Convert.ToDateTime(monthtextbox.Text);
+                datetime = datetime.AddMonths(1);
+                monthtextbox.Text = datetime.ToString("yyyy/MM");
+            }
+            if(daytextbox.Text != "")
+            {
+                DateTime datetime = Convert.ToDateTime(daytextbox.Text);
+                datetime = datetime.AddDays(1);
+                daytextbox.Text = datetime.ToString("yyyy/MM/dd");
+            }
+        }
+
+        private void Remove_Click(object sender, EventArgs e)
+        {
+            if(monthtextbox.Text != "")
+            {
+                DateTime datetime = Convert.ToDateTime(monthtextbox.Text);
+                datetime = datetime.AddMonths(-1);
+                monthtextbox.Text = datetime.ToString("yyyy/MM");
+            }
+            if(daytextbox.Text != "")
+            {
+                DateTime datetime = Convert.ToDateTime(daytextbox.Text);
+                datetime = datetime.AddDays(-1);
+                daytextbox.Text = datetime.ToString("yyyy/MM/dd");
+            }
+        }
+
+        private void Monthtextbox_Click(object sender, EventArgs e)
+        {
+            monthtextbox.Text = DateTime.Now.ToString("yyyy/MM");
+            daytextbox.Text = "";
+        }
+
+        private void Daytextbox_Click(object sender, EventArgs e)
+        {
+            daytextbox.Text = DateTime.Now.ToString("yyyy/MM/dd");
+            monthtextbox.Text = "";
+        }
+
+        private void Labe8_Click(object sender, EventArgs e)
+        {
+            monthtextbox.Text = DateTime.Now.ToString("yyyy/MM");
+            daytextbox.Text = "";
+        }
+
+        private void Label8_Click(object sender, EventArgs e)
+        {
+            daytextbox.Text = DateTime.Now.ToString("yyyy/MM/dd");
+            monthtextbox.Text = "";
+        }
+
+        private void Cleargrid4_Click(object sender, EventArgs e)
+        {
+            dataGridView4.Rows.Clear();
         }
     }
 }
