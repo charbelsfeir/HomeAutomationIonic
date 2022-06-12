@@ -131,8 +131,8 @@ namespace Home.Repositories.Implementations
                 {
                     transfererrormessage = null;
                     serialPort.DataReceived += SerialPort_DataReceived;
-                    serialPort.ReadTimeout = 500;
-                    serialPort.WriteTimeout = 500;
+                    serialPort.ReadTimeout = 600;
+                    serialPort.WriteTimeout = 600;
                     serialPort.Open();
                 }
                 catch (Exception ex)

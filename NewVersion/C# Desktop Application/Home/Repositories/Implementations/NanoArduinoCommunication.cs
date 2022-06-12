@@ -44,7 +44,7 @@ namespace Home.Repositories.Implementations
                 try
                 {
                     string message = serialPortNano.ReadLine();
-                    Debug.WriteLine("Received message " + message);
+                    //Debug.WriteLine("Received message " + message);
                     Task.Run(new Action(() =>
                     {
                         this.callback(message);
@@ -52,9 +52,9 @@ namespace Home.Repositories.Implementations
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine("Error when receiving a message " + ex.Message);
-                    transfererrormessage = "Error #004, " + ex.Message;
-                    Debug.WriteLine("error here 2");
+                    //Debug.WriteLine("Error when receiving a message " + ex.Message);
+                    transfererrormessage = " #004, " + ex.Message;
+                    //Debug.WriteLine("error here 2");
                 }
                 timeLastMessageReceived = DateTime.Now;
 
@@ -128,7 +128,7 @@ namespace Home.Repositories.Implementations
             }
             catch (Exception ex)
             {
-                Debug.WriteLine("error here 4");
+                //Debug.WriteLine("error here 4");
             }
             return comports;
         }
@@ -149,8 +149,8 @@ namespace Home.Repositories.Implementations
                 {
                     transfererrormessage = null;
                     serialPortNano.DataReceived += SerialPort_DataReceived;
-                    serialPortNano.ReadTimeout = 20000;
-                    serialPortNano.WriteTimeout = 5000;
+                    serialPortNano.ReadTimeout = 1100;
+                    serialPortNano.WriteTimeout = 1100;
                     serialPortNano.Open();
                 }
                 catch (Exception ex)
@@ -159,19 +159,19 @@ namespace Home.Repositories.Implementations
                     string errormsg = ex.Message;
                     if (errormsg.Contains("does not exist"))
                     {
-                        transfererrormessage = "Error #001, please check connection";
+                        transfererrormessage = " #001, please check connection";
                         //transfererrormessage = errormsg;
                         //ErrorForm form = new ErrorForm();
                         // form.ShowDialog();
                     }
                     if (errormsg.Contains("access denied"))
                     {
-                        transfererrormessage = "Error #002, please check connection";
+                        transfererrormessage = " #002, please check connection";
                         //Debug.wri
                     }
                     else
                     {
-                        transfererrormessage = "Error #006," + errormsg;
+                        transfererrormessage = " #006," + errormsg;
                     }
                 }
             }
@@ -183,7 +183,7 @@ namespace Home.Repositories.Implementations
             if (serialPortNano == null)
             {
 
-                transfererrormessage = "Error #005, please check connection";
+                transfererrormessage = " #005, please check connection";
                 return false;
             }
             if ((DateTime.Now - timeLastMessageReceived).Seconds > 5)

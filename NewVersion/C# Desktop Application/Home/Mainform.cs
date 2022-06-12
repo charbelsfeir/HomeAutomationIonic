@@ -114,8 +114,8 @@ namespace Home
             //Process.Start("C:\\Program Files\\OpenVPN\\bin\\openvpn-gui.exe");
             //Process.Start("C:\\Program Files\\OpenVPN\\bin\\openvpnserv.exe");
             //this.Icon = Properties.Resources.experpng_N2C_icon;
-            this.Height = 1024;
             this.Width = 1280;
+            this.Height = 1024;
             cleanscreenLabel.Size = new System.Drawing.Size(this.Width, this.Height);
             cleanscreenLabel.Visible = false;
             ReceivedMqttMessage receivedMqttMessage = ProcessMqttMessage;
@@ -132,6 +132,7 @@ namespace Home
             this.FormClosing += Mainform_FormClosing;
             minimize.MouseEnter += Minimize_MouseEnter;
             minimize.MouseLeave += Minimize_MouseLeave;
+            cleanscreenLabel.MouseMove += CleanscreenLabel_MouseMove;
             Load_Devices();
             label12.Text = DateTime.Now.ToString();
 
@@ -188,10 +189,22 @@ namespace Home
             };
             mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
             Load_Configuration();
+            weather();
             //Device dev = devices.Find(device => device.timer.status == true);
             //Device dev2 = devices.Find(device => device.alarm.status == true);
             //checkdailyalarm();
         }
+
+        private void CleanscreenLabel_MouseMove(object sender, MouseEventArgs e)
+        {
+            Showlabel.Stop();
+            cleanscreenLabel.Visible = false;
+            mousePosition = e.Location;
+            Showlabel.Interval = 60010; // 3 seconds.
+            Showlabel.Tick += Showlabel_Ticks;
+            Showlabel.Start();
+        }
+
         private void Form_MouseMove(object sender, MouseEventArgs e)
         {
             Showlabel.Stop();
@@ -2498,6 +2511,17 @@ namespace Home
             {
                 //txtVoltage.Text = "-1";
                 checkform = false;
+                if (warnings == null)
+                {
+                    warnings = new List<warnings>();
+
+                }
+                warnings.Add(new warnings()
+                {
+                    datetime = DateTime.Now,
+                    Warningnumb = warnings.Count,
+                    WarningMessage = "Nano Error :  " + nanoArduinoCommunication.transfererrormessage,
+                });
                 //arduinoCommunication.transfererrormessage = "Nano : " + nanoArduinoCommunication.transfererrormessage;
                 //NotificationModel notificationModel = new NotificationModel()
                 //{
@@ -2983,9 +3007,10 @@ namespace Home
             form.ShowDialog();
             if (logged.isExited == true)
             {
-                this.Close();
                 process.Kill();
-                Environment.Exit(1);
+                //this.Dispose();
+                //Environment.Exit(1);
+                this.Close();
             }
         }
 

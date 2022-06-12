@@ -715,13 +715,13 @@
             this.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.ClientSize = new System.Drawing.Size(1278, 786);
             this.ControlBox = false;
+            this.Controls.Add(this.cleanscreenLabel);
             this.Controls.Add(this.txtenergy);
             this.Controls.Add(this.label21);
             this.Controls.Add(this.label22);
             this.Controls.Add(this.labelTotalAmper);
             this.Controls.Add(this.label17);
             this.Controls.Add(this.label20);
-            this.Controls.Add(this.cleanscreenLabel);
             this.Controls.Add(this.closecleanscreen);
             this.Controls.Add(this.minimize);
             this.Controls.Add(this.button2);
