@@ -32,7 +32,7 @@ namespace Home.Repositories.Implementations
         private const string StatTopic = "stat/+/POWER";
         private const string CmndTopic = "cmnd/{0}/{1}";
         //private string topicReceived, messgeReceived;
-        private MqttClient mqttClient;
+        //private MqttClient mqttClient;
        /* private ReceivedWirelessMessage callback;
 
 

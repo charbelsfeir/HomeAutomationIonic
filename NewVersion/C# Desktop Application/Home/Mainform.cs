@@ -1718,6 +1718,8 @@ namespace Home
             area.Overloadlabel.Visible = false;
             area.areaLabel.Enabled = true;
         }
+
+        private bool EnergySaved = false;
         private void CheckElecState()
         {
             Image solar = global::Home.Properties.Resources.solar3;
@@ -1730,6 +1732,62 @@ namespace Home
                     SoundPlayer(Home.Properties.Resources.EjitLD);
                     sndplayr.Play();
                     changeimage(currentElecState);
+                    if(EnergySaved == true)
+                    {
+                        EnergySaved = false;
+                        if (saveEnergies == null)
+                        {
+                            saveEnergies = new List<SaveEnergy>();
+                            saveEnergies.Add(new SaveEnergy()
+                            {
+                                monthdate = Convert.ToDateTime(DateTime.Now.ToString()),
+                                EnergyCount = NanoreceivedMessage.energy,
+                            });
+                        }
+                        else
+                        {
+                            SaveEnergy energylogs = saveEnergies.Find(findenergy => findenergy.monthdate.ToString("MM") == DateTime.Now.ToString("MM"));
+                            if (energylogs != null)
+                            {
+                                energylogs.EnergyCount += NanoreceivedMessage.energy;
+                            }
+                            else
+                            {
+                                saveEnergies.Add(new SaveEnergy()
+                                {
+                                    monthdate = Convert.ToDateTime(DateTime.Now.ToString()),
+                                    EnergyCount = NanoreceivedMessage.energy,
+                                });
+                            }
+                        }
+                        Save_Energy();
+                        if (saveDailyEnergies == null)
+                        {
+                            saveDailyEnergies = new List<SaveDailyEnergy>();
+                            saveDailyEnergies.Add(new SaveDailyEnergy()
+                            {
+                                dayDate = Convert.ToDateTime(DateTime.Now.ToString()),
+                                DailyEnergy = NanoreceivedMessage.energy,
+                            });
+                        }
+                        else
+                        {
+                            SaveDailyEnergy energylogs = saveDailyEnergies.Find(findenergy => findenergy.dayDate.ToString("dd") == DateTime.Now.ToString("dd"));
+                            if (energylogs != null)
+                            {
+                                energylogs.DailyEnergy += NanoreceivedMessage.energy;
+                            }
+                            else
+                            {
+                                saveDailyEnergies.Add(new SaveDailyEnergy()
+                                {
+                                    dayDate = Convert.ToDateTime(DateTime.Now.ToString()),
+                                    DailyEnergy = NanoreceivedMessage.energy,
+                                });
+                            }
+                        }
+                        Save_DailyEnergy();
+                    }
                     //arduinoCommunication.sendElec("Dawle");
                 }
                 if (!devices.ElementAt(0).status)
@@ -1756,6 +1814,7 @@ namespace Home
                     sndplayr.Play();
                     changeimage(currentElecState);
                     nanoArduinoCommunication.sendMessage("reset energy");
+                    EnergySaved = true;
                     //arduinoCommunication.sendElec("Motor");
                 }
                 if (!devices.ElementAt(0).status)
@@ -1797,6 +1856,7 @@ namespace Home
                         SoundPlayer sndplayr = new
                         SoundPlayer(Home.Properties.Resources.Ra7LM);
                         sndplayr.Play();
+                        EnergySaved = false;
                         //arduinoCommunication.sendLastElec("Motor");
                         NotificationModel notificationModel = new NotificationModel()
                         {
@@ -2506,6 +2566,17 @@ namespace Home
                 form = new ErrorForm(this, rows);
                 form.MouseMove += Form_MouseMove;
                 form.ShowDialog();
+                if (warnings == null)
+                {
+                    warnings = new List<warnings>();
+
+                }
+                warnings.Add(new warnings()
+                {
+                    datetime = DateTime.Now,
+                    Warningnumb = warnings.Count,
+                    WarningMessage = "Arduino Error",
+                });
             }
             if (nanoArduinoCommunication.transfererrormessage != null && checkform == true && LoadFrormRunning == false)
             {

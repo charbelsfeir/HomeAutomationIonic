@@ -90,12 +90,12 @@ namespace Home
                 {
                     if (mainform.arduinoCommunication.isConnected() && mainform.TransferErrormsg == null)
                     {
-                        weather(mainform);
+                        //weather(mainform);
                         mainform.Visible = false;
                         mainform.Show();
                         saveLogs();
                         this.Close();
-                        appReloader();
+                        //appReloader();
                     }
                 }
             }

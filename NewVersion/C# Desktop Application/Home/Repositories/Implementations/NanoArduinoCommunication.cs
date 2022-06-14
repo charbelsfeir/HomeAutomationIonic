@@ -27,6 +27,7 @@ namespace Home.Repositories.Implementations
         private NanoReceivedArduinoMessage callback;
         private delegate void ProcessMessage(string message);
         public string transfererrormessage;
+        
         public NanoArduinoCommunication(NanoReceivedArduinoMessage callback)
         {
             this.callback = callback;
