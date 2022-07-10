@@ -113,7 +113,7 @@ void sendData()
   // content += "\"TotalAmp\":" + String(pzem.current()) + ",";
   // content += "\"Energy\":" + String(pzem.energy()) + "}";
   // Serial2.println(content);
-   Serial.println(content);
+  Serial.println(content);
 }
 
 void processReceviedMessage(uint8_t receivedNumber)
@@ -167,7 +167,7 @@ void setup()
   for (int i = 0; i <= sizeof(out_pins) / sizeof(int8_t); i++)
   {
     pinMode(out_pins[i], OUTPUT);
-    digitalWrite(out_pins[i], LOW);
+    // digitalWrite(out_pins[i], LOW);
   }
   pinMode(EDL_PIN, INPUT_PULLUP);
   pinMode(MOTOR_PIN, INPUT_PULLUP);

@@ -175,7 +175,7 @@
             this.label16.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.label16.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label16.ForeColor = System.Drawing.Color.Red;
-            this.label16.Location = new System.Drawing.Point(194, 96);
+            this.label16.Location = new System.Drawing.Point(198, 96);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(29, 23);
             this.label16.TabIndex = 81;
@@ -187,7 +187,7 @@
             this.label15.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label15.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label15.ForeColor = System.Drawing.Color.Red;
-            this.label15.Location = new System.Drawing.Point(195, 70);
+            this.label15.Location = new System.Drawing.Point(200, 70);
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(24, 23);
             this.label15.TabIndex = 80;
@@ -608,11 +608,11 @@
             this.minimize.BackColor = System.Drawing.Color.RosyBrown;
             this.minimize.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.minimize.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.minimize.Location = new System.Drawing.Point(1217, 6);
+            this.minimize.Location = new System.Drawing.Point(1149, 6);
             this.minimize.Name = "minimize";
-            this.minimize.Size = new System.Drawing.Size(27, 25);
+            this.minimize.Size = new System.Drawing.Size(97, 25);
             this.minimize.TabIndex = 125;
-            this.minimize.Text = "X";
+            this.minimize.Text = "Minimize";
             this.minimize.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.minimize.Click += new System.EventHandler(this.Minimize_Click);
             // 
@@ -678,7 +678,7 @@
             this.txtenergy.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.txtenergy.ForeColor = System.Drawing.SystemColors.ControlText;
             this.txtenergy.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.txtenergy.Location = new System.Drawing.Point(140, 201);
+            this.txtenergy.Location = new System.Drawing.Point(137, 201);
             this.txtenergy.Name = "txtenergy";
             this.txtenergy.Size = new System.Drawing.Size(55, 23);
             this.txtenergy.TabIndex = 132;
@@ -702,7 +702,7 @@
             this.label22.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label22.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label22.ForeColor = System.Drawing.Color.Red;
-            this.label22.Location = new System.Drawing.Point(195, 201);
+            this.label22.Location = new System.Drawing.Point(196, 201);
             this.label22.Name = "label22";
             this.label22.Size = new System.Drawing.Size(45, 23);
             this.label22.TabIndex = 133;

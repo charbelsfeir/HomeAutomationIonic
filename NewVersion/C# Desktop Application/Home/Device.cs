@@ -65,15 +65,16 @@ namespace Home
         public bool moteurStartup { get; set; }
         public bool solarEnable { get; set; }
         public bool solarStartup { get; set; }
-
+        public List<Alarm> alarms { get; set; }
         // public List<Logsrow> rows { get; set; }
 
-
+        public bool DisableStartup { get; set; }
         public void initDevice(List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
             btnOnOff.Click += BtnOnOff_Click;
             //btnDetails.Click += BtnDetails_Click;
             btnDetails.Click += new EventHandler((sender, e) => BtnDetails_Click(sender, e, devices, rows, mainform));
+
 
         }
         public void initTest(Mainform mainform, List<Device> devices)
@@ -145,9 +146,17 @@ namespace Home
         private void BtnDetails_Click(object sender, EventArgs e, List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
             this.form.Hide();
-            detailform f = new detailform(this, devices, rows, mainform);
-            f.ShowDialog();
-
+            var alarmlist = alarms.Where(alram => alarm.status == true);
+            if(alarmlist != null)
+            {
+                _24Alarm form = new _24Alarm(devices,this,mainform);
+                form.ShowDialog();
+            }
+            else
+            {
+                detailform f = new detailform(this, devices, rows, mainform);
+                f.ShowDialog();
+            }
 
         }
 

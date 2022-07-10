@@ -55,6 +55,7 @@ namespace Home
         private UpdateCountdownFunc delgateCountdownalarm;
         private UpdateCountdownFuncSecond delgateDeviceAmper;
         private UpdateCountdownFunc delgateCountdownDailyAlarm;
+        private UpdateCountdownFunc delgateCountdownListAlarm;
         private UpdateCountdownFuncSecond delgateupdatedatetime;
         private UpdateCountdownFuncSecond delgateupdateHourly;
         private UpdateCountdownFuncSecond delegateupdateweather;
@@ -62,6 +63,7 @@ namespace Home
         public readonly BackgroundWorker backgroundWorkers = new BackgroundWorker();
         public readonly BackgroundWorker backgroundWorkerAmper = new BackgroundWorker();
         public readonly BackgroundWorker backgroundWorkerDailyalarm = new BackgroundWorker();
+        public readonly BackgroundWorker backgroundWorkerListAlarms = new BackgroundWorker();
         public readonly BackgroundWorker updatetime = new BackgroundWorker();
         public readonly BackgroundWorker updateHourly = new BackgroundWorker();
         private readonly BackgroundWorker updateweathercheck = new BackgroundWorker();
@@ -107,6 +109,7 @@ namespace Home
         public bool stopspecificBackgroundworker_Alarm = true;
         public bool stopspecificBackgroundworker_DailyAlarm = true;
 
+
         public Mainform()
         {
             InitializeComponent();
@@ -141,6 +144,11 @@ namespace Home
             backgroundWorkerDailyalarm.DoWork += new DoWorkEventHandler(mode3_BgWorker);
             object[] parametersDailyalarm = new object[] { devices, isClosing };
             backgroundWorkerDailyalarm.RunWorkerAsync(parametersDailyalarm);
+            ///
+            delgateCountdownListAlarm = new UpdateCountdownFunc(updateCountdownListAlarm);
+            backgroundWorkerListAlarms.DoWork += new DoWorkEventHandler(mode9_BgWorker);
+            object[] parameterListAlarm = new object[] { devices, isClosing };
+            backgroundWorkerListAlarms.RunWorkerAsync(parameterListAlarm);
             ////
             delgateCountdown = new UpdateCountdownFunc(UpdateCountdown);
             backgroundWorker.DoWork += new DoWorkEventHandler(mode1_BgWorker);
@@ -180,16 +188,9 @@ namespace Home
             //processCheck = false;
             processCheckTwo = false;
             button2.Visible = false;
-            NotificationModel notificationModel = new NotificationModel()
-            {
-                content = "Test notification",
-                title = "Notification",
-                alertLevel = NotificaionLevel.WARNING,
-                dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
-            };
-            mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
             Load_Configuration();
             weather();
+            sendDateTime();
             //Device dev = devices.Find(device => device.timer.status == true);
             //Device dev2 = devices.Find(device => device.alarm.status == true);
             //checkdailyalarm();
@@ -214,7 +215,15 @@ namespace Home
             Showlabel.Tick += Showlabel_Ticks;
             Showlabel.Start();
         }
-
+        public void other_Form_MouseMove()
+        {
+            Showlabel.Stop();
+            cleanscreenLabel.Visible = false;
+            //mousePosition = e.Location;
+            Showlabel.Interval = 60010; // 3 seconds.
+            Showlabel.Tick += Showlabel_Ticks;
+            Showlabel.Start();
+        }
         private void Minimize_MouseLeave(object sender, EventArgs e)
         {
             minimize.ForeColor = Color.Black;
@@ -358,8 +367,8 @@ namespace Home
                 string configStr = File.ReadAllText(Load_Save_Path + "Config.json");
                 config = JsonConvert.DeserializeObject<Config>(configStr);
 
-                form = new LoadApplication(this);
-                form.ShowDialog();
+                //form = new LoadApplication(this);
+                //form.ShowDialog();
 
             }
             else
@@ -542,6 +551,15 @@ namespace Home
                 Startdailyalarm((List<Device>)parametersDailyalarm[0]);
             }
             Debug.WriteLine("Thread has finished its job Daily Alarm");
+        }
+        private void mode9_BgWorker(object sender, DoWorkEventArgs e)
+        {
+            object[] parametersDailyalarm = e.Argument as object[];
+            while (!(bool)parametersDailyalarm[1])
+            {
+                StartListAlarm((List<Device>)parametersDailyalarm[0]);
+            }
+            Debug.WriteLine("Thread has finished its job List Alarm");
         }
 
         private void mode4_BgWorker(object sender, DoWorkEventArgs e)
@@ -1363,7 +1381,7 @@ namespace Home
                 if (deviceToBeTurnedOff.status == true)
                 {
 
-                    if (otherTimerisUp)
+                    if (otherTimerisUp && !isOtherTimerOn)
                     {
                         otherTimerisUp = false;
                         if (rows == null)
@@ -1444,7 +1462,7 @@ namespace Home
                     if (deviceToBeTurnedOff.status == true)
                     {
 
-                        if (otherTimerisUp)
+                        if (otherTimerisUp && !isOtherTimerOn)
                         {
                             otherTimerisUp = false;
                             if (rows == null)
@@ -1502,7 +1520,7 @@ namespace Home
                             timerHideLabels.Interval = 2000; // 3 seconds.
                             timerHideLabels.Tick += TimerTurnoff_Tick;
                             timerHideLabels.Start();
-                            
+
                         }
 
                     }
@@ -1514,10 +1532,11 @@ namespace Home
                         }
                     }
                 }
-            else if(devices.ElementAt(0).status == true)
+                else if (devices.ElementAt(0).status == true)
                 {
-                    Device tobeturnedoff = devices.ElementAt(0);
-                    if (NanoreceivedMessage.current > 5.1)
+                    Device tobeturnedoff = new Device();
+                    tobeturnedoff = devices.ElementAt(0);
+                    if (NanoreceivedMessage.current > 4.9)
                     {
                         if (!timeractiveIsOn && !TurnInvOff)
                         {
@@ -1526,7 +1545,7 @@ namespace Home
                             timerActivated.Tick += timerActivated_Tick;
                             timerActivated.Start();
                         }
-                        if(TurnInvOff && !timeractiveIsOn)
+                        if (TurnInvOff && !timeractiveIsOn)
                         {
                             TurnInvOff = false;
                             //devices.ElementAt(0).status = false;
@@ -1561,7 +1580,7 @@ namespace Home
                             tobeturnedoff.updateWiredDeviceMqtt(mqttCommunication);
                             mouveMouse();
                         }
-                        else if(TurnInvOff && timeractiveIsOn)
+                        else if (TurnInvOff && timeractiveIsOn)
                         {
                             TurnInvOff = false;
                         }
@@ -1588,7 +1607,7 @@ namespace Home
                 if (deviceToBeTurnedOff.status == true)
                 {
 
-                    if (otherTimerisUp)
+                    if (otherTimerisUp && !isOtherTimerOn)
                     {
                         otherTimerisUp = false;
                         if (rows == null)
@@ -1731,8 +1750,7 @@ namespace Home
                     SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.EjitLD);
                     sndplayr.Play();
-                    changeimage(currentElecState);
-                    if(EnergySaved == true)
+                    if (EnergySaved == true)
                     {
                         EnergySaved = false;
                         if (saveEnergies == null)
@@ -1787,8 +1805,10 @@ namespace Home
                             }
                         }
                         Save_DailyEnergy();
+
                     }
                     //arduinoCommunication.sendElec("Dawle");
+                    changeimage(currentElecState);
                 }
                 if (!devices.ElementAt(0).status)
                 {
@@ -1856,7 +1876,6 @@ namespace Home
                         SoundPlayer sndplayr = new
                         SoundPlayer(Home.Properties.Resources.Ra7LM);
                         sndplayr.Play();
-                        EnergySaved = false;
                         //arduinoCommunication.sendLastElec("Motor");
                         NotificationModel notificationModel = new NotificationModel()
                         {
@@ -1866,58 +1885,64 @@ namespace Home
                             alertLevel = NotificaionLevel.INFO
                         };
                         mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                        if (saveEnergies == null)
+                        if (EnergySaved)
                         {
-                            saveEnergies = new List<SaveEnergy>();
-                            saveEnergies.Add(new SaveEnergy()
+                            EnergySaved = false;
+
+                            if (saveEnergies == null)
                             {
-                                monthdate = Convert.ToDateTime(DateTime.Now.ToString()),
-                                EnergyCount = NanoreceivedMessage.energy,
-                            });
-                        }
-                        else
-                        {
-                            SaveEnergy energylogs = saveEnergies.Find(findenergy => findenergy.monthdate.ToString("MM") == DateTime.Now.ToString("MM"));
-                            if (energylogs != null)
-                            {
-                                energylogs.EnergyCount += NanoreceivedMessage.energy;
-                            }
-                            else
-                            {
+                                saveEnergies = new List<SaveEnergy>();
                                 saveEnergies.Add(new SaveEnergy()
                                 {
                                     monthdate = Convert.ToDateTime(DateTime.Now.ToString()),
                                     EnergyCount = NanoreceivedMessage.energy,
                                 });
                             }
-                        }
-                        Save_Energy();
-                        if (saveDailyEnergies == null)
-                        {
-                            saveDailyEnergies = new List<SaveDailyEnergy>();
-                            saveDailyEnergies.Add(new SaveDailyEnergy()
-                            {
-                                dayDate = Convert.ToDateTime(DateTime.Now.ToString()),
-                                DailyEnergy = NanoreceivedMessage.energy,
-                            });
-                        }
-                        else
-                        {
-                            SaveDailyEnergy energylogs = saveDailyEnergies.Find(findenergy => findenergy.dayDate.ToString("dd") == DateTime.Now.ToString("dd"));
-                            if (energylogs != null)
-                            {
-                                energylogs.DailyEnergy += NanoreceivedMessage.energy;
-                            }
                             else
                             {
+                                SaveEnergy energylogs = saveEnergies.Find(findenergy => findenergy.monthdate.ToString("MM") == DateTime.Now.ToString("MM"));
+                                if (energylogs != null)
+                                {
+                                    energylogs.EnergyCount += NanoreceivedMessage.energy;
+                                }
+                                else
+                                {
+                                    saveEnergies.Add(new SaveEnergy()
+                                    {
+                                        monthdate = Convert.ToDateTime(DateTime.Now.ToString()),
+                                        EnergyCount = NanoreceivedMessage.energy,
+                                    });
+                                }
+                            }
+                            Save_Energy();
+                            if (saveDailyEnergies == null)
+                            {
+                                saveDailyEnergies = new List<SaveDailyEnergy>();
                                 saveDailyEnergies.Add(new SaveDailyEnergy()
                                 {
                                     dayDate = Convert.ToDateTime(DateTime.Now.ToString()),
                                     DailyEnergy = NanoreceivedMessage.energy,
                                 });
                             }
+                            else
+                            {
+                                SaveDailyEnergy energylogs = saveDailyEnergies.Find(findenergy => findenergy.dayDate.ToString("dd") == DateTime.Now.ToString("dd"));
+                                if (energylogs != null)
+                                {
+                                    energylogs.DailyEnergy += NanoreceivedMessage.energy;
+                                }
+                                else
+                                {
+                                    saveDailyEnergies.Add(new SaveDailyEnergy()
+                                    {
+                                        dayDate = Convert.ToDateTime(DateTime.Now.ToString()),
+                                        DailyEnergy = NanoreceivedMessage.energy,
+                                    });
+                                }
+                            }
+                            Save_DailyEnergy();
                         }
-                        Save_DailyEnergy();
+
                     }
                     changeimage(currentElecState);
                 }
@@ -1964,7 +1989,11 @@ namespace Home
                     device.area.areaLabel.Text = device.name;
                     device.area.areaLabel.Enabled = true;
                     device.area.labelCurrentValue.Visible = true;
-                    device.status = device.moteurStartup;
+                    device.status = false;
+                    if (!device.DisableStartup)
+                    {
+                        device.status = device.moteurStartup;
+                    }
                     labelColor(device);
                 }
                 else
@@ -1992,7 +2021,11 @@ namespace Home
                     device.area.areaLabel.Text = device.name;
                     device.area.areaLabel.Enabled = true;
                     device.area.labelCurrentValue.Visible = true;
-                    device.status = device.solarStartup;
+                    device.status = false;
+                    if (!device.DisableStartup)
+                    {
+                        device.status = device.solarStartup;
+                    }
                     labelColor(device);
 
                 }
@@ -2119,7 +2152,7 @@ namespace Home
             devicename.Visible = false;
             timerHideLabel.Stop();
         }
-        
+
         public void Showlabel_Ticks(object sender, EventArgs e)
         {
             cleanscreenLabel.Visible = true;
@@ -2137,8 +2170,6 @@ namespace Home
                 if (dev.topic == null)
                 {
                     Debug.WriteLine("Sending msg to arduino");
-                    arduinoCommunication.sendMessage(dev.CalculatePinState());
-                    dev.updateWiredDeviceMqtt(mqttCommunication);
                     if (dev.deviceid == 9 && dev.status == true)
                     {
                         devices[2].status = false;
@@ -2154,7 +2185,12 @@ namespace Home
                         devices[7].updateWiredDeviceMqtt(mqttCommunication);
                         devices[2].updateWiredDeviceMqtt(mqttCommunication);
                     }
+                    arduinoCommunication.sendMessage(dev.CalculatePinState());
+                    dev.updateWiredDeviceMqtt(mqttCommunication);
+                    //Debug.WriteLine("device status before : " + dev.status + " arduino msg : " + dev.CalculatePinState());
+
                     dev.status = !dev.status;
+                    //Debug.WriteLine("device status after : " + dev.status + " arduino msg : " + dev.CalculatePinState());
                 }
                 else
                 {
@@ -2227,6 +2263,10 @@ namespace Home
         {
             this.Invoke(delgateCountdown, new Object[] { device });
         }
+        public void tickListAlarm(Device device)
+        {
+            this.Invoke(delgateCountdownListAlarm, new Object[] { device });
+        }
         public void TickDeviceAmper()
         {
             this.Invoke(delgateDeviceAmper);
@@ -2274,7 +2314,6 @@ namespace Home
                                 if (warnings == null)
                                 {
                                     warnings = new List<warnings>();
-
                                 }
                                 warnings.Add(new warnings()
                                 {
@@ -2385,7 +2424,80 @@ namespace Home
             });
             Save_Checkups();
         }
+        private void updateCountdownListAlarm(Device device)
+        {
+            var FindAlarm = device.alarms.Where(devalarms => devalarms.starttime.ToString("HH:mm") == DateTime.Now.ToString("HH:mm") && devalarms.status == true || devalarms.endtime.ToString("HH:mm") == DateTime.Now.ToString("HH:mm") && devalarms.status == true).FirstOrDefault();
 
+            if (FindAlarm != null)
+            {
+                device.alarms.ForEach(devAlarm =>
+                {
+                    if (devAlarm.status == true)
+                    {
+                        if (devAlarm.starttime.ToString("HH:mm") == DateTime.Now.ToString("HH:mm"))
+                        {
+
+                            device.DisableStartup = true;
+                            if (devAlarm.elecstate_first == currentElecState)
+                            {
+                                device.status = devAlarm.startstatus;
+                                Save_Devices();
+                                labelColor(device);
+                            }
+                            if (devAlarm.elecstate_second == currentElecState)
+                            {
+                                device.status = devAlarm.startstatus;
+                                Save_Devices();
+                                labelColor(device);
+                            }
+                            if (devAlarm.elecstate_third == currentElecState)
+                            {
+                                device.status = devAlarm.startstatus;
+                                Save_Devices();
+                                labelColor(device);
+                            }
+                            else if (devAlarm.elecstate_third == -1 && devAlarm.elecstate_second == -1 && devAlarm.elecstate_first == -1)
+                            {
+                                device.status = devAlarm.startstatus;
+                                Save_Devices();
+                                labelColor(device);
+                            }
+                        }
+                        if (devAlarm.endtime.ToString("HH:mm") == DateTime.Now.ToString("HH:mm"))
+                        {
+                            device.DisableStartup = false;
+
+                            device.status = devAlarm.endstatus;
+
+                            if (devAlarm.elecstate_first == currentElecState)
+                            {
+                                device.status = devAlarm.endstatus;
+                                Save_Devices();
+                                labelColor(device);
+                            }
+                            if (devAlarm.elecstate_second == currentElecState)
+                            {
+                                device.status = devAlarm.endstatus;
+                                Save_Devices();
+                                labelColor(device);
+                            }
+                            if (devAlarm.elecstate_third == currentElecState)
+                            {
+                                device.status = devAlarm.endstatus;
+                                Save_Devices();
+                                labelColor(device);
+                            }
+                            else if (devAlarm.elecstate_third == -1 && devAlarm.elecstate_second == -1 && devAlarm.elecstate_first == -1)
+                            {
+                                device.status = devAlarm.endstatus;
+                                Save_Devices();
+                                labelColor(device);
+                            }
+                        }
+                    }
+                });
+            }
+        }
         private void UpdateCountdown(Device device)
         {
             if (device.timer.status)
@@ -2615,7 +2727,15 @@ namespace Home
         {
             weather();
         }
-
+        private void StartListAlarm(List<Device> devices)
+        {
+            devices.ForEach(device =>
+            {
+                if (device.alarms != null)
+                    tickListAlarm(device);
+            });
+            Thread.Sleep(1000);
+        }
         public void Startdailyalarm(List<Device> devices)
         {
             devices.ForEach(device =>
@@ -2993,7 +3113,7 @@ namespace Home
         {
 
             isEditing = false;
-            form = new ControlP(devices, rows, this);
+            form = new ControlP(devices, rows, this, tempDevice);
             form.MouseMove += Form_MouseMove;
             form.ShowDialog();
             Device dev = devices.Where(device => device.dailyalarm.status == true).FirstOrDefault();
@@ -3078,7 +3198,8 @@ namespace Home
             form.ShowDialog();
             if (logged.isExited == true)
             {
-                process.Kill();
+                if (processCheck)
+                    process.Kill();
                 //this.Dispose();
                 //Environment.Exit(1);
                 this.Close();

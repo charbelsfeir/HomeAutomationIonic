@@ -18,6 +18,8 @@ namespace Home
         public List<Point> points;
         private Device device;
         private Mainform mainform;
+        private string addBack = "";
+
         //private Displayform Frm2 = new Displayform();
         public detailform(Device device, List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
@@ -56,35 +58,28 @@ namespace Home
             {
                 label44.Text = "Solar";
             }
-            string addBack = "";
-            if (mainform.stopspecificBackgroundworker_Alarm)
+            //string addBack = "";
+            if (!mainform.stopspecificBackgroundworker_Alarm)
             {
                 addBack += "Alarm";
-
             }
-            if (mainform.stopspecificBackgroundworker_DailyAlarm)
+            if (!mainform.stopspecificBackgroundworker_DailyAlarm)
             {
-                if (addBack == "")
+                if (addBack != "")
                 {
-                    addBack += "DailyAlarm";
+                    addBack += ", ";
                 }
-                else
-                {
-                    addBack += ", DailyAlarm";
-                }
+                addBack += "DailyAlarm";
             }
-            if (mainform.stopspecificBackgroundworker_Timer)
+            if (!mainform.stopspecificBackgroundworker_Timer)
             {
-                if (addBack == "")
+                if (addBack != "")
                 {
-                    addBack += "Timer";
+                    addBack += ", ";
                 }
-                else
-                {
-                    addBack += ", Timer";
-                }
+                addBack += "Timer";
             }
-            if (addBack != "")
+            //if (addBack != "")
                 backGroundrun.Text = addBack + " running";
         }
 
@@ -103,8 +98,9 @@ namespace Home
             //Displayform showdisplay = new Displayform();
             //showdisplay.ShowDialog();
             Form form = Application.OpenForms.Cast<Form>().Where(x => x.Name == "Displayform").FirstOrDefault();
-            form.Activate();
-            form.Visible = true;
+            
+                form.Activate();
+                form.Visible = true;
             this.Close();
         }
 
@@ -129,7 +125,7 @@ namespace Home
         private void Button2_Click(object sender, EventArgs e, List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
             this.Close();
-            ControlP form = new ControlP(devices, rows, mainform);
+            ControlP form = new ControlP(devices, rows, mainform,device);
             form.ShowDialog();
             Device dev = devices.Where(device => device.dailyalarm.status == true).FirstOrDefault();
             if (dev != null)
@@ -149,33 +145,25 @@ namespace Home
 
         private void BackGroundrun_Click(object sender, EventArgs e)
         {
-            string addBack = "";
-            if (mainform.stopspecificBackgroundworker_Alarm)
+            if (!mainform.stopspecificBackgroundworker_Alarm)
             {
                 addBack += "Alarm";
-
             }
-            if (mainform.stopspecificBackgroundworker_DailyAlarm)
+            if (!mainform.stopspecificBackgroundworker_DailyAlarm)
             {
-                if (addBack == "")
+                if (addBack != "")
                 {
-                    addBack += "DailyAlarm";
+                    addBack += ", ";
                 }
-                else
-                {
-                    addBack += ", DailyAlarm";
-                }
+                addBack += "DailyAlarm";
             }
-            if (mainform.stopspecificBackgroundworker_Timer)
+            if (!mainform.stopspecificBackgroundworker_Timer)
             {
-                if (addBack == "")
+                if (addBack != "")
                 {
-                    addBack += "Timer";
+                    addBack += ", ";
                 }
-                else
-                {
-                    addBack += ", Timer";
-                }
+                addBack += "Timer";
             }
             backGroundrun.Text = addBack + " running";
         }

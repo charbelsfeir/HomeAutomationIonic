@@ -42,6 +42,7 @@ namespace Home.Repositories.Implementations
                 {
                     string message = serialPort.ReadLine();
                     //Debug.WriteLine("Received message " + message);
+                    transfererrormessage = "";
                     Task.Run(new Action(() =>
                     {
                         this.callback(message);

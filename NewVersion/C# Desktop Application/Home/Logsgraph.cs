@@ -43,7 +43,8 @@ namespace Home
             dataGridView2.Visible = true;
             backgroundWorker1.WorkerSupportsCancellation = true;
             dataGridView1.Visible = true;
-            Reportrows(devices); System.Object[] ItemObject = new System.Object[devices.Count];
+            Reportrows(devices);
+            System.Object[] ItemObject = new System.Object[devices.Count];
             for (int i = 0; i <= devices.Count - 1; i++)
             {
                 Device dev = devices.Find(device => device.deviceid == i);

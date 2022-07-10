@@ -17,7 +17,7 @@ namespace Home
     public partial class Exitlogin : Form
     {
         private string passwordDecrypt;
-        Process process = new Process();
+        Process Okeyprocess = new Process();
         public Exitlogin(LoginClass logged)
         {
             InitializeComponent();
@@ -27,8 +27,8 @@ namespace Home
                 Decrypt(logged.password);
             }
             passbox.Select();
-            process.StartInfo.FileName = ("C:\\windows\\system32\\osk.exe");
-            process.Start();
+            Okeyprocess.StartInfo.FileName = ("C:\\windows\\system32\\osk.exe");
+            Okeyprocess.Start();
             passbox.KeyUp += new KeyEventHandler(
                 (sender, e) => Exit_KeyUp(sender, e, logged));
         }
@@ -43,9 +43,10 @@ namespace Home
                 }
                 if (passbox.Text == passwordDecrypt)
                 {
-                    this.Close();
                     logged.isExited = true;
-                    process.Kill();
+                    Okeyprocess.Kill();
+                    this.Close();
+                    
                     //Environment.Exit(1);
                 }
             }
@@ -101,16 +102,17 @@ namespace Home
             }
             if (passbox.Text == passwordDecrypt)
             {
-                this.Close();
                 logged.isExited = true;
-                process.Kill();
+                Okeyprocess.Kill();
+                this.Close();
+                
                 //Environment.Exit(1);
             }
         }
 
         private void Cancel_Click(object sender, EventArgs e)
         {
-            process.Kill();
+            Okeyprocess.Kill();
             this.Close();
         }
 
