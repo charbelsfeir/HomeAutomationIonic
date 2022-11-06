@@ -193,7 +193,7 @@ namespace Home
 
         public void toggleWirelessDevice(MqttCommunication mqttCmmunication)
         {
-            status = !status;
+            //status = !status;
             string firstTopicArg = topic.Split('/')[1];
             string lastTopicArg = "POWER";
             string message = status ? "ON" : "OFF";
