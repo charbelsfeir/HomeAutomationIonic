@@ -16,9 +16,11 @@ namespace Home
 {
     public partial class DailyAlarmForm : Form
     {
-        public DailyAlarmForm(List<Device> devices, List<Logsrow> rows)
+        private Mainform mainform;
+        public DailyAlarmForm(List<Device> devices, List<Logsrow> rows,Mainform mainform)
         {
             InitializeComponent();
+            this.mainform = mainform;
             groupBox3.Visible = true;
             exitdailyalarm.MouseEnter += Exitdailyalarm_MouseEnter;
             exitdailyalarm.MouseLeave += Exitdailyalarm_MouseLeave;
@@ -174,6 +176,14 @@ namespace Home
                     timerHideLabel.Interval = 2000; // Five seconds.
                     timerHideLabel.Tick += TimerHideLabel_Tick;
                     timerHideLabel.Start();
+                    if (mainform.stopspecificBackgroundworker_DailyAlarm)
+                    {
+                        mainform.stopspecificBackgroundworker_DailyAlarm = false;
+                        mainform.notactive = false;
+                        object[] parametersDailyalarm = new object[] { devices, mainform.isClosing };
+                        mainform.backgroundWorkerDailyalarm.RunWorkerAsync(parametersDailyalarm);
+                    }
+                    mainform.notactive = false;
                     if (rows == null)
                     {
                         rows = new List<Logsrow>();

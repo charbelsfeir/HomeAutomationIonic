@@ -65,7 +65,10 @@ namespace Home
                         endstatus = false,
                         endtime = new DateTime(),
                         startstatus = false,
-                        starttime = new DateTime()
+                        starttime = new DateTime(),
+                        elecstate_first = -1,
+                        elecstate_second = -1,
+                        elecstate_third = -1
                     },
                     dailyalarm = new DailyAlarm()
                     {
@@ -77,6 +80,11 @@ namespace Home
                         DayName = "",
                         elecstate = -1
                     },
+                    alarms = new List<Alarm>()
+                    {
+                       
+                    },
+                    
 
                 };
                 deviceToSave(device);

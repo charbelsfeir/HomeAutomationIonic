@@ -84,7 +84,7 @@ class _HomePageState extends State<HomePage> {
       EventChannel('notif_channel');
 
   Future<dynamic> handlePlatformChannelMethods() async {
-    print("Waiting service response");
+    // print("Waiting service response");
     platform.setMethodCallHandler((methodCall) async {
       if (methodCall.method == "nativeToFlutter") {
         String mqttMessage = methodCall.arguments;
@@ -93,32 +93,34 @@ class _HomePageState extends State<HomePage> {
   }
 
   _processApplianceStatus(ApplianceModel applianceModel) {
-    print(
-        "Got the appliance ${applianceModel.id} with state ${applianceModel.state}");
+    // print(
+    //     "Got the appliance ${applianceModel.id} with state ${applianceModel.state}");
   }
 
   _processMqttMessage(message) {
-    print(message);
     MqttGenericModel genericModel =
         MqttGenericModel.fromMqtt(jsonDecode(message));
     if (genericModel.topic.contains("POWER")) {
-      ApplianceModel applianceModel =
-          ApplianceModel.fromMqtt(jsonDecode(genericModel.message));
-      _processApplianceStatus(applianceModel);
+      try {
+        ApplianceModel applianceModel =
+            ApplianceModel.fromMqtt(jsonDecode(genericModel.message));
+        _processApplianceStatus(applianceModel);
+      } on Exception catch (ex) {}
     }
   }
 
   Future<void> _startService() async {
     try {
+      platform.invokeMethod('applicationEntered');
       final result = await platform.invokeMethod('startExampleService');
-      print("Resule $result");
+      // print("Resule $result");
 
       handlePlatformChannelMethods();
       // setState(() {
       // _serverState = result;
       // });
     } on PlatformException catch (e) {
-      print("Failed to invoke method: '${e.message}'.");
+      // print("Failed to invoke method: '${e.message}'.");
     }
     _notificationChannel.receiveBroadcastStream().listen((message) {
       _processMqttMessage(message);
@@ -164,7 +166,7 @@ class _HomePageState extends State<HomePage> {
 
   void selectNotification(String? payload) async {
     if (payload != null) {
-      debugPrint('notification payload: $payload');
+      // debugPrint('notification payload: $payload');
     }
     await Navigator.push(
       context,
@@ -230,7 +232,7 @@ class _HomePageState extends State<HomePage> {
                 await Navigator.push(
                   context,
                   MaterialPageRoute<void>(builder: (BuildContext context) {
-                    print(receivedNotification.payload);
+                    // print(receivedNotification.payload);
                     HomePage();
                     return Container();
                   }
@@ -253,7 +255,8 @@ class _HomePageState extends State<HomePage> {
   }
 
   @override
-  void dispose() {
+  void dispose() async {
+    await platform.invokeMethod('applicationExited');
     // didReceiveLocalNotificationSubject.close();
     // selectNotificationSubject.close();
     super.dispose();
@@ -312,9 +315,9 @@ class _HomePageState extends State<HomePage> {
       _receivePort = receivePort;
       _receivePort?.listen((message) {
         if (message is DateTime) {
-          print('receive timestamp: $message');
+          // print('receive timestamp: $message');
         } else if (message is int) {
-          print('receive updateCount: $message');
+          // print('receive updateCount: $message');
         }
       });
 
@@ -371,7 +374,7 @@ class _HomePageState extends State<HomePage> {
               child: GestureDetector(
                 onTap: () {
                   if (kDebugMode) {
-                    print("Signout button pressed");
+                    // print("Signout button pressed");
                   }
                   SignOutAlert(context: context, callbackFunction: _signOut)
                       .showAlert();

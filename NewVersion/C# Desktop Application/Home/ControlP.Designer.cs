@@ -43,6 +43,7 @@
             this.startalarm = new System.Windows.Forms.RichTextBox();
             this.endalarm = new System.Windows.Forms.RichTextBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.addAlarmbtn = new System.Windows.Forms.Button();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.label3 = new System.Windows.Forms.Label();
             this.slash = new System.Windows.Forms.Label();
@@ -62,12 +63,19 @@
             this.two = new System.Windows.Forms.Label();
             this.one = new System.Windows.Forms.Label();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.selectType = new System.Windows.Forms.ComboBox();
+            this.removenum = new System.Windows.Forms.Label();
+            this.addnum = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.deletetimeralarm = new System.Windows.Forms.Button();
             this.canceltimer = new System.Windows.Forms.Button();
             this.label6 = new System.Windows.Forms.Label();
             this.dailyalarm = new System.Windows.Forms.Button();
             this.deviceannounce = new System.Windows.Forms.Label();
+            this.dawlecheckbox = new System.Windows.Forms.CheckBox();
+            this.motorcheckbox = new System.Windows.Forms.CheckBox();
+            this.solarCheckbox = new System.Windows.Forms.CheckBox();
+            this.editAlarm = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -119,6 +127,7 @@
             this.hourbox.Text = "Hour";
             this.hourbox.UseVisualStyleBackColor = true;
             this.hourbox.CheckedChanged += new System.EventHandler(this.Hourbox_CheckedChanged);
+            this.hourbox.Click += new System.EventHandler(this.Hourbox_Click);
             this.hourbox.MouseClick += new System.Windows.Forms.MouseEventHandler(this.hour_Click);
             // 
             // Minutebox
@@ -133,6 +142,7 @@
             this.Minutebox.Text = "Minute";
             this.Minutebox.UseVisualStyleBackColor = true;
             this.Minutebox.CheckedChanged += new System.EventHandler(this.Minutebox_CheckedChanged);
+            this.Minutebox.Click += new System.EventHandler(this.Minutebox_Click);
             this.Minutebox.MouseClick += new System.Windows.Forms.MouseEventHandler(this.minute_Click);
             // 
             // label8
@@ -162,7 +172,7 @@
             // 
             this.savealarm.Font = new System.Drawing.Font("Times New Roman", 13F);
             this.savealarm.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.savealarm.Location = new System.Drawing.Point(82, 97);
+            this.savealarm.Location = new System.Drawing.Point(16, 97);
             this.savealarm.Name = "savealarm";
             this.savealarm.Size = new System.Drawing.Size(75, 29);
             this.savealarm.TabIndex = 50;
@@ -192,6 +202,7 @@
             this.off.TabIndex = 48;
             this.off.Text = "OFF";
             this.off.UseVisualStyleBackColor = false;
+            this.off.Click += new System.EventHandler(this.Off_Click);
             this.off.MouseClick += new System.Windows.Forms.MouseEventHandler(this.off_Click);
             // 
             // on
@@ -206,6 +217,7 @@
             this.on.Text = "ON";
             this.on.UseVisualStyleBackColor = true;
             this.on.CheckedChanged += new System.EventHandler(this.On_CheckedChanged);
+            this.on.Click += new System.EventHandler(this.On_Click);
             this.on.MouseClick += new System.Windows.Forms.MouseEventHandler(this.On_Click);
             // 
             // label2
@@ -243,6 +255,7 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.addAlarmbtn);
             this.groupBox1.Controls.Add(this.endalarm);
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.label2);
@@ -256,6 +269,18 @@
             this.groupBox1.TabIndex = 60;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Alarm";
+            // 
+            // addAlarmbtn
+            // 
+            this.addAlarmbtn.Font = new System.Drawing.Font("Times New Roman", 13F);
+            this.addAlarmbtn.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.addAlarmbtn.Location = new System.Drawing.Point(158, 97);
+            this.addAlarmbtn.Name = "addAlarmbtn";
+            this.addAlarmbtn.Size = new System.Drawing.Size(75, 29);
+            this.addAlarmbtn.TabIndex = 58;
+            this.addAlarmbtn.Text = "Add";
+            this.addAlarmbtn.UseVisualStyleBackColor = true;
+            this.addAlarmbtn.Click += new System.EventHandler(this.AddAlarmbtn_Click);
             // 
             // groupBox2
             // 
@@ -492,6 +517,9 @@
             // 
             // groupBox3
             // 
+            this.groupBox3.Controls.Add(this.selectType);
+            this.groupBox3.Controls.Add(this.removenum);
+            this.groupBox3.Controls.Add(this.addnum);
             this.groupBox3.Controls.Add(this.label5);
             this.groupBox3.Controls.Add(this.one);
             this.groupBox3.Controls.Add(this.slash);
@@ -509,12 +537,54 @@
             this.groupBox3.Controls.Add(this.six);
             this.groupBox3.Controls.Add(this.enter);
             this.groupBox3.Controls.Add(this.doubledot);
-            this.groupBox3.Location = new System.Drawing.Point(196, 206);
+            this.groupBox3.Location = new System.Drawing.Point(175, 191);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(269, 210);
+            this.groupBox3.Size = new System.Drawing.Size(357, 210);
             this.groupBox3.TabIndex = 79;
             this.groupBox3.TabStop = false;
             this.groupBox3.Visible = false;
+            // 
+            // selectType
+            // 
+            this.selectType.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.selectType.FormattingEnabled = true;
+            this.selectType.Items.AddRange(new object[] {
+            "Hour",
+            "Minute",
+            "Month",
+            "Year",
+            "Day"});
+            this.selectType.Location = new System.Drawing.Point(266, 18);
+            this.selectType.Name = "selectType";
+            this.selectType.Size = new System.Drawing.Size(85, 24);
+            this.selectType.TabIndex = 82;
+            this.selectType.Text = "Hour";
+            // 
+            // removenum
+            // 
+            this.removenum.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.removenum.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.removenum.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.removenum.Location = new System.Drawing.Point(266, 108);
+            this.removenum.Name = "removenum";
+            this.removenum.Size = new System.Drawing.Size(46, 43);
+            this.removenum.TabIndex = 81;
+            this.removenum.Text = "-1";
+            this.removenum.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.removenum.Click += new System.EventHandler(this.Removenum_Click);
+            // 
+            // addnum
+            // 
+            this.addnum.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.addnum.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.addnum.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.addnum.Location = new System.Drawing.Point(266, 59);
+            this.addnum.Name = "addnum";
+            this.addnum.Size = new System.Drawing.Size(46, 43);
+            this.addnum.TabIndex = 80;
+            this.addnum.Text = "+1";
+            this.addnum.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.addnum.Click += new System.EventHandler(this.Addnum_Click);
             // 
             // label5
             // 
@@ -591,12 +661,59 @@
             this.deviceannounce.Text = "this device will turn ON after 9 hours and turn off after 9 hours\r\n";
             this.deviceannounce.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // dawlecheckbox
+            // 
+            this.dawlecheckbox.AutoSize = true;
+            this.dawlecheckbox.Location = new System.Drawing.Point(611, 73);
+            this.dawlecheckbox.Name = "dawlecheckbox";
+            this.dawlecheckbox.Size = new System.Drawing.Size(56, 17);
+            this.dawlecheckbox.TabIndex = 82;
+            this.dawlecheckbox.Text = "Dawle";
+            this.dawlecheckbox.UseVisualStyleBackColor = true;
+            // 
+            // motorcheckbox
+            // 
+            this.motorcheckbox.AutoSize = true;
+            this.motorcheckbox.Location = new System.Drawing.Point(611, 107);
+            this.motorcheckbox.Name = "motorcheckbox";
+            this.motorcheckbox.Size = new System.Drawing.Size(53, 17);
+            this.motorcheckbox.TabIndex = 83;
+            this.motorcheckbox.Text = "Motor";
+            this.motorcheckbox.UseVisualStyleBackColor = true;
+            // 
+            // solarCheckbox
+            // 
+            this.solarCheckbox.AutoSize = true;
+            this.solarCheckbox.Location = new System.Drawing.Point(611, 140);
+            this.solarCheckbox.Name = "solarCheckbox";
+            this.solarCheckbox.Size = new System.Drawing.Size(50, 17);
+            this.solarCheckbox.TabIndex = 84;
+            this.solarCheckbox.Text = "Solar";
+            this.solarCheckbox.UseVisualStyleBackColor = true;
+            // 
+            // editAlarm
+            // 
+            this.editAlarm.BackColor = System.Drawing.SystemColors.Control;
+            this.editAlarm.FlatAppearance.BorderSize = 0;
+            this.editAlarm.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.editAlarm.Font = new System.Drawing.Font("Times New Roman", 13F);
+            this.editAlarm.Image = global::Home.Properties.Resources.edit;
+            this.editAlarm.Location = new System.Drawing.Point(320, 333);
+            this.editAlarm.Name = "editAlarm";
+            this.editAlarm.Size = new System.Drawing.Size(81, 86);
+            this.editAlarm.TabIndex = 85;
+            this.editAlarm.UseVisualStyleBackColor = false;
+            this.editAlarm.Click += new System.EventHandler(this.EditAlarm_Click);
+            // 
             // ControlP
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(676, 423);
             this.ControlBox = false;
+            this.Controls.Add(this.solarCheckbox);
+            this.Controls.Add(this.motorcheckbox);
+            this.Controls.Add(this.dawlecheckbox);
             this.Controls.Add(this.deviceannounce);
             this.Controls.Add(this.dailyalarm);
             this.Controls.Add(this.label6);
@@ -610,6 +727,7 @@
             this.Controls.Add(this.label8);
             this.Controls.Add(this.canceltimer);
             this.Controls.Add(this.label3);
+            this.Controls.Add(this.editAlarm);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.KeyPreview = true;
             this.Location = new System.Drawing.Point(200, 0);
@@ -670,5 +788,13 @@
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Button dailyalarm;
         private System.Windows.Forms.Label deviceannounce;
+        private System.Windows.Forms.Button addAlarmbtn;
+        private System.Windows.Forms.ComboBox selectType;
+        private System.Windows.Forms.Label removenum;
+        private System.Windows.Forms.Label addnum;
+        private System.Windows.Forms.CheckBox dawlecheckbox;
+        private System.Windows.Forms.CheckBox motorcheckbox;
+        private System.Windows.Forms.CheckBox solarCheckbox;
+        private System.Windows.Forms.Button editAlarm;
     }
 }

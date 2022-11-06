@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-
+using System.Speech.Synthesis;
 namespace Home.Repositories.Implementations
 {
     public class ArduinoCommunication
@@ -18,10 +18,14 @@ namespace Home.Repositories.Implementations
         private const string VID = "2341";
         private const string PID = "003D";
         private const string DID = "55736313337351110112"; // using to test
-        //private const string DID = "55838323935351503240";// main one 
+                                                           //private const string DID = "55838323935351503240";// main one 
+
+
         private ReceivedArduinoMessage callback;
         private delegate void ProcessMessage(string message);
         public string transfererrormessage;
+        private SpeechSynthesizer synthesizer = new SpeechSynthesizer();
+
         public ArduinoCommunication(ReceivedArduinoMessage callback)
         {
             this.callback = callback;
@@ -35,25 +39,29 @@ namespace Home.Repositories.Implementations
             //Mainform.ProcessArduinoMessage(serialPort.ReadLine());
             if (isConnected())
             {
+
                 try
                 {
                     string message = serialPort.ReadLine();
                     //Debug.WriteLine("Received message " + message);
+                    transfererrormessage = null;
+                    synthesizer.Dispose();
                     Task.Run(new Action(() =>
                     {
                         this.callback(message);
                     }));
+                    timeLastMessageReceived = DateTime.Now;
                 }
                 catch (Exception ex)
                 {
                     Debug.WriteLine("Error when receiving a message " + ex.Message);
                     transfererrormessage = "Error #004, " + ex.Message;
                 }
-                timeLastMessageReceived = DateTime.Now;
+               
 
             }
         }
-        
+
         public void sendDate(string date)
         {
             Console.WriteLine(date);
@@ -82,6 +90,8 @@ namespace Home.Repositories.Implementations
 
         public void sendMessage(int message)
         {
+            //this.dispatcher.invoke
+
             if (isConnected())
             {
                 //serialPort.Write("!");
@@ -128,8 +138,8 @@ namespace Home.Repositories.Implementations
                 {
                     transfererrormessage = null;
                     serialPort.DataReceived += SerialPort_DataReceived;
-                    serialPort.ReadTimeout = 500;
-                    serialPort.WriteTimeout = 500;
+                    serialPort.ReadTimeout = 600;
+                    serialPort.WriteTimeout = 600;
                     serialPort.Open();
                 }
                 catch (Exception ex)
@@ -165,10 +175,17 @@ namespace Home.Repositories.Implementations
             if ((DateTime.Now - timeLastMessageReceived).Seconds > 5)
             {
 
+                
+                //transfererrormessage = null;
+                synthesizer.Dispose();
+                if ((DateTime.Now - timeLastMessageReceived).Seconds > 20)
+                {
+                    synthesizer.SelectVoiceByHints(VoiceGender.Male, VoiceAge.Adult);
+                    synthesizer.SpeakAsync("Arduino disconnected");
+                    transfererrormessage = "Arduino disconnected";
+                }
                 serialPort.Close();
                 openConnection();
-                transfererrormessage = null;
-
             }
             return serialPort.IsOpen;
         }

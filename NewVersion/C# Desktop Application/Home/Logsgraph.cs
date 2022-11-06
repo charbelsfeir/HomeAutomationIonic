@@ -17,9 +17,15 @@ namespace Home
     public partial class logsform : Form
     {
         private bool clicked = false;
-        public logsform(List<Device> devices, List<Logsrow> rows, Mainform mainform, List<deviceamper> deviceampers, List<HourlyGraph> hourlyGraphs)
+        private Mainform mainform;
+        private List<SaveEnergy> saveEnergies;
+        private List<SaveDailyEnergy> saveDailyEnergies;
+        public logsform(List<Device> devices, List<Logsrow> rows, Mainform mainform, List<deviceamper> deviceampers, List<HourlyGraph> hourlyGraphs, List<SaveEnergy> saveEnergies, List<SaveDailyEnergy> saveDailyEnergies)
         {
             InitializeComponent();
+            this.mainform = mainform;
+            this.saveEnergies = saveEnergies;
+            this.saveDailyEnergies = saveDailyEnergies;
             this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler((sender, e) => this.backgroundWorker1_DoWork(sender, e, mainform));
             this.backgroundWorker1.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backgroundWorker1_ProgressChanged);
             startime.Text = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
@@ -28,15 +34,17 @@ namespace Home
             clickbtn1(deviceampers, devices, hourlyGraphs, mainform);
             groupBox3.Visible = false;
             this.FormClosing += Logsgraph_FormClosing;
+            //groupBox1.MouseMove += GroupBox1_MouseMove;
             cleanscreenLabel.Click += new EventHandler((sender, e) => CleanscreenLabel_Click(sender, e, mainform));
-            this.tabControl1.MouseMove +=new MouseEventHandler((sender,e) => TabControl1_MouseMove(sender,e,mainform));
+            this.tabcontrol1.MouseMove += new MouseEventHandler((sender, e) => TabControl1_MouseMove(sender, e, mainform));
             cleanscreenLabel.Size = new System.Drawing.Size(this.Width, this.Height);
             cleanscreenLabel.Visible = false;
             applyclicked(devices, rows, mainform);
             dataGridView2.Visible = true;
             backgroundWorker1.WorkerSupportsCancellation = true;
             dataGridView1.Visible = true;
-            Reportrows(devices); System.Object[] ItemObject = new System.Object[devices.Count];
+            Reportrows(devices);
+            System.Object[] ItemObject = new System.Object[devices.Count];
             for (int i = 0; i <= devices.Count - 1; i++)
             {
                 Device dev = devices.Find(device => device.deviceid == i);
@@ -63,18 +71,32 @@ namespace Home
             progressBar1.Visible = false;
             dataGridView3.Visible = true;
         }
-        System.Windows.Forms.Timer Showlabel = new System.Windows.Forms.Timer();
 
-        private void TabControl1_MouseMove(object sender, MouseEventArgs e,Mainform mainform)
+        private void GroupBox1_MouseMove(object sender, MouseEventArgs e)
         {
             mainform.Showlabel.Stop();
             Showlabel.Stop();
-            mainform.Showlabel.Interval = 60010; // 3 seconds.
-            mainform.Showlabel.Tick += mainform.Showlabel_Ticks;
-            mainform.Showlabel.Start();
+            //mainform.Showlabel.Interval = 60010; // 3 seconds.
+            //mainform.Showlabel.Tick += mainform.Showlabel_Ticks;
+            //mainform.Showlabel.Start();
             //mousePosition = e.Location;
-            Showlabel.Interval = 60010; // 3 seconds.
-            Showlabel.Tick += Showlabel_Ticks;
+            //Showlabel.Interval = 60010; // 3 seconds.
+            //Showlabel.Tick += Showlabel_Ticks;
+            Showlabel.Start();
+        }
+
+        System.Windows.Forms.Timer Showlabel = new System.Windows.Forms.Timer();
+
+        private void TabControl1_MouseMove(object sender, MouseEventArgs e, Mainform mainform)
+        {
+            mainform.Showlabel.Stop();
+            Showlabel.Stop();
+            //mainform.Showlabel.Interval = 60010; // 3 seconds.
+            //mainform.Showlabel.Tick += mainform.Showlabel_Ticks;
+            //mainform.Showlabel.Start();
+            //mousePosition = e.Location;
+            //Showlabel.Interval = 60010; // 3 seconds.
+            //Showlabel.Tick += Showlabel_Ticks;/
             Showlabel.Start();
         }
         private void Showlabel_Ticks(object sender, EventArgs e)
@@ -91,18 +113,7 @@ namespace Home
                 {
                     Thread.Sleep(100);
                     backgroundWorker1.ReportProgress(i);
-                    if (i == 20)
-                    {
-                        mainform.StopBackgroundworker = false;
-                        object[] parametersDailyalarm = new object[] { mainform.devices, mainform.isClosing };
-                        mainform.backgroundWorkerDailyalarm.RunWorkerAsync(parametersDailyalarm);
-                        object[] parameters = new object[] { mainform.devices, mainform.isClosing };
-                        mainform.backgroundWorker.RunWorkerAsync(parameters);
-                        object[] alarmparameters = new object[] { mainform.devices, mainform.isClosing };
-                        mainform.backgroundWorkers.RunWorkerAsync(alarmparameters);
-                        object[] datetimeparameters = new object[] { mainform.devices, mainform.isClosing };
-                        mainform.updatetime.RunWorkerAsync(datetimeparameters);
-                    }
+                    
                 }
             }
         }
@@ -121,20 +132,18 @@ namespace Home
         private void backgroundWorker1_ProgressChanged(object sender,
             ProgressChangedEventArgs e)
         {
-            if (clicked == true)
-            {
-                progressBar1.Value = e.ProgressPercentage;
-                progresspercen.Text = e.ProgressPercentage.ToString() + "%";
-            }
+            progressBar1.Value = e.ProgressPercentage;
+            progresspercen.Text = e.ProgressPercentage.ToString() + "%";
             if (progressBar1.Value == 100)
             {
                 clicked = false;
                 timerHideLabel.Stop();
                 emptygrid.Visible = false;
+                this.Cursor = Cursors.Default;
                 if (this.dataGridView2.Rows.Count == 0)
                 {
                     emptygrid.Text = "Nothing was Found";
-                    this.Cursor = Cursors.Default;
+                    //this.Cursor = Cursors.Default;
                     emptygrid.Visible = true;
                     timerHideLabel.Interval = 3000; // 3 seconds.
                     timerHideLabel.Tick += TimerTurnoff_Tick;
@@ -146,6 +155,15 @@ namespace Home
                     timerHideLabel.Tick += TimerTurn_Tick;
                     timerHideLabel.Start();
                 }
+                mainform.stopspecificBackgroundworker_Timer = false;
+                mainform.stopspecificBackgroundworker_Timer = false;
+                mainform.stopspecificBackgroundworker_DailyAlarm = false;
+                object[] parametersDailyalarm = new object[] { mainform.devices, mainform.isClosing };
+                mainform.backgroundWorkerDailyalarm.RunWorkerAsync(parametersDailyalarm);
+                object[] parameters = new object[] { mainform.devices, mainform.isClosing };
+                mainform.backgroundWorker.RunWorkerAsync(parameters);
+                object[] alarmparameters = new object[] { mainform.devices, mainform.isClosing };
+                mainform.backgroundWorkers.RunWorkerAsync(alarmparameters);
 
             }
             else if (e.ProgressPercentage < 100)
@@ -244,10 +262,13 @@ namespace Home
                         emptygrid.Visible = true;
                         this.dataGridView3.Visible = true;
                         this.dataGridView2.Visible = false;
-                        mainform.StopBackgroundworker = true;
+                        //mainform.StopBackgroundworker = true;
+                        mainform.stopspecificBackgroundworker_Timer = true;
+                        mainform.stopspecificBackgroundworker_Alarm = true;
+                        mainform.stopspecificBackgroundworker_DailyAlarm = true;
                         backgroundWorker1.WorkerReportsProgress = true;
                         backgroundWorker1.RunWorkerAsync();
-                        tabControl1.SelectedTab = logspage;
+                        tabcontrol1.SelectedTab = logspage;
                         dataGridView2.Rows.Clear();
                         dataGridView2.Refresh();
                         Device dev = devices.Find(device => device.deviceid == combotwo);
@@ -492,14 +513,14 @@ namespace Home
 
         private void start(object sender, MouseEventArgs e)
         {
-            tabControl1.SelectedTab = keyboard;
+            tabcontrol1.SelectedTab = keyboard;
             groupBox3.Visible = true;
             startime.Select();
         }
 
         private void stopbox(object sender, MouseEventArgs e)
         {
-            tabControl1.SelectedTab = keyboard;
+            tabcontrol1.SelectedTab = keyboard;
             groupBox3.Visible = true;
             endtime.Select();
         }
@@ -522,7 +543,7 @@ namespace Home
         private void Enter_Click(object sender, EventArgs e)
         {
             groupBox3.Visible = false;
-            tabControl1.SelectedTab = logspage;
+            tabcontrol1.SelectedTab = logspage;
         }
 
         private void Pm_Click(object sender, EventArgs e)
@@ -635,10 +656,137 @@ namespace Home
             Process.Start("C:\\windows\\system32\\osk.exe");
         }
 
-        private void CleanscreenLabel_Click(object sender, EventArgs e,Mainform mainform)
+        private void CleanscreenLabel_Click(object sender, EventArgs e, Mainform mainform)
         {
             cleanscreenLabel.Visible = false;
             mainform.cleanscreenLabel.Visible = false;
+        }
+
+        private void Energybtn_Click(object sender, EventArgs e)
+        {
+            if (motorbox.Checked)
+            {
+                if (monthtextbox.Text != "")
+                {
+                    saveEnergies.ForEach(energylogs =>
+                    {
+                        if (energylogs.monthdate.ToString("yyyy/MM") == monthtextbox.Text)
+                        {
+                            if (energylogs.Elec_Mode == ElecStates.Motor)
+                                this.dataGridView4.Rows.Add(energylogs.monthdate.ToString("yyyy/MM"), energylogs.EnergyCount,"Motor");
+                        }
+                    });
+                }
+                else if (daytextbox.Text != "")
+                {
+                    saveDailyEnergies.ForEach(energylogs =>
+                    {
+                        if (energylogs.dayDate.ToString("yyyy/MM/dd") == daytextbox.Text)
+
+                        {
+                            if (energylogs.Elec_Mode == ElecStates.Motor)
+                                this.dataGridView4.Rows.Add(energylogs.dayDate.ToString("yyyy/MM/dd"), energylogs.DailyEnergy,"Motor");
+                        }
+                    });
+                }
+            }
+            else if (dawlebox.Checked)
+            {
+                if (monthtextbox.Text != "")
+                {
+                    saveEnergies.ForEach(energylogs =>
+                    {
+                        if (energylogs.monthdate.ToString("yyyy/MM") == monthtextbox.Text)
+                        {
+                            if (energylogs.Elec_Mode == ElecStates.Dawle)
+                                this.dataGridView4.Rows.Add(energylogs.monthdate.ToString("yyyy/MM"), energylogs.EnergyCount,"Dawle");
+                        }
+                    });
+                }
+                else if (daytextbox.Text != "")
+                {
+                    saveDailyEnergies.ForEach(energylogs =>
+                    {
+                        if (energylogs.dayDate.ToString("yyyy/MM/dd") == daytextbox.Text)
+
+                        {
+                            if (energylogs.Elec_Mode == ElecStates.Dawle)
+                                this.dataGridView4.Rows.Add(energylogs.dayDate.ToString("yyyy/MM/dd"), energylogs.DailyEnergy, "Dawle");
+                        }
+                    });
+                }
+            }
+        }
+
+        private void Add_Click(object sender, EventArgs e)
+        {
+            if (monthtextbox.Text != "")
+            {
+                DateTime datetime = Convert.ToDateTime(monthtextbox.Text);
+                datetime = datetime.AddMonths(1);
+                monthtextbox.Text = datetime.ToString("yyyy/MM");
+            }
+            if (daytextbox.Text != "")
+            {
+                DateTime datetime = Convert.ToDateTime(daytextbox.Text);
+                datetime = datetime.AddDays(1);
+                daytextbox.Text = datetime.ToString("yyyy/MM/dd");
+            }
+        }
+
+        private void Remove_Click(object sender, EventArgs e)
+        {
+            if (monthtextbox.Text != "")
+            {
+                DateTime datetime = Convert.ToDateTime(monthtextbox.Text);
+                datetime = datetime.AddMonths(-1);
+                monthtextbox.Text = datetime.ToString("yyyy/MM");
+            }
+            if (daytextbox.Text != "")
+            {
+                DateTime datetime = Convert.ToDateTime(daytextbox.Text);
+                datetime = datetime.AddDays(-1);
+                daytextbox.Text = datetime.ToString("yyyy/MM/dd");
+            }
+        }
+
+        private void Monthtextbox_Click(object sender, EventArgs e)
+        {
+            monthtextbox.Text = DateTime.Now.ToString("yyyy/MM");
+            daytextbox.Text = "";
+        }
+
+        private void Daytextbox_Click(object sender, EventArgs e)
+        {
+            daytextbox.Text = DateTime.Now.ToString("yyyy/MM/dd");
+            monthtextbox.Text = "";
+        }
+
+        private void Labe8_Click(object sender, EventArgs e)
+        {
+            monthtextbox.Text = DateTime.Now.ToString("yyyy/MM");
+            daytextbox.Text = "";
+        }
+
+        private void Label8_Click(object sender, EventArgs e)
+        {
+            daytextbox.Text = DateTime.Now.ToString("yyyy/MM/dd");
+            monthtextbox.Text = "";
+        }
+
+        private void Cleargrid4_Click(object sender, EventArgs e)
+        {
+            dataGridView4.Rows.Clear();
+        }
+
+        private void Dawlebox_Click(object sender, EventArgs e)
+        {
+            motorbox.Checked = false;
+        }
+
+        private void Motorbox_Click(object sender, EventArgs e)
+        {
+            dawlebox.Checked = false;
         }
     }
 }

@@ -35,6 +35,7 @@ namespace Home
             object[] datetimeparameters = new object[] { mainform, isClosing };
             updatetime.RunWorkerAsync(datetimeparameters);
             this.FormClosing += ErrorForm_FormClosing;
+            mainform.LoadFrormRunning = true;
             if (mainform.arduinoCommunication.transfererrormessage != null)
             {
                 ErrorLabelmsg.Text = mainform.arduinoCommunication.transfererrormessage;
@@ -68,7 +69,7 @@ namespace Home
                 Tickupdate(mainform);
 
             }
-            Thread.Sleep(1000);
+            Thread.Sleep(2200);
         }
         private string Errormessage;
         private void Updatedatetime(Mainform mainform)
@@ -81,7 +82,6 @@ namespace Home
                 {
                     ErrorLabelmsg.Text = mainform.arduinoCommunication.transfererrormessage;
                     Errormessage = mainform.arduinoCommunication.transfererrormessage;
-
                 }
                 if (mainform.TransferErrormsg != null)
                 {
@@ -91,12 +91,13 @@ namespace Home
                 {
                     if (mainform.arduinoCommunication.isConnected() && mainform.TransferErrormsg == null)
                     {
-                        weather(mainform);
+                        //weather(mainform);
+                        mainform.LoadFrormRunning = false;
                         mainform.Visible = false;
                         mainform.Show();
                         saveLogs();
                         this.Close();
-                        appReloader();
+                        //appReloader();
                     }
                 }
             }

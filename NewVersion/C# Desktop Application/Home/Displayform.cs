@@ -17,7 +17,8 @@ namespace Home
     public partial class Displayform : Form
     {
         private List<Device> devices;
-        public Displayform(List<Device> devices, int elecState, List<Logsrow> rows, Mainform mainform,Config config)
+        public bool changeDetailPage = false;
+        public Displayform(List<Device> devices, int elecState, List<Logsrow> rows, Mainform mainform, Config config)
         {
             this.devices = devices;
             InitializeComponent();
@@ -38,7 +39,7 @@ namespace Home
                 heatertemp.Text = Convert.ToString(mainform.receivedMessage.HeaterTemp);
                 housetemp.Text = Convert.ToString(mainform.receivedMessage.HouseTemp);
                 ampere.Text = mainform.TotalAmper;
-                voltage.Text = Convert.ToString(mainform.receivedMessage.Voltage);
+                //voltage.Text = Convert.ToString(mainform.NanoreceivedMessage.voltage);
                 power.Text = mainform.power;
             }
             this.devices.ForEach(device =>
@@ -98,6 +99,7 @@ namespace Home
                 device.Disabledlabel.Text = "Disabled";
                 device.Disabledlabel.BringToFront();
                 device.Disabledlabel.Visible = false;
+
                 if (device.timer.status == true || device.alarm.status == true || device.dailyalarm.status == true)
                 {
                     if (device.timer.status == true)
@@ -108,20 +110,29 @@ namespace Home
                     {
                         device.btnDetails.BackColor = System.Drawing.Color.LightSeaGreen;
                     }
-                    else if(device.dailyalarm.status == true)
+                    else if (device.dailyalarm.status == true)
                     {
                         device.btnDetails.BackColor = System.Drawing.Color.DarkOrange;
                     }
+
                 }
                 else
                 {
                     device.btnDetails.BackColor = System.Drawing.SystemColors.ControlLight;
                 }
+                if (device.alarms != null)
+                    if (device.alarms.Count() > 0)
+                    {
+                        var ListAlarms = device.alarms.Find(devalarm => devalarm.status == true);
+                        if (ListAlarms != null)
+                            device.btnDetails.BackColor = System.Drawing.Color.Lime;
+                    }
                 this.Controls.Add(device.Disabledlabel);
                 this.Controls.Add(device.deviceLabel);
                 this.Controls.Add(device.btnOnOff);
                 this.Controls.Add(device.btnDetails);
                 device.form = this;
+
                 if (device.deviceid < 9)
                 {
                     xLocation += 95;
@@ -135,7 +146,7 @@ namespace Home
                     xLocationInt += 95;
                     this.Height = 560;
                 }
-                device.initDevice(devices,rows,mainform);
+                device.initDevice(devices, rows, mainform);
                 btnClicked(device, elecState, rows, mainform);
             });
             checkmode(elecState);
@@ -296,9 +307,9 @@ namespace Home
         private void Save_Logs(List<Logsrow> rows)
         {
             string strResulatJson = JsonConvert.SerializeObject(rows);
-            File.WriteAllText(@"LogsRows.json", strResulatJson);
+            File.WriteAllText("D:\\shared\\C# Desktop Application\\LogsRows.json", strResulatJson);
         }
-        
+
 
 
         private void Voltnum_TextChanged(object sender, EventArgs e)

@@ -33,10 +33,13 @@ namespace Home
         private bool current_Solar_Startup;
 
         public int ConfirmChanges = -1;
+
+        private Mainform mainform;
         public Editdevice(Device device, List<Device> devices, Mainform mainform)
         {
             InitializeComponent();
             this.device = device;
+            this.mainform = mainform;
             mainform.editdeviceID = device.deviceid;
             saveall.Enabled = false;
             //exitLabel.Enabled = true;
@@ -136,9 +139,22 @@ namespace Home
             devxMin.TextChanged += DevxMin_TextChanged;
             devyMax.TextChanged += DevyMax_TextChanged;
             devyMin.TextChanged += DevyMin_TextChanged;
+            groupBox1.MouseMove += GroupBox1_MouseMove;
             Process.Start("C:\\windows\\system32\\osk.exe");
         }
 
+        private void GroupBox1_MouseMove(object sender, MouseEventArgs e)
+        {
+            mainform.Showlabel.Stop();
+            //Showlabel.Stop();
+            mainform.Showlabel.Interval = 60010; // 3 seconds.
+            mainform.Showlabel.Tick += mainform.Showlabel_Ticks;
+            mainform.Showlabel.Start();
+            //mousePosition = e.Location;
+           /* Showlabel.Interval = 60010; // 3 seconds.
+            Showlabel.Tick += Showlabel_Ticks;
+            Showlabel.Start();*/
+        }
 
         private void Editdevice_Load(object sender, EventArgs e)
         {

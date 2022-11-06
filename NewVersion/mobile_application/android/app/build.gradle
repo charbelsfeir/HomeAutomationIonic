@@ -72,8 +72,13 @@ flutter {
 }
 
 dependencies {
+    implementation("androidx.multidex:multidex:2.0.1")
     implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.1.0'
-    implementation 'org.eclipse.paho:org.eclipse.paho.android.service:1.1.1' 
+//    implementation 'info.mqtt.android.service.MqttAndroidClient'
+    //implementation 'org.eclipse.paho:org.eclipse.paho.android.service:1.1.1'
+    implementation 'com.jakewharton.timber:timber:4.7.1'
+    implementation "androidx.room:room-runtime:2.3.0"
+    implementation "androidx.room:room-rxjava2:2.3.0"
     implementation 'androidx.multidex:multidex:2.0.1'
     implementation platform('com.google.firebase:firebase-bom:29.3.1')
     implementation 'com.google.firebase:firebase-analytics'
@@ -81,4 +86,5 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.6.0")
     implementation "com.fasterxml.jackson.module:jackson-module-kotlin:2.13.+"
     implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.3.2"
+    implementation files('/home/charbel/Téléchargements/serviceLibrary-release.aar')
 }

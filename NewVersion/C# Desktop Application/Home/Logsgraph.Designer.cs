@@ -44,7 +44,7 @@
             this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Status = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label3 = new System.Windows.Forms.Label();
-            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tabcontrol1 = new System.Windows.Forms.TabControl();
             this.logspage = new System.Windows.Forms.TabPage();
             this.emptygrid = new System.Windows.Forms.Label();
             this.progresspercen = new System.Windows.Forms.Label();
@@ -83,6 +83,21 @@
             this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Energytab = new System.Windows.Forms.TabPage();
+            this.dawlebox = new System.Windows.Forms.CheckBox();
+            this.motorbox = new System.Windows.Forms.CheckBox();
+            this.Cleargrid4 = new System.Windows.Forms.Button();
+            this.remove = new System.Windows.Forms.Button();
+            this.add = new System.Windows.Forms.Button();
+            this.Energybtn = new System.Windows.Forms.Button();
+            this.daytextbox = new System.Windows.Forms.RichTextBox();
+            this.label8 = new System.Windows.Forms.Label();
+            this.monthtextbox = new System.Windows.Forms.RichTextBox();
+            this.labe8 = new System.Windows.Forms.Label();
+            this.dataGridView4 = new System.Windows.Forms.DataGridView();
+            this.MonthDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Energy = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ElecState = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label4 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.colorcombobox = new System.Windows.Forms.ComboBox();
@@ -106,13 +121,15 @@
             this.todaylogs = new System.Windows.Forms.CheckBox();
             this.cleanscreenLabel = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
-            this.tabControl1.SuspendLayout();
+            this.tabcontrol1.SuspendLayout();
             this.logspage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView3)).BeginInit();
             this.keyboard.SuspendLayout();
             this.groupBox3.SuspendLayout();
             this.reporttab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.Energytab.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView4)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -233,16 +250,17 @@
             this.label3.TabIndex = 62;
             this.label3.Text = "Start";
             // 
-            // tabControl1
+            // tabcontrol1
             // 
-            this.tabControl1.Controls.Add(this.logspage);
-            this.tabControl1.Controls.Add(this.keyboard);
-            this.tabControl1.Controls.Add(this.reporttab);
-            this.tabControl1.Location = new System.Drawing.Point(242, 40);
-            this.tabControl1.Name = "tabControl1";
-            this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(561, 408);
-            this.tabControl1.TabIndex = 63;
+            this.tabcontrol1.Controls.Add(this.logspage);
+            this.tabcontrol1.Controls.Add(this.keyboard);
+            this.tabcontrol1.Controls.Add(this.reporttab);
+            this.tabcontrol1.Controls.Add(this.Energytab);
+            this.tabcontrol1.Location = new System.Drawing.Point(242, 40);
+            this.tabcontrol1.Name = "tabcontrol1";
+            this.tabcontrol1.SelectedIndex = 0;
+            this.tabcontrol1.Size = new System.Drawing.Size(561, 408);
+            this.tabcontrol1.TabIndex = 63;
             // 
             // logspage
             // 
@@ -759,6 +777,162 @@
             this.dataGridViewTextBoxColumn7.ReadOnly = true;
             this.dataGridViewTextBoxColumn7.Width = 85;
             // 
+            // Energytab
+            // 
+            this.Energytab.Controls.Add(this.dawlebox);
+            this.Energytab.Controls.Add(this.motorbox);
+            this.Energytab.Controls.Add(this.Cleargrid4);
+            this.Energytab.Controls.Add(this.remove);
+            this.Energytab.Controls.Add(this.add);
+            this.Energytab.Controls.Add(this.Energybtn);
+            this.Energytab.Controls.Add(this.daytextbox);
+            this.Energytab.Controls.Add(this.label8);
+            this.Energytab.Controls.Add(this.monthtextbox);
+            this.Energytab.Controls.Add(this.labe8);
+            this.Energytab.Controls.Add(this.dataGridView4);
+            this.Energytab.Location = new System.Drawing.Point(4, 22);
+            this.Energytab.Name = "Energytab";
+            this.Energytab.Padding = new System.Windows.Forms.Padding(3);
+            this.Energytab.Size = new System.Drawing.Size(553, 382);
+            this.Energytab.TabIndex = 4;
+            this.Energytab.Text = "Energy";
+            this.Energytab.UseVisualStyleBackColor = true;
+            // 
+            // dawlebox
+            // 
+            this.dawlebox.AutoSize = true;
+            this.dawlebox.Location = new System.Drawing.Point(130, 151);
+            this.dawlebox.Name = "dawlebox";
+            this.dawlebox.Size = new System.Drawing.Size(56, 17);
+            this.dawlebox.TabIndex = 79;
+            this.dawlebox.Text = "Dawle";
+            this.dawlebox.UseVisualStyleBackColor = true;
+            this.dawlebox.Click += new System.EventHandler(this.Dawlebox_Click);
+            // 
+            // motorbox
+            // 
+            this.motorbox.AutoSize = true;
+            this.motorbox.Location = new System.Drawing.Point(35, 151);
+            this.motorbox.Name = "motorbox";
+            this.motorbox.Size = new System.Drawing.Size(53, 17);
+            this.motorbox.TabIndex = 78;
+            this.motorbox.Text = "Motor";
+            this.motorbox.UseVisualStyleBackColor = true;
+            this.motorbox.Click += new System.EventHandler(this.Motorbox_Click);
+            // 
+            // Cleargrid4
+            // 
+            this.Cleargrid4.Location = new System.Drawing.Point(130, 233);
+            this.Cleargrid4.Name = "Cleargrid4";
+            this.Cleargrid4.Size = new System.Drawing.Size(75, 23);
+            this.Cleargrid4.TabIndex = 77;
+            this.Cleargrid4.Text = "Clear";
+            this.Cleargrid4.UseVisualStyleBackColor = true;
+            this.Cleargrid4.Click += new System.EventHandler(this.Cleargrid4_Click);
+            // 
+            // remove
+            // 
+            this.remove.Location = new System.Drawing.Point(130, 186);
+            this.remove.Name = "remove";
+            this.remove.Size = new System.Drawing.Size(43, 23);
+            this.remove.TabIndex = 76;
+            this.remove.Text = "-1";
+            this.remove.UseVisualStyleBackColor = true;
+            this.remove.Click += new System.EventHandler(this.Remove_Click);
+            // 
+            // add
+            // 
+            this.add.Location = new System.Drawing.Point(42, 186);
+            this.add.Name = "add";
+            this.add.Size = new System.Drawing.Size(46, 23);
+            this.add.TabIndex = 75;
+            this.add.Text = "+1";
+            this.add.UseVisualStyleBackColor = true;
+            this.add.Click += new System.EventHandler(this.Add_Click);
+            // 
+            // Energybtn
+            // 
+            this.Energybtn.Location = new System.Drawing.Point(13, 233);
+            this.Energybtn.Name = "Energybtn";
+            this.Energybtn.Size = new System.Drawing.Size(75, 23);
+            this.Energybtn.TabIndex = 74;
+            this.Energybtn.Text = "Search";
+            this.Energybtn.UseVisualStyleBackColor = true;
+            this.Energybtn.Click += new System.EventHandler(this.Energybtn_Click);
+            // 
+            // daytextbox
+            // 
+            this.daytextbox.Location = new System.Drawing.Point(80, 111);
+            this.daytextbox.Name = "daytextbox";
+            this.daytextbox.Size = new System.Drawing.Size(78, 21);
+            this.daytextbox.TabIndex = 73;
+            this.daytextbox.Text = "";
+            this.daytextbox.Click += new System.EventHandler(this.Daytextbox_Click);
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Location = new System.Drawing.Point(15, 111);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(40, 21);
+            this.label8.TabIndex = 72;
+            this.label8.Text = "Day";
+            this.label8.Click += new System.EventHandler(this.Label8_Click);
+            // 
+            // monthtextbox
+            // 
+            this.monthtextbox.Location = new System.Drawing.Point(80, 76);
+            this.monthtextbox.Name = "monthtextbox";
+            this.monthtextbox.Size = new System.Drawing.Size(78, 21);
+            this.monthtextbox.TabIndex = 71;
+            this.monthtextbox.Text = "";
+            this.monthtextbox.Click += new System.EventHandler(this.Monthtextbox_Click);
+            // 
+            // labe8
+            // 
+            this.labe8.AutoSize = true;
+            this.labe8.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labe8.Location = new System.Drawing.Point(15, 76);
+            this.labe8.Name = "labe8";
+            this.labe8.Size = new System.Drawing.Size(59, 21);
+            this.labe8.TabIndex = 70;
+            this.labe8.Text = "Month";
+            this.labe8.Click += new System.EventHandler(this.Labe8_Click);
+            // 
+            // dataGridView4
+            // 
+            this.dataGridView4.AllowUserToAddRows = false;
+            this.dataGridView4.AllowUserToDeleteRows = false;
+            this.dataGridView4.AllowUserToResizeColumns = false;
+            this.dataGridView4.AllowUserToResizeRows = false;
+            this.dataGridView4.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView4.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.MonthDate,
+            this.Energy,
+            this.ElecState});
+            this.dataGridView4.Location = new System.Drawing.Point(223, 17);
+            this.dataGridView4.Name = "dataGridView4";
+            this.dataGridView4.RowHeadersVisible = false;
+            this.dataGridView4.Size = new System.Drawing.Size(324, 359);
+            this.dataGridView4.TabIndex = 0;
+            // 
+            // MonthDate
+            // 
+            this.MonthDate.HeaderText = "Date";
+            this.MonthDate.Name = "MonthDate";
+            this.MonthDate.Width = 120;
+            // 
+            // Energy
+            // 
+            this.Energy.HeaderText = "Energy(kwh)";
+            this.Energy.Name = "Energy";
+            // 
+            // ElecState
+            // 
+            this.ElecState.HeaderText = "Elec State";
+            this.ElecState.Name = "ElecState";
+            // 
             // label4
             // 
             this.label4.BackColor = System.Drawing.Color.RosyBrown;
@@ -1012,7 +1186,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(811, 456);
+            this.ClientSize = new System.Drawing.Size(807, 456);
             this.ControlBox = false;
             this.Controls.Add(this.cleanscreenLabel);
             this.Controls.Add(this.button1);
@@ -1024,7 +1198,7 @@
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label4);
-            this.Controls.Add(this.tabControl1);
+            this.Controls.Add(this.tabcontrol1);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -1035,7 +1209,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.Logsform_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
-            this.tabControl1.ResumeLayout(false);
+            this.tabcontrol1.ResumeLayout(false);
             this.logspage.ResumeLayout(false);
             this.logspage.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView3)).EndInit();
@@ -1043,6 +1217,9 @@
             this.groupBox3.ResumeLayout(false);
             this.reporttab.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.Energytab.ResumeLayout(false);
+            this.Energytab.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView4)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
@@ -1055,7 +1232,7 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.DataGridView dataGridView2;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TabControl tabControl1;
+        private System.Windows.Forms.TabControl tabcontrol1;
         private System.Windows.Forms.TabPage logspage;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.GroupBox groupBox1;
@@ -1121,5 +1298,20 @@
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.ComboBox colorcombobox;
         private System.Windows.Forms.Label cleanscreenLabel;
+        private System.Windows.Forms.TabPage Energytab;
+        private System.Windows.Forms.RichTextBox monthtextbox;
+        private System.Windows.Forms.Label labe8;
+        private System.Windows.Forms.DataGridView dataGridView4;
+        private System.Windows.Forms.DataGridViewTextBoxColumn MonthDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Energy;
+        private System.Windows.Forms.Button Energybtn;
+        private System.Windows.Forms.RichTextBox daytextbox;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Button remove;
+        private System.Windows.Forms.Button add;
+        private System.Windows.Forms.Button Cleargrid4;
+        private System.Windows.Forms.CheckBox dawlebox;
+        private System.Windows.Forms.CheckBox motorbox;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ElecState;
     }
 }

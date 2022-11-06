@@ -3,54 +3,59 @@ package manager
 import android.content.Context
 import android.util.Log
 //import com.example.anoopm.mqtt.protocols.UIUpdaterInterface
-import org.eclipse.paho.android.service.MqttAndroidClient
+import info.mqtt.android.service.MqttAndroidClient
+
+//import org.eclipse.paho.android.service.MqttAndroidClient
 import org.eclipse.paho.client.mqttv3.*
 import java.util.*
 import android.widget.Toast
+import com.crs.homeautomation.mobile_application.NotificationService
 
-class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Context?,  myCallback: (topic:String, message: String) -> Unit) {
+class MQTTmanager(val connectionParams: MQTTConnectionParams, val context: Context, myCallback: (topic: String, message: String) -> Unit) {
 
-    private var client = MqttAndroidClient(context,connectionParams.host,connectionParams.clientId)
-    private var uniqueID:String? = null
+    private var client = MqttAndroidClient(context, connectionParams.host, connectionParams.clientId)
+    private var uniqueID: String? = null
     private val PREF_UNIQUE_ID = "PREF_UNIQUE_ID"
 //    public var isConnected = true
 
     init {
         Log.e("MQTT Manager", "Trying to connect to mqtt server")
-        client.setCallback(object: MqttCallbackExtended {
-            override fun connectComplete(b:Boolean, s:String) {
+        client.setCallback(object : MqttCallbackExtended {
+            override fun connectComplete(b: Boolean, s: String) {
                 Log.w("mqtt", s)
 //                uiUpdater?.resetUIWithConnection(true)
             }
-            override fun connectionLost(throwable:Throwable) {
+
+            override fun connectionLost(throwable: Throwable) {
 //                uiUpdater?.resetUIWithConnection(false)
             }
-            override fun messageArrived(topic:String, mqttMessage: MqttMessage) {
-                Log.w("Mqtt", mqttMessage.toString())
+
+            override fun messageArrived(topic: String, mqttMessage: MqttMessage) {
+//                Log.w("Mqtt", mqttMessage.toString())
 //                Toast.makeText(context, "Connected to MQTT!", Toast.LENGTH_LONG).show()
-                myCallback.invoke(topic,  mqttMessage.toString())
+                myCallback.invoke(topic, mqttMessage.toString())
 //                uiUpdater?.update(mqttMessage.toString())
             }
+
             override fun deliveryComplete(iMqttDeliveryToken: IMqttDeliveryToken) {
             }
         })
     }
 
-    fun isConnected():Boolean {
+    fun isConnected(): Boolean {
         return client.isConnected
     }
 
-    fun connect(){
+    fun connect() {
         val mqttConnectOptions = MqttConnectOptions()
         mqttConnectOptions.setAutomaticReconnect(true)
         mqttConnectOptions.setCleanSession(false)
         //mqttConnectOptions.setUserName(this.connectionParams.username)
         //mqttConnectOptions.setPassword(this.connectionParams.password.toCharArray())
-        try
-        {
+        try {
             var params = this.connectionParams
-            client.connect(mqttConnectOptions, null, object: IMqttActionListener {
-                override fun onSuccess(asyncActionToken:IMqttToken) {
+            client.connect(mqttConnectOptions, null, object : IMqttActionListener {
+                override fun onSuccess(asyncActionToken: IMqttToken) {
                     val disconnectedBufferOptions = DisconnectedBufferOptions()
                     disconnectedBufferOptions.setBufferEnabled(true)
                     disconnectedBufferOptions.setBufferSize(100)
@@ -58,31 +63,31 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
                     disconnectedBufferOptions.setDeleteOldestMessages(false)
                     client.setBufferOpts(disconnectedBufferOptions)
                     if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
-                        params.topics.forEach{
+                        params.topics.forEach {
                             subscribe("$it")
                         }
-                    }else {
-                        for(topic in params.topics) {
+                    } else {
+                        for (topic in params.topics) {
                             subscribe(topic)
                         }
                     }
 
 //                    Toast.makeText(context, "Connected to MQTT!", Toast.LENGTH_LONG).show()
                 }
-                override fun onFailure(asyncActionToken:IMqttToken, exception:Throwable) {
+
+                override fun onFailure(asyncActionToken: IMqttToken, exception: Throwable) {
                     Toast.makeText(context, "Failed to connect to MQTT!", Toast.LENGTH_LONG).show()
                     Log.w("Mqtt", "Failed to connect to: " + params.host + exception.toString())
                 }
             })
-        }
-        catch (ex:MqttException) {
+        } catch (ex: MqttException) {
             ex.printStackTrace()
         }
     }
 
-    fun disconnect(){
+    fun disconnect() {
         try {
-            client.disconnect(null,object :IMqttActionListener{
+            client.disconnect(null, object : IMqttActionListener {
                 /**
                  * This method is invoked when an action has completed successfully.
                  * @param asyncActionToken associated with the action that has completed
@@ -105,43 +110,41 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
                 }
 
             })
-        }
-        catch (ex:MqttException) {
+        } catch (ex: MqttException) {
             System.err.println("Exception disconnect")
             ex.printStackTrace()
         }
     }
 
     // Subscribe to topic
-    fun subscribe(topic: String){
-        try
-        {
+    fun subscribe(topic: String) {
+        try {
 
-            client.subscribe(topic, 0, null, object:IMqttActionListener {
-                override fun onSuccess(asyncActionToken:IMqttToken) {
+            client.subscribe(topic, 0, null, object : IMqttActionListener {
+                override fun onSuccess(asyncActionToken: IMqttToken) {
 //                    Toast.makeText(context, "Subscribed to "+topic, Toast.LENGTH_LONG).show()
+                    Log.e("MQTT","Subscribed to $topic")
                     Log.w("Mqtt", "Subscription!")
 //                    uiUpdater?.updateStatusViewWith("Subscribed to Topic")
                 }
-                override fun onFailure(asyncActionToken:IMqttToken, exception:Throwable) {
+
+                override fun onFailure(asyncActionToken: IMqttToken, exception: Throwable) {
                     Log.w("Mqtt", "Subscription fail!")
 //                    isConnected = false
 //                    uiUpdater?.updateStatusViewWith("Falied to Subscribe to Topic")
                 }
             })
-        }
-        catch (ex:MqttException) {
+        } catch (ex: MqttException) {
             System.err.println("Exception subscribing")
             ex.printStackTrace()
         }
     }
 
     // Unsubscribe the topic
-    fun unsubscribe(topic: String){
+    fun unsubscribe(topic: String) {
 
-        try
-        {
-            client.unsubscribe(topic,null,object :IMqttActionListener{
+        try {
+            client.unsubscribe(topic, null, object : IMqttActionListener {
                 override fun onSuccess(asyncActionToken: IMqttToken?) {
 //                    uiUpdater?.updateStatusViewWith("UnSubscribed to Topic")
                 }
@@ -151,45 +154,40 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
                 }
 
             })
-        }
-        catch (ex:MqttException) {
+        } catch (ex: MqttException) {
             System.err.println("Exception unsubscribe")
             ex.printStackTrace()
         }
 
     }
 
-    fun publish(message:String){
-        try
-        {
-                var msg = "Android says:" + message
-                /*client.publish(this.connectionParams.topic,msg.toByteArray(),0,false,null,object :IMqttActionListener{
-                override fun onSuccess(asyncActionToken: IMqttToken?) {
-                    Log.w("Mqtt", "Publish Success!")
+    fun publish(message: String) {
+        try {
+            var msg = "Android says:" + message
+            /*client.publish(this.connectionParams.topic,msg.toByteArray(),0,false,null,object :IMqttActionListener{
+            override fun onSuccess(asyncActionToken: IMqttToken?) {
+                Log.w("Mqtt", "Publish Success!")
 //                    uiUpdater?.updateStatusViewWith("Published to Topic")
-                }
+            }
 
-                override fun onFailure(asyncActionToken: IMqttToken?, exception: Throwable?) {
-                    Log.w("Mqtt", "Publish Failed!")
+            override fun onFailure(asyncActionToken: IMqttToken?, exception: Throwable?) {
+                Log.w("Mqtt", "Publish Failed!")
 //                    uiUpdater?.updateStatusViewWith("Failed to Publish to Topic")
-                }
+            }
 
-            })*/
-        }
-        catch (ex:MqttException) {
+        })*/
+        } catch (ex: MqttException) {
             System.err.println("Exception publishing")
             ex.printStackTrace()
         }
     }
 
-    fun id(context:Context):String {
-        if (uniqueID == null)
-        {
+    fun id(context: Context): String {
+        if (uniqueID == null) {
             val sharedPrefs = context.getSharedPreferences(
-                PREF_UNIQUE_ID, Context.MODE_PRIVATE)
+                    PREF_UNIQUE_ID, Context.MODE_PRIVATE)
             uniqueID = sharedPrefs.getString(PREF_UNIQUE_ID, null)
-            if (uniqueID == null)
-            {
+            if (uniqueID == null) {
                 uniqueID = UUID.randomUUID().toString()
                 val editor = sharedPrefs.edit()
                 editor.putString(PREF_UNIQUE_ID, uniqueID)
@@ -201,6 +199,6 @@ class MQTTmanager (val connectionParams: MQTTConnectionParams, val context: Cont
 
 }
 
-data class MQTTConnectionParams(val clientId:String, val host: String, val topics: ArrayList<String>, val username: String, val password: String){
+data class MQTTConnectionParams(val clientId: String, val host: String, val topics: ArrayList<String>, val username: String, val password: String) {
 
 }

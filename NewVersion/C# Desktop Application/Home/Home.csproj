@@ -22,6 +22,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <LangVersion>preview</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -31,6 +32,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <LangVersion>preview</LangVersion>
   </PropertyGroup>
   <PropertyGroup>
     <StartupObject>
@@ -85,6 +87,7 @@
     <ErrorReport>prompt</ErrorReport>
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <Prefer32Bit>true</Prefer32Bit>
+    <LangVersion>preview</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Test|x86'">
     <DebugSymbols>true</DebugSymbols>
@@ -110,6 +113,24 @@
     <ApplicationIcon>Resources\experpng_N2C_icon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Google.Apis, Version=1.57.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.1.57.0\lib\net45\Google.Apis.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Auth, Version=1.57.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.Auth.1.57.0\lib\net461\Google.Apis.Auth.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Auth.PlatformServices, Version=1.57.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.Auth.1.57.0\lib\net461\Google.Apis.Auth.PlatformServices.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Core, Version=1.57.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.Core.1.57.0\lib\net45\Google.Apis.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Drive.v3, Version=1.57.0.2789, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.Drive.v3.1.57.0.2789\lib\net45\Google.Apis.Drive.v3.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.PlatformServices, Version=1.57.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.1.57.0\lib\net45\Google.Apis.PlatformServices.dll</HintPath>
+    </Reference>
     <Reference Include="LiveCharts, Version=0.9.7.0, Culture=neutral, PublicKeyToken=0bc1f845d1ebb8df, processorArchitecture=MSIL">
       <HintPath>..\packages\LiveCharts.0.9.7\lib\net45\LiveCharts.dll</HintPath>
     </Reference>
@@ -132,6 +153,18 @@
     <Reference Include="PresentationFramework" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression, Version=4.1.2.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Compression.4.3.0\lib\net46\System.IO.Compression.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.IO.Compression.ZipFile, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Compression.ZipFile.4.3.0\lib\net46\System.IO.Compression.ZipFile.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Speech" />
     <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xaml" />
     <Reference Include="System.Xml.Linq" />
@@ -147,9 +180,31 @@
     <Reference Include="WindowsFormsIntegration" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="24Alarm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="24Alarm.Designer.cs">
+      <DependentUpon>24Alarm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Alarm.cs" />
-    <Compile Include="Astro.cs" />
-    <Compile Include="Condition.cs" />
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Inverter\InverterSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inverter\InverterSettings.Designer.cs">
+      <DependentUpon>InverterSettings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Inverter\SaveInvInfo.cs" />
+    <Compile Include="Models\InverterReceivedMessage.cs" />
+    <Compile Include="Repositories\Implementations\InverterCommunication.cs" />
+    <Compile Include="Text_to_Speech.cs" />
+    <Compile Include="Weather\Astro.cs" />
+    <Compile Include="Weather\Condition.cs" />
     <Compile Include="ConfirmSave.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -225,8 +280,8 @@
     <Compile Include="Editlabel.Designer.cs">
       <DependentUpon>Editlabel.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forecast.cs" />
-    <Compile Include="Forecastday.cs" />
+    <Compile Include="Weather\Forecast.cs" />
+    <Compile Include="Weather\Forecastday.cs" />
     <Compile Include="Exitlogin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -237,6 +292,7 @@
     <Compile Include="Models\MobileApplianceModel.cs" />
     <Compile Include="Models\NotificaionLevel.cs" />
     <Compile Include="Models\NotificationModel.cs" />
+    <Compile Include="Models\ReceivedNanoArduinoMessage.cs" />
     <Compile Include="OverLoad_logs.cs" />
     <Compile Include="Productinfo.cs">
       <SubType>Form</SubType>
@@ -246,8 +302,11 @@
     </Compile>
     <Compile Include="Repositories\Implementations\ArduinoCommunication.cs" />
     <Compile Include="Repositories\Implementations\MqttCommunication.cs" />
+    <Compile Include="Repositories\Implementations\NanoArduinoCommunication.cs" />
     <Compile Include="Repositories\Implementations\WirelessCommunication.cs" />
-    <Compile Include="Root.cs" />
+    <Compile Include="Weather\Root.cs" />
+    <Compile Include="SaveDailyEnergy.cs" />
+    <Compile Include="SaveEnergy.cs" />
     <Compile Include="Warningform.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -255,10 +314,10 @@
       <DependentUpon>Warningform.cs</DependentUpon>
     </Compile>
     <Compile Include="warnings.cs" />
-    <Compile Include="Weatherform.cs">
+    <Compile Include="Weather\Weatherform.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Weatherform.Designer.cs">
+    <Compile Include="Weather\Weatherform.Designer.cs">
       <DependentUpon>Weatherform.cs</DependentUpon>
     </Compile>
     <Compile Include="Hour.cs" />
@@ -297,6 +356,9 @@
       <DependentUpon>Settings.cs</DependentUpon>
     </Compile>
     <Compile Include="Timer.cs" />
+    <EmbeddedResource Include="24Alarm.resx">
+      <DependentUpon>24Alarm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ConfirmSave.resx">
       <DependentUpon>ConfirmSave.cs</DependentUpon>
     </EmbeddedResource>
@@ -327,8 +389,14 @@
     <EmbeddedResource Include="Exitlogin.resx">
       <DependentUpon>Exitlogin.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Graph.resx">
       <DependentUpon>Graph.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inverter\InverterSettings.resx">
+      <DependentUpon>InverterSettings.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LoadApplication.resx">
       <DependentUpon>LoadApplication.cs</DependentUpon>
@@ -339,7 +407,7 @@
     <EmbeddedResource Include="Warningform.resx">
       <DependentUpon>Warningform.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Weatherform.resx">
+    <EmbeddedResource Include="Weather\Weatherform.resx">
       <DependentUpon>Weatherform.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Logsgraph.resx">
