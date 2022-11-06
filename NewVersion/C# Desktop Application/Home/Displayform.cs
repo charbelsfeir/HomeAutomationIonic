@@ -1,4 +1,4 @@
-﻿using Home.Repositories;
+using Home.Repositories;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -307,7 +307,7 @@ namespace Home
         private void Save_Logs(List<Logsrow> rows)
         {
             string strResulatJson = JsonConvert.SerializeObject(rows);
-            File.WriteAllText(@"LogsRows.json", strResulatJson);
+            File.WriteAllText("D:\\shared\\C# Desktop Application\\LogsRows.json", strResulatJson);
         }
 
 

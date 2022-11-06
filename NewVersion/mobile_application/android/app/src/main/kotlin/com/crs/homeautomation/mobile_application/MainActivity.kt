@@ -11,14 +11,15 @@ import android.util.Log
 import manager.MQTTConnectionParams
 import manager.MQTTmanager
 
-class MainActivity: FlutterActivity() {
+class MainActivity : FlutterActivity() {
     private val CHANNEL = "notification"
-//    private val mqttURL = "charbelsfeir-33204.portmap.io"
+
+    //    private val mqttURL = "charbelsfeir-33204.portmap.io"
 //    private var mqttManager:MQTTmanager? = null
     companion object {
-    lateinit var _flutterEngine: FlutterEngine
+        lateinit var _flutterEngine: FlutterEngine
 
-}
+    }
     // override fun onCreate() {
     //     super.onCreate()
     //     if(Build.VERSION.SDK_INT>=Build.VERSION_CODES.O)
@@ -28,7 +29,6 @@ class MainActivity: FlutterActivity() {
     //         notificationManager.createNotificationChannel(notificationChannel)
     //     }
     // }
-
 
 
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
@@ -53,6 +53,14 @@ class MainActivity: FlutterActivity() {
                 "stopExampleService" -> {
                     stopService(Intent(this, NotificationService::class.java))
                     result.success("Stopped Notification Service!")
+                }
+                "applicationEntered" -> {
+                    Log.e("MQTT", "application has started")
+                    NotificationService.ApplicationEntered()
+                }
+                "applicationExited" -> {
+                    Log.e("MQTT", "application has existed")
+                    NotificationService.ApplicationExited()
                 }
                 else -> {
                     result.notImplemented()

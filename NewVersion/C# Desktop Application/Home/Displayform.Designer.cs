@@ -1,4 +1,4 @@
-﻿namespace Home
+namespace Home
 {
     partial class Displayform
     {

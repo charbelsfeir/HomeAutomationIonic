@@ -1,4 +1,4 @@
-﻿namespace Home
+namespace Home
 {
     partial class ControlP
     {
@@ -552,7 +552,8 @@
             "Hour",
             "Minute",
             "Month",
-            "Year"});
+            "Year",
+            "Day"});
             this.selectType.Location = new System.Drawing.Point(266, 18);
             this.selectType.Name = "selectType";
             this.selectType.Size = new System.Drawing.Size(85, 24);

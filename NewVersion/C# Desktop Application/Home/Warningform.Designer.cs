@@ -32,10 +32,10 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.label1 = new System.Windows.Forms.Label();
             this.DateTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.warningnum = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Warningmsg = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -73,27 +73,6 @@
             this.dataGridView1.Size = new System.Drawing.Size(463, 190);
             this.dataGridView1.TabIndex = 0;
             // 
-            // DateTime
-            // 
-            this.DateTime.HeaderText = "Date Time";
-            this.DateTime.Name = "DateTime";
-            this.DateTime.ReadOnly = true;
-            this.DateTime.Width = 120;
-            // 
-            // warningnum
-            // 
-            this.warningnum.HeaderText = "Warning Number";
-            this.warningnum.Name = "warningnum";
-            this.warningnum.ReadOnly = true;
-            this.warningnum.Width = 120;
-            // 
-            // Warningmsg
-            // 
-            this.Warningmsg.HeaderText = "Waring Message";
-            this.Warningmsg.Name = "Warningmsg";
-            this.Warningmsg.ReadOnly = true;
-            this.Warningmsg.Width = 220;
-            // 
             // label1
             // 
             this.label1.AutoSize = true;
@@ -106,6 +85,27 @@
             this.label1.Text = "X";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.label1.Click += new System.EventHandler(this.Label1_Click);
+            // 
+            // DateTime
+            // 
+            this.DateTime.HeaderText = "Date Time";
+            this.DateTime.Name = "DateTime";
+            this.DateTime.ReadOnly = true;
+            this.DateTime.Width = 160;
+            // 
+            // warningnum
+            // 
+            this.warningnum.HeaderText = "Warning Number";
+            this.warningnum.Name = "warningnum";
+            this.warningnum.ReadOnly = true;
+            this.warningnum.Width = 80;
+            // 
+            // Warningmsg
+            // 
+            this.Warningmsg.HeaderText = "Waring Message";
+            this.Warningmsg.Name = "Warningmsg";
+            this.Warningmsg.ReadOnly = true;
+            this.Warningmsg.Width = 220;
             // 
             // Warningform
             // 

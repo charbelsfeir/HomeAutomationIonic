@@ -17,6 +17,8 @@ class AlaramModel {
       : status = mqttTimerMap['status'],
         startstatus = mqttTimerMap['startstatus'],
         endstatus = mqttTimerMap['endstatus'],
-        starttime = mqttTimerMap['starttime'],
-        endtime = mqttTimerMap['endtime'];
+        starttime = DateTime.parse(
+            (mqttTimerMap['starttime'] as String).replaceFirst("T", " ")),
+        endtime = DateTime.parse(
+            (mqttTimerMap['endtime'] as String).replaceFirst("T", " "));
 }

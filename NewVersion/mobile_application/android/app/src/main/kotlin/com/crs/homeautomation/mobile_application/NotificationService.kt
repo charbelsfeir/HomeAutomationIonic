@@ -33,7 +33,8 @@ import io.flutter.embedding.engine.plugins.*
 import io.flutter.plugin.common.*
 import manager.MQTTConnectionParams
 import manager.MQTTmanager
-import org.eclipse.paho.android.service.MqttAndroidClient
+import info.mqtt.android.service.MqttAndroidClient
+//import org.eclipse.paho.android.service.MqttAndroidClient
 import org.eclipse.paho.client.mqttv3.*
 import java.time.LocalDateTime
 import java.util.*
@@ -48,10 +49,8 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
     lateinit var builder: NotificationCompat.Builder
     lateinit var channel: NotificationChannel
     lateinit var manager: NotificationManager
-    private lateinit var mqttClient: MqttAndroidClient
     private val mqttURL = "charbelsfeir-33204.portmap.io"
     private val mqttPort = 33204
-    private val TAG = "MQTT-CLIENT"
     private val SOLACE_CONNECTION_TIMEOUT = 10
 
     private val SOLACE_CONNECTION_KEEP_ALIVE_INTERVAL = 60
@@ -66,7 +65,41 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
     private var messageChannel: EventChannel? = null
     private var tts: TextToSpeech? = null
     private var isHourSpoken = false
-    private val topicsToBeSubscribed: ArrayList<String> = ArrayList<String>()
+
+    companion object {
+        private val topicsToBeSubscribed: ArrayList<String> = ArrayList<String>()
+        private lateinit var mqttClient: MqttAndroidClient
+        private val TAG = "MQTT-CLIENT"
+        private var isWriredStatSubscribed = false
+        fun ApplicationEntered() {
+            topicsToBeSubscribed.add("stat/wired/+/POWER")
+            isWriredStatSubscribed = true
+        }
+
+        fun ApplicationExited() {
+            topicsToBeSubscribed.remove("stat/wired/+/POWER")
+//            Log.e("MQTT", "Unsubscribing the topic " + "stat/wired/+/POWER")
+//            mqttManager?.unsubscribe("stat/wired/+/POWER")
+//            isWriredStatSubscribed = false
+        }
+
+        fun unsubscribe(topic: String) {
+            try {
+//                Toast.makeText(NotificationService::class.java, "MQTT: unsubscribing topic "+topic, Toast.LENGTH_LONG).show()
+                mqttClient.unsubscribe(topic, null, object : IMqttActionListener {
+                    override fun onSuccess(asyncActionToken: IMqttToken?) {
+                        Log.e(TAG, "Unsubscribed to $topic")
+                    }
+
+                    override fun onFailure(asyncActionToken: IMqttToken?, exception: Throwable?) {
+                        Log.e(TAG, "Failed to unsubscribe $topic")
+                    }
+                })
+            } catch (e: MqttException) {
+                e.printStackTrace()
+            }
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -75,13 +108,12 @@ class NotificationService : Service(), EventChannel.StreamHandler, MethodChannel
         serviceRunning = true
         startForeground()
         createMethodChannel()
-val mainHandler = Handler(Looper.getMainLooper())
+        val mainHandler = Handler(Looper.getMainLooper())
 
         mainHandler.post(object : Runnable {
             override fun run() {
                 if (serviceRunning == true) {
-                    if(mqttManager?.isConnected()==false)
-                    {
+                    if (mqttManager?.isConnected() == false) {
                         connectToMqtt()
                     }
                     /*if(!isHourSpoken && Calendar.getInstance().time.minutes==0)
@@ -132,7 +164,7 @@ val mainHandler = Handler(Looper.getMainLooper())
     private fun speakOut(textToSpeak: String) {
 //        val text = editText!!.text.toString()
         Log.e("Speaking ", textToSpeak)
-        tts!!.speak(textToSpeak, TextToSpeech.QUEUE_FLUSH, null,"")
+        tts!!.speak(textToSpeak, TextToSpeech.QUEUE_FLUSH, null, "")
     }
 
     fun createMethodChannel(): MethodChannel? {
@@ -173,11 +205,9 @@ val mainHandler = Handler(Looper.getMainLooper())
                     .setSmallIcon(R.mipmap.app_icon)
                     .setVibrate(longArrayOf(100, 200, 300, 400, 500, 400, 300, 200, 400))
                     .build()
-            try{
-                speakOut(notificationContent.title+" "+notificationContent.content)
-            }
-            catch (ex: Exception)
-            {
+            try {
+                speakOut(notificationContent.title + " " + notificationContent.content)
+            } catch (ex: Exception) {
                 Toast.makeText(this, ex.message, Toast.LENGTH_LONG).show()
             }
             manager.notify(System.currentTimeMillis().toInt(), notificationBuilder);
@@ -198,10 +228,10 @@ val mainHandler = Handler(Looper.getMainLooper())
 
         val serverURI = "tcp://" + mqttURL + ":" + mqttPort;
         val topic = "stat/notification"
-        topicsToBeSubscribed.add("stat/wired/+/POWER")
+        //topicsToBeSubscribed.add("stat/wired/+/POWER")
         topicsToBeSubscribed.add(topic)
         Log.e("MAC Address", getMac(this))
-        var connectionParams = MQTTConnectionParams("MQTTSample"+getMac(this), serverURI, topicsToBeSubscribed, "", "")
+        var connectionParams = MQTTConnectionParams("MQTTSample" + getMac(this), serverURI, topicsToBeSubscribed, "", "")
         mqttManager = MQTTmanager(connectionParams, this, { topic, message -> nativeToFlutter(topic, message) })
         mqttManager?.connect()
     }
@@ -211,24 +241,32 @@ val mainHandler = Handler(Looper.getMainLooper())
             MethodChannel(MainActivity._flutterEngine!!.dartExecutor.binaryMessenger,
                     CHANNEL).invokeMethod("nativeToFlutter", mqttMessage)
         } catch (ex: Exception) {
+            if (topic.contains("POWER")) {
+                Log.e("MQTT", "Unsubscribing the topic " + "stat/wired/+/POWER")
+                mqttManager?.unsubscribe("stat/wired/+/POWER")
+                isWriredStatSubscribed = false
+            }
         }
-        try{
-            if(topic.contains("notification"))
+        try {
+            if (topic.contains("notification"))
                 displayNotification(mqttMessage)
             else {
+
                 val mapper = ObjectMapper().registerKotlinModule()
                 val genericModel: GenericModel = GenericModel();
                 genericModel.topic = topic;
                 genericModel.message = mqttMessage;
+//                Log.e("Mqtt Message", mqttMessage)
                 /*val applianceModel: ApplianceModel = ApplianceModel();
                 applianceModel.message = mapper.writeValueAsString(genericModel)
                 applianceModel.topic = topic*/
 
                 eventSink?.success(mapper.writeValueAsString(genericModel))
             }
-            Log.e("Event", "Sending $mqttMessage")
+//            Log.e("Event", "Sending $mqttMessage")
+        } catch (ex: Exception) {
+
         }
-        catch(ex: Exception) {}
 
 //        MethodChannel(MainActivity._flutterEngine!!.dartExecutor.binaryMessenger,
 //                NOTIF_CHANNEL).invokeMethod("nativeToFlutter",mqttMessage)
@@ -299,15 +337,13 @@ val mainHandler = Handler(Looper.getMainLooper())
             messageChannel?.setStreamHandler(this)
         } catch (ex: Exception) {
         }
-        if(mqttManager==null)
-        {
+        if (mqttManager == null) {
             connectToMqtt()
         }
 
         Log.d("TAG", "On start command")
         return START_STICKY
     }
-
 
 
     override fun onBind(intent: Intent?): IBinder? {
@@ -329,7 +365,7 @@ val mainHandler = Handler(Looper.getMainLooper())
             Log.e(TAG, "HERE1")
             mqttClient.setCallback(object : MqttCallback {
                 override fun messageArrived(topic: String?, message: MqttMessage?) {
-                    Log.d(TAG, "Receive message: ${message.toString()} from topic: $topic")
+//                    Log.d(TAG, "Receive message: ${message.toString()} from topic: $topic")
                 }
 
                 override fun connectionLost(cause: Throwable?) {
@@ -384,11 +420,11 @@ val mainHandler = Handler(Looper.getMainLooper())
 
             mqttClient.subscribe(topic, qos, null, object : IMqttActionListener {
                 override fun onSuccess(asyncActionToken: IMqttToken?) {
-                    Log.d(TAG, "Subscribed to $topic")
+                    Log.e(TAG, "Subscribed to $topic")
                 }
 
                 override fun onFailure(asyncActionToken: IMqttToken?, exception: Throwable?) {
-                    Log.d(TAG, "Failed to subscribe $topic")
+                    Log.e(TAG, "Failed to subscribe $topic")
                 }
             })
         } catch (e: MqttException) {
@@ -396,21 +432,6 @@ val mainHandler = Handler(Looper.getMainLooper())
         }
     }
 
-    fun unsubscribe(topic: String) {
-        try {
-            mqttClient.unsubscribe(topic, null, object : IMqttActionListener {
-                override fun onSuccess(asyncActionToken: IMqttToken?) {
-                    Log.d(TAG, "Unsubscribed to $topic")
-                }
-
-                override fun onFailure(asyncActionToken: IMqttToken?, exception: Throwable?) {
-                    Log.d(TAG, "Failed to unsubscribe $topic")
-                }
-            })
-        } catch (e: MqttException) {
-            e.printStackTrace()
-        }
-    }
 
     fun publish(topic: String, msg: String, qos: Int = 1, retained: Boolean = false) {
         try {
@@ -455,7 +476,7 @@ val mainHandler = Handler(Looper.getMainLooper())
             tts!!.setSpeechRate(0.9f)
             tts!!.setPitch(1.0f)
             if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                Log.e("TTS","The Language specified is not supported!")
+                Log.e("TTS", "The Language specified is not supported!")
             } /*else {
                 buttonSpeak!!.isEnabled = true
             }*/

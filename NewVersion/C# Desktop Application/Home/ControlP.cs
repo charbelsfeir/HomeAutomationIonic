@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -160,6 +160,7 @@ namespace Home
             //var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
             string strResulatJson = JsonConvert.SerializeObject(devices);
             File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
+            //File.WriteAllText(@"AreaInfo.json", strResulatJson);
         }
         private void Save_Logs(List<Logsrow> rows)
         {
@@ -944,31 +945,39 @@ namespace Home
 
         private void Addnum_Click(object sender, EventArgs e)
         {
+            DateTime olddate = new DateTime();
             DateTime newdate = new DateTime();
+
             if (startboxClicked)
             {
                 if (selectType.Text == "Hour")
                 {
-                    newdate = Convert.ToDateTime(startalarm.Text);
-                    newdate.AddHours(1);
+                    olddate = Convert.ToDateTime(startalarm.Text);
+                    newdate = olddate.AddHours(1);
+                    startalarm.Text = newdate.ToString();
+                }
+                if (selectType.Text == "Day")
+                {
+                    olddate = Convert.ToDateTime(startalarm.Text);
+                    newdate = olddate.AddDays(1);
                     startalarm.Text = newdate.ToString();
                 }
                 if (selectType.Text == "Minute")
                 {
-                    newdate = Convert.ToDateTime(startalarm.Text);
-                    newdate.AddMinutes(1);
+                    olddate = Convert.ToDateTime(startalarm.Text);
+                    newdate = olddate.AddMinutes(1);
                     startalarm.Text = newdate.ToString();
                 }
                 if (selectType.Text == "Month")
                 {
-                    newdate = Convert.ToDateTime(startalarm.Text);
-                    newdate.AddMonths(1);
+                    olddate = Convert.ToDateTime(startalarm.Text);
+                    newdate = olddate.AddMonths(1);
                     startalarm.Text = newdate.ToString();
                 }
                 if (selectType.Text == "Year")
                 {
-                    newdate = Convert.ToDateTime(startalarm.Text);
-                    newdate.AddYears(1);
+                    olddate = Convert.ToDateTime(startalarm.Text);
+                    newdate = olddate.AddYears(1);
                     startalarm.Text = newdate.ToString();
                 }
             }
@@ -976,27 +985,33 @@ namespace Home
             {
                 if (selectType.Text == "Hour")
                 {
-                    newdate = Convert.ToDateTime(endalarm.Text);
-                    newdate.AddHours(1);
+                    olddate = Convert.ToDateTime(endalarm.Text);
+                    newdate = olddate.AddHours(1);
                     endalarm.Text = newdate.ToString();
 
                 }
                 if (selectType.Text == "Minute")
                 {
-                    newdate = Convert.ToDateTime(endalarm.Text);
-                    newdate.AddMinutes(1);
+                    olddate = Convert.ToDateTime(endalarm.Text);
+                    newdate = olddate.AddMinutes(1);
+                    endalarm.Text = newdate.ToString();
+                }
+                if (selectType.Text == "Day")
+                {
+                    olddate = Convert.ToDateTime(endalarm.Text);
+                    newdate = olddate.AddDays(1);
                     endalarm.Text = newdate.ToString();
                 }
                 if (selectType.Text == "Month")
                 {
-                    newdate = Convert.ToDateTime(endalarm.Text);
-                    newdate.AddMonths(1);
+                    olddate = Convert.ToDateTime(endalarm.Text);
+                    newdate = olddate.AddMonths(1);
                     endalarm.Text = newdate.ToString();
                 }
                 if (selectType.Text == "Year")
                 {
-                    newdate = Convert.ToDateTime(endalarm.Text);
-                    newdate.AddYears(1);
+                    olddate = Convert.ToDateTime(endalarm.Text);
+                    newdate = olddate.AddYears(1);
                     endalarm.Text = newdate.ToString();
                 }
             }
@@ -1004,31 +1019,38 @@ namespace Home
 
         private void Removenum_Click(object sender, EventArgs e)
         {
+            DateTime olddate = new DateTime();
             DateTime newdate = new DateTime();
             if (startboxClicked)
             {
                 if (selectType.Text == "Hour")
                 {
-                    newdate = Convert.ToDateTime(startalarm.Text);
-                    newdate.AddHours(-1);
+                    olddate = Convert.ToDateTime(startalarm.Text);
+                    newdate = olddate.AddHours(-1);
                     startalarm.Text = newdate.ToString();
                 }
                 if (selectType.Text == "Minute")
                 {
-                    newdate = Convert.ToDateTime(startalarm.Text);
-                    newdate.AddMinutes(-1);
+                    olddate = Convert.ToDateTime(startalarm.Text);
+                    newdate = olddate.AddMinutes(-1);
+                    startalarm.Text = newdate.ToString();
+                }
+                if (selectType.Text == "Day")
+                {
+                    olddate = Convert.ToDateTime(startalarm.Text);
+                    newdate = olddate.AddDays(-1);
                     startalarm.Text = newdate.ToString();
                 }
                 if (selectType.Text == "Month")
                 {
-                    newdate = Convert.ToDateTime(startalarm.Text);
-                    newdate.AddMonths(-1);
+                    olddate = Convert.ToDateTime(startalarm.Text);
+                    newdate = olddate.AddMonths(-1);
                     startalarm.Text = newdate.ToString();
                 }
                 if (selectType.Text == "Year")
                 {
-                    newdate = Convert.ToDateTime(startalarm.Text);
-                    newdate.AddYears(-1);
+                    olddate = Convert.ToDateTime(startalarm.Text);
+                    newdate = olddate.AddYears(-1);
                     startalarm.Text = newdate.ToString();
                 }
             }
@@ -1036,27 +1058,33 @@ namespace Home
             {
                 if (selectType.Text == "Hour")
                 {
-                    newdate = Convert.ToDateTime(endalarm.Text);
-                    newdate.AddHours(-1);
+                    olddate = Convert.ToDateTime(endalarm.Text);
+                    newdate = olddate.AddHours(-1);
                     endalarm.Text = newdate.ToString();
 
                 }
                 if (selectType.Text == "Minute")
                 {
-                    newdate = Convert.ToDateTime(endalarm.Text);
-                    newdate.AddMinutes(-1);
+                    olddate = Convert.ToDateTime(endalarm.Text);
+                    newdate = olddate.AddMinutes(-1);
+                    endalarm.Text = newdate.ToString();
+                }
+                if (selectType.Text == "Day")
+                {
+                    olddate = Convert.ToDateTime(endalarm.Text);
+                    newdate = olddate.AddDays(-1);
                     endalarm.Text = newdate.ToString();
                 }
                 if (selectType.Text == "Month")
                 {
-                    newdate = Convert.ToDateTime(endalarm.Text);
-                    newdate.AddMonths(-1);
+                    olddate = Convert.ToDateTime(endalarm.Text);
+                    newdate = olddate.AddMonths(-1);
                     endalarm.Text = newdate.ToString();
                 }
                 if (selectType.Text == "Year")
                 {
-                    newdate = Convert.ToDateTime(endalarm.Text);
-                    newdate.AddYears(-1);
+                    olddate = Convert.ToDateTime(endalarm.Text);
+                    newdate = olddate.AddYears(-1);
                     endalarm.Text = newdate.ToString();
                 }
             }
@@ -1064,8 +1092,9 @@ namespace Home
 
         private void EditAlarm_Click(object sender, EventArgs e)
         {
-            _24Alarm form = new _24Alarm(devices, device,mainform);
+            _24Alarm form = new _24Alarm(devices, device, mainform);
             form.ShowDialog();
+
         }
     }
 }

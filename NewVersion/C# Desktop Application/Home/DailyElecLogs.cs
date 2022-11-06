@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -21,7 +21,7 @@ namespace Home
             this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler((sender, e) => this.backgroundWorker1_DoWork(sender, e, mainform));
             // this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backgroundWorker1_DoWork);
             this.backgroundWorker1.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backgroundWorker1_ProgressChanged);
-            mainform.StopBackgroundworker = true;
+            //mainform.StopBackgroundworker = true;
             mainform.stopspecificBackgroundworker_DailyAlarm = true;
             mainform.stopspecificBackgroundworker_Alarm = true;
             mainform.stopspecificBackgroundworker_Timer = true;
@@ -85,7 +85,7 @@ namespace Home
                 backgroundWorker1.ReportProgress(i);
                 if (i == 15)
                 {
-                    mainform.StopBackgroundworker = false;
+                    //mainform.StopBackgroundworker = false;
                     mainform.stopspecificBackgroundworker_DailyAlarm = false;
                     mainform.stopspecificBackgroundworker_Alarm = false;
                     mainform.stopspecificBackgroundworker_Timer = false;

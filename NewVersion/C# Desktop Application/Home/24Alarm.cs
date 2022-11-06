@@ -174,8 +174,8 @@ namespace Home
                             {
                                 HourStarttime.Text = listAlarm.starttime.ToString("HH");
                                 MinuteStarttime.Text = listAlarm.starttime.ToString("mm");
-                                HourEndTime.Text = listAlarm.starttime.ToString("HH");
-                                MinuteEndTime.Text = listAlarm.starttime.ToString("mm");
+                                HourEndTime.Text = listAlarm.endtime.ToString("HH");
+                                MinuteEndTime.Text = listAlarm.endtime.ToString("mm");
                                 label10.Image = listAlarm.status ? global::Home.Properties.Resources.EnableEdited : global::Home.Properties.Resources.DisableEdited;
                                 label11.Image = listAlarm.startstatus ? global::Home.Properties.Resources.EnableEdited : global::Home.Properties.Resources.DisableEdited;
                                 label12.Image = listAlarm.endstatus ? global::Home.Properties.Resources.EnableEdited : global::Home.Properties.Resources.DisableEdited;
@@ -237,7 +237,7 @@ namespace Home
                         HourStarttime.Text = listAlarm.starttime.ToString("HH");
                         MinuteStarttime.Text = listAlarm.starttime.ToString("mm");
                         HourEndTime.Text = listAlarm.endtime.ToString("HH");
-                        MinuteEndTime.Text = listAlarm.starttime.ToString("mm");
+                        MinuteEndTime.Text = listAlarm.endtime.ToString("mm");
                         label10.Image = listAlarm.status ? global::Home.Properties.Resources.EnableEdited : global::Home.Properties.Resources.DisableEdited;
                         label11.Image = listAlarm.startstatus ? global::Home.Properties.Resources.EnableEdited : global::Home.Properties.Resources.DisableEdited;
                         label12.Image = listAlarm.endstatus ? global::Home.Properties.Resources.EnableEdited : global::Home.Properties.Resources.DisableEdited;
@@ -497,7 +497,7 @@ namespace Home
                                 listAlarm.startstatus = ChangeStartStatusbool;
                                 listAlarm.endstatus = ChangeEndStatusbool;
                                 string startDatetime = HourStarttime.Text + ":" + MinuteStarttime.Text;
-                                string endDateTime = HourEndTime + ":" + MinuteEndTime.Text;
+                                string endDateTime = HourEndTime.Text + ":" + MinuteEndTime.Text;
                                 DateTime newStartDate = Convert.ToDateTime(startDatetime);
                                 DateTime newEndDate = Convert.ToDateTime(endDateTime);
                                 listAlarm.starttime = newStartDate;
@@ -507,6 +507,7 @@ namespace Home
                                 listAlarm.elecstate_third = DawleChanged;
                                 string strResulatJson = JsonConvert.SerializeObject(devices);
                                 File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
+                                //File.WriteAllText(@"AreaInfo.json", strResulatJson);
                                 dataGridView1.Rows.Clear();
                                 device.alarms.ForEach(Listalarm => {
                                     if (Listalarm.elecstate_first != -1)

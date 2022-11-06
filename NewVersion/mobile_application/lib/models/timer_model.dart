@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 class TimerModel {
   final bool status;
   final String timeMode;
@@ -20,6 +22,8 @@ class TimerModel {
         time = mqttTimerMap['time'],
         timeMode = mqttTimerMap['timeMode'],
         onoff = mqttTimerMap['onoff'],
-        starttime = mqttTimerMap['starttime'],
-        endtime = mqttTimerMap['endtime'];
+        starttime = DateTime.parse(
+            (mqttTimerMap['starttime'] as String).replaceFirst("T", " ")),
+        endtime = DateTime.parse(
+            (mqttTimerMap['endtime'] as String).replaceFirst("T", " "));
 }

@@ -1,4 +1,4 @@
-﻿using Home.Repositories;
+using Home.Repositories;
 using Home.Repositories.Implementations;
 using Newtonsoft.Json;
 using System;
@@ -69,6 +69,8 @@ namespace Home
         // public List<Logsrow> rows { get; set; }
 
         public bool DisableStartup { get; set; }
+        [JsonIgnore]
+        public bool stopAlarm { get; set; }
         public void initDevice(List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
             btnOnOff.Click += BtnOnOff_Click;
@@ -146,11 +148,14 @@ namespace Home
         private void BtnDetails_Click(object sender, EventArgs e, List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
             this.form.Hide();
-            var alarmlist = alarms.Where(alram => alarm.status == true);
-            if(alarmlist != null)
+            if (this.alarms != null)
             {
-                _24Alarm form = new _24Alarm(devices,this,mainform);
-                form.ShowDialog();
+                var alarmlist = alarms.Where(alram => alarm.status == true);
+                if (alarmlist != null)
+                {
+                    _24Alarm form = new _24Alarm(devices, this, mainform);
+                    form.ShowDialog();
+                }
             }
             else
             {
