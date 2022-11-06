@@ -55,6 +55,7 @@ namespace InverterControlGUI
         {
             try
             {
+                MessageBox.Show(serialPort.ReadLine());
                 MessageBox.Show(serialPort.ReadTo(")"));
 
             }
@@ -226,6 +227,11 @@ namespace InverterControlGUI
         private void btnSendMessage_Click(object sender, RoutedEventArgs e)
         {
             //serialPort.Write("QPIGS");
+            //string QPIGS = "\\x51\\x50\\x49\\x47\\x53\\xB7\\xA9\\x0D";
+            //String QPIGS = "QPIGS·©";
+            String QPIGS = "QIDÖê";
+            serialPort.Write(QPIGS);
+            //MessageBox.Show(QPIGS);
             if (txtMessage.Text.Length > 0)
             {
                 try

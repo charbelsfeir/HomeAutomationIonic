@@ -1,4 +1,4 @@
-﻿using Home.Inverter;
+using Home.Inverter;
 using Home.Models;
 using Home.Repositories;
 using Home.Repositories.Implementations;

@@ -1,4 +1,4 @@
-﻿using Home.Repositories;
+using Home.Repositories;
 using Home.Repositories.Implementations;
 using Newtonsoft.Json;
 using System;
