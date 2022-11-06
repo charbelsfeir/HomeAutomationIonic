@@ -196,8 +196,8 @@ namespace Home
             status = !status;
             string firstTopicArg = topic.Split('/')[1];
             string lastTopicArg = "POWER";
-            string message = status ? "on" : "off";
-            MobileApplianceModel mobileAppliance = new MobileApplianceModel()
+            string message = status ? "ON" : "OFF";
+            /*MobileApplianceModel mobileAppliance = new MobileApplianceModel()
             {
                 id = deviceid,
                 name = this.name,
@@ -205,9 +205,9 @@ namespace Home
                 current = this.current,
                 alarm = this.alarm,
                 timer = this.timer
-            };
-            string serializedModel = JsonConvert.SerializeObject(mobileAppliance);
-            mqttCmmunication.publishTopic(firstTopicArg, lastTopicArg, serializedModel);
+            };*/
+            // string serializedModel = JsonConvert.SerializeObject(mobileAppliance);
+            mqttCmmunication.publishTopic(firstTopicArg, lastTopicArg, message);
         }
 
     }
