@@ -124,8 +124,8 @@ namespace Home
             InitializeComponent();
             this.Width = 1280;
             this.Height = 1024;
-            cleanscreenLabel.Size = new System.Drawing.Size(this.Width, this.Height);
-            cleanscreenLabel.Visible = false;
+            //cleanscreenLabel.Size = new System.Drawing.Size(this.Width, this.Height);
+            //cleanscreenLabel.Visible = false;
             ReceivedMqttMessage receivedMqttMessage = ProcessMqttMessage;
             ReceivedArduinoMessage receivedArduinoMessage = ProcessArduinoMessage;
             ReceivedInverterMessage receivedInverterMessage = ProcessInverterMessage;
@@ -143,7 +143,7 @@ namespace Home
             this.FormClosing += Mainform_FormClosing;
             minimize.MouseEnter += Minimize_MouseEnter;
             minimize.MouseLeave += Minimize_MouseLeave;
-            cleanscreenLabel.MouseMove += CleanscreenLabel_MouseMove;
+            //cleanscreenLabel.MouseMove += CleanscreenLabel_MouseMove;
             Load_Devices();
             label12.Text = DateTime.Now.ToString();
             //backgroundINV.BackColor = Color.FromArgb(20, 255, 255, 255);
@@ -218,7 +218,7 @@ namespace Home
         public void other_Form_MouseMove()
         {
             Showlabel.Stop();
-            cleanscreenLabel.Visible = false;
+            //cleanscreenLabel.Visible = false;
         }
         private void Minimize_MouseLeave(object sender, EventArgs e)
         {
@@ -2058,54 +2058,48 @@ namespace Home
         }
         private void Overload_Audio(Device device)
         {
-            if (device.deviceid == 1)
+            SoundPlayer sndplayr = new
+                    SoundPlayer(Home.Properties.Resources.Ta2AC12);
+            switch (device.deviceid)
             {
-                SoundPlayer sndplayr = new
-                SoundPlayer(Home.Properties.Resources.Ta2AC12);
-                sndplayr.Play();
-            }
-            else if (device.deviceid == 2)
-            {
-                SoundPlayer sndplayr = new
+                case 1:
+                    sndplayr = new
+                    SoundPlayer(Home.Properties.Resources.Ta2AC12);
+                    sndplayr.Play();
+                    break;
+                case 2:
+                    sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2HD);
-                sndplayr.Play();
-            }
-            else if (device.deviceid == 3)
-            {
-                SoundPlayer sndplayr = new
+                    sndplayr.Play();
+                    break;
+                case 3:
+                    sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2HM);
-                sndplayr.Play();
-            }
-            else if (device.deviceid == 4)
-            {
-                SoundPlayer sndplayr = new
+                    sndplayr.Play();
+                    break;
+                case 4:
+                    sndplayr = new
                     SoundPlayer(Home.Properties.Resources.Ta2LR);
-                sndplayr.Play();
+                    sndplayr.Play(); break;
+                case 5:
+                    sndplayr = new
+                SoundPlayer(Home.Properties.Resources.Ta2Beds);
+                    sndplayr.Play(); break;
+                case 6:
+                    sndplayr = new
+                SoundPlayer(Home.Properties.Resources.Ta2Kit);
+                    sndplayr.Play(); break;
+                case 7:
+                    sndplayr = new
+                 SoundPlayer(Home.Properties.Resources.Ta2WM);
+                    sndplayr.Play(); break;
+                case 8:
+                    sndplayr = new
+                SoundPlayer(Home.Properties.Resources.Ta2LRef);
+                    sndplayr.Play(); break;
+                default:break;
             }
-            else if (device.deviceid == 5)
-            {
-                SoundPlayer sndplayr = new
-                    SoundPlayer(Home.Properties.Resources.Ta2Beds);
-                sndplayr.Play();
-            }
-            else if (device.deviceid == 6)
-            {
-                SoundPlayer sndplayr = new
-                    SoundPlayer(Home.Properties.Resources.Ta2Kit);
-                sndplayr.Play();
-            }
-            else if (device.deviceid == 7)
-            {
-                SoundPlayer sndplayr = new
-                    SoundPlayer(Home.Properties.Resources.Ta2WM);
-                sndplayr.Play();
-            }
-            else if (device.deviceid == 8)
-            {
-                SoundPlayer sndplayr = new
-                    SoundPlayer(Home.Properties.Resources.Ta2LRef);
-                sndplayr.Play();
-            }
+
         }
         private void HideOverloadlabel(Area area)
         {
@@ -2519,7 +2513,7 @@ namespace Home
 
         public void Showlabel_Ticks(object sender, EventArgs e)
         {
-            cleanscreenLabel.Visible = true;
+            //cleanscreenLabel.Visible = true;
             ////Debug.WriteLine("SHOW LABEL");
             Showlabel.Stop();
         }
@@ -3405,7 +3399,7 @@ namespace Home
             {
                 TickHourly();
             }
-            Thread.Sleep(50);
+            Thread.Sleep(59);
         }
         public void startupdate(List<Device> devices)
         {
@@ -3593,8 +3587,9 @@ namespace Home
         {
             isEditing = false;
             form = new logsform(devices, rows, this, deviceampers, hourlyGraphs, saveEnergies, saveDailyEnergies);
-            form.MouseMove += Form_MouseMove;
+            //form.MouseMove += Form_MouseMove;
             form.ShowDialog();
+            this.Cursor = Cursors.Default;
         }
 
         private void Loginbtn_Click(object sender, MouseEventArgs e)
@@ -3709,6 +3704,7 @@ namespace Home
         {
             this.Cursor = new Cursor(Cursor.Current.Handle);
             Cursor.Position = new Point(Cursor.Position.X - 50, Cursor.Position.Y - 50);
+            this.Cursor = Cursors.Default;
         }
         private void Label12_Click(object sender, EventArgs e)
         {
@@ -3964,7 +3960,7 @@ namespace Home
         }
         private void CleanscreenLabel_Click(object sender, EventArgs e)
         {
-            cleanscreenLabel.Visible = false;
+            //cleanscreenLabel.Visible = false;
         }
 
         private void Label2_Click(object sender, EventArgs e)

@@ -888,7 +888,7 @@ namespace Home
         private void CleanscreenLabel_Click(object sender, EventArgs e,Mainform mainform)
         {
             cleanscreenLabel.Visible = false;
-            mainform.cleanscreenLabel.Visible = false;
+            //mainform.cleanscreenLabel.Visible = false;
         }
     }
 }

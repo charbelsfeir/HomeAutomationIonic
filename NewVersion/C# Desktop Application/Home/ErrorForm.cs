@@ -95,7 +95,7 @@ namespace Home
                         mainform.LoadFrormRunning = false;
                         mainform.Visible = false;
                         mainform.Show();
-                        saveLogs();
+                       // saveLogs();
                         this.Close();
                         //appReloader();
                     }

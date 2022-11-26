@@ -226,6 +226,7 @@ namespace Home
         private void Cancellog_Click(object sender, EventArgs e)
         {
             clicked = false;
+            this.Cursor = Cursors.Default;
             this.Close();
         }
 
@@ -269,8 +270,7 @@ namespace Home
                         backgroundWorker1.WorkerReportsProgress = true;
                         backgroundWorker1.RunWorkerAsync();
                         tabcontrol1.SelectedTab = logspage;
-                        dataGridView2.Rows.Clear();
-                        dataGridView2.Refresh();
+                        
                         Device dev = devices.Find(device => device.deviceid == combotwo);
                         rows.ForEach(row =>
                         {
@@ -380,6 +380,8 @@ namespace Home
                                     }
                                 }
                             }
+                            dataGridView2.Rows.Clear();
+                            dataGridView2.Refresh();
                             //bool ElecstateLogs = false;
                             //comboboxstring = "";
                             //getRowValue = "";
@@ -659,7 +661,7 @@ namespace Home
         private void CleanscreenLabel_Click(object sender, EventArgs e, Mainform mainform)
         {
             cleanscreenLabel.Visible = false;
-            mainform.cleanscreenLabel.Visible = false;
+            //mainform.cleanscreenLabel.Visible = false;
         }
 
         private void Energybtn_Click(object sender, EventArgs e)

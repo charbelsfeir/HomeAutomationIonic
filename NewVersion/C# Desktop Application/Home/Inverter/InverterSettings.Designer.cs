@@ -48,6 +48,11 @@
             this.ratetext = new System.Windows.Forms.TextBox();
             this.volumetext = new System.Windows.Forms.TextBox();
             this.saveSoundsettings = new System.Windows.Forms.Button();
+            this.label5 = new System.Windows.Forms.Label();
+            this.notificationmsg = new System.Windows.Forms.TextBox();
+            this.sendnotificationbtn = new System.Windows.Forms.Button();
+            this.label6 = new System.Windows.Forms.Label();
+            this.notificationtitle = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // textBox1
@@ -236,11 +241,60 @@
             this.saveSoundsettings.UseVisualStyleBackColor = true;
             this.saveSoundsettings.Click += new System.EventHandler(this.SaveSoundsettings_Click);
             // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Times New Roman", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(12, 260);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(102, 21);
+            this.label5.TabIndex = 20;
+            this.label5.Text = "Notification ";
+            // 
+            // notificationmsg
+            // 
+            this.notificationmsg.Location = new System.Drawing.Point(162, 259);
+            this.notificationmsg.Name = "notificationmsg";
+            this.notificationmsg.Size = new System.Drawing.Size(100, 20);
+            this.notificationmsg.TabIndex = 21;
+            // 
+            // sendnotificationbtn
+            // 
+            this.sendnotificationbtn.Location = new System.Drawing.Point(302, 258);
+            this.sendnotificationbtn.Name = "sendnotificationbtn";
+            this.sendnotificationbtn.Size = new System.Drawing.Size(75, 23);
+            this.sendnotificationbtn.TabIndex = 22;
+            this.sendnotificationbtn.Text = "Send";
+            this.sendnotificationbtn.UseVisualStyleBackColor = true;
+            this.sendnotificationbtn.Click += new System.EventHandler(this.Sendnotificationbtn_Click);
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Times New Roman", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(12, 218);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(128, 21);
+            this.label6.TabIndex = 23;
+            this.label6.Text = "Notification title";
+            // 
+            // notificationtitle
+            // 
+            this.notificationtitle.Location = new System.Drawing.Point(162, 220);
+            this.notificationtitle.Name = "notificationtitle";
+            this.notificationtitle.Size = new System.Drawing.Size(100, 20);
+            this.notificationtitle.TabIndex = 24;
+            // 
             // InverterSettings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.notificationtitle);
+            this.Controls.Add(this.label6);
+            this.Controls.Add(this.sendnotificationbtn);
+            this.Controls.Add(this.notificationmsg);
+            this.Controls.Add(this.label5);
             this.Controls.Add(this.saveSoundsettings);
             this.Controls.Add(this.volumetext);
             this.Controls.Add(this.ratetext);
@@ -293,5 +347,10 @@
         private System.Windows.Forms.TextBox ratetext;
         private System.Windows.Forms.TextBox volumetext;
         private System.Windows.Forms.Button saveSoundsettings;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.TextBox notificationmsg;
+        private System.Windows.Forms.Button sendnotificationbtn;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.TextBox notificationtitle;
     }
 }

@@ -70,7 +70,6 @@ namespace Home
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.minimize = new System.Windows.Forms.Label();
-            this.cleanscreenLabel = new System.Windows.Forms.Label();
             this.closecleanscreen = new System.Windows.Forms.Label();
             this.labelTotalAmper = new System.Windows.Forms.Label();
             this.label17 = new System.Windows.Forms.Label();
@@ -612,16 +611,6 @@ namespace Home
             this.minimize.Text = "Minimize";
             this.minimize.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.minimize.Click += new System.EventHandler(this.Minimize_Click);
-            // 
-            // cleanscreenLabel
-            // 
-            this.cleanscreenLabel.BackColor = System.Drawing.Color.Black;
-            this.cleanscreenLabel.Location = new System.Drawing.Point(0, 0);
-            this.cleanscreenLabel.Name = "cleanscreenLabel";
-            this.cleanscreenLabel.Size = new System.Drawing.Size(100, 23);
-            this.cleanscreenLabel.TabIndex = 126;
-            this.cleanscreenLabel.Visible = false;
-            this.cleanscreenLabel.Click += new System.EventHandler(this.CleanscreenLabel_Click);
             // 
             // closecleanscreen
             // 
@@ -1187,7 +1176,6 @@ namespace Home
             this.Controls.Add(this.label18);
             this.Controls.Add(this.txtPVpower);
             this.Controls.Add(this.label7);
-            this.Controls.Add(this.cleanscreenLabel);
             this.Controls.Add(this.labelTotalAmper);
             this.Controls.Add(this.label17);
             this.Controls.Add(this.label20);
@@ -1289,7 +1277,6 @@ namespace Home
         public System.Windows.Forms.Label label23;
         public System.Windows.Forms.Button button2;
         private System.Windows.Forms.Label minimize;
-        public System.Windows.Forms.Label cleanscreenLabel;
         private System.Windows.Forms.Label closecleanscreen;
         private System.Windows.Forms.Label labelTotalAmper;
         private System.Windows.Forms.Label label17;

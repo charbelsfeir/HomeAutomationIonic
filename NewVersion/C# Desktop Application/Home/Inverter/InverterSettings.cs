@@ -1,4 +1,5 @@
 ﻿using Home.Inverter;
+using Home.Models;
 using Home.Repositories.Implementations;
 using Newtonsoft.Json;
 using System;
@@ -134,6 +135,7 @@ namespace Home
 
         }
 
+       
         private void Button1_Click(object sender, EventArgs e)
         {
             if (textBox1.Text != "")
@@ -282,6 +284,25 @@ namespace Home
             text_To_Speech.rate = Convert.ToInt32(ratetext.Text);
             text_To_Speech.volume = Convert.ToInt32(volumetext.Text);
             SaveText_ToSpeech();
+        }
+
+        private void Sendnotificationbtn_Click(object sender, EventArgs e)
+        {
+            if(notificationmsg.Text != "" && notificationtitle.Text != "")
+            {
+                sendmessage(notificationmsg.Text, notificationtitle.Text);
+            }
+        }
+        private void sendmessage(string content, string title)
+        {
+            NotificationModel notificationModel = new NotificationModel()
+            {
+                content = content,
+                title = title,// + DateTime.Now.ToString(),
+                dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
+                alertLevel = NotificaionLevel.INFO
+            };
+            mainform.mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
         }
     }
 }
