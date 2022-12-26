@@ -113,6 +113,7 @@ namespace Home
             this.ACmaxCurrent = new System.Windows.Forms.Label();
             this.label41 = new System.Windows.Forms.Label();
             this.button3 = new System.Windows.Forms.Button();
+            this.updateicon = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -1130,6 +1131,16 @@ namespace Home
             this.button3.UseVisualStyleBackColor = true;
             this.button3.Click += new System.EventHandler(this.Button3_Click);
             // 
+            // updateicon
+            // 
+            this.updateicon.Image = global::Home.Properties.Resources.updateimg3;
+            this.updateicon.Location = new System.Drawing.Point(1170, 514);
+            this.updateicon.Name = "updateicon";
+            this.updateicon.Size = new System.Drawing.Size(69, 58);
+            this.updateicon.TabIndex = 170;
+            this.updateicon.Visible = false;
+            this.updateicon.Click += new System.EventHandler(this.Updateicon_Click);
+            // 
             // Mainform
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1137,6 +1148,7 @@ namespace Home
             this.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.ClientSize = new System.Drawing.Size(1278, 786);
             this.ControlBox = false;
+            this.Controls.Add(this.updateicon);
             this.Controls.Add(this.button3);
             this.Controls.Add(this.ACmaxCurrent);
             this.Controls.Add(this.label41);
@@ -1320,6 +1332,7 @@ namespace Home
         private System.Windows.Forms.Label ACmaxCurrent;
         private System.Windows.Forms.Label label41;
         private System.Windows.Forms.Button button3;
+        private System.Windows.Forms.Label updateicon;
     }
 }
 

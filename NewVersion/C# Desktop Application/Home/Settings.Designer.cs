@@ -62,6 +62,8 @@
             this.username = new System.Windows.Forms.RichTextBox();
             this.label13 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
+            this.passone = new System.Windows.Forms.Label();
+            this.passtwo = new System.Windows.Forms.Label();
             this.groupBox3.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
@@ -483,12 +485,30 @@
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.label4.Click += new System.EventHandler(this.Label4_Click);
             // 
+            // passone
+            // 
+            this.passone.Location = new System.Drawing.Point(1, 311);
+            this.passone.Name = "passone";
+            this.passone.Size = new System.Drawing.Size(27, 23);
+            this.passone.TabIndex = 95;
+            this.passone.Click += new System.EventHandler(this.Passone_Click);
+            // 
+            // passtwo
+            // 
+            this.passtwo.Location = new System.Drawing.Point(478, 54);
+            this.passtwo.Name = "passtwo";
+            this.passtwo.Size = new System.Drawing.Size(27, 23);
+            this.passtwo.TabIndex = 96;
+            this.passtwo.Click += new System.EventHandler(this.Passtwo_Click);
+            // 
             // Settings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(520, 340);
             this.ControlBox = false;
+            this.Controls.Add(this.passtwo);
+            this.Controls.Add(this.passone);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox1);
@@ -555,5 +575,7 @@
         private System.Windows.Forms.RichTextBox username;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label passone;
+        private System.Windows.Forms.Label passtwo;
     }
 }

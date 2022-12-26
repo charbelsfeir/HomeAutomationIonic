@@ -206,6 +206,14 @@
     <Compile Include="Models\InverterReceivedMessage.cs" />
     <Compile Include="Repositories\Implementations\InverterCommunication.cs" />
     <Compile Include="Text_to_Speech.cs" />
+    <Compile Include="Update\AppVersion.cs" />
+    <Compile Include="Update\Download.cs" />
+    <Compile Include="Update\Request_Update.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Update\Request_Update.Designer.cs">
+      <DependentUpon>Request_Update.cs</DependentUpon>
+    </Compile>
     <Compile Include="Weather\Astro.cs" />
     <Compile Include="Weather\Condition.cs" />
     <Compile Include="ConfirmSave.cs">
@@ -406,6 +414,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Productinfo.resx">
       <DependentUpon>Productinfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Update\Request_Update.resx">
+      <DependentUpon>Request_Update.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Warningform.resx">
       <DependentUpon>Warningform.cs</DependentUpon>
@@ -626,6 +637,18 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\saveimage1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\updateimg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\updateimg1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\updateimg2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\updateimg3.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

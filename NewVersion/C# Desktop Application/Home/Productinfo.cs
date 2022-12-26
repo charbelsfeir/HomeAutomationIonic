@@ -16,11 +16,11 @@ namespace Home
 {
     public partial class Productinfo : Form
     {
-        public Productinfo()
+        public Productinfo(string newversion)
         {
             InitializeComponent();
             label4.BackColor = Color.FromArgb(5, 0, 0, 0);
-            versionLabel.Text = "Version 2.4";
+            versionLabel.Text = "Version "+newversion;
 
         }
         private string rootpath;

@@ -20,6 +20,7 @@ using System.Threading;
 using System.Windows.Forms;
 using System.IO.Compression;
 using System.Speech.Synthesis;
+using Home.Update;
 
 namespace Home
 {
@@ -32,6 +33,7 @@ namespace Home
         public List<Device> devices = new List<Device>();
         private List<Area> areas = new List<Area>();
         private List<OverLoad_logs> overloadlogs = new List<OverLoad_logs>();
+        private List<Logsrow> rows = new List<Logsrow>();
         //private DownloadFile downloadfile = new DownloadFile();
         private List<deviceamper> deviceampers = new List<deviceamper>();
         private List<HourlyGraph> hourlyGraphs = new List<HourlyGraph>();
@@ -44,6 +46,7 @@ namespace Home
         private int lastElecState = -1;
         public int currentElecState = ElecStates.Solar;
         private LoginClass logged = new LoginClass();
+        private AppVersion AppVersion = new AppVersion();
         private Device tempDevice;
         public List<Point> points = new List<Point>();
         public ArduinoReceivedMessage receivedMessage;
@@ -60,7 +63,7 @@ namespace Home
         private Point mousePosition;
         private bool isEditing = false;
         public bool isClosing = false;
-        private List<Logsrow> rows = new List<Logsrow>();
+
         private UpdateCountdownFunc delgateCountdown;
         private UpdateCountdownFunc delgateCountdownalarm;
         private UpdateCountdownFuncSecond delgateDeviceAmper;
@@ -87,7 +90,6 @@ namespace Home
         public NanoArduinoCommunication nanoArduinoCommunication;
         public InverterCommunication inverterCommunication;
         public bool DisableMainInvMessage = false;
-
         private bool wirlessediting = false;
         private bool checkform = false;
         public string TotalAmper { get; set; }
@@ -969,7 +971,12 @@ namespace Home
         }
 
 
-
+        private void load_version()
+        {
+            string jsonStr = File.ReadAllText(Load_Save_Path + "version.json");
+            this.AppVersion = JsonConvert.DeserializeObject<AppVersion>(jsonStr);
+            //AppVersion.version = AppVersion.version;
+        }
         private void Load_Devices()
         {
             if (File.Exists(Load_Save_Path + "AreaInfo.json"))
@@ -1460,6 +1467,7 @@ namespace Home
         {
             otherTimerisUp = true;
             isOtherTimerOn = false;
+            overloadEDLReached = false;
             timerHideLabels.Stop();
         }
 
@@ -1787,6 +1795,8 @@ namespace Home
                 //deviceToBeTurnedOff = devices[DeviceTobeTurnoff_ID];
 
                 if (overloadEDLReached == false)
+                {
+
                     if (devices[2].status == true)
                     {
                         deviceToBeTurnedOff = devices[2];
@@ -1808,9 +1818,13 @@ namespace Home
                             }
                         }
                     }
+                }
                 if (overloadEDLReached == true)
                 {
-                    overloadEDLReached = false;
+
+                    timerHideLabels.Interval = 2000; // 3 seconds.
+                    timerHideLabels.Tick += TimerTurnoff_Tick;
+                    timerHideLabels.Start();
                     if (rows == null)
                     {
                         rows = new List<Logsrow>();
@@ -2097,7 +2111,7 @@ namespace Home
                     sndplayr = new
                 SoundPlayer(Home.Properties.Resources.Ta2LRef);
                     sndplayr.Play(); break;
-                default:break;
+                default: break;
             }
 
         }
@@ -2120,6 +2134,8 @@ namespace Home
             {
                 if (currentElecState != lastElecState)
                 {
+                    EnergySaved = true;
+                    save_current_energy();
                     txtPower.Text = "0";
                     MDtotalamp.Text = "0";
                     SoundPlayer sndplayr = new
@@ -2152,6 +2168,8 @@ namespace Home
             {
                 if (currentElecState != lastElecState)
                 {
+                    EnergySaved = true;
+                    save_current_energy();
                     SoundPlayer sndplayr = new
                     SoundPlayer(Home.Properties.Resources.EjaLM);
                     sndplayr.Play();
@@ -2188,67 +2206,7 @@ namespace Home
                     MDtotalamp.Text = "0";
                     currentElecState = ElecStates.Solar;
                     label2.BackColor = Color.White;
-                    if (EnergySaved == true)
-                    {
-                        EnergySaved = false;
-                        if (saveEnergies == null)
-                        {
-                            saveEnergies = new List<SaveEnergy>();
-                            saveEnergies.Add(new SaveEnergy()
-                            {
-                                monthdate = Convert.ToDateTime(DateTime.Now.ToString()),
-                                EnergyCount = NanoreceivedMessage.energy,
-                                Elec_Mode = lastElecState,
-                            });
-                        }
-                        else
-                        {
-                            SaveEnergy energylogs = saveEnergies.Find(findenergy => findenergy.monthdate.ToString("MM") == DateTime.Now.ToString("MM") && findenergy.Elec_Mode == lastElecState);
-                            if (energylogs != null)
-                            {
-                                energylogs.EnergyCount += NanoreceivedMessage.energy;
-                            }
-                            else
-                            {
-                                saveEnergies.Add(new SaveEnergy()
-                                {
-                                    monthdate = Convert.ToDateTime(DateTime.Now.ToString()),
-                                    EnergyCount = NanoreceivedMessage.energy,
-                                    Elec_Mode = lastElecState,
-                                });
-                            }
-                        }
-                        Save_Energy();
-                        if (saveDailyEnergies == null)
-                        {
-                            saveDailyEnergies = new List<SaveDailyEnergy>();
-                            saveDailyEnergies.Add(new SaveDailyEnergy()
-                            {
-                                dayDate = Convert.ToDateTime(DateTime.Now.ToString()),
-                                DailyEnergy = NanoreceivedMessage.energy,
-                                Elec_Mode = lastElecState,
-                            });
-                        }
-                        else
-                        {
-                            SaveDailyEnergy energylogs = saveDailyEnergies.Find(findenergy => findenergy.dayDate.ToString("dd") == DateTime.Now.ToString("dd") && findenergy.Elec_Mode == lastElecState);
-                            if (energylogs != null)
-                            {
-                                energylogs.DailyEnergy += NanoreceivedMessage.energy;
-                            }
-                            else
-                            {
-                                saveDailyEnergies.Add(new SaveDailyEnergy()
-                                {
-                                    dayDate = Convert.ToDateTime(DateTime.Now.ToString()),
-                                    DailyEnergy = NanoreceivedMessage.energy,
-                                    Elec_Mode = lastElecState,
-                                });
-                            }
-                        }
-                        Save_DailyEnergy();
-                        nanoArduinoCommunication.sendMessage("reset energy");
-                    }
+                    save_current_energy();
                     if (lastElecState == ElecStates.Dawle)
                     {
                         SoundPlayer sndplayr = new
@@ -2291,6 +2249,70 @@ namespace Home
             lastElecState = currentElecState;
         }
 
+        private void save_current_energy()
+        {
+            if (EnergySaved == true)
+            {
+                EnergySaved = false;
+                if (saveEnergies == null)
+                {
+                    saveEnergies = new List<SaveEnergy>();
+                    saveEnergies.Add(new SaveEnergy()
+                    {
+                        monthdate = Convert.ToDateTime(DateTime.Now.ToString()),
+                        EnergyCount = NanoreceivedMessage.energy,
+                        Elec_Mode = lastElecState,
+                    });
+                }
+                else
+                {
+                    SaveEnergy energylogs = saveEnergies.Find(findenergy => findenergy.monthdate.ToString("MM") == DateTime.Now.ToString("MM") && findenergy.Elec_Mode == lastElecState);
+                    if (energylogs != null)
+                    {
+                        energylogs.EnergyCount += NanoreceivedMessage.energy;
+                    }
+                    else
+                    {
+                        saveEnergies.Add(new SaveEnergy()
+                        {
+                            monthdate = Convert.ToDateTime(DateTime.Now.ToString()),
+                            EnergyCount = NanoreceivedMessage.energy,
+                            Elec_Mode = lastElecState,
+                        });
+                    }
+                }
+                Save_Energy();
+                if (saveDailyEnergies == null)
+                {
+                    saveDailyEnergies = new List<SaveDailyEnergy>();
+                    saveDailyEnergies.Add(new SaveDailyEnergy()
+                    {
+                        dayDate = Convert.ToDateTime(DateTime.Now.ToString()),
+                        DailyEnergy = NanoreceivedMessage.energy,
+                        Elec_Mode = lastElecState,
+                    });
+                }
+                else
+                {
+                    SaveDailyEnergy energylogs = saveDailyEnergies.Find(findenergy => findenergy.dayDate.ToString("dd") == DateTime.Now.ToString("dd") && findenergy.Elec_Mode == lastElecState);
+                    if (energylogs != null)
+                    {
+                        energylogs.DailyEnergy += NanoreceivedMessage.energy;
+                    }
+                    else
+                    {
+                        saveDailyEnergies.Add(new SaveDailyEnergy()
+                        {
+                            dayDate = Convert.ToDateTime(DateTime.Now.ToString()),
+                            DailyEnergy = NanoreceivedMessage.energy,
+                            Elec_Mode = lastElecState,
+                        });
+                    }
+                }
+                Save_DailyEnergy();
+                nanoArduinoCommunication.sendMessage("reset energy");
+            }
+        }
         private void DawleStats()
         {
 
@@ -2324,6 +2346,7 @@ namespace Home
             });
 
         }
+
         private void MoteurStats()
         {
             devices.ForEach(device =>
@@ -3266,6 +3289,7 @@ namespace Home
             if (IsHandleCreated)
             {
                 TickDeviceAmper();
+
             }
             Thread.Sleep(60000);
         }
@@ -3282,6 +3306,11 @@ namespace Home
                 //    stopspecificBackgroundworker_Alarm = true;
                 //}
             });
+          //  update_app();
+            //if (AppVersion.version != new_version)
+            //{
+              //  updateicon.Visible = true;
+           // }
             Thread.Sleep(1000);
         }
         private bool processDeviceAmper = false;
@@ -3714,8 +3743,9 @@ namespace Home
             //form.ShowDialog();
             //Form1 f = new Form1(devices);
             //f.ShowDialog();
-            inverterCommunication.serialPort.Close();
-            inverterCommunication.gotresponse = true;
+            // inverterCommunication.serialPort.Close();
+            //inverterCommunication.gotresponse = true;
+            update_app();
         }
         private void labelclick(List<Device> devices)
         {
@@ -3764,7 +3794,7 @@ namespace Home
             //DriveDownloadFile("https://drive.google.com/drive/folders/1g84tTI5293Q8VqdkDgVbKxKurEG5mq49?usp=sharing");
             //InverterSettings newform = new InverterSettings(this, saveInvInfo);
             //newform.ShowDialog();
-            form = new Productinfo();
+            form = new Productinfo(AppVersion.version);
             form.MouseMove += Form_MouseMove;
             form.ShowDialog();
             //Login log = new Login(logged);
@@ -3785,7 +3815,31 @@ namespace Home
         //    IntPtr hWndtwo = processtwo.MainWindowHandle;
         //    SetForegroundWindow(hWndtwo);
         //}
+        private string new_version;
 
+        public async void update_app()
+        {
+            try
+            {
+                HttpResponseMessage response = await client.GetAsync("https://drive.google.com/u/0/uc?id=1Gdycm_1hbgIfOuJgExMJMO9pNsRAIyw2&export=download");
+                AppVersion getversion = JsonConvert.DeserializeObject<AppVersion>(await response.Content.ReadAsStringAsync());
+                new_version = getversion.version;
+            }
+            catch (Exception e)
+            {
+                if (warnings == null)
+                {
+                    warnings = new List<warnings>();
+
+                }
+                warnings.Add(new warnings()
+                {
+                    datetime = DateTime.Now,
+                    Warningnumb = warnings.Count,
+                    WarningMessage = e.Message,
+                });
+            }
+        }
         public async void weather()
         {
             try
@@ -3996,6 +4050,43 @@ namespace Home
         {
             form = new InverterSettings(this, saveInvInfo, text_To_Speech);
             form.ShowDialog();
+        }
+        public int confirm_update = 0;
+        private void Updateicon_Click(object sender, EventArgs e)
+        {
+            Request_Update newform = new Request_Update(this);
+            newform.ShowDialog();
+            if (confirm_update == 1)
+            {
+                form = new Exitlogin(logged);
+                form.MouseMove += Form_MouseMove;
+                form.ShowDialog();
+                if (logged.isExited == true)
+                {
+                    AppVersion.version = new_version;
+                    string strResulatJson = JsonConvert.SerializeObject(AppVersion);
+                    File.WriteAllText(Load_Save_Path + "version.json", strResulatJson);
+                    if (processCheck)
+                        process.Kill();
+                    backgroundWorkerAmper.Dispose();
+                    backgroundWorkerDailyalarm.Dispose();
+                    backgroundWorkerListAlarms.Dispose();
+                    backgroundWorkers.Dispose();
+                    updatetime.Dispose();
+                    updateHourly.Dispose();
+                    backgroundWorker.Dispose();
+                    updateweathercheck.Dispose();
+                    devices.ForEach(dev =>
+                    {
+                        if (dev.DisableStartup == true)
+                        {
+                            dev.DisableStartup = false;
+                        }
+                    });
+                    Process.Start("D:\\shared\\update_automation\\update.exe");
+                    Environment.Exit(1);
+                }
+            }
         }
 
         private void Label13_Click(object sender, EventArgs e)

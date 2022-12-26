@@ -408,5 +408,20 @@ namespace Home
         {
             this.Close();
         }
+        private bool passoneclicked = false;
+        private bool passtwoclicked = false;
+        private void Passone_Click(object sender, EventArgs e)
+        {
+            passoneclicked = true;
+        }
+
+        private void Passtwo_Click(object sender, EventArgs e)
+        {
+            if(passoneclicked == true)
+            {
+               // Process.Start("C:\\Users\\automation\\Documents\\shared\\mosquitto\\update.exe");
+                //this.Close();
+            }
+        }
     }
 }

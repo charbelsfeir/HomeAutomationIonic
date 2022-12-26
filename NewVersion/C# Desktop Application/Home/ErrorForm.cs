@@ -89,7 +89,7 @@ namespace Home
                 }
                 if (mainform.JsonError == false)
                 {
-                    if (mainform.arduinoCommunication.isConnected() && mainform.TransferErrormsg == null)
+                    if (mainform.arduinoCommunication.isConnected() && (mainform.TransferErrormsg == "" || mainform.TransferErrormsg == null))
                     {
                         //weather(mainform);
                         mainform.LoadFrormRunning = false;

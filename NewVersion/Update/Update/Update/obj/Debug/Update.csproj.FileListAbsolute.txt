@@ -1,0 +1,10 @@
+C:\Users\rsele\Documents\New folder\HomeAutomationServer\NewVersion\Update\Update\Update\bin\Debug\Update.exe.config
+C:\Users\rsele\Documents\New folder\HomeAutomationServer\NewVersion\Update\Update\Update\bin\Debug\Update.exe
+C:\Users\rsele\Documents\New folder\HomeAutomationServer\NewVersion\Update\Update\Update\bin\Debug\Update.pdb
+C:\Users\rsele\Documents\New folder\HomeAutomationServer\NewVersion\Update\Update\Update\obj\Debug\Update.Form1.resources
+C:\Users\rsele\Documents\New folder\HomeAutomationServer\NewVersion\Update\Update\Update\obj\Debug\Update.Properties.Resources.resources
+C:\Users\rsele\Documents\New folder\HomeAutomationServer\NewVersion\Update\Update\Update\obj\Debug\Update.csproj.GenerateResource.cache
+C:\Users\rsele\Documents\New folder\HomeAutomationServer\NewVersion\Update\Update\Update\obj\Debug\Update.csproj.CoreCompileInputs.cache
+C:\Users\rsele\Documents\New folder\HomeAutomationServer\NewVersion\Update\Update\Update\obj\Debug\Update.exe
+C:\Users\rsele\Documents\New folder\HomeAutomationServer\NewVersion\Update\Update\Update\obj\Debug\Update.pdb
+C:\Users\rsele\Documents\New folder\HomeAutomationServer\NewVersion\Update\Update\Update\obj\Debug\Update.csprojAssemblyReference.cache

@@ -270,7 +270,8 @@ namespace Home
                         backgroundWorker1.WorkerReportsProgress = true;
                         backgroundWorker1.RunWorkerAsync();
                         tabcontrol1.SelectedTab = logspage;
-                        
+                        dataGridView2.Rows.Clear();
+                        dataGridView2.Refresh();
                         Device dev = devices.Find(device => device.deviceid == combotwo);
                         rows.ForEach(row =>
                         {
@@ -380,8 +381,7 @@ namespace Home
                                     }
                                 }
                             }
-                            dataGridView2.Rows.Clear();
-                            dataGridView2.Refresh();
+                            
                             //bool ElecstateLogs = false;
                             //comboboxstring = "";
                             //getRowValue = "";
