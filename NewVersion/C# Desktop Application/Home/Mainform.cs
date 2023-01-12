@@ -197,6 +197,7 @@ namespace Home
             login(logged);
             labelclick(devices);
             cameraclick(process);
+            load_version();
             //processCheck = false;
             button2.Visible = false;
 
@@ -420,6 +421,7 @@ namespace Home
             }
         }
         public int MessageNum = 0;
+        private string Inverter_Power = "";
         public void ProcessInverterMessage(string message)
         {
             if (message.StartsWith("(") && MessageNum == 0 && DisableMainInvMessage == false && !message.Contains("ACK"))
@@ -499,7 +501,7 @@ namespace Home
                     else
                     {
                         txtPVpower.Text = SplitMessage[19].TrimStart('0');
-
+                        Inverter_Power = txtPVpower.Text;
                     }
                     double loadpower = Convert.ToDouble(txtLoadPower.Text);
                     double ACvoltage = Convert.ToDouble(txtVoltage.Text);
@@ -766,7 +768,7 @@ namespace Home
         //private List<string> ard_message = new List<string>();
         private void save_TXT(string message)
         {
-            using (StreamWriter sw = File.AppendText(Load_Save_Path + "arduinoLog.txt"))
+            using (StreamWriter sw = File.AppendText(Load_Save_Path + "SeperateLogs.txt"))
             {
                 sw.WriteLine(message + " " + DateTime.Now.ToString());
             }
@@ -973,8 +975,18 @@ namespace Home
 
         private void load_version()
         {
-            string jsonStr = File.ReadAllText(Load_Save_Path + "version.json");
-            this.AppVersion = JsonConvert.DeserializeObject<AppVersion>(jsonStr);
+            if (File.Exists(Load_Save_Path + "version.json"))
+            {
+                try
+                {
+                    string jsonStr = File.ReadAllText(Load_Save_Path + "version.json");
+                    this.AppVersion = JsonConvert.DeserializeObject<AppVersion>(jsonStr);
+                }
+                catch (Exception ex)
+                {
+
+                }
+            }
             //AppVersion.version = AppVersion.version;
         }
         private void Load_Devices()
@@ -995,6 +1007,7 @@ namespace Home
                 catch (Exception ex)
                 {
                     arduinoCommunication.transfererrormessage = "Error #012 AreaInfo file couldn't be loaded";
+                    save_TXT("Error #012 AreaInfo file couldn't be loaded");
                     JsonError = true;
                     //FileInfo fi = new FileInfo("D:\\shared\\C# Desktop Application\\AreaInfo.json");
                     FileInfo fi = new FileInfo("D:\\shared\\mosquitto\\AreaInfo.json");
@@ -1031,6 +1044,7 @@ namespace Home
                     catch (Exception ex)
                     {
                         arduinoCommunication.transfererrormessage = "Error #007 Logs file couldn't be loaded";
+                        save_TXT("Error #007 Logs file couldn't be loaded");
                         JsonError = true;
                         FileInfo fi = new FileInfo("D:\\shared\\mosquitto\\LogsRows.json");
                         fi.CopyTo("D:\\shared\\C# Desktop Application\\LogsRows.json", true);
@@ -1467,7 +1481,7 @@ namespace Home
         {
             otherTimerisUp = true;
             isOtherTimerOn = false;
-            overloadEDLReached = false;
+            //  overloadEDLReached = false;
             timerHideLabels.Stop();
         }
 
@@ -1787,6 +1801,7 @@ namespace Home
              }
          }*/
         private bool overloadEDLReached = false;
+        private bool timer_edl_ended = false;
         private void ProcessEdlState()
         {
             if (NanoreceivedMessage.current > config.EdlCurrentLimit)
@@ -1819,11 +1834,11 @@ namespace Home
                         }
                     }
                 }
-                if (overloadEDLReached == true)
+                if (overloadEDLReached == true && timer_edl_ended == false)
                 {
-
+                    timer_edl_ended = true;
                     timerHideLabels.Interval = 2000; // 3 seconds.
-                    timerHideLabels.Tick += TimerTurnoff_Tick;
+                    timerHideLabels.Tick += timer_ended;
                     timerHideLabels.Start();
                     if (rows == null)
                     {
@@ -1858,6 +1873,12 @@ namespace Home
                 }
 
             }
+        }
+        private void timer_ended(object sender, EventArgs e)
+        {
+            overloadEDLReached = false;
+            timer_edl_ended = false;
+            timerHideLabels.Stop();
         }
         private void ProcessMotorState()
         {
@@ -2313,6 +2334,17 @@ namespace Home
                 nanoArduinoCommunication.sendMessage("reset energy");
             }
         }
+        private bool timer_ref_ended = false;
+        private void TimerTurnoff_Tick_two(object sender, EventArgs e)
+        {
+            devices[8].area.areaLabel.Text = devices[8].name;
+            devices[8].area.areaLabel.Enabled = true;
+            devices[8].area.labelCurrentValue.Visible = true;
+            devices[8].status = devices[8].dawleStartup;
+            labelColor(devices[8]);
+            timer_ref_ended = false;
+            timerHideLabels.Stop();
+        }
         private void DawleStats()
         {
 
@@ -2320,13 +2352,24 @@ namespace Home
             {
                 if (device.dawleEnable == true)
                 {
-                    device.area.areaLabel.Text = device.name;
-                    device.area.areaLabel.Enabled = true;
-                    device.area.labelCurrentValue.Visible = true;
-                    device.status = device.dawleStartup;
-                    labelColor(device);
-                    if (device.topic != null)
-                        device.toggleWirelessDevice(mqttCommunication);
+                    if (!timer_ref_ended && device.deviceid == 8)
+                    {
+                        timer_ref_ended = true;
+                        timerHideLabels.Interval = 30000; // 3 seconds.
+                        timerHideLabels.Tick += TimerTurnoff_Tick_two;
+                        timerHideLabels.Start();
+                    }
+                    else
+                    {
+                        device.area.areaLabel.Text = device.name;
+                        device.area.areaLabel.Enabled = true;
+                        device.area.labelCurrentValue.Visible = true;
+                        device.status = device.dawleStartup;
+                        labelColor(device);
+                        if (device.topic != null)
+                            device.toggleWirelessDevice(mqttCommunication);
+                    }
+
                 }
                 else
                 {
@@ -2808,6 +2851,7 @@ namespace Home
                     DINFO_Name = "Total Amper",
                     deviceAmper = InverterTotalCurrent,
                 });
+
             }
             devices.ForEach(dev =>
             {
@@ -2829,6 +2873,19 @@ namespace Home
                 DINFO_Name = "Total Amper",
                 deviceAmper = InverterTotalCurrent,
             });
+            try
+            {
+                deviceampers.Add(new deviceamper()
+                {
+                    deviceDateTime = DateTime.Now,
+                    DINFO_Name = "Inverter Power",
+                    deviceAmper = (float)Convert.ToDouble(Inverter_Power),
+                });
+            }
+            catch (Exception ex)
+            {
+                save_TXT(ex.Message);
+            }
             Save_Checkups();
         }
         private void updateCountdownListAlarm(Device device)
@@ -2979,7 +3036,6 @@ namespace Home
         public void Tickalarm(Device device)
         {
             this.Invoke(delgateCountdownalarm, new Object[] { device });
-
         }
         private void UpdateCountdownalarm(Device device)
         {
@@ -3236,6 +3292,7 @@ namespace Home
                 //        inverterCommunication.SendMessage("MUCHGC030");
                 //    }
                 //}
+                // update_app();
             }
             Thread.Sleep(2000);
         }
@@ -3306,11 +3363,8 @@ namespace Home
                 //    stopspecificBackgroundworker_Alarm = true;
                 //}
             });
-          //  update_app();
-            //if (AppVersion.version != new_version)
-            //{
-              //  updateicon.Visible = true;
-           // }
+            //  update_app();
+
             Thread.Sleep(1000);
         }
         private bool processDeviceAmper = false;
@@ -3328,6 +3382,7 @@ namespace Home
                         NextStep = false;
                         CalculateEachStep = 0;
                         calculatehourly = 0;
+                        //Inverter Power
                         deviceampers.ForEach(deviceamper =>
                          {
                              if (deviceamper.deviceDateTime.ToString("yyyy/MM/dd") == DateTime.Now.ToString("yyyy/MM/dd"))
@@ -3359,6 +3414,18 @@ namespace Home
                                          {
                                          }
                                      }
+                                     else if (deviceamper.DINFO_Name == "Inverter Power")
+                                         if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && deviceamper.DINFO_Name == "Inverter Power" && info == false)
+                                         {
+                                             CalculateEachStep++;
+                                             processDeviceAmper = true;
+                                             calculatehourly += deviceamper.deviceAmper;
+                                             tempID = deviceamper.DINFO_Name;
+                                             newdatetime = deviceamper.deviceDateTime;
+                                             for (z = 0; z <= CalculateEachStep; z++)
+                                             {
+                                             }
+                                         }
                                  }
                              }
                          });
@@ -3487,6 +3554,7 @@ namespace Home
                     else if (receivedMessage.HeaterTemp < config.HeaterTempLimit)
                         isHeaterTempReachedLimit = false;
                 }
+
                 Thread.Sleep(450);
             }
         }
@@ -3745,7 +3813,8 @@ namespace Home
             //f.ShowDialog();
             // inverterCommunication.serialPort.Close();
             //inverterCommunication.gotresponse = true;
-            update_app();
+            
+
         }
         private void labelclick(List<Device> devices)
         {
@@ -3821,9 +3890,16 @@ namespace Home
         {
             try
             {
-                HttpResponseMessage response = await client.GetAsync("https://drive.google.com/u/0/uc?id=1Gdycm_1hbgIfOuJgExMJMO9pNsRAIyw2&export=download");
+                ////  https://drive.google.com/u/0/uc?id=1cv_mRf5erWLdRyrLNEfGYi4Ie5ptn5tj&export=download
+
+                HttpResponseMessage response = await client.GetAsync("https://drive.google.com/u/0/uc?id=1cv_mRf5erWLdRyrLNEfGYi4Ie5ptn5tj&export=download");
                 AppVersion getversion = JsonConvert.DeserializeObject<AppVersion>(await response.Content.ReadAsStringAsync());
                 new_version = getversion.version;
+
+                if (AppVersion.version != getversion.version)
+                {
+                    updateicon.Visible = true;
+                }
             }
             catch (Exception e)
             {

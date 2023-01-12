@@ -80,6 +80,7 @@ namespace Home
             }
             comboBox1.Items.AddRange(ItemObject);
             comboBox1.Items.Add("Total Amper");
+            comboBox1.Items.Add("Inverter Power");
             var objChart = chart1.ChartAreas[0];
             objChart.AxisX.IntervalType = System.Windows.Forms.DataVisualization.Charting.DateTimeIntervalType.Number;
             objChart.AxisY.IntervalType = System.Windows.Forms.DataVisualization.Charting.DateTimeIntervalType.Number;

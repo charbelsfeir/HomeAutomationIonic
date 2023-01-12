@@ -64,6 +64,7 @@
             this.label4 = new System.Windows.Forms.Label();
             this.passone = new System.Windows.Forms.Label();
             this.passtwo = new System.Windows.Forms.Label();
+            this.checkforupdate = new System.Windows.Forms.Button();
             this.groupBox3.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
@@ -398,7 +399,7 @@
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Times New Roman", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.ForeColor = System.Drawing.Color.OrangeRed;
-            this.label12.Location = new System.Drawing.Point(67, 240);
+            this.label12.Location = new System.Drawing.Point(45, 286);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(142, 45);
             this.label12.TabIndex = 91;
@@ -501,12 +502,25 @@
             this.passtwo.TabIndex = 96;
             this.passtwo.Click += new System.EventHandler(this.Passtwo_Click);
             // 
+            // checkforupdate
+            // 
+            this.checkforupdate.AutoSize = true;
+            this.checkforupdate.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkforupdate.Location = new System.Drawing.Point(77, 245);
+            this.checkforupdate.Name = "checkforupdate";
+            this.checkforupdate.Size = new System.Drawing.Size(118, 26);
+            this.checkforupdate.TabIndex = 97;
+            this.checkforupdate.Text = "Check for Update";
+            this.checkforupdate.UseVisualStyleBackColor = true;
+            this.checkforupdate.Click += new System.EventHandler(this.Checkforupdate_Click);
+            // 
             // Settings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(520, 340);
             this.ControlBox = false;
+            this.Controls.Add(this.checkforupdate);
             this.Controls.Add(this.passtwo);
             this.Controls.Add(this.passone);
             this.Controls.Add(this.label4);
@@ -577,5 +591,6 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label passone;
         private System.Windows.Forms.Label passtwo;
+        private System.Windows.Forms.Button checkforupdate;
     }
 }

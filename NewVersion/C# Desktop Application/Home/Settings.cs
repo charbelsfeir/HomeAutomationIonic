@@ -18,11 +18,13 @@ namespace Home
     public partial class Settings : Form
     {
         private Config config;
+        private Mainform mainform;
 
         public Settings(List<Device> devices, LoginClass logged, Config config, Mainform mainform)
         {
             InitializeComponent();
             this.config = config;
+            this.mainform = mainform;
             label4.MouseEnter += Label4_MouseEnter;
             label4.MouseLeave += Label4_MouseLeave;
             //label6.Text = DateTime.Now.ToString();
@@ -106,7 +108,7 @@ namespace Home
         }
         private void Settings_Load(object sender, EventArgs e)
         {
-
+           
         }
        
         System.Windows.Forms.Timer timerHideLabel = new System.Windows.Forms.Timer();
@@ -422,6 +424,11 @@ namespace Home
                // Process.Start("C:\\Users\\automation\\Documents\\shared\\mosquitto\\update.exe");
                 //this.Close();
             }
+        }
+
+        private void Checkforupdate_Click(object sender, EventArgs e)
+        {
+            mainform.update_app();
         }
     }
 }
