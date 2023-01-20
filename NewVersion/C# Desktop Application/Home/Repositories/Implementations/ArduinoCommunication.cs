@@ -57,7 +57,7 @@ namespace Home.Repositories.Implementations
                     Debug.WriteLine("Error when receiving a message " + ex.Message);
                     transfererrormessage = "Error #004, " + ex.Message;
                 }
-               
+
 
             }
         }
@@ -175,14 +175,23 @@ namespace Home.Repositories.Implementations
             if ((DateTime.Now - timeLastMessageReceived).Seconds > 5)
             {
 
-                
+
                 //transfererrormessage = null;
                 synthesizer.Dispose();
                 if ((DateTime.Now - timeLastMessageReceived).Seconds > 20)
                 {
-                    synthesizer.SelectVoiceByHints(VoiceGender.Male, VoiceAge.Adult);
-                    synthesizer.SpeakAsync("Arduino disconnected");
                     transfererrormessage = "Arduino disconnected";
+                    try
+                    {
+                        synthesizer.SelectVoiceByHints(VoiceGender.Male, VoiceAge.Adult);
+                        synthesizer.SpeakAsync("Arduino disconnected");
+
+                    }
+                    catch (Exception ex)
+                    {
+
+                    }
+
                 }
                 serialPort.Close();
                 openConnection();

@@ -626,7 +626,7 @@ namespace Home
                     chart1.Series[Convert.ToString(newdatetime)].IsValueShownAsLabel = true;
                     chart1.Series[Convert.ToString(newdatetime)].LabelFormat = "{0.00}";
                     chart1.Series[Convert.ToString(newdatetime)].LabelAngle = -90;
-                    chart1.Series[Convert.ToString(newdatetime)].LabelBackColor = Color.PaleGreen;
+                    chart1.Series[Convert.ToString(newdatetime)].LabelBackColor = Color.Orange;
                     chart1.Series[Convert.ToString(newdatetime)].ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StepLine;
                 }
             }
@@ -655,7 +655,7 @@ namespace Home
                     chart1.Series[Convert.ToString(newdatetime)].BorderWidth = 3;
                     chart1.Series[Convert.ToString(newdatetime)].IsValueShownAsLabel = true;
                     chart1.Series[Convert.ToString(newdatetime)].LabelFormat = "{0.00}";
-                    chart1.Series[Convert.ToString(newdatetime)].LabelBackColor = Color.PaleGreen;
+                    chart1.Series[Convert.ToString(newdatetime)].LabelBackColor = Color.Orange;
                     chart1.Series[Convert.ToString(newdatetime)].ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StepLine;
                 }
 
@@ -686,7 +686,7 @@ namespace Home
                     chart1.Series.Add(Convert.ToString(newdatetime));
                     chart1.Series[Convert.ToString(newdatetime)].Color = Color.Red;
                     chart1.Series[Convert.ToString(newdatetime)].IsValueShownAsLabel = true;
-                    chart1.Series[Convert.ToString(newdatetime)].LabelBackColor = Color.PaleGreen;
+                    chart1.Series[Convert.ToString(newdatetime)].LabelBackColor = Color.Orange;
                     chart1.Series[Convert.ToString(newdatetime)].BorderWidth = 3;
                     chart1.Series[Convert.ToString(newdatetime)].ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StepLine;
                     chart1.Series[Convert.ToString(newdatetime)].LabelFormat = "{0.00}";

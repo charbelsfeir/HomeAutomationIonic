@@ -151,9 +151,9 @@ namespace Home
             mainform.Showlabel.Tick += mainform.Showlabel_Ticks;
             mainform.Showlabel.Start();
             //mousePosition = e.Location;
-           /* Showlabel.Interval = 60010; // 3 seconds.
-            Showlabel.Tick += Showlabel_Ticks;
-            Showlabel.Start();*/
+            /* Showlabel.Interval = 60010; // 3 seconds.
+             Showlabel.Tick += Showlabel_Ticks;
+             Showlabel.Start();*/
         }
 
         private void Editdevice_Load(object sender, EventArgs e)
@@ -164,7 +164,7 @@ namespace Home
         private void savedetails(List<Device> devices, Device device, Mainform mainform)
         {
             saveall.Click += new EventHandler((sender, e) => Savedevice_Click(sender, e, devices, device, mainform));
-            exitLabel.Click += new EventHandler((sender, e) => Label10_Click(sender, e,devices,mainform));
+            exitLabel.Click += new EventHandler((sender, e) => Label10_Click(sender, e, devices, mainform));
         }
         private void Savedevice_Click(object sender, EventArgs e, List<Device> devices, Device device, Mainform mainform)
         {
@@ -173,9 +173,9 @@ namespace Home
             //Device dev = devices.Find(device => device.deviceid == comboBox1.SelectedIndex);
             enableExitLabel = true;
             savedevices(device, devices, mainform);
-            
+
         }
-        private void savedevices(Device device,List<Device> devices,Mainform mainform)
+        private void savedevices(Device device, List<Device> devices, Mainform mainform)
         {
             this.device = device;
             device.name = devname.Text;
@@ -185,6 +185,16 @@ namespace Home
             device.area.xMin = Convert.ToInt32(devxMin.Text);
             device.area.yMax = Convert.ToInt32(devyMax.Text);
             device.area.yMin = Convert.ToInt32(devyMin.Text);
+            if (device.bitmap_image != null)
+            {
+                Bitmap myBitmap = new Bitmap(device.bitmap_image);
+                Image.GetThumbnailImageAbort myCallback =
+                            new Image.GetThumbnailImageAbort(ThumbnailCallback);
+                Image myThumbnail = myBitmap.GetThumbnailImage((device.area.xMax - device.area.xMin) - 10, (device.area.yMax - device.area.yMin) - 10,
+                        myCallback, IntPtr.Zero);
+                device.area.areaLabel.Image = myThumbnail;
+
+            }
             label64.Visible = true;
             label64.Text = "Saved";
             timerHideLabel.Interval = 2000; // Five seconds.
@@ -358,7 +368,7 @@ namespace Home
             saveall.BackColor = Color.White;
         }
 
-        private void Label10_Click(object sender, EventArgs e,List<Device>devices,Mainform mainform)
+        private void Label10_Click(object sender, EventArgs e, List<Device> devices, Mainform mainform)
         {
             if (enableExitLabel == true)
             {
@@ -369,7 +379,7 @@ namespace Home
                 //this.BackColor = Color.Gray;
                 ConfirmSave form = new ConfirmSave(this);
                 form.ShowDialog();
-                if(ConfirmChanges == 0)
+                if (ConfirmChanges == 0)
                 {
                     this.Close();
                 }
@@ -421,6 +431,58 @@ namespace Home
             saveall.BackColor = Color.White;
             //exitLabel.Enabled = false;
             enableExitLabel = false;
+
+
+        }
+        public bool ThumbnailCallback()
+        {
+            return false;
+        }
+        private void Imagebtn_Click(object sender, EventArgs e)
+        {
+            this.openFileDialog1.Filter =
+"Images (*.BMP;*.JPG;*.GIF,*.PNG,*.TIFF)|*.BMP;*.JPG;*.GIF;*.PNG;*.TIFF|" +
+"All files (*.*)|*.*";
+
+            this.openFileDialog1.Multiselect = false;
+            this.openFileDialog1.Title = "Select Photos";
+
+            DialogResult dr = this.openFileDialog1.ShowDialog();
+            if (dr == System.Windows.Forms.DialogResult.OK)
+            {
+                // foreach (String file in openFileDialog1.FileNames)
+                //{
+                string file = openFileDialog1.FileName;
+                try
+                {
+                    PictureBox imageControl = new PictureBox();
+                    imageControl.Height = 400;
+                    imageControl.Width = 400;
+
+                    Image.GetThumbnailImageAbort myCallback =
+                            new Image.GetThumbnailImageAbort(ThumbnailCallback);
+                    Bitmap myBitmap = new Bitmap(file);
+                    Image myThumbnail = myBitmap.GetThumbnailImage((device.area.xMax - device.area.xMin) - 10, (device.area.yMax - device.area.yMin) - 10,
+                        myCallback, IntPtr.Zero);
+                    imageControl.Image = myThumbnail;
+                    device.bitmap_image = file;
+                    device.area.areaLabel.Image = myThumbnail;
+                    // label1.Image = myThumbnail;
+                    //   PhotoGallary.Controls.Add(imageControl);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error: " + ex.Message);
+                }
+                //  }
+            }
+            saveall.Enabled = true;
+            saveall.BackColor = Color.White;
+            enableExitLabel = false;
+        }
+
+        private void Devname_TextChanged_1(object sender, EventArgs e)
+        {
 
         }
     }

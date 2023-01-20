@@ -71,6 +71,8 @@ namespace Home
         public bool DisableStartup { get; set; }
         [JsonIgnore]
         public bool stopAlarm { get; set; }
+        public string bitmap_image { get; set; }
+
         public void initDevice(List<Device> devices, List<Logsrow> rows, Mainform mainform)
         {
             btnOnOff.Click += BtnOnOff_Click;

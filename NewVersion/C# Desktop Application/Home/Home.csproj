@@ -204,6 +204,12 @@
     </Compile>
     <Compile Include="Inverter\SaveInvInfo.cs" />
     <Compile Include="Models\InverterReceivedMessage.cs" />
+    <Compile Include="OpenFile_form.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenFile_form.Designer.cs">
+      <DependentUpon>OpenFile_form.cs</DependentUpon>
+    </Compile>
     <Compile Include="Repositories\Implementations\InverterCommunication.cs" />
     <Compile Include="Text_to_Speech.cs" />
     <Compile Include="Update\AppVersion.cs" />
@@ -411,6 +417,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="LoadApplication.resx">
       <DependentUpon>LoadApplication.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OpenFile_form.resx">
+      <DependentUpon>OpenFile_form.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Productinfo.resx">
       <DependentUpon>Productinfo.cs</DependentUpon>

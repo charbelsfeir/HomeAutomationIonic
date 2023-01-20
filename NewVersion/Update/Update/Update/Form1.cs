@@ -20,7 +20,8 @@ namespace Update
         public Form1()
         {
             InitializeComponent();
-            download_update();
+            label2.Image = new Bitmap("C:\\Users\\rsele\\Pictures\\sign.png");
+            //download_update();
         }
         public System.Windows.Forms.Timer Showlabel = new System.Windows.Forms.Timer();
 
@@ -35,7 +36,7 @@ namespace Update
                     if (entered_timer == false)
                     {
                         entered_timer = true;
-                        Showlabel.Interval = 2000; // 3 seconds.
+                        Showlabel.Interval = 3000; // 3 seconds.
                         Showlabel.Tick += Showlabel_Ticks_one;
                         Showlabel.Start();
                     }
@@ -47,7 +48,7 @@ namespace Update
                     if (entered_timer == false)
                     {
                         entered_timer = true;
-                        Showlabel.Interval = 2000; // 3 seconds.
+                        Showlabel.Interval = 3000; // 3 seconds.
                         Showlabel.Tick += Showlabel_Ticks_two;
                         Showlabel.Start();
                     }
@@ -93,7 +94,7 @@ namespace Update
             entered_timer = false;
             FileInfo fi = new FileInfo(@"Home.exe");
             fi.CopyTo("D:\\shared\\C# Desktop Application\\Home.exe", true);
-             //fi.CopyTo("C:\\Users\\rsele\\Documents\\New folder 4\\Home.exe", true);
+            // fi.CopyTo("C:\\Users\\rsele\\Documents\\New folder 4\\Home.exe", true);
             this.fileDownloader.Dispose();
 
             next_download++;
@@ -106,7 +107,7 @@ namespace Update
             Showlabel.Stop();
             FileInfo fitwo = new FileInfo(@"Home.pdb");
             fitwo.CopyTo("D:\\shared\\C# Desktop Application\\Home.pdb", true);
-           // fitwo.CopyTo("C:\\Users\\rsele\\Documents\\New folder 4\\Home.pdb", true);
+           //fitwo.CopyTo("C:\\Users\\rsele\\Documents\\New folder 4\\Home.pdb", true);
             this.fileDownloader.Dispose();
             Process.Start("D:\\shared\\C# Desktop Application\\Home.exe");
             this.Close();

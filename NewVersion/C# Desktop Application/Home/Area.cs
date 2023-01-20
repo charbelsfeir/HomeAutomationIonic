@@ -31,6 +31,7 @@ namespace Home
         public List<Point> points = new List<Point>();
         [JsonIgnore]
         public bool labelClicked { get; set; }
+      //  public Image image { get;set; }
 
         public Area()
 

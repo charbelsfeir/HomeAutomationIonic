@@ -116,7 +116,7 @@ namespace Home
         private bool info = false;
         // ------------------------------------------- GRAPH --------------------------------------------------- //
         private string Load_Save_Path = "D:\\shared\\C# Desktop Application\\"; // main
-        //private string Load_Save_Path = @""; // my pc
+                                                                                // private string Load_Save_Path = @""; // my pc
         public bool stopspecificBackgroundworker_Timer = true;
         public bool stopspecificBackgroundworker_Alarm = true;
         public bool stopspecificBackgroundworker_DailyAlarm = true;
@@ -502,6 +502,7 @@ namespace Home
                     {
                         txtPVpower.Text = SplitMessage[19].TrimStart('0');
                         Inverter_Power = txtPVpower.Text;
+                        max_reached_power(Inverter_Power);
                     }
                     double loadpower = Convert.ToDouble(txtLoadPower.Text);
                     double ACvoltage = Convert.ToDouble(txtVoltage.Text);
@@ -609,6 +610,26 @@ namespace Home
             else
             {
                 Sendmessage = message;
+            }
+        }
+        float current_max_power = 0.0f;
+        DateTime datetime_today = new DateTime();
+        private void max_reached_power(string power)
+        {
+            float new_max_power = (float)Convert.ToDouble(power);
+            if (current_max_power < new_max_power)
+            {
+                current_max_power = new_max_power;
+                max_powerlabel.Text = current_max_power.ToString();
+                using (StreamWriter sw = File.AppendText(Load_Save_Path + "MaxPowerReached.txt"))
+                {
+                    sw.WriteLine(DateTime.Now.ToString() + " " + max_powerlabel.Text);
+                }
+            }
+            if (datetime_today != DateTime.Now)
+            {
+                datetime_today = DateTime.Now;
+                current_max_power = 0.0f;
             }
         }
         public string Sendmessage;
@@ -773,6 +794,7 @@ namespace Home
                 sw.WriteLine(message + " " + DateTime.Now.ToString());
             }
         }
+
         public void ProcessArduinoMessage(string message)
         {
 
@@ -1198,6 +1220,16 @@ namespace Home
             area.areaLabel.Text = device.name + "\nDisabled";
             area.areaCount = areas.Count;
             area.areaLabel.BackColor = System.Drawing.Color.Gray;
+            if (device.bitmap_image != null)
+            {
+                Bitmap myBitmap = new Bitmap(device.bitmap_image);
+                Image.GetThumbnailImageAbort myCallback =
+                            new Image.GetThumbnailImageAbort(ThumbnailCallback);
+                Image myThumbnail = myBitmap.GetThumbnailImage((device.area.xMax - device.area.xMin) - 10, (device.area.yMax - device.area.yMin) -10,
+                        myCallback, IntPtr.Zero);
+                area.areaLabel.Image = myThumbnail;
+
+            }
             ////
             area.labelCurrentValue = new Label();
             area.labelCurrentValue.AutoSize = true;
@@ -1220,7 +1252,10 @@ namespace Home
         public bool editdevices = false;
         public bool editlabelPos = false;
         public int editdeviceID = -1;
-
+        public bool ThumbnailCallback()
+        {
+            return false;
+        }
         private void SaveInverterInfo()
         {
             string strResulatJson = JsonConvert.SerializeObject(saveInvInfo);
@@ -3813,7 +3848,8 @@ namespace Home
             //f.ShowDialog();
             // inverterCommunication.serialPort.Close();
             //inverterCommunication.gotresponse = true;
-            
+            // OpenFile_form f = new OpenFile_form();
+            //f.ShowDialog();
 
         }
         private void labelclick(List<Device> devices)

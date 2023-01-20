@@ -103,6 +103,8 @@
             this.label64 = new System.Windows.Forms.Label();
             this.exitLabel = new System.Windows.Forms.Label();
             this.saveall = new System.Windows.Forms.Button();
+            this.imagebtn = new System.Windows.Forms.Button();
+            this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.groupBox1.SuspendLayout();
             this.groupBox3.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -153,6 +155,7 @@
             this.devname.Name = "devname";
             this.devname.Size = new System.Drawing.Size(100, 20);
             this.devname.TabIndex = 17;
+            this.devname.TextChanged += new System.EventHandler(this.Devname_TextChanged_1);
             // 
             // label5
             // 
@@ -931,6 +934,20 @@
             this.saveall.TabIndex = 95;
             this.saveall.UseVisualStyleBackColor = true;
             // 
+            // imagebtn
+            // 
+            this.imagebtn.Location = new System.Drawing.Point(270, 28);
+            this.imagebtn.Name = "imagebtn";
+            this.imagebtn.Size = new System.Drawing.Size(75, 23);
+            this.imagebtn.TabIndex = 96;
+            this.imagebtn.Text = "Image";
+            this.imagebtn.UseVisualStyleBackColor = true;
+            this.imagebtn.Click += new System.EventHandler(this.Imagebtn_Click);
+            // 
+            // openFileDialog1
+            // 
+            this.openFileDialog1.FileName = "openFileDialog1";
+            // 
             // Editdevice
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -938,6 +955,7 @@
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(800, 456);
             this.ControlBox = false;
+            this.Controls.Add(this.imagebtn);
             this.Controls.Add(this.saveall);
             this.Controls.Add(this.exitLabel);
             this.Controls.Add(this.label64);
@@ -1060,5 +1078,7 @@
         private System.Windows.Forms.Label label64;
         private System.Windows.Forms.Label exitLabel;
         private System.Windows.Forms.Button saveall;
+        private System.Windows.Forms.Button imagebtn;
+        private System.Windows.Forms.OpenFileDialog openFileDialog1;
     }
 }
