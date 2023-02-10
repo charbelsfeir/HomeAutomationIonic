@@ -174,10 +174,6 @@ namespace Home.Repositories.Implementations
             }
             if ((DateTime.Now - timeLastMessageReceived).Seconds > 5)
             {
-
-
-                //transfererrormessage = null;
-                synthesizer.Dispose();
                 if ((DateTime.Now - timeLastMessageReceived).Seconds > 20)
                 {
                     transfererrormessage = "Arduino disconnected";

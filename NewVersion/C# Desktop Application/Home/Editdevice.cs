@@ -64,6 +64,12 @@ namespace Home
             current_Solar_Enable = this.device.solarEnable;
             current_Solar_Startup = this.device.solarStartup;
             ///
+            if (device.bitmap_image != null)
+            {
+                showpictureBox.Checked = true;
+                imagebtn.BackColor = Color.Lime;
+            }
+            ///
             if (this.device.alarm.status == true)
             {
                 label53.Text = this.device.alarm.status ? "On" : "Off";
@@ -185,16 +191,7 @@ namespace Home
             device.area.xMin = Convert.ToInt32(devxMin.Text);
             device.area.yMax = Convert.ToInt32(devyMax.Text);
             device.area.yMin = Convert.ToInt32(devyMin.Text);
-            if (device.bitmap_image != null)
-            {
-                Bitmap myBitmap = new Bitmap(device.bitmap_image);
-                Image.GetThumbnailImageAbort myCallback =
-                            new Image.GetThumbnailImageAbort(ThumbnailCallback);
-                Image myThumbnail = myBitmap.GetThumbnailImage((device.area.xMax - device.area.xMin) - 10, (device.area.yMax - device.area.yMin) - 10,
-                        myCallback, IntPtr.Zero);
-                device.area.areaLabel.Image = myThumbnail;
 
-            }
             label64.Visible = true;
             label64.Text = "Saved";
             timerHideLabel.Interval = 2000; // Five seconds.
@@ -283,6 +280,22 @@ namespace Home
             device.area.areaLabel.Size = new System.Drawing.Size(device.area.xMax - device.area.xMin, device.area.yMax - device.area.yMin);
             device.area.labelCurrentValue.Location = new System.Drawing.Point((device.area.xMax + device.area.xMin) / 2 - 35, (device.area.yMax + device.area.yMin) / 2 + 25);
             device.area.areaLabel.Text = device.name;
+            if (showpictureBox.Checked)
+            {
+                Bitmap myBitmap = new Bitmap(device.bitmap_image);
+                Image.GetThumbnailImageAbort myCallback =
+                            new Image.GetThumbnailImageAbort(ThumbnailCallback);
+                Image myThumbnail = myBitmap.GetThumbnailImage((device.area.xMax - device.area.xMin) - 10, (device.area.yMax - device.area.yMin) - 10,
+                        myCallback, IntPtr.Zero);
+                device.area.areaLabel.Image = myThumbnail;
+                device.area.areaLabel.Text = "";
+            }
+            else
+            {
+                device.bitmap_image = null;
+                device.area.areaLabel.Image = null;
+                device.area.areaLabel.Text = device.name;
+            }
         }
 
         private void clicksall(List<Device> devices)
@@ -445,7 +458,7 @@ namespace Home
 "All files (*.*)|*.*";
 
             this.openFileDialog1.Multiselect = false;
-            this.openFileDialog1.Title = "Select Photos";
+            this.openFileDialog1.Title = "Select Photo";
 
             DialogResult dr = this.openFileDialog1.ShowDialog();
             if (dr == System.Windows.Forms.DialogResult.OK)
@@ -467,6 +480,7 @@ namespace Home
                     imageControl.Image = myThumbnail;
                     device.bitmap_image = file;
                     device.area.areaLabel.Image = myThumbnail;
+                    showpictureBox.Checked = true;
                     // label1.Image = myThumbnail;
                     //   PhotoGallary.Controls.Add(imageControl);
                 }
@@ -474,16 +488,37 @@ namespace Home
                 {
                     MessageBox.Show("Error: " + ex.Message);
                 }
+                saveall.Enabled = true;
+                saveall.BackColor = Color.White;
+                enableExitLabel = false;
                 //  }
             }
-            saveall.Enabled = true;
-            saveall.BackColor = Color.White;
-            enableExitLabel = false;
+
         }
 
         private void Devname_TextChanged_1(object sender, EventArgs e)
         {
 
+        }
+
+        private void ShowpictureBox_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ShowpictureBox_CheckedChanged_1(object sender, EventArgs e)
+        {
+            saveall.Enabled = true;
+            saveall.BackColor = Color.White;
+            enableExitLabel = false;
+            if (showpictureBox.Checked)
+            {
+                imagebtn.BackColor = Color.Lime; 
+            }
+            else
+            {
+                imagebtn.BackColor = Color.Red;
+            }
         }
     }
 }

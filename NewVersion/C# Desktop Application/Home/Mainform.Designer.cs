@@ -138,7 +138,7 @@ namespace Home
             this.label4.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label4.Font = new System.Drawing.Font("Times New Roman", 15F);
             this.label4.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label4.Location = new System.Drawing.Point(16, 122);
+            this.label4.Location = new System.Drawing.Point(16, 70);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(118, 22);
             this.label4.TabIndex = 67;
@@ -150,7 +150,7 @@ namespace Home
             this.label5.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label5.Font = new System.Drawing.Font("Times New Roman", 15F);
             this.label5.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label5.Location = new System.Drawing.Point(15, 70);
+            this.label5.Location = new System.Drawing.Point(15, 180);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(124, 22);
             this.label5.TabIndex = 68;
@@ -162,7 +162,7 @@ namespace Home
             this.label19.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label19.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label19.ForeColor = System.Drawing.Color.Red;
-            this.label19.Location = new System.Drawing.Point(199, 122);
+            this.label19.Location = new System.Drawing.Point(199, 70);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(32, 23);
             this.label19.TabIndex = 82;
@@ -174,7 +174,7 @@ namespace Home
             this.label8.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label8.Font = new System.Drawing.Font("Times New Roman", 15F);
             this.label8.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label8.Location = new System.Drawing.Point(16, 96);
+            this.label8.Location = new System.Drawing.Point(16, 206);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(98, 22);
             this.label8.TabIndex = 70;
@@ -187,7 +187,7 @@ namespace Home
             this.label16.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.label16.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label16.ForeColor = System.Drawing.Color.Red;
-            this.label16.Location = new System.Drawing.Point(202, 96);
+            this.label16.Location = new System.Drawing.Point(202, 206);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(29, 23);
             this.label16.TabIndex = 81;
@@ -199,7 +199,7 @@ namespace Home
             this.label15.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label15.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label15.ForeColor = System.Drawing.Color.Red;
-            this.label15.Location = new System.Drawing.Point(204, 70);
+            this.label15.Location = new System.Drawing.Point(204, 180);
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(24, 23);
             this.label15.TabIndex = 80;
@@ -235,7 +235,7 @@ namespace Home
             this.MDtotalamp.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.MDtotalamp.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.MDtotalamp.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.MDtotalamp.Location = new System.Drawing.Point(144, 70);
+            this.MDtotalamp.Location = new System.Drawing.Point(144, 180);
             this.MDtotalamp.Name = "MDtotalamp";
             this.MDtotalamp.Size = new System.Drawing.Size(17, 23);
             this.MDtotalamp.TabIndex = 74;
@@ -247,7 +247,7 @@ namespace Home
             this.txtPower.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.txtPower.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.txtPower.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.txtPower.Location = new System.Drawing.Point(144, 96);
+            this.txtPower.Location = new System.Drawing.Point(144, 206);
             this.txtPower.Name = "txtPower";
             this.txtPower.Size = new System.Drawing.Size(17, 23);
             this.txtPower.TabIndex = 75;
@@ -259,7 +259,7 @@ namespace Home
             this.heatertemp.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.heatertemp.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.heatertemp.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.heatertemp.Location = new System.Drawing.Point(151, 122);
+            this.heatertemp.Location = new System.Drawing.Point(151, 70);
             this.heatertemp.Name = "heatertemp";
             this.heatertemp.Size = new System.Drawing.Size(17, 23);
             this.heatertemp.TabIndex = 76;
@@ -269,7 +269,7 @@ namespace Home
             // waterlabel
             // 
             this.waterlabel.BackColor = System.Drawing.Color.Blue;
-            this.waterlabel.Location = new System.Drawing.Point(10, 420);
+            this.waterlabel.Location = new System.Drawing.Point(12, 415);
             this.waterlabel.Name = "waterlabel";
             this.waterlabel.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.waterlabel.Size = new System.Drawing.Size(243, 110);
@@ -631,7 +631,7 @@ namespace Home
             this.labelTotalAmper.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.labelTotalAmper.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.labelTotalAmper.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.labelTotalAmper.Location = new System.Drawing.Point(144, 149);
+            this.labelTotalAmper.Location = new System.Drawing.Point(144, 97);
             this.labelTotalAmper.Name = "labelTotalAmper";
             this.labelTotalAmper.Size = new System.Drawing.Size(17, 23);
             this.labelTotalAmper.TabIndex = 129;
@@ -643,7 +643,7 @@ namespace Home
             this.label17.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label17.Font = new System.Drawing.Font("Times New Roman", 15F);
             this.label17.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label17.Location = new System.Drawing.Point(15, 149);
+            this.label17.Location = new System.Drawing.Point(15, 97);
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(129, 22);
             this.label17.TabIndex = 128;
@@ -655,7 +655,7 @@ namespace Home
             this.label20.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label20.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label20.ForeColor = System.Drawing.Color.Red;
-            this.label20.Location = new System.Drawing.Point(203, 149);
+            this.label20.Location = new System.Drawing.Point(203, 97);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(24, 23);
             this.label20.TabIndex = 130;
@@ -704,7 +704,7 @@ namespace Home
             this.label7.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label7.Font = new System.Drawing.Font("Times New Roman", 15F);
             this.label7.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label7.Location = new System.Drawing.Point(16, 178);
+            this.label7.Location = new System.Drawing.Point(16, 126);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(90, 22);
             this.label7.TabIndex = 134;
@@ -716,7 +716,7 @@ namespace Home
             this.txtPVpower.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.txtPVpower.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.txtPVpower.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.txtPVpower.Location = new System.Drawing.Point(138, 178);
+            this.txtPVpower.Location = new System.Drawing.Point(138, 126);
             this.txtPVpower.Name = "txtPVpower";
             this.txtPVpower.Size = new System.Drawing.Size(17, 23);
             this.txtPVpower.TabIndex = 135;
@@ -729,7 +729,7 @@ namespace Home
             this.label18.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.label18.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label18.ForeColor = System.Drawing.Color.Red;
-            this.label18.Location = new System.Drawing.Point(202, 178);
+            this.label18.Location = new System.Drawing.Point(202, 126);
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(29, 23);
             this.label18.TabIndex = 136;
@@ -750,7 +750,7 @@ namespace Home
             this.label24.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label24.Font = new System.Drawing.Font("Times New Roman", 15F);
             this.label24.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label24.Location = new System.Drawing.Point(16, 206);
+            this.label24.Location = new System.Drawing.Point(16, 154);
             this.label24.Name = "label24";
             this.label24.Size = new System.Drawing.Size(117, 22);
             this.label24.TabIndex = 138;
@@ -1032,7 +1032,7 @@ namespace Home
             this.label32.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.label32.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.label32.ForeColor = System.Drawing.Color.Red;
-            this.label32.Location = new System.Drawing.Point(202, 206);
+            this.label32.Location = new System.Drawing.Point(202, 154);
             this.label32.Name = "label32";
             this.label32.Size = new System.Drawing.Size(29, 23);
             this.label32.TabIndex = 162;
@@ -1044,7 +1044,7 @@ namespace Home
             this.txtLoadPower.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.txtLoadPower.Font = new System.Drawing.Font("Times New Roman", 15F, System.Drawing.FontStyle.Bold);
             this.txtLoadPower.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.txtLoadPower.Location = new System.Drawing.Point(138, 206);
+            this.txtLoadPower.Location = new System.Drawing.Point(138, 154);
             this.txtLoadPower.Name = "txtLoadPower";
             this.txtLoadPower.Size = new System.Drawing.Size(17, 23);
             this.txtLoadPower.TabIndex = 161;

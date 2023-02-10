@@ -9,5 +9,6 @@ namespace Home.Update
     public class AppVersion
     {
         public string version { get; set; }
+        public bool skip_startup { get; set; }
     }
 }

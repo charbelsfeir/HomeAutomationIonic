@@ -140,7 +140,7 @@ namespace Home
             this.KeyPreview = true;
             backgroundINV.BackColor = Color.FromArgb(5, 0, 0, 0);
             this.KeyUp += Label1_KeyUp;
-            this.label1.Click += Label1_Click;
+            this.label1.Click += Label1_Click1;
             this.label1.MouseMove += Mainform_MouseMove;
             this.FormClosing += Mainform_FormClosing;
             minimize.MouseEnter += Minimize_MouseEnter;
@@ -496,7 +496,6 @@ namespace Home
                     if (SplitMessage[19].TrimStart('0') == "")
                     {
                         txtPVpower.Text = "0";
-
                     }
                     else
                     {
@@ -526,13 +525,17 @@ namespace Home
                             WarningMessage = " here 10 " + ex.Message,
                         });
                     }
-                    if (txtBattDischarge.Text != "0")
+                    if (Convert.ToDouble(txtbattVolt.Text) < 27)
                     {
-                        label37.Visible = true;
-                        label9.Visible = true;
-                        batteryTimeDischarge.Visible = true;
-                        int batteryTimeDischargeCal = 240 / Convert.ToInt16(txtBattDischarge.Text);
-                        batteryTimeDischarge.Text = batteryTimeDischargeCal.ToString();
+                        if (Convert.ToInt32(txtLoadPower.Text) > 0)
+                        {
+                            label37.Visible = true;
+                            label9.Visible = true;
+                            batteryTimeDischarge.Visible = true;
+                            //int batteryTimeDischargeCal = 240 / Convert.ToInt16(txtBattDischarge.Text);
+                            double batteryTimeDischargeCal = 240 * Convert.ToDouble(txtbattVolt.Text) * 0.9 / Convert.ToInt32(txtLoadPower.Text);
+                            batteryTimeDischarge.Text = batteryTimeDischargeCal.ToString("0.0");
+                        }
                     }
                     else
                     {
@@ -553,17 +556,17 @@ namespace Home
                 }
                 catch (Exception ex)
                 {
-                    if (warnings == null)
-                    {
-                        warnings = new List<warnings>();
+                    /* if (warnings == null)
+                     {
+                         warnings = new List<warnings>();
 
-                    }
-                    warnings.Add(new warnings()
-                    {
-                        datetime = DateTime.Now,
-                        Warningnumb = warnings.Count,
-                        WarningMessage = "Top " + MessageNum + " " + message,
-                    });
+                     }
+                     warnings.Add(new warnings()
+                     {
+                         datetime = DateTime.Now,
+                         Warningnumb = warnings.Count,
+                         WarningMessage = "Top " + MessageNum + " " + message,
+                     });*/
 
                 }
             }
@@ -573,8 +576,8 @@ namespace Home
                 //switchCommand = true;
                 inverterCommunication.GetString = "";
                 inverterCommunication.gotresponse = false;
-                inverterCommunication.GetString = "";
-                inverterCommunication.gotresponse = false;
+                // inverterCommunication.GetString = "";
+                //inverterCommunication.gotresponse = false;
                 //message = "";
                 //MessageNum = 0;
 
@@ -612,24 +615,25 @@ namespace Home
                 Sendmessage = message;
             }
         }
-        float current_max_power = 0.0f;
-        DateTime datetime_today = new DateTime();
+        int current_max_power = 0;
+        // DateTime datetime_today = new DateTime();
         private void max_reached_power(string power)
         {
-            float new_max_power = (float)Convert.ToDouble(power);
-            if (current_max_power < new_max_power)
+            int new_max_power = Convert.ToInt32(power);
+            if (new_max_power > current_max_power)
             {
                 current_max_power = new_max_power;
-                max_powerlabel.Text = current_max_power.ToString();
+                max_powerlabel.Text = power;
                 using (StreamWriter sw = File.AppendText(Load_Save_Path + "MaxPowerReached.txt"))
                 {
                     sw.WriteLine(DateTime.Now.ToString() + " " + max_powerlabel.Text);
                 }
             }
-            if (datetime_today != DateTime.Now)
+            DateTime datenow = DateTime.Parse("23:59:00");
+            if (DateTime.Now.ToString("HH:mm:ss") == datenow.ToString("HH:mm:ss"))
             {
-                datetime_today = DateTime.Now;
-                current_max_power = 0.0f;
+                current_max_power = 0;
+                max_powerlabel.Text = "----";
             }
         }
         public string Sendmessage;
@@ -642,12 +646,15 @@ namespace Home
             string resultMessage = string.Join(" ", messageToChar);
             //MessageBox.Show(resultMessage);
             string[] newResultMessage = resultMessage.Split(' ');
+            Device deviceToBeTurnedOff = new Device();
             if (DateTime.Now >= DateTime.Parse("00:00:00") && DateTime.Now <= DateTime.Parse("06:30:00"))
             {
                 if (newResultMessage[12] == "1")
                 {
-                    if (devices[8].status == true)
+                    deviceToBeTurnedOff = devices[8];
+                    if (deviceToBeTurnedOff.status == true)
                     {
+                        
                         if (warnings == null)
                         {
                             warnings = new List<warnings>();
@@ -657,12 +664,9 @@ namespace Home
                         {
                             datetime = DateTime.Now,
                             Warningnumb = warnings.Count,
-                            WarningMessage = devices[8].name + " has been turned off " + txtbattVolt.Text + " V",
+                            WarningMessage = deviceToBeTurnedOff.name + " has been turned off " + txtbattVolt.Text + " V",
                         });
-                        devices[8].status = false;
-                        arduinoCommunication.sendMessage(devices[8].CalculatePinState());
-                        devices[8].updateWiredDeviceMqtt(mqttCommunication);
-                        labelColor(devices[8]);
+                        
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = devices[8].name + " has been turned Off ",
@@ -682,12 +686,19 @@ namespace Home
                         rows.Add(new Logsrow()
                         {
                             datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                            name = devices[8].name,
+                            name = deviceToBeTurnedOff.name,
                             action = "Overload",
-                            value = "off",
-                            status = "",
+                            value = labelTotalAmper.Text + " A " + txtPVpower.Text + " W " + txtbattVolt.Text + " V",
+                            status = "Off " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
                         });
                         Save_Rows();
+                        deviceToBeTurnedOff.status = false;
+                        deviceToBeTurnedOff.area.areaLabel.Enabled = false;
+                        deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
+                        HideOverloadlabel(deviceToBeTurnedOff.area);
+                        arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                        deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
+                        labelColor(deviceToBeTurnedOff);
                     }
                 }
             }
@@ -696,15 +707,14 @@ namespace Home
                 if (newResultMessage[12] == "1")
                 {
                     mouveMouse();
-                    if (devices[3].status == true)
+                    deviceToBeTurnedOff = devices[3];
+                    if (deviceToBeTurnedOff.status == true)
                     {
-                        devices[3].status = false;
-                        arduinoCommunication.sendMessage(devices[3].CalculatePinState());
-                        devices[3].updateWiredDeviceMqtt(mqttCommunication);
-                        labelColor(devices[3]);
+                        
+                        
                         NotificationModel notificationModel = new NotificationModel()
                         {
-                            content = devices[3].name + " has been turned Off ",
+                            content = deviceToBeTurnedOff.name + " has been turned Off ",
                             title = "Inverter Overload ",// + DateTime.Now.ToString(),
                             alertLevel = NotificaionLevel.WARNING,
                             dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
@@ -713,18 +723,37 @@ namespace Home
                         SoundPlayer sndplayr = new
                    SoundPlayer(Home.Properties.Resources.Ta2HM);
                         sndplayr.Play();
+                        if (rows == null)
+                        {
+                            rows = new List<Logsrow>();
+                        }
+                        rows.Add(new Logsrow()
+                        {
+                            datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                            name = deviceToBeTurnedOff.name,
+                            action = "Overload",
+                            value = labelTotalAmper.Text + " A " + txtPVpower.Text + " W " + txtbattVolt.Text + " V",
+                            status = "Off " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
+                        });
+                        Save_Rows();
+                        deviceToBeTurnedOff.status = false;
+                        deviceToBeTurnedOff.area.areaLabel.Enabled = false;
+                        deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
+                        HideOverloadlabel(deviceToBeTurnedOff.area);
+                        arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                        deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
+                        labelColor(deviceToBeTurnedOff);
                     }
                     else
                     {
-                        if (devices[7].status == true)
+                        deviceToBeTurnedOff = devices[7];
+                        if (deviceToBeTurnedOff.status == true)
                         {
-                            devices[7].status = false;
-                            arduinoCommunication.sendMessage(devices[7].CalculatePinState());
-                            devices[7].updateWiredDeviceMqtt(mqttCommunication);
-                            labelColor(devices[7]);
+                            
+                            
                             NotificationModel notificationModel = new NotificationModel()
                             {
-                                content = devices[7].name + " has been turned Off ",
+                                content = deviceToBeTurnedOff.name + " has been turned Off ",
                                 title = "Inverter Overload ",// + DateTime.Now.ToString(),
                                 alertLevel = NotificaionLevel.WARNING,
                                 dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
@@ -733,12 +762,33 @@ namespace Home
                             SoundPlayer sndplayr = new
                                 SoundPlayer(Home.Properties.Resources.Ta2WM);
                             sndplayr.Play();
+                            if (rows == null)
+                            {
+                                rows = new List<Logsrow>();
+                            }
+                            rows.Add(new Logsrow()
+                            {
+                                datetime = Convert.ToDateTime(DateTime.Now.ToString()),
+                                name = deviceToBeTurnedOff.name,
+                                action = "Overload",
+                                value = labelTotalAmper.Text + " A " + txtPVpower.Text + " W " + txtbattVolt.Text + " V",
+                                status = "Off " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
+                            });
+                            Save_Rows();
+                            deviceToBeTurnedOff.status = false;
+                            //Overload_Audio(deviceToBeTurnedOff);
+                            deviceToBeTurnedOff.area.areaLabel.Enabled = false;
+                            deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
+                            labelColor(deviceToBeTurnedOff);
+                            HideOverloadlabel(deviceToBeTurnedOff.area);
+                            arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                            deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         }
                         else
                         {
-                            if (devices[8].status == true)
+                            deviceToBeTurnedOff = devices[8];
+                            if (deviceToBeTurnedOff.status == true)
                             {
-                                devices[8].status = false;
                                 if (warnings == null)
                                 {
                                     warnings = new List<warnings>();
@@ -748,7 +798,7 @@ namespace Home
                                 {
                                     datetime = DateTime.Now,
                                     Warningnumb = warnings.Count,
-                                    WarningMessage = devices[8].name + " has been turned off " + txtbattVolt.Text + " V",
+                                    WarningMessage = deviceToBeTurnedOff.name + " has been turned off " + txtbattVolt.Text + " V",
                                 });
                                 if (rows == null)
                                 {
@@ -757,18 +807,22 @@ namespace Home
                                 rows.Add(new Logsrow()
                                 {
                                     datetime = Convert.ToDateTime(DateTime.Now.ToString()),
-                                    name = devices[8].name,
+                                    name = deviceToBeTurnedOff.name,
                                     action = "Overload",
-                                    value = "off",
-                                    status = "",
+                                    value = labelTotalAmper.Text + " A " + txtPVpower.Text + " W " + txtbattVolt.Text + " V",
+                                    status = "Off " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar"),
                                 });
                                 Save_Rows();
-                                arduinoCommunication.sendMessage(devices[8].CalculatePinState());
-                                devices[8].updateWiredDeviceMqtt(mqttCommunication);
-                                labelColor(devices[8]);
+                                deviceToBeTurnedOff.status = false;
+                                deviceToBeTurnedOff.area.areaLabel.Enabled = false;
+                                deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
+                                HideOverloadlabel(deviceToBeTurnedOff.area);
+                                arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
+                                deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
+                                labelColor(deviceToBeTurnedOff);
                                 NotificationModel notificationModel = new NotificationModel()
                                 {
-                                    content = devices[8].name + " has been turned Off ",
+                                    content = deviceToBeTurnedOff.name + " has been turned Off ",
                                     title = "Inverter Overload ",// + DateTime.Now.ToString(),
                                     alertLevel = NotificaionLevel.WARNING,
                                     dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds()
@@ -1003,6 +1057,7 @@ namespace Home
                 {
                     string jsonStr = File.ReadAllText(Load_Save_Path + "version.json");
                     this.AppVersion = JsonConvert.DeserializeObject<AppVersion>(jsonStr);
+
                 }
                 catch (Exception ex)
                 {
@@ -1225,9 +1280,10 @@ namespace Home
                 Bitmap myBitmap = new Bitmap(device.bitmap_image);
                 Image.GetThumbnailImageAbort myCallback =
                             new Image.GetThumbnailImageAbort(ThumbnailCallback);
-                Image myThumbnail = myBitmap.GetThumbnailImage((device.area.xMax - device.area.xMin) - 10, (device.area.yMax - device.area.yMin) -10,
+                Image myThumbnail = myBitmap.GetThumbnailImage((device.area.xMax - device.area.xMin) - 10, (device.area.yMax - device.area.yMin) - 10,
                         myCallback, IntPtr.Zero);
                 area.areaLabel.Image = myThumbnail;
+                area.areaLabel.Text = "";
 
             }
             ////
@@ -2065,7 +2121,7 @@ namespace Home
         }
         private void ProcessSolarState()
         {
-            if (totalCurrentConsumed > config.SolarCurrentLimit)
+            if (InverterTotalCurrent > config.SolarCurrentLimit)
             {
                 Device deviceToBeTurnedOff = new Device();
                 deviceToBeTurnedOff = devices[DeviceTobeTurnoff_ID];
@@ -2085,7 +2141,7 @@ namespace Home
                             datetime = Convert.ToDateTime(DateTime.Now.ToString()),
                             name = deviceToBeTurnedOff.name,
                             action = "Overload",
-                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + TotalAmper + " A",
+                            value = Convert.ToString(deviceToBeTurnedOff.current) + " A" + "\n Total : " + labelTotalAmper.Text + " A",
                             status = (deviceToBeTurnedOff.status ? "On" : "Off") + " " + (currentElecState == ElecStates.Dawle ? "Dawle" : currentElecState == ElecStates.Motor ? "Motor" : "Solar")
                         });
                         Save_Rows();
@@ -2375,7 +2431,10 @@ namespace Home
             devices[8].area.areaLabel.Text = devices[8].name;
             devices[8].area.areaLabel.Enabled = true;
             devices[8].area.labelCurrentValue.Visible = true;
-            devices[8].status = devices[8].dawleStartup;
+            if (AppVersion.skip_startup == false)
+            {
+                devices[8].status = devices[8].dawleStartup;
+            }
             labelColor(devices[8]);
             timer_ref_ended = false;
             timerHideLabels.Stop();
@@ -2399,10 +2458,17 @@ namespace Home
                         device.area.areaLabel.Text = device.name;
                         device.area.areaLabel.Enabled = true;
                         device.area.labelCurrentValue.Visible = true;
-                        device.status = device.dawleStartup;
+                        if (AppVersion.skip_startup == false)
+                        {
+                            device.status = device.dawleStartup;
+                        }
                         labelColor(device);
                         if (device.topic != null)
                             device.toggleWirelessDevice(mqttCommunication);
+                        if (device.bitmap_image != null)
+                        {
+                            device.area.areaLabel.Text = "";
+                        }
                     }
 
                 }
@@ -2417,16 +2483,25 @@ namespace Home
                     device.area.labelCurrentValue.Visible = false;
                     if (device.topic != null)
                         device.toggleWirelessDevice(mqttCommunication);
+                    if (device.bitmap_image != null)
+                    {
+                        device.area.areaLabel.Text = "Disabled";
+                    }
                 }
 
                 //arduinoCommunication.sendMessage(device.CalculatePinState());
                 //device.updateWiredDeviceMqtt(mqttCommunication);
             });
-
+            if (AppVersion.skip_startup == true)
+            {
+                AppVersion.skip_startup = false;
+                save_appversion();
+            }
         }
 
         private void MoteurStats()
         {
+
             devices.ForEach(device =>
             {
                 if (device.moteurEnable == true)
@@ -2434,14 +2509,22 @@ namespace Home
                     device.area.areaLabel.Text = device.name;
                     device.area.areaLabel.Enabled = true;
                     device.area.labelCurrentValue.Visible = true;
-                    device.status = false;
-                    if (!device.DisableStartup)
+                    if (AppVersion.skip_startup == false)
                     {
-                        device.status = device.moteurStartup;
+                        device.status = false;
+                        if (!device.DisableStartup)
+                        {
+                            device.status = device.moteurStartup;
+                        }
                     }
                     labelColor(device);
                     if (device.topic != null)
                         device.toggleWirelessDevice(mqttCommunication);
+                    if (device.bitmap_image != null)
+                    {
+                        device.area.areaLabel.Text = "";
+                    }
+
                 }
                 else
                 {
@@ -2455,34 +2538,47 @@ namespace Home
                     device.area.labelCurrentValue.Visible = false;
                     if (device.topic != null)
                         device.toggleWirelessDevice(mqttCommunication);
+                    if (device.bitmap_image != null)
+                    {
+                        device.area.areaLabel.Text = "Disabled";
+                    }
                 }
 
                 //arduinoCommunication.sendMessage(device.CalculatePinState());
                 //device.updateWiredDeviceMqtt(mqttCommunication);
             });
-
+            if (AppVersion.skip_startup == true)
+            {
+                AppVersion.skip_startup = false;
+                save_appversion();
+            }
         }
         private void SolarStats()
         {
 
             devices.ForEach(device =>
             {
-
-
                 if (device.solarEnable == true)
                 {
                     device.area.areaLabel.Text = device.name;
                     device.area.areaLabel.Enabled = true;
                     device.area.labelCurrentValue.Visible = true;
-                    device.status = false;
-
-                    if (!device.DisableStartup)
+                    if (AppVersion.skip_startup == false)
                     {
-                        device.status = device.solarStartup;
+                        device.status = false;
+
+                        if (!device.DisableStartup)
+                        {
+                            device.status = device.solarStartup;
+                        }
                     }
                     labelColor(device);
                     if (device.topic != null)
                         device.toggleWirelessDevice(mqttCommunication);
+                    if (device.bitmap_image != null)
+                    {
+                        device.area.areaLabel.Text = "";
+                    }
                 }
                 else
                 {
@@ -2495,11 +2591,19 @@ namespace Home
                     device.area.labelCurrentValue.Visible = false;
                     if (device.topic != null)
                         device.toggleWirelessDevice(mqttCommunication);
-
+                    if (device.bitmap_image != null)
+                    {
+                        device.area.areaLabel.Text = "Disabled";
+                    }
                 }
                 //arduinoCommunication.sendMessage(device.CalculatePinState());
                 //device.updateWiredDeviceMqtt(mqttCommunication);
             });
+            if (AppVersion.skip_startup == true)
+            {
+                AppVersion.skip_startup = false;
+                save_appversion();
+            }
         }
         private void changeimage(int state)
         {
@@ -2514,6 +2618,12 @@ namespace Home
             {
                 label2.Image = edl;
                 DawleStats();
+                label5.Visible = true;
+                MDtotalamp.Visible = true;
+                label15.Visible = true;
+                label8.Visible = true;
+                txtPower.Visible = true;
+                label16.Visible = true;
                 NotificationModel notificationModel = new NotificationModel()
                 {
                     content = "It's E D L electricity now",
@@ -2541,6 +2651,12 @@ namespace Home
             {
                 label2.Image = motor;
                 MoteurStats();
+                label5.Visible = true;
+                MDtotalamp.Visible = true;
+                label15.Visible = true;
+                label8.Visible = true;
+                txtPower.Visible = true;
+                label16.Visible = true;
                 if (rows == null)
                 {
                     rows = new List<Logsrow>();
@@ -2565,6 +2681,12 @@ namespace Home
             }
             else
             {
+                label5.Visible = false;
+                MDtotalamp.Visible = false;
+                label15.Visible = false;
+                label8.Visible = false;
+                txtPower.Visible = false;
+                label16.Visible = false;
                 label2.Image = noelec;
                 label3.Image = solar;
                 SolarStats();
@@ -2919,7 +3041,7 @@ namespace Home
             }
             catch (Exception ex)
             {
-                save_TXT(ex.Message);
+                save_TXT(ex.ToString());
             }
             Save_Checkups();
         }
@@ -3213,7 +3335,7 @@ namespace Home
                     WarningMessage = "Arduino Error " + arduinoCommunication.transfererrormessage,
                 });
             }
-            if (inverterCommunication.ReceivedWarning == true && inverterCommunication.transferMessage != "")
+            else if (inverterCommunication.ReceivedWarning == true && inverterCommunication.transferMessage != "")
             {
                 inverterCommunication.ReceivedWarning = false;
                 if (warnings == null)
@@ -3228,34 +3350,34 @@ namespace Home
                     WarningMessage = "Inv error " + inverterCommunication.transferMessage,
                 });
             }
-            if (nanoArduinoCommunication.transfererrormessage != null && checkform == true && LoadFrormRunning == false)
+            //if (nanoArduinoCommunication.transfererrormessage != null && checkform == true && LoadFrormRunning == false)
+            //{
+            //txtVoltage.Text = "-1";
+            //  checkform = false;
+            /*if (warnings == null)
             {
-                //txtVoltage.Text = "-1";
-                checkform = false;
-                /*if (warnings == null)
-                {
-                    warnings = new List<warnings>();
+                warnings = new List<warnings>();
 
-                }
-                warnings.Add(new warnings()
-                {
-                    datetime = DateTime.Now,
-                    Warningnumb = warnings.Count,
-                    WarningMessage = "Nano Error :  " + nanoArduinoCommunication.transfererrormessage,
-                });*/
-                //arduinoCommunication.transfererrormessage = "Nano : " + nanoArduinoCommunication.transfererrormessage;
-                //NotificationModel notificationModel = new NotificationModel()
-                //{
-                //    content = arduinoCommunication.transfererrormessage,
-                //    title = "Arduino Error ",// + DateTime.Now.ToString(),
-                //    dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
-                //    alertLevel = NotificaionLevel.ERROR
-                //};
-                //mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
-                //form = new ErrorForm(this, rows);
-                //form.MouseMove += Form_MouseMove;
-                //form.ShowDialog();
             }
+            warnings.Add(new warnings()
+            {
+                datetime = DateTime.Now,
+                Warningnumb = warnings.Count,
+                WarningMessage = "Nano Error :  " + nanoArduinoCommunication.transfererrormessage,
+            });*/
+            //arduinoCommunication.transfererrormessage = "Nano : " + nanoArduinoCommunication.transfererrormessage;
+            //NotificationModel notificationModel = new NotificationModel()
+            //{
+            //    content = arduinoCommunication.transfererrormessage,
+            //    title = "Arduino Error ",// + DateTime.Now.ToString(),
+            //    dateTime = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
+            //    alertLevel = NotificaionLevel.ERROR
+            //};
+            //mqttCommunication.publishNotification(JsonConvert.SerializeObject(notificationModel));
+            //form = new ErrorForm(this, rows);
+            //form.MouseMove += Form_MouseMove;
+            //form.ShowDialog();
+            // }
             else
             {
                 checkform = true;
@@ -3419,51 +3541,51 @@ namespace Home
                         calculatehourly = 0;
                         //Inverter Power
                         deviceampers.ForEach(deviceamper =>
+                 {
+                     if (deviceamper.deviceDateTime.ToString("yyyy/MM/dd") == DateTime.Now.ToString("yyyy/MM/dd"))
+                     {
+                         if (deviceamper.DINFO_Name == "Total Amper")
                          {
-                             if (deviceamper.deviceDateTime.ToString("yyyy/MM/dd") == DateTime.Now.ToString("yyyy/MM/dd"))
+                             if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && deviceamper.DINFO_Name == "Total Amper" && info == true)
                              {
-                                 if (deviceamper.DINFO_Name == "Total Amper")
+                                 CalculateEachStep++;
+                                 processDeviceAmper = true;
+                                 calculatehourly += deviceamper.deviceAmper;
+                                 tempID = deviceamper.DINFO_Name;
+                                 newdatetime = deviceamper.deviceDateTime;
+                                 for (z = 0; z <= CalculateEachStep; z++)
                                  {
-                                     if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && deviceamper.DINFO_Name == "Total Amper" && info == true)
-                                     {
-                                         CalculateEachStep++;
-                                         processDeviceAmper = true;
-                                         calculatehourly += deviceamper.deviceAmper;
-                                         tempID = deviceamper.DINFO_Name;
-                                         newdatetime = deviceamper.deviceDateTime;
-                                         for (z = 0; z <= CalculateEachStep; z++)
-                                         {
-                                         }
-                                     }
-                                 }
-                                 if (deviceamper.DINFO_Name != "Total Amper")
-                                 {
-                                     if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && device.deviceid == Convert.ToInt32(deviceamper.DINFO_Name) && info == false)
-                                     {
-                                         CalculateEachStep++;
-                                         processDeviceAmper = true;
-                                         calculatehourly += deviceamper.deviceAmper;
-                                         tempID = deviceamper.DINFO_Name;
-                                         newdatetime = deviceamper.deviceDateTime;
-                                         for (z = 0; z <= CalculateEachStep; z++)
-                                         {
-                                         }
-                                     }
-                                     else if (deviceamper.DINFO_Name == "Inverter Power")
-                                         if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && deviceamper.DINFO_Name == "Inverter Power" && info == false)
-                                         {
-                                             CalculateEachStep++;
-                                             processDeviceAmper = true;
-                                             calculatehourly += deviceamper.deviceAmper;
-                                             tempID = deviceamper.DINFO_Name;
-                                             newdatetime = deviceamper.deviceDateTime;
-                                             for (z = 0; z <= CalculateEachStep; z++)
-                                             {
-                                             }
-                                         }
                                  }
                              }
-                         });
+                         }
+                         if (deviceamper.DINFO_Name != "Total Amper")
+                         {
+                             if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && device.deviceid == Convert.ToInt32(deviceamper.DINFO_Name) && info == false)
+                             {
+                                 CalculateEachStep++;
+                                 processDeviceAmper = true;
+                                 calculatehourly += deviceamper.deviceAmper;
+                                 tempID = deviceamper.DINFO_Name;
+                                 newdatetime = deviceamper.deviceDateTime;
+                                 for (z = 0; z <= CalculateEachStep; z++)
+                                 {
+                                 }
+                             }
+                             else if (deviceamper.DINFO_Name == "Inverter Power")
+                                 if (Convert.ToInt32(deviceamper.deviceDateTime.ToString("HH")) == x && deviceamper.DINFO_Name == "Inverter Power" && info == false)
+                                 {
+                                     CalculateEachStep++;
+                                     processDeviceAmper = true;
+                                     calculatehourly += deviceamper.deviceAmper;
+                                     tempID = deviceamper.DINFO_Name;
+                                     newdatetime = deviceamper.deviceDateTime;
+                                     for (z = 0; z <= CalculateEachStep; z++)
+                                     {
+                                     }
+                                 }
+                         }
+                     }
+                 });
 
                     }
                     else if (x == x1 && x < 25)
@@ -3850,6 +3972,7 @@ namespace Home
             //inverterCommunication.gotresponse = true;
             // OpenFile_form f = new OpenFile_form();
             //f.ShowDialog();
+            update_app();
 
         }
         private void labelclick(List<Device> devices)
@@ -3921,9 +4044,68 @@ namespace Home
         //    SetForegroundWindow(hWndtwo);
         //}
         private string new_version;
+        struct Version
+        {
+            internal static Version zero = new Version(0, 0, 0);
 
+            private short major;
+            private short minor;
+            private short subMinor;
+
+            internal Version(short _major, short _minor, short _subMinor)
+            {
+                major = _major;
+                minor = _minor;
+                subMinor = _subMinor;
+            }
+
+            internal Version(string _version)
+            {
+                string[] _versionStrings = _version.Split('.');
+                if (_versionStrings.Length != 3)
+                {
+                    major = 0;
+                    minor = 0;
+                    subMinor = 0;
+                    return;
+                }
+
+                major = short.Parse(_versionStrings[0]);
+                minor = short.Parse(_versionStrings[1]);
+                subMinor = short.Parse(_versionStrings[2]);
+            }
+
+            internal bool IsDifferentThan(Version _otherVirstion)
+            {
+                if (major != _otherVirstion.major)
+                {
+                    return true;
+                }
+                else
+                {
+                    if (minor != _otherVirstion.minor)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        if (subMinor != _otherVirstion.subMinor)
+                        {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            }
+
+            public override string ToString()
+            {
+                return $"{major}.{minor}.{subMinor}";
+            }
+        }
         public async void update_app()
         {
+            //Debug.WriteLine("her e "+AppVersion.version);
             try
             {
                 ////  https://drive.google.com/u/0/uc?id=1cv_mRf5erWLdRyrLNEfGYi4Ie5ptn5tj&export=download
@@ -3936,6 +4118,17 @@ namespace Home
                 {
                     updateicon.Visible = true;
                 }
+
+                /* WebClient webClient = new WebClient();
+                 string download_newversion = webClient.DownloadString("https://drive.google.com/u/0/uc?id=1cv_mRf5erWLdRyrLNEfGYi4Ie5ptn5tj&export=download");
+                 AppVersion getversion = JsonConvert.DeserializeObject<AppVersion>(download_newversion);
+
+                 Version onlineVersion = new Version(getversion.version);
+                 Version localVersion = new Version(AppVersion.version);
+                 if (onlineVersion.IsDifferentThan(localVersion))
+                 {
+                     updateicon.Visible = true;
+                 }*/
             }
             catch (Exception e)
             {
@@ -3948,7 +4141,7 @@ namespace Home
                 {
                     datetime = DateTime.Now,
                     Warningnumb = warnings.Count,
-                    WarningMessage = e.Message,
+                    WarningMessage = e.ToString(),
                 });
             }
         }
@@ -3997,7 +4190,6 @@ namespace Home
 
         private void Button2_Click(object sender, EventArgs e)
         {
-
             editlabelPos = false;
             Showlabel.Stop();
             devices.ForEach(device =>
@@ -4155,7 +4347,6 @@ namespace Home
         private void LabelHalfhide_Tick(object sender, EventArgs e)
         {
             backgroundINV.BackColor = Color.FromArgb(5, 255, 255, 255);
-
         }
 
         private void Button3_Click(object sender, EventArgs e)
@@ -4164,9 +4355,14 @@ namespace Home
             form.ShowDialog();
         }
         public int confirm_update = 0;
+        private void save_appversion()
+        {
+            string strResulatJson = JsonConvert.SerializeObject(AppVersion);
+            File.WriteAllText(Load_Save_Path + "version.json", strResulatJson);
+        }
         private void Updateicon_Click(object sender, EventArgs e)
         {
-            Request_Update newform = new Request_Update(this);
+            Request_Update newform = new Request_Update(this, AppVersion);
             newform.ShowDialog();
             if (confirm_update == 1)
             {
@@ -4176,10 +4372,13 @@ namespace Home
                 if (logged.isExited == true)
                 {
                     AppVersion.version = new_version;
-                    string strResulatJson = JsonConvert.SerializeObject(AppVersion);
-                    File.WriteAllText(Load_Save_Path + "version.json", strResulatJson);
+                    save_appversion();
                     if (processCheck)
                         process.Kill();
+                    if (AppVersion.skip_startup == true)
+                    {
+                        Save_Devices();
+                    }
                     backgroundWorkerAmper.Dispose();
                     backgroundWorkerDailyalarm.Dispose();
                     backgroundWorkerListAlarms.Dispose();

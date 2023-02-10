@@ -20,8 +20,8 @@ namespace Update
         public Form1()
         {
             InitializeComponent();
-            label2.Image = new Bitmap("C:\\Users\\rsele\\Pictures\\sign.png");
-            //download_update();
+           // label2.Image = new Bitmap("C:\\Users\\rsele\\Pictures\\sign.png");
+            download_update();
         }
         public System.Windows.Forms.Timer Showlabel = new System.Windows.Forms.Timer();
 
