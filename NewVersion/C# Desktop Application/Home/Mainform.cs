@@ -533,7 +533,7 @@ namespace Home
                             label9.Visible = true;
                             batteryTimeDischarge.Visible = true;
                             //int batteryTimeDischargeCal = 240 / Convert.ToInt16(txtBattDischarge.Text);
-                            double batteryTimeDischargeCal = 240 * Convert.ToDouble(txtbattVolt.Text) * 0.9 / Convert.ToInt32(txtLoadPower.Text);
+                            double batteryTimeDischargeCal = 130 * Convert.ToDouble(txtbattVolt.Text) * 0.9 / Convert.ToInt32(txtLoadPower.Text);
                             batteryTimeDischarge.Text = batteryTimeDischargeCal.ToString("0.0");
                         }
                     }
@@ -628,6 +628,34 @@ namespace Home
                 {
                     sw.WriteLine(DateTime.Now.ToString() + " " + max_powerlabel.Text);
                 }
+                //if()
+                if (saveInvInfo.PowerPeakLogs == null)
+                {
+                    saveInvInfo.PowerPeakLogs = new List<PowerPeakLogs>();
+                    saveInvInfo.PowerPeakLogs.Add(new PowerPeakLogs()
+                    {
+                        power_DateTime = Convert.ToDateTime(DateTime.Now.ToString()),
+                        max_power = power,
+                    });
+                }
+                else
+                {
+                    var peaklogs = saveInvInfo.PowerPeakLogs.Find(logs => logs.power_DateTime.ToString("dd") == DateTime.Now.ToString("dd"));
+                    if (peaklogs != null)
+                    {
+                        peaklogs.power_DateTime = Convert.ToDateTime(DateTime.Now.ToString());
+                        peaklogs.max_power = power;
+                    }
+                    else
+                    {
+                        saveInvInfo.PowerPeakLogs.Add(new PowerPeakLogs()
+                        {
+                            power_DateTime = Convert.ToDateTime(DateTime.Now.ToString()),
+                            max_power = power,
+                        });
+                    }
+                }
+                SaveInverterInfo();
             }
             DateTime datenow = DateTime.Parse("23:59:00");
             if (DateTime.Now.ToString("HH:mm:ss") == datenow.ToString("HH:mm:ss"))
@@ -654,7 +682,7 @@ namespace Home
                     deviceToBeTurnedOff = devices[8];
                     if (deviceToBeTurnedOff.status == true)
                     {
-                        
+
                         if (warnings == null)
                         {
                             warnings = new List<warnings>();
@@ -666,7 +694,7 @@ namespace Home
                             Warningnumb = warnings.Count,
                             WarningMessage = deviceToBeTurnedOff.name + " has been turned off " + txtbattVolt.Text + " V",
                         });
-                        
+
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = devices[8].name + " has been turned Off ",
@@ -693,9 +721,9 @@ namespace Home
                         });
                         Save_Rows();
                         deviceToBeTurnedOff.status = false;
-                        deviceToBeTurnedOff.area.areaLabel.Enabled = false;
-                        deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
-                        HideOverloadlabel(deviceToBeTurnedOff.area);
+                        //deviceToBeTurnedOff.area.areaLabel.Enabled = false;
+                        //deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
+                        //HideOverloadlabel(deviceToBeTurnedOff.area);
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         labelColor(deviceToBeTurnedOff);
@@ -710,8 +738,8 @@ namespace Home
                     deviceToBeTurnedOff = devices[3];
                     if (deviceToBeTurnedOff.status == true)
                     {
-                        
-                        
+
+
                         NotificationModel notificationModel = new NotificationModel()
                         {
                             content = deviceToBeTurnedOff.name + " has been turned Off ",
@@ -737,9 +765,9 @@ namespace Home
                         });
                         Save_Rows();
                         deviceToBeTurnedOff.status = false;
-                        deviceToBeTurnedOff.area.areaLabel.Enabled = false;
-                        deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
-                        HideOverloadlabel(deviceToBeTurnedOff.area);
+                        //deviceToBeTurnedOff.area.areaLabel.Enabled = false;
+                        //deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
+                        //HideOverloadlabel(deviceToBeTurnedOff.area);
                         arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
                         deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                         labelColor(deviceToBeTurnedOff);
@@ -749,8 +777,8 @@ namespace Home
                         deviceToBeTurnedOff = devices[7];
                         if (deviceToBeTurnedOff.status == true)
                         {
-                            
-                            
+
+
                             NotificationModel notificationModel = new NotificationModel()
                             {
                                 content = deviceToBeTurnedOff.name + " has been turned Off ",
@@ -777,8 +805,8 @@ namespace Home
                             Save_Rows();
                             deviceToBeTurnedOff.status = false;
                             //Overload_Audio(deviceToBeTurnedOff);
-                            deviceToBeTurnedOff.area.areaLabel.Enabled = false;
-                            deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
+                            //deviceToBeTurnedOff.area.areaLabel.Enabled = false;
+                            //deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
                             labelColor(deviceToBeTurnedOff);
                             HideOverloadlabel(deviceToBeTurnedOff.area);
                             arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
@@ -814,9 +842,9 @@ namespace Home
                                 });
                                 Save_Rows();
                                 deviceToBeTurnedOff.status = false;
-                                deviceToBeTurnedOff.area.areaLabel.Enabled = false;
-                                deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
-                                HideOverloadlabel(deviceToBeTurnedOff.area);
+                                //deviceToBeTurnedOff.area.areaLabel.Enabled = false;
+                                //deviceToBeTurnedOff.area.Overloadlabel.Visible = true;
+                                //HideOverloadlabel(deviceToBeTurnedOff.area);
                                 arduinoCommunication.sendMessage(deviceToBeTurnedOff.CalculatePinState());
                                 deviceToBeTurnedOff.updateWiredDeviceMqtt(mqttCommunication);
                                 labelColor(deviceToBeTurnedOff);
@@ -2286,7 +2314,7 @@ namespace Home
                     SoundPlayer(Home.Properties.Resources.EjaLM);
                     sndplayr.Play();
                     changeimage(currentElecState);
-                    EnergySaved = true;
+                    //EnergySaved = true;
                     MaxCurrent = 0;
                     inverterCommunication.GetString = "";
                     inverterCommunication.gotresponse = false;
@@ -2460,7 +2488,17 @@ namespace Home
                         device.area.labelCurrentValue.Visible = true;
                         if (AppVersion.skip_startup == false)
                         {
-                            device.status = device.dawleStartup;
+                            if (device.deviceid == 0 || device.deviceid == 9)
+                            {
+                                if (!device.DisableStartup_DawleOnly)
+                                {
+                                    device.status = device.dawleStartup;
+                                }
+                            }
+                            else
+                            {
+                                device.status = device.dawleStartup;
+                            }
                         }
                         labelColor(device);
                         if (device.topic != null)
@@ -3055,78 +3093,111 @@ namespace Home
                 {
                     if (devAlarm.status == true)
                     {
-                        if (devAlarm.starttime.ToString("HH:mm") == DateTime.Now.ToString("HH:mm"))
+                        if (Convert.ToDateTime(devAlarm.starttime.ToString("HH:mm")) >= Convert.ToDateTime(DateTime.Now.ToString("HH:mm")) && Convert.ToDateTime(DateTime.Now.ToString("HH:mm")) <= Convert.ToDateTime( devAlarm.endtime.ToString("HH:mm")))
                         {
                             if (devAlarm.NextStepAlarmList == false)
                             {
-                                devAlarm.NextStepAlarmList = true;
-                                device.DisableStartup = true;
+                                if (device.deviceid == 0 || device.deviceid == 9)
+                                {
+                                    device.DisableStartup_DawleOnly = true;
+                                }
+                                else
+                                {
+                                    device.DisableStartup = true;
+                                }
                                 if (devAlarm.elecstate_first == currentElecState)
                                 {
                                     device.status = devAlarm.startstatus;
+                                    devAlarm.NextStepAlarmList = true;
                                     Save_Devices();
                                     labelColor(device);
+
                                 }
                                 if (devAlarm.elecstate_second == currentElecState)
                                 {
                                     device.status = devAlarm.startstatus;
+                                    devAlarm.NextStepAlarmList = true;
                                     Save_Devices();
                                     labelColor(device);
                                 }
                                 if (devAlarm.elecstate_third == currentElecState)
                                 {
                                     device.status = devAlarm.startstatus;
+                                    devAlarm.NextStepAlarmList = true;
                                     Save_Devices();
                                     labelColor(device);
                                 }
                                 if (devAlarm.elecstate_third == -1 && devAlarm.elecstate_second == -1 && devAlarm.elecstate_first == -1)
                                 {
                                     device.status = devAlarm.startstatus;
+                                    devAlarm.NextStepAlarmList = true;
                                     Save_Devices();
                                     labelColor(device);
                                 }
                                 if (device.topic != null)
+                                {
+                                    devAlarm.NextStepAlarmList = true;
                                     device.toggleWirelessDevice(mqttCommunication);
+                                }
 
+                            }
+                            else if(devAlarm.starttime.ToString("HH:mm") == DateTime.Now.ToString("HH:mm") && devAlarm.NextStepAlarmList == true)
+                            {
+                                devAlarm.NextStepAlarmList = false;
                             }
 
                             //Debug.WriteLine("device " + device.name + " status : " + device.status);
                         }
-                        if (devAlarm.endtime.ToString("HH:mm") == DateTime.Now.ToString("HH:mm"))
+                        if (Convert.ToDateTime(devAlarm.endtime.ToString("HH:mm")) >= Convert.ToDateTime(DateTime.Now.ToString("HH:mm")))
                         {
-                            device.DisableStartup = false;
+                            if (device.deviceid == 0 || device.deviceid == 9)
+                            {
+                                device.DisableStartup_DawleOnly = false;
+
+                            }
+                            else
+                            {
+                                device.DisableStartup = false;
+                            }
                             if (devAlarm.NextStepAlarmList == true)
                             {
-                                devAlarm.NextStepAlarmList = false;
-
-                                //device.status = devAlarm.endstatus;
-
                                 if (devAlarm.elecstate_first == currentElecState)
                                 {
                                     device.status = devAlarm.endstatus;
+                                    devAlarm.NextStepAlarmList = false;
                                     Save_Devices();
                                     labelColor(device);
                                 }
                                 if (devAlarm.elecstate_second == currentElecState)
                                 {
                                     device.status = devAlarm.endstatus;
+                                    devAlarm.NextStepAlarmList = false;
                                     Save_Devices();
                                     labelColor(device);
                                 }
                                 if (devAlarm.elecstate_third == currentElecState)
                                 {
                                     device.status = devAlarm.endstatus;
+                                    devAlarm.NextStepAlarmList = false;
                                     Save_Devices();
                                     labelColor(device);
                                 }
                                 if (devAlarm.elecstate_third == -1 && devAlarm.elecstate_second == -1 && devAlarm.elecstate_first == -1)
                                 {
                                     device.status = devAlarm.endstatus;
+                                    devAlarm.NextStepAlarmList = false;
                                     Save_Devices();
                                     labelColor(device);
                                 }
                                 if (device.topic != null)
+                                {
+                                    devAlarm.NextStepAlarmList = false;
                                     device.toggleWirelessDevice(mqttCommunication);
+                                }
+                            }
+                            else if (devAlarm.endtime.ToString("HH:mm") == DateTime.Now.ToString("HH:mm") && devAlarm.NextStepAlarmList == false)
+                            {
+                                devAlarm.NextStepAlarmList = true;
                             }
                             //Debug.WriteLine("device " + device.name + " status : " + device.status);
                         }
@@ -3840,7 +3911,7 @@ namespace Home
         private void Logsbtn_Click(object sender, MouseEventArgs e)
         {
             isEditing = false;
-            form = new logsform(devices, rows, this, deviceampers, hourlyGraphs, saveEnergies, saveDailyEnergies);
+            form = new logsform(devices, rows, this, deviceampers, hourlyGraphs, saveEnergies, saveDailyEnergies, saveInvInfo);
             //form.MouseMove += Form_MouseMove;
             form.ShowDialog();
             this.Cursor = Cursors.Default;

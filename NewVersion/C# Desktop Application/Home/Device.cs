@@ -67,7 +67,7 @@ namespace Home
         public bool solarStartup { get; set; }
         public List<Alarm> alarms { get; set; }
         // public List<Logsrow> rows { get; set; }
-
+        public bool DisableStartup_DawleOnly { get; set; }
         public bool DisableStartup { get; set; }
         [JsonIgnore]
         public bool stopAlarm { get; set; }

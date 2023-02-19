@@ -30,7 +30,7 @@ namespace Home
         private int DawleChanged;
         private Device device;
         private Mainform mainform;
-        public _24Alarm(List<Device> devices, Device device,Mainform mainform)
+        public _24Alarm(List<Device> devices, Device device, Mainform mainform)
         {
             this.devices = devices;
             InitializeComponent();
@@ -89,6 +89,24 @@ namespace Home
                         AlarmMode += "Dawle";
                     }
                     dataGridView1.Rows.Add(Listalarm.AlarmID, Listalarm.starttime.ToString("HH:mm"), Listalarm.endtime.ToString("HH:mm"), Listalarm.status ? "ON" : "OFF", Listalarm.startstatus ? "ON" : "OFF", Listalarm.endstatus ? "ON" : "OFF", AlarmMode);
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        foreach (DataGridViewCell cell in row.Cells)
+                        {
+                            if (cell.Value.ToString().Contains("ON"))
+                            {
+                                cell.Style.ForeColor = Color.Green;
+                                cell.Style.SelectionBackColor = Color.White;
+                                cell.Style.SelectionForeColor = Color.Green;
+                            }
+                            if (cell.Value.ToString().Contains("OFF"))
+                            {
+                                cell.Style.ForeColor = Color.Red;
+                                cell.Style.SelectionBackColor = Color.White;
+                                cell.Style.SelectionForeColor = Color.Red;
+                            }
+                        }
+                    }
                 });
             }
         }
@@ -129,6 +147,7 @@ namespace Home
                             AlarmIDCombo.Items.AddRange(ItemObject);
                             device.alarms.ForEach(Listalarm =>
                             {
+                                AlarmMode = "";
                                 if (Listalarm.elecstate_first != -1)
                                 {
                                     AlarmMode = "Solar ";
@@ -142,6 +161,24 @@ namespace Home
                                     AlarmMode += "Dawle";
                                 }
                                 dataGridView1.Rows.Add(Listalarm.AlarmID, Listalarm.starttime.ToString("HH:mm"), Listalarm.endtime.ToString("HH:mm"), Listalarm.status ? "ON" : "OFF", Listalarm.startstatus ? "ON" : "OFF", Listalarm.endstatus ? "ON" : "OFF", AlarmMode);
+                                foreach (DataGridViewRow row in dataGridView1.Rows)
+                                {
+                                    foreach (DataGridViewCell cell in row.Cells)
+                                    {
+                                        if (cell.Value.ToString().Contains("ON"))
+                                        {
+                                            cell.Style.ForeColor = Color.Green;
+                                            cell.Style.SelectionBackColor = Color.White;
+                                            cell.Style.SelectionForeColor = Color.Green;
+                                        }
+                                        if (cell.Value.ToString().Contains("OFF"))
+                                        {
+                                            cell.Style.ForeColor = Color.Red;
+                                            cell.Style.SelectionBackColor = Color.White;
+                                            cell.Style.SelectionForeColor = Color.Red;
+                                        }
+                                    }
+                                }
                             });
                         }
                     }
@@ -509,21 +546,39 @@ namespace Home
                                 File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
                                 //File.WriteAllText(@"AreaInfo.json", strResulatJson);
                                 dataGridView1.Rows.Clear();
-                                device.alarms.ForEach(Listalarm => {
-                                    if (Listalarm.elecstate_first != -1)
+                                device.alarms.ForEach(Listalarm =>
+                                {
+                                if (Listalarm.elecstate_first != -1)
+                                {
+                                    AlarmMode = "Solar ";
+                                }
+                                if (Listalarm.elecstate_second != -1)
+                                {
+                                    AlarmMode += "Motor ";
+                                }
+                                if (Listalarm.elecstate_third != -1)
+                                {
+                                    AlarmMode += "Dawle";
+                                }
+                                dataGridView1.Rows.Add(Listalarm.AlarmID, Listalarm.starttime.ToString("HH:mm"), Listalarm.endtime.ToString("HH:mm"), Listalarm.status ? "ON" : "OFF", Listalarm.startstatus ? "ON" : "OFF", Listalarm.endstatus ? "ON" : "OFF", AlarmMode);
+                                foreach (DataGridViewRow row in dataGridView1.Rows)
+                                {
+                                    foreach (DataGridViewCell cell in row.Cells)
                                     {
-                                        AlarmMode = "Solar ";
+                                            if (cell.Value.ToString().Contains("ON"))
+                                            {
+                                                cell.Style.ForeColor = Color.Green;
+                                                cell.Style.SelectionBackColor = Color.White;
+                                                cell.Style.SelectionForeColor = Color.Green;
+                                            }
+                                            if (cell.Value.ToString().Contains("OFF"))
+                                            {
+                                                cell.Style.ForeColor = Color.Red;
+                                                cell.Style.SelectionBackColor = Color.White;
+                                                cell.Style.SelectionForeColor = Color.Red;
+                                            }
+                                        }
                                     }
-                                    if (Listalarm.elecstate_second != -1)
-                                    {
-                                        AlarmMode += "Motor ";
-                                    }
-                                    if (Listalarm.elecstate_third != -1)
-                                    {
-                                        AlarmMode += "Dawle";
-                                    }
-                                    dataGridView1.Rows.Add(Listalarm.AlarmID, Listalarm.starttime.ToString("HH:mm"), Listalarm.endtime.ToString("HH:mm"), Listalarm.status ? "ON" : "OFF", Listalarm.startstatus ? "ON" : "OFF", Listalarm.endstatus ? "ON" : "OFF", AlarmMode);
-
                                 });
                             }
 
@@ -556,7 +611,8 @@ namespace Home
                             string strResulatJson = JsonConvert.SerializeObject(devices);
                             File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
                             dataGridView1.Rows.Clear();
-                            device.alarms.ForEach(Listalarm => {
+                            device.alarms.ForEach(Listalarm =>
+                            {
                                 if (Listalarm.elecstate_first != -1)
                                 {
                                     AlarmMode = "Solar ";
@@ -570,7 +626,24 @@ namespace Home
                                     AlarmMode += "Dawle";
                                 }
                                 dataGridView1.Rows.Add(Listalarm.AlarmID, Listalarm.starttime.ToString("HH:mm"), Listalarm.endtime.ToString("HH:mm"), Listalarm.status ? "ON" : "OFF", Listalarm.startstatus ? "ON" : "OFF", Listalarm.endstatus ? "ON" : "OFF", AlarmMode);
-
+                                foreach (DataGridViewRow row in dataGridView1.Rows)
+                                {
+                                    foreach (DataGridViewCell cell in row.Cells)
+                                    {
+                                        if (cell.Value.ToString().Contains("ON"))
+                                        {
+                                            cell.Style.ForeColor = Color.Green;
+                                            cell.Style.SelectionBackColor = Color.White;
+                                            cell.Style.SelectionForeColor = Color.Green;
+                                        }
+                                        if (cell.Value.ToString().Contains("OFF"))
+                                        {
+                                            cell.Style.ForeColor = Color.Red;
+                                            cell.Style.SelectionBackColor = Color.White;
+                                            cell.Style.SelectionForeColor = Color.Red;
+                                        }
+                                    }
+                                }
                             });
                         }
                     }

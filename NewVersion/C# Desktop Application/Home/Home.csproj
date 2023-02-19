@@ -202,6 +202,7 @@
     <Compile Include="Inverter\InverterSettings.Designer.cs">
       <DependentUpon>InverterSettings.cs</DependentUpon>
     </Compile>
+    <Compile Include="Inverter\PowerPeakLogs.cs" />
     <Compile Include="Inverter\SaveInvInfo.cs" />
     <Compile Include="Models\InverterReceivedMessage.cs" />
     <Compile Include="OpenFile_form.cs">

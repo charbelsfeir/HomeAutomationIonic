@@ -778,23 +778,26 @@ namespace Home
             int third = -1;
             bool tempStartstatus = false;
             bool tempEndStatus = false;
-            this.devices = devices;
+            //this.devices = devices;
 
             if (motorcheckbox.Checked)
             {
                 second = 1;
             }
+
             if (solarCheckbox.Checked)
             {
                 first = 0;
             }
+
             if (dawlecheckbox.Checked)
             {
                 third = 2;
             }
+
             try
             {
-                this.devices.ForEach(device =>
+                devices.ForEach(device =>
                 {
                     if (device.deviceRadiobtn.Checked == true)
                     {
@@ -808,15 +811,6 @@ namespace Home
                                 {
                                     alarmdatetime_Start = Convert.ToDateTime(startalarm.Text);
                                     alarmdatetime_End = Convert.ToDateTime(endalarm.Text);
-                                    approvedAlarm = true;
-                                }
-                                else
-                                {
-                                    approvedAlarm = false;
-                                    MessageBox.Show("Start Date-Time must be lower than the End Date-Time");
-                                }
-                                if (approvedAlarm == true)
-                                {
                                     if (device.alarms == null)
                                     {
                                         device.alarms = new List<Alarm>();
@@ -836,14 +830,6 @@ namespace Home
                                     MessageBox.Show(device.alarms.Count().ToString());
                                     tempStartstatus = true;
                                     tempEndStatus = false;
-                                }
-                            }
-                            else if (off.Checked == true)
-                            {
-                                if (Convert.ToDateTime(startalarm.Text) < Convert.ToDateTime(endalarm.Text))
-                                {
-                                    alarmdatetime_Start = Convert.ToDateTime(startalarm.Text);
-                                    alarmdatetime_End = Convert.ToDateTime(endalarm.Text);
                                     approvedAlarm = true;
                                 }
                                 else
@@ -851,8 +837,17 @@ namespace Home
                                     approvedAlarm = false;
                                     MessageBox.Show("Start Date-Time must be lower than the End Date-Time");
                                 }
-                                if (approvedAlarm == true)
+                                //if (approvedAlarm == true)
+                                //{
+
+                                //}
+                            }
+                            else if (off.Checked == true)
+                            {
+                                if (Convert.ToDateTime(startalarm.Text) < Convert.ToDateTime(endalarm.Text))
                                 {
+                                    alarmdatetime_Start = Convert.ToDateTime(startalarm.Text);
+                                    alarmdatetime_End = Convert.ToDateTime(endalarm.Text);
                                     if (device.alarms == null)
                                     {
                                         device.alarms = new List<Alarm>();
@@ -872,7 +867,17 @@ namespace Home
                                     MessageBox.Show(device.alarms.Count().ToString());
                                     tempStartstatus = false;
                                     tempEndStatus = true;
+                                    approvedAlarm = true;
                                 }
+                                else
+                                {
+                                    approvedAlarm = false;
+                                    MessageBox.Show("Start Date-Time must be lower than the End Date-Time");
+                                }
+                                //if (approvedAlarm == true)
+                                //{
+
+                                //}
                             }
                         }
                     }

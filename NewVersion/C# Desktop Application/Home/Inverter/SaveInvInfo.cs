@@ -10,5 +10,7 @@ namespace Home.Inverter
     {
         public int MaxCurrent { get; set; }
         public int ChargeSourcePriority { get; set; }
+
+        public List<PowerPeakLogs> PowerPeakLogs { get; set; }
     }
 }

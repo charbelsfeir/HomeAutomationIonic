@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 using System.Threading;
+using Home.Inverter;
 
 namespace Home
 {
@@ -20,12 +21,15 @@ namespace Home
         private Mainform mainform;
         private List<SaveEnergy> saveEnergies;
         private List<SaveDailyEnergy> saveDailyEnergies;
-        public logsform(List<Device> devices, List<Logsrow> rows, Mainform mainform, List<deviceamper> deviceampers, List<HourlyGraph> hourlyGraphs, List<SaveEnergy> saveEnergies, List<SaveDailyEnergy> saveDailyEnergies)
+        private SaveInvInfo saveInvInfo;
+
+        public logsform(List<Device> devices, List<Logsrow> rows, Mainform mainform, List<deviceamper> deviceampers, List<HourlyGraph> hourlyGraphs, List<SaveEnergy> saveEnergies, List<SaveDailyEnergy> saveDailyEnergies,SaveInvInfo saveInvInfo)
         {
             InitializeComponent();
             this.mainform = mainform;
             this.saveEnergies = saveEnergies;
             this.saveDailyEnergies = saveDailyEnergies;
+            this.saveInvInfo = saveInvInfo;
             this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler((sender, e) => this.backgroundWorker1_DoWork(sender, e, mainform));
             this.backgroundWorker1.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backgroundWorker1_ProgressChanged);
             startime.Text = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
@@ -207,10 +211,12 @@ namespace Home
                     foreach (DataGridViewCell cell in row.Cells)
                     {
                         if (cell.Value.ToString().Contains("On"))
+                        {
                             cell.Style.ForeColor = Color.Green;
 
-                        cell.Style.SelectionBackColor = Color.White;
-                        cell.Style.SelectionForeColor = Color.Green;
+                            cell.Style.SelectionBackColor = Color.White;
+                            cell.Style.SelectionForeColor = Color.Green;
+                        }
                         if (cell.Value.ToString().Contains("Off"))
                         {
                             cell.Style.ForeColor = Color.Red;
@@ -789,6 +795,60 @@ namespace Home
         private void Motorbox_Click(object sender, EventArgs e)
         {
             dawlebox.Checked = false;
+        }
+
+        private void AddPeakdate_Click(object sender, EventArgs e)
+        {
+            if (powerpeakDate.Text != "")
+            {
+                DateTime datetime = Convert.ToDateTime(powerpeakDate.Text);
+                datetime = datetime.AddDays(1);
+                powerpeakDate.Text = datetime.ToString("yyyy/MM/dd");
+            }
+            else
+            {
+                powerpeakDate.Text = DateTime.Now.ToString("yyyy/MM/dd");
+            }
+        }
+
+        private void PowerpeakDate_Click(object sender, EventArgs e)
+        {
+            powerpeakDate.Text = DateTime.Now.ToString("yyyy/MM/dd");
+        }
+
+        private void RemovePeakDate_Click(object sender, EventArgs e)
+        {
+            if (powerpeakDate.Text != "")
+            {
+                DateTime datetime = Convert.ToDateTime(powerpeakDate.Text);
+                datetime = datetime.AddDays(-1);
+                powerpeakDate.Text = datetime.ToString("yyyy/MM/dd");
+            }
+            else
+            {
+                powerpeakDate.Text = DateTime.Now.ToString("yyyy/MM/dd");
+            }
+
+        }
+
+        private void SearchPowerPeak_Click(object sender, EventArgs e)
+        {
+            if(powerpeakDate.Text != "" && !displayallcheckbox.Checked)
+            {
+                var peaklogs = saveInvInfo.PowerPeakLogs.Find(logs => logs.power_DateTime.ToString("dd") == Convert.ToDateTime( powerpeakDate.Text).ToString("dd"));
+                this.dataGridView5.Rows.Add(peaklogs.power_DateTime, peaklogs.max_power + " W");
+            }
+            else if(displayallcheckbox.Checked)
+            {
+                saveInvInfo.PowerPeakLogs.ForEach(peaklogs => {
+                    this.dataGridView5.Rows.Add(peaklogs.power_DateTime, peaklogs.max_power + " W");
+                });
+            }
+        }
+
+        private void ClearPowerPeaktable_Click(object sender, EventArgs e)
+        {
+            this.dataGridView5.Rows.Clear();
         }
     }
 }
