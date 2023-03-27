@@ -18,12 +18,13 @@ namespace Home
     {
         private string usernameDecrypt;
         private string passwordDecrypt;
+        private string address = "C:\\automat\\C# Desktop Application\\";
         public Login(LoginClass logged)
         {
             InitializeComponent();
 
             logClicked(logged);
-            if (File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
+            if (File.Exists(address+"Login.json"))
             {
                 Decrypt(logged.username);
                 DecryptSecond(logged.password);
@@ -39,7 +40,7 @@ namespace Home
         {
             if (e.KeyCode == Keys.Enter)
             {
-                if (!File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
+                if (!File.Exists(address+"Login.json"))
                 {
                     usernameDecrypt = "admin";
                     passwordDecrypt = "admin";
@@ -125,7 +126,7 @@ namespace Home
         }
         private void button_Click(object sender, EventArgs e, LoginClass logged)
         {
-            if (!File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
+            if (!File.Exists(address + "Login.json"))
             {
                 usernameDecrypt = "admin";
                 passwordDecrypt = "admin";

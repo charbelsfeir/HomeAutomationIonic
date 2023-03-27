@@ -78,7 +78,8 @@ namespace Update
         {
             Showlabel.Stop();
              FileInfo fit = new FileInfo(@"Home.exe.config");
-            fit.CopyTo("D:\\shared\\C# Desktop Application\\Home.exe.config", true);
+            //fit.CopyTo("D:\\shared\\C# Desktop Application\\Home.exe.config", true);
+            fit.CopyTo("C:\\automat\\C# Desktop Application\\Home.exe.config", true);
            // fit.CopyTo("C:\\Users\\rsele\\Documents\\New folder 4\\Home.exe.config", true);
             //Process.Start("D:\\shared\\C# Desktop Application\\Home.exe");
             //Thread.Sleep(1000);
@@ -93,7 +94,8 @@ namespace Update
             Showlabel.Stop();
             entered_timer = false;
             FileInfo fi = new FileInfo(@"Home.exe");
-            fi.CopyTo("D:\\shared\\C# Desktop Application\\Home.exe", true);
+            //fi.CopyTo("D:\\shared\\C# Desktop Application\\Home.exe", true);
+            fi.CopyTo("C:\\automat\\C# Desktop Application\\Home.exe", true);
             // fi.CopyTo("C:\\Users\\rsele\\Documents\\New folder 4\\Home.exe", true);
             this.fileDownloader.Dispose();
 
@@ -106,10 +108,10 @@ namespace Update
         {
             Showlabel.Stop();
             FileInfo fitwo = new FileInfo(@"Home.pdb");
-            fitwo.CopyTo("D:\\shared\\C# Desktop Application\\Home.pdb", true);
+            fitwo.CopyTo("C:\\automat\\C# Desktop Application\\Home.pdb", true);
            //fitwo.CopyTo("C:\\Users\\rsele\\Documents\\New folder 4\\Home.pdb", true);
             this.fileDownloader.Dispose();
-            Process.Start("D:\\shared\\C# Desktop Application\\Home.exe");
+            Process.Start("C:\\automat\\C# Desktop Application\\Home.exe");
             this.Close();
             // next_download++;
             // download_update();

@@ -18,26 +18,29 @@ namespace Home
     {
         private string passwordDecrypt;
         Process Okeyprocess = new Process();
+        private LoginClass logged;
         public Exitlogin(LoginClass logged)
         {
             InitializeComponent();
             logClicked(logged);
-            if (File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
+            if (File.Exists(address+"Login.json"))
             {
                 Decrypt(logged.password);
+                
             }
+            this.logged = logged;
             passbox.Select();
             Okeyprocess.StartInfo.FileName = ("C:\\windows\\system32\\osk.exe");
             Okeyprocess.Start();
             passbox.KeyUp += new KeyEventHandler(
                 (sender, e) => Exit_KeyUp(sender, e, logged));
         }
-
+        private string address = "C:\\automat\\C# Desktop Application\\";
         private void Exit_KeyUp(object sender, KeyEventArgs e, LoginClass logged)
         {
             if (e.KeyCode == Keys.Enter)
             {
-                if (!File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
+                if (!File.Exists(address+"Login.json"))
                 {
                     logged.password = "admin";
                 }
@@ -96,7 +99,7 @@ namespace Home
         }
         private void Log_Click(object sender, EventArgs e, LoginClass logged)
         {
-            if (!File.Exists("D:\\shared\\C# Desktop Application\\Login.json"))
+            if (!File.Exists(address+"Login.json"))
             {
                 passwordDecrypt = "admin";
             }
@@ -113,6 +116,7 @@ namespace Home
         private void Cancel_Click(object sender, EventArgs e)
         {
             Okeyprocess.Kill();
+            logged.isExited = false;
             this.Close();
         }
 

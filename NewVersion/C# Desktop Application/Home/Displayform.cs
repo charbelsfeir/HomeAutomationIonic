@@ -307,7 +307,7 @@ namespace Home
         private void Save_Logs(List<Logsrow> rows)
         {
             string strResulatJson = JsonConvert.SerializeObject(rows);
-            File.WriteAllText("D:\\shared\\C# Desktop Application\\LogsRows.json", strResulatJson);
+            File.WriteAllText("C:\\automat\\C# Desktop Application\\LogsRows.json", strResulatJson);
         }
 
 

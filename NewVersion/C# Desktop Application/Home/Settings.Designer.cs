@@ -65,6 +65,15 @@
             this.passone = new System.Windows.Forms.Label();
             this.passtwo = new System.Windows.Forms.Label();
             this.checkforupdate = new System.Windows.Forms.Button();
+            this.ShutdownBox = new System.Windows.Forms.RichTextBox();
+            this.label6 = new System.Windows.Forms.Label();
+            this.addhour = new System.Windows.Forms.Button();
+            this.removehour = new System.Windows.Forms.Button();
+            this.removemin = new System.Windows.Forms.Button();
+            this.addmin = new System.Windows.Forms.Button();
+            this.Hour = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.disableshutdowncheckbox = new System.Windows.Forms.CheckBox();
             this.groupBox3.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
@@ -83,7 +92,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(31, 58);
+            this.label2.Location = new System.Drawing.Point(31, 52);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(90, 19);
             this.label2.TabIndex = 1;
@@ -94,7 +103,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(31, 148);
+            this.label5.Location = new System.Drawing.Point(31, 141);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(97, 19);
             this.label5.TabIndex = 4;
@@ -114,7 +123,7 @@
             // 
             // dawlebox
             // 
-            this.dawlebox.Location = new System.Drawing.Point(136, 55);
+            this.dawlebox.Location = new System.Drawing.Point(136, 49);
             this.dawlebox.Name = "dawlebox";
             this.dawlebox.Size = new System.Drawing.Size(100, 22);
             this.dawlebox.TabIndex = 7;
@@ -124,7 +133,7 @@
             // 
             // heatertempbox
             // 
-            this.heatertempbox.Location = new System.Drawing.Point(136, 148);
+            this.heatertempbox.Location = new System.Drawing.Point(136, 141);
             this.heatertempbox.Name = "heatertempbox";
             this.heatertempbox.Size = new System.Drawing.Size(100, 22);
             this.heatertempbox.TabIndex = 8;
@@ -367,7 +376,7 @@
             // 
             // solarbox
             // 
-            this.solarbox.Location = new System.Drawing.Point(136, 101);
+            this.solarbox.Location = new System.Drawing.Point(136, 94);
             this.solarbox.Name = "solarbox";
             this.solarbox.Size = new System.Drawing.Size(100, 22);
             this.solarbox.TabIndex = 88;
@@ -378,7 +387,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(31, 104);
+            this.label3.Location = new System.Drawing.Point(31, 97);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(83, 19);
             this.label3.TabIndex = 87;
@@ -387,7 +396,7 @@
             // savelimit
             // 
             this.savelimit.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.savelimit.Location = new System.Drawing.Point(90, 195);
+            this.savelimit.Location = new System.Drawing.Point(171, 293);
             this.savelimit.Name = "savelimit";
             this.savelimit.Size = new System.Drawing.Size(75, 23);
             this.savelimit.TabIndex = 90;
@@ -399,7 +408,7 @@
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Times New Roman", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.ForeColor = System.Drawing.Color.OrangeRed;
-            this.label12.Location = new System.Drawing.Point(45, 286);
+            this.label12.Location = new System.Drawing.Point(77, 322);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(142, 45);
             this.label12.TabIndex = 91;
@@ -506,7 +515,7 @@
             // 
             this.checkforupdate.AutoSize = true;
             this.checkforupdate.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkforupdate.Location = new System.Drawing.Point(77, 245);
+            this.checkforupdate.Location = new System.Drawing.Point(12, 291);
             this.checkforupdate.Name = "checkforupdate";
             this.checkforupdate.Size = new System.Drawing.Size(118, 26);
             this.checkforupdate.TabIndex = 97;
@@ -514,12 +523,110 @@
             this.checkforupdate.UseVisualStyleBackColor = true;
             this.checkforupdate.Click += new System.EventHandler(this.Checkforupdate_Click);
             // 
+            // ShutdownBox
+            // 
+            this.ShutdownBox.Location = new System.Drawing.Point(136, 183);
+            this.ShutdownBox.Name = "ShutdownBox";
+            this.ShutdownBox.Size = new System.Drawing.Size(100, 22);
+            this.ShutdownBox.TabIndex = 99;
+            this.ShutdownBox.Text = "";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(31, 183);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(82, 19);
+            this.label6.TabIndex = 98;
+            this.label6.Text = "Shut-Down";
+            // 
+            // addhour
+            // 
+            this.addhour.Location = new System.Drawing.Point(35, 232);
+            this.addhour.Name = "addhour";
+            this.addhour.Size = new System.Drawing.Size(31, 23);
+            this.addhour.TabIndex = 100;
+            this.addhour.Text = "+1";
+            this.addhour.UseVisualStyleBackColor = true;
+            this.addhour.Click += new System.EventHandler(this.Addhour_Click);
+            // 
+            // removehour
+            // 
+            this.removehour.Location = new System.Drawing.Point(90, 232);
+            this.removehour.Name = "removehour";
+            this.removehour.Size = new System.Drawing.Size(31, 23);
+            this.removehour.TabIndex = 101;
+            this.removehour.Text = "-1";
+            this.removehour.UseVisualStyleBackColor = true;
+            this.removehour.Click += new System.EventHandler(this.Removehour_Click);
+            // 
+            // removemin
+            // 
+            this.removemin.Location = new System.Drawing.Point(208, 232);
+            this.removemin.Name = "removemin";
+            this.removemin.Size = new System.Drawing.Size(31, 23);
+            this.removemin.TabIndex = 103;
+            this.removemin.Text = "-1";
+            this.removemin.UseVisualStyleBackColor = true;
+            this.removemin.Click += new System.EventHandler(this.Removemin_Click);
+            // 
+            // addmin
+            // 
+            this.addmin.Location = new System.Drawing.Point(162, 232);
+            this.addmin.Name = "addmin";
+            this.addmin.Size = new System.Drawing.Size(31, 23);
+            this.addmin.TabIndex = 102;
+            this.addmin.Text = "+1";
+            this.addmin.UseVisualStyleBackColor = true;
+            this.addmin.Click += new System.EventHandler(this.Addmin_Click);
+            // 
+            // Hour
+            // 
+            this.Hour.AutoSize = true;
+            this.Hour.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Hour.Location = new System.Drawing.Point(35, 213);
+            this.Hour.Name = "Hour";
+            this.Hour.Size = new System.Drawing.Size(36, 16);
+            this.Hour.TabIndex = 104;
+            this.Hour.Text = "Hour";
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.Location = new System.Drawing.Point(159, 213);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(47, 16);
+            this.label7.TabIndex = 105;
+            this.label7.Text = "Minute";
+            // 
+            // disableshutdowncheckbox
+            // 
+            this.disableshutdowncheckbox.AutoSize = true;
+            this.disableshutdowncheckbox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.disableshutdowncheckbox.Location = new System.Drawing.Point(85, 265);
+            this.disableshutdowncheckbox.Name = "disableshutdowncheckbox";
+            this.disableshutdowncheckbox.Size = new System.Drawing.Size(130, 20);
+            this.disableshutdowncheckbox.TabIndex = 106;
+            this.disableshutdowncheckbox.Text = "Disable Shutdown";
+            this.disableshutdowncheckbox.UseVisualStyleBackColor = true;
+            // 
             // Settings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(520, 340);
+            this.ClientSize = new System.Drawing.Size(520, 367);
             this.ControlBox = false;
+            this.Controls.Add(this.disableshutdowncheckbox);
+            this.Controls.Add(this.label7);
+            this.Controls.Add(this.Hour);
+            this.Controls.Add(this.removemin);
+            this.Controls.Add(this.addmin);
+            this.Controls.Add(this.removehour);
+            this.Controls.Add(this.addhour);
+            this.Controls.Add(this.ShutdownBox);
+            this.Controls.Add(this.label6);
             this.Controls.Add(this.checkforupdate);
             this.Controls.Add(this.passtwo);
             this.Controls.Add(this.passone);
@@ -592,5 +699,14 @@
         private System.Windows.Forms.Label passone;
         private System.Windows.Forms.Label passtwo;
         private System.Windows.Forms.Button checkforupdate;
+        private System.Windows.Forms.RichTextBox ShutdownBox;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Button addhour;
+        private System.Windows.Forms.Button removehour;
+        private System.Windows.Forms.Button removemin;
+        private System.Windows.Forms.Button addmin;
+        private System.Windows.Forms.Label Hour;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.CheckBox disableshutdowncheckbox;
     }
 }

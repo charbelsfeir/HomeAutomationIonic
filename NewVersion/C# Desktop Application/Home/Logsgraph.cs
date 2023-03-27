@@ -23,7 +23,7 @@ namespace Home
         private List<SaveDailyEnergy> saveDailyEnergies;
         private SaveInvInfo saveInvInfo;
 
-        public logsform(List<Device> devices, List<Logsrow> rows, Mainform mainform, List<deviceamper> deviceampers, List<HourlyGraph> hourlyGraphs, List<SaveEnergy> saveEnergies, List<SaveDailyEnergy> saveDailyEnergies,SaveInvInfo saveInvInfo)
+        public logsform(List<Device> devices, List<Logsrow> rows, Mainform mainform, List<deviceamper> deviceampers, List<HourlyGraph> hourlyGraphs, List<SaveEnergy> saveEnergies, List<SaveDailyEnergy> saveDailyEnergies, SaveInvInfo saveInvInfo)
         {
             InitializeComponent();
             this.mainform = mainform;
@@ -117,7 +117,7 @@ namespace Home
                 {
                     Thread.Sleep(100);
                     backgroundWorker1.ReportProgress(i);
-                    
+
                 }
             }
         }
@@ -387,7 +387,7 @@ namespace Home
                                     }
                                 }
                             }
-                            
+
                             //bool ElecstateLogs = false;
                             //comboboxstring = "";
                             //getRowValue = "";
@@ -681,7 +681,7 @@ namespace Home
                         if (energylogs.monthdate.ToString("yyyy/MM") == monthtextbox.Text)
                         {
                             if (energylogs.Elec_Mode == ElecStates.Motor)
-                                this.dataGridView4.Rows.Add(energylogs.monthdate.ToString("yyyy/MM"), energylogs.EnergyCount,"Motor");
+                                this.dataGridView4.Rows.Add(energylogs.monthdate.ToString("yyyy/MM"), energylogs.EnergyCount, "Motor");
                         }
                     });
                 }
@@ -693,7 +693,7 @@ namespace Home
 
                         {
                             if (energylogs.Elec_Mode == ElecStates.Motor)
-                                this.dataGridView4.Rows.Add(energylogs.dayDate.ToString("yyyy/MM/dd"), energylogs.DailyEnergy,"Motor");
+                                this.dataGridView4.Rows.Add(energylogs.dayDate.ToString("yyyy/MM/dd"), energylogs.DailyEnergy, "Motor");
                         }
                     });
                 }
@@ -707,7 +707,7 @@ namespace Home
                         if (energylogs.monthdate.ToString("yyyy/MM") == monthtextbox.Text)
                         {
                             if (energylogs.Elec_Mode == ElecStates.Dawle)
-                                this.dataGridView4.Rows.Add(energylogs.monthdate.ToString("yyyy/MM"), energylogs.EnergyCount,"Dawle");
+                                this.dataGridView4.Rows.Add(energylogs.monthdate.ToString("yyyy/MM"), energylogs.EnergyCount, "Dawle");
                         }
                     });
                 }
@@ -716,7 +716,6 @@ namespace Home
                     saveDailyEnergies.ForEach(energylogs =>
                     {
                         if (energylogs.dayDate.ToString("yyyy/MM/dd") == daytextbox.Text)
-
                         {
                             if (energylogs.Elec_Mode == ElecStates.Dawle)
                                 this.dataGridView4.Rows.Add(energylogs.dayDate.ToString("yyyy/MM/dd"), energylogs.DailyEnergy, "Dawle");
@@ -833,14 +832,15 @@ namespace Home
 
         private void SearchPowerPeak_Click(object sender, EventArgs e)
         {
-            if(powerpeakDate.Text != "" && !displayallcheckbox.Checked)
+            if (powerpeakDate.Text != "" && !displayallcheckbox.Checked)
             {
-                var peaklogs = saveInvInfo.PowerPeakLogs.Find(logs => logs.power_DateTime.ToString("dd") == Convert.ToDateTime( powerpeakDate.Text).ToString("dd"));
+                var peaklogs = saveInvInfo.PowerPeakLogs.Find(logs => logs.power_DateTime.ToString("dd") == Convert.ToDateTime(powerpeakDate.Text).ToString("dd"));
                 this.dataGridView5.Rows.Add(peaklogs.power_DateTime, peaklogs.max_power + " W");
             }
-            else if(displayallcheckbox.Checked)
+            else if (displayallcheckbox.Checked)
             {
-                saveInvInfo.PowerPeakLogs.ForEach(peaklogs => {
+                saveInvInfo.PowerPeakLogs.ForEach(peaklogs =>
+                {
                     this.dataGridView5.Rows.Add(peaklogs.power_DateTime, peaklogs.max_power + " W");
                 });
             }

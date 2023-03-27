@@ -543,7 +543,8 @@ namespace Home
                                 listAlarm.elecstate_second = MotorChanged;
                                 listAlarm.elecstate_third = DawleChanged;
                                 string strResulatJson = JsonConvert.SerializeObject(devices);
-                                File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
+                                //File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
+                                File.WriteAllText("C:\\automat\\C# Desktop Application\\AreaInfo.json", strResulatJson);
                                 //File.WriteAllText(@"AreaInfo.json", strResulatJson);
                                 dataGridView1.Rows.Clear();
                                 device.alarms.ForEach(Listalarm =>
@@ -609,7 +610,7 @@ namespace Home
                             listAlarm.elecstate_second = MotorChanged;
                             listAlarm.elecstate_third = DawleChanged;
                             string strResulatJson = JsonConvert.SerializeObject(devices);
-                            File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
+                            File.WriteAllText("C:\\automat\\C# Desktop Application\\AreaInfo.json", strResulatJson);
                             dataGridView1.Rows.Clear();
                             device.alarms.ForEach(Listalarm =>
                             {

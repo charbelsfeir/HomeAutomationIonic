@@ -252,7 +252,8 @@ namespace Home
         private void Save_devices(List<Device> devices)
         {
             string strResulatJson = JsonConvert.SerializeObject(devices);
-            File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
+            //File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
+            File.WriteAllText("C:\\automat\\C# Desktop Application\\AreaInfo.json", strResulatJson);
             //File.WriteAllText(@"AreaInfo.json", strResulatJson);
         }
         System.Windows.Forms.Timer timerHideLabel = new System.Windows.Forms.Timer();

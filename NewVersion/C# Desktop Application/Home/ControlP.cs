@@ -159,13 +159,15 @@ namespace Home
         {
             //var weatherpath = new FileInfo(@"Weather.json").Directory.FullName;
             string strResulatJson = JsonConvert.SerializeObject(devices);
-            File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
+            //File.WriteAllText("D:\\shared\\C# Desktop Application\\AreaInfo.json", strResulatJson);
+            File.WriteAllText("C:\\automat\\C# Desktop Application\\AreaInfo.json", strResulatJson);
             //File.WriteAllText(@"AreaInfo.json", strResulatJson);
         }
         private void Save_Logs(List<Logsrow> rows)
         {
             string strResulatJson = JsonConvert.SerializeObject(rows);
-            File.WriteAllText("D:\\shared\\C# Desktop Application\\LogsRows.json", strResulatJson);
+            //File.WriteAllText("D:\\shared\\C# Desktop Application\\LogsRows.json", strResulatJson);
+            File.WriteAllText("C:\\automat\\C# Desktop Application\\LogsRows.json", strResulatJson);
         }
         public void Alarm(List<Device> devices, List<Logsrow> rows)
         {
@@ -778,6 +780,7 @@ namespace Home
             int third = -1;
             bool tempStartstatus = false;
             bool tempEndStatus = false;
+            bool deny_alarm = false;
             //this.devices = devices;
 
             if (motorcheckbox.Checked)
@@ -811,26 +814,41 @@ namespace Home
                                 {
                                     alarmdatetime_Start = Convert.ToDateTime(startalarm.Text);
                                     alarmdatetime_End = Convert.ToDateTime(endalarm.Text);
-                                    if (device.alarms == null)
-                                    {
-                                        device.alarms = new List<Alarm>();
-                                    }
-                                    device.alarms.Add(new Alarm()
-                                    {
-                                        AlarmID = device.alarms.Count(),
-                                        status = true,
-                                        startstatus = true,
-                                        endstatus = false,
-                                        starttime = alarmdatetime_Start,
-                                        endtime = alarmdatetime_End,
-                                        elecstate_first = first,
-                                        elecstate_second = second,
-                                        elecstate_third = third,
+                                    device.alarms.ForEach(devalarm => {
+                                        if(devalarm.starttime.ToString("HH:mm") == alarmdatetime_Start.ToString("HH:mm")|| devalarm.endtime.ToString("HH:mm") == alarmdatetime_End.ToString("HH:mm"))
+                                        {
+                                            deny_alarm = true;
+                                        }
                                     });
-                                    MessageBox.Show(device.alarms.Count().ToString());
-                                    tempStartstatus = true;
-                                    tempEndStatus = false;
-                                    approvedAlarm = true;
+                                    if (deny_alarm == false)
+                                    {
+                                        
+                                        if (device.alarms == null)
+                                        {
+                                            device.alarms = new List<Alarm>();
+                                        }
+                                        device.alarms.Add(new Alarm()
+                                        {
+                                            AlarmID = device.alarms.Count(),
+                                            status = true,
+                                            startstatus = true,
+                                            endstatus = false,
+                                            starttime = alarmdatetime_Start,
+                                            endtime = alarmdatetime_End,
+                                            elecstate_first = first,
+                                            elecstate_second = second,
+                                            elecstate_third = third,
+                                        });
+                                        MessageBox.Show(device.alarms.Count().ToString());
+                                        tempStartstatus = true;
+                                        tempEndStatus = false;
+                                        approvedAlarm = true;
+                                    }
+                                    else
+                                    {
+                                        approvedAlarm = false;
+                                        MessageBox.Show("There is already an alarm on the same time, please add or remove 1 minute atleast.");
+                                    }
                                 }
                                 else
                                 {
@@ -848,26 +866,41 @@ namespace Home
                                 {
                                     alarmdatetime_Start = Convert.ToDateTime(startalarm.Text);
                                     alarmdatetime_End = Convert.ToDateTime(endalarm.Text);
-                                    if (device.alarms == null)
+                                    device.alarms.ForEach(devalarm =>
                                     {
-                                        device.alarms = new List<Alarm>();
-                                    }
-                                    device.alarms.Add(new Alarm()
-                                    {
-                                        AlarmID = device.alarms.Count(),
-                                        status = true,
-                                        startstatus = false,
-                                        endstatus = true,
-                                        starttime = alarmdatetime_Start,
-                                        endtime = alarmdatetime_End,
-                                        elecstate_first = first,
-                                        elecstate_second = second,
-                                        elecstate_third = third,
+                                        if (devalarm.starttime.ToString("HH:mm") == alarmdatetime_Start.ToString("HH:mm") || devalarm.endtime.ToString("HH:mm") == alarmdatetime_End.ToString("HH:mm"))
+                                        {
+                                            deny_alarm = true;
+                                        }
                                     });
-                                    MessageBox.Show(device.alarms.Count().ToString());
-                                    tempStartstatus = false;
-                                    tempEndStatus = true;
-                                    approvedAlarm = true;
+                                    if (deny_alarm == false)
+                                    {
+                                        if (device.alarms == null)
+                                        {
+                                            device.alarms = new List<Alarm>();
+                                        }
+                                        device.alarms.Add(new Alarm()
+                                        {
+                                            AlarmID = device.alarms.Count(),
+                                            status = true,
+                                            startstatus = false,
+                                            endstatus = true,
+                                            starttime = alarmdatetime_Start,
+                                            endtime = alarmdatetime_End,
+                                            elecstate_first = first,
+                                            elecstate_second = second,
+                                            elecstate_third = third,
+                                        });
+                                        MessageBox.Show(device.alarms.Count().ToString());
+                                        tempStartstatus = false;
+                                        tempEndStatus = true;
+                                        approvedAlarm = true;
+                                    }
+                                    else
+                                    {
+                                        approvedAlarm = false;
+                                        MessageBox.Show("There is already an alarm on the same time, please add or remove 1 minute atleast.");
+                                    }
                                 }
                                 else
                                 {

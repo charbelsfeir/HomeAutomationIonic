@@ -40,10 +40,23 @@ namespace Home
                 dawlebox.Text = Convert.ToString(config.EdlCurrentLimit);
                 heatertempbox.Text = Convert.ToString(config.HeaterTempLimit);
             }
+            if (logged.shutdown_datetime != null)
+            {
+                ShutdownBox.Text = logged.shutdown_datetime.ToString("HH:mm");
+            }
+            if (logged.disable_shutdown == true)
+            {
+                disableshutdowncheckbox.Checked = true;
+            }
+            else
+            {
+                disableshutdowncheckbox.Checked = false;
+
+            }
             CenterToScreen();
             Loginsaveclicked(logged);
             saveclicked(logged);
-            
+
         }
 
         private void Label4_MouseLeave(object sender, EventArgs e)
@@ -67,7 +80,7 @@ namespace Home
         });
                 encryptor.Key = pdb.GetBytes(32);
                 encryptor.IV = pdb.GetBytes(16);
-              using (MemoryStream ms = new MemoryStream())
+                using (MemoryStream ms = new MemoryStream())
                 {
                     using (CryptoStream cs = new CryptoStream(ms, encryptor.CreateEncryptor(), CryptoStreamMode.Write))
                     {
@@ -79,14 +92,14 @@ namespace Home
             }
             logged.username = encryptString;
             string strResulatJson = JsonConvert.SerializeObject(logged);
-            File.WriteAllText("D:\\shared\\C# Desktop Application\\Login.json", strResulatJson);
+            File.WriteAllText(address+"Login.json", strResulatJson);
         }
         public void encryptSecond(string encryptString, LoginClass logged)
         {
             string EncryptionKey = "012312d56789ABM1OOAHIJKLMNOPQRSTUVWXYZ";
             byte[] clearBytes = Encoding.Unicode.GetBytes(encryptString);
-          using (Aes encryptor = Aes.Create())
-           {
+            using (Aes encryptor = Aes.Create())
+            {
                 Rfc2898DeriveBytes pdb = new Rfc2898DeriveBytes(EncryptionKey, new byte[] {
             0x49, 0x76, 0x61, 0x6e, 0x20, 0x4d, 0x65, 0x64, 0x76, 0x65, 0x64, 0x65, 0x76
         });
@@ -96,21 +109,22 @@ namespace Home
                 {
                     using (CryptoStream cs = new CryptoStream(ms, encryptor.CreateEncryptor(), CryptoStreamMode.Write))
                     {
-                      cs.Write(clearBytes, 0, clearBytes.Length);
+                        cs.Write(clearBytes, 0, clearBytes.Length);
                         cs.Close();
-                   }
+                    }
                     encryptString = Convert.ToBase64String(ms.ToArray());
-               }
+                }
             }
             logged.password = encryptString;
             string strResulatJson = JsonConvert.SerializeObject(logged);
-            File.WriteAllText("D:\\shared\\C# Desktop Application\\Login.json", strResulatJson);
+            File.WriteAllText(address+ "Login.json", strResulatJson);
         }
+        private string address = "C:\\automat\\C# Desktop Application\\";
         private void Settings_Load(object sender, EventArgs e)
         {
-           
+
         }
-       
+
         System.Windows.Forms.Timer timerHideLabel = new System.Windows.Forms.Timer();
 
         private void Button2_Click(object sender, EventArgs e)
@@ -122,13 +136,13 @@ namespace Home
         {
 
         }
-        
+
         private void TimerHideLabel_Tick(object sender, EventArgs e)
         {
             label12.Visible = false;
             timerHideLabel.Stop();
         }
-        
+
 
 
         private void moteurlimit(object sender, MouseEventArgs e)
@@ -271,6 +285,34 @@ namespace Home
         private void Savelimit_Click(object sender, EventArgs e, LoginClass logged)
         {
             bool isAllConfigEntered = true;
+            if (ShutdownBox.Text != logged.shutdown_datetime.ToString("HH:mm"))
+            {
+                Form form = new Exitlogin(logged);
+                form.ShowDialog();
+                if (logged.isExited == true)
+                {
+                    logged.shutdown_datetime = Convert.ToDateTime(ShutdownBox.Text);
+                    string strResulatJson = JsonConvert.SerializeObject(logged);
+                    File.WriteAllText(address+"Login.json", strResulatJson);
+                    //File.WriteAllText("D:\\shared\\C# Desktop Application\\Login.json", strResulatJson);
+                    logged.isExited = false;
+                }
+            }
+            if(disableshutdowncheckbox.Checked)
+            {
+                logged.disable_shutdown = true;
+                string strResulatJson = JsonConvert.SerializeObject(logged);
+                //File.WriteAllText("D:\\shared\\C# Desktop Application\\Login.json", strResulatJson);
+                File.WriteAllText(address+"Login.json", strResulatJson);
+            }
+            else
+            {
+                logged.disable_shutdown = false;
+                string strResulatJson = JsonConvert.SerializeObject(logged);
+                //File.WriteAllText("D:\\shared\\C# Desktop Application\\Login.json", strResulatJson);
+                File.WriteAllText(address+"Login.json", strResulatJson);
+
+            }
             if (this.dawlebox.Text != "")
             {
                 this.config.EdlCurrentLimit = (float)Convert.ToDouble(this.dawlebox.Text);
@@ -320,7 +362,8 @@ namespace Home
         private void Dump_Config()
         {
             string configStr = JsonConvert.SerializeObject(this.config);
-            File.WriteAllText("D:\\shared\\C# Desktop Application\\Config.json", configStr);
+            File.WriteAllText(address+"Config.json", configStr);
+            //File.WriteAllText("D:\\shared\\C# Desktop Application\\Config.json", configStr);
         }
 
         private void Loginsaveclicked(LoginClass logged)
@@ -342,7 +385,7 @@ namespace Home
                     timerHideLabel.Interval = 2000; // Five seconds.
                     timerHideLabel.Tick += TimerHideLabel_Tick;
                     timerHideLabel.Start();
-                    
+
                 }
                 else
                 {
@@ -354,8 +397,8 @@ namespace Home
                 MessageBox.Show("You didn't enter a username");
             }
         }
-        
-        
+
+
 
         private void Editdevices_Click(object sender, EventArgs e)
         {
@@ -419,9 +462,9 @@ namespace Home
 
         private void Passtwo_Click(object sender, EventArgs e)
         {
-            if(passoneclicked == true)
+            if (passoneclicked == true)
             {
-               // Process.Start("C:\\Users\\automation\\Documents\\shared\\mosquitto\\update.exe");
+                // Process.Start("C:\\Users\\automation\\Documents\\shared\\mosquitto\\update.exe");
                 //this.Close();
             }
         }
@@ -429,6 +472,62 @@ namespace Home
         private void Checkforupdate_Click(object sender, EventArgs e)
         {
             mainform.update_app();
+        }
+
+        private void Addhour_Click(object sender, EventArgs e)
+        {
+            if (ShutdownBox.Text != "")
+            {
+                DateTime newdatetime = Convert.ToDateTime(ShutdownBox.Text);
+                newdatetime = newdatetime.AddHours(1);
+                ShutdownBox.Text = newdatetime.ToString("HH:mm");
+            }
+            else
+            {
+                ShutdownBox.Text = DateTime.Now.ToString("HH:mm");
+            }
+        }
+
+        private void Removehour_Click(object sender, EventArgs e)
+        {
+            if (ShutdownBox.Text != "")
+            {
+                DateTime newdatetime = Convert.ToDateTime(ShutdownBox.Text);
+                newdatetime = newdatetime.AddHours(-1);
+                ShutdownBox.Text = newdatetime.ToString("HH:mm");
+            }
+            else
+            {
+                ShutdownBox.Text = DateTime.Now.ToString("HH:mm");
+            }
+        }
+
+        private void Addmin_Click(object sender, EventArgs e)
+        {
+            if (ShutdownBox.Text != "")
+            {
+                DateTime newdatetime = Convert.ToDateTime(ShutdownBox.Text);
+                newdatetime = newdatetime.AddMinutes(1);
+                ShutdownBox.Text = newdatetime.ToString("HH:mm");
+            }
+            else
+            {
+                ShutdownBox.Text = DateTime.Now.ToString("HH:mm");
+            }
+        }
+
+        private void Removemin_Click(object sender, EventArgs e)
+        {
+            if (ShutdownBox.Text != "")
+            {
+                DateTime newdatetime = Convert.ToDateTime(ShutdownBox.Text);
+                newdatetime = newdatetime.AddMinutes(-1);
+                ShutdownBox.Text = newdatetime.ToString("HH:mm");
+            }
+            else
+            {
+                ShutdownBox.Text = DateTime.Now.ToString("HH:mm");
+            }
         }
     }
 }

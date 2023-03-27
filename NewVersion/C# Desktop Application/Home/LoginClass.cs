@@ -17,5 +17,7 @@ namespace Home
         
         [JsonIgnore]
         public bool isExited { get; set; }
+        public DateTime shutdown_datetime { get; set; }
+        public bool disable_shutdown { get; set; }
     }
 }

@@ -117,7 +117,7 @@ namespace Home
                 status = ""
             });
             string strResulatJson = JsonConvert.SerializeObject(rows);
-            File.WriteAllText("D:\\shared\\C# Desktop Application\\LogsRows.json", strResulatJson);
+            File.WriteAllText("C:\\automat\\C# Desktop Application\\LogsRows.json", strResulatJson);
         }
         public static void appReloader()
         {
