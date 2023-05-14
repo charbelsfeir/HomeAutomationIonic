@@ -116,12 +116,12 @@
 #define MQTT_SOCKET_TIMEOUT 4        // [MqttTimeout] Number of seconds before Mqtt connection timeout
 #define MQTT_WIFI_CLIENT_TIMEOUT 200 // [MqttWifiTimeout] Number of milliseconds before Mqtt Wi-Fi timeout
 
-#define MQTT_HOST "192.168.16.110"                                                                                                               // [MqttHost]
+#define MQTT_HOST "192.168.16.170"                                                                                                               // [MqttHost]
 #define MQTT_FINGERPRINT1 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 // [MqttFingerprint1] (auto-learn)
 #define MQTT_FINGERPRINT2 0xDA, 0x39, 0xA3, 0xEE, 0x5E, 0x6B, 0x4B, 0x0D, 0x32, 0x55, 0xBF, 0xEF, 0x95, 0x60, 0x18, 0x90, 0xAF, 0xD8, 0x07, 0x09 // [MqttFingerprint2] (invalid)
 #define MQTT_PORT 1883                                                                                                                           // [MqttPort] MQTT port (10123 on CloudMQTT)
-#define MQTT_USER "DVES_USER"                                                                                                                    // [MqttUser] MQTT user
-#define MQTT_PASS "DVES_PASS"                                                                                                                    // [MqttPassword] MQTT password
+#define MQTT_USER ""                                                                                                                    // [MqttUser] MQTT user
+#define MQTT_PASS ""                                                                                                                    // [MqttPassword] MQTT password
 
 #define MQTT_BUTTON_RETAIN false  // [ButtonRetain] Button may send retain flag (false = off, true = on)
 #define MQTT_POWER_RETAIN false   // [PowerRetain] Power status message may send retain flag (false = off, true = on)
@@ -147,12 +147,12 @@
 #define PUB_PREFIX2 "tele" // [Prefix3] Tasmota devices publish telemetry data to %prefix%/%topic% being PUB_PREFIX2/MQTT_TOPIC/UPTIME, POWER and TIME
                            //   May be named the same as PUB_PREFIX
 // %topic% token options (also ButtonTopic and SwitchTopic)
-#define MQTT_TOPIC PROJECT ""        // [Topic] unique MQTT device topic including (part of) device MAC address
+#define MQTT_TOPIC PROJECT "esp2"        // [Topic] unique MQTT device topic including (part of) device MAC address
 #define MQTT_GRPTOPIC "tasmotas"     // [GroupTopic] MQTT Group topic
 #define MQTT_GROUPTOPIC_FORMAT false // [SetOption75] GroupTopic replaces %topic% (false) or fixed topic cmnd/grouptopic (true)
 #define MQTT_BUTTON_TOPIC "0"        // [ButtonTopic] MQTT button topic, "0" = same as MQTT_TOPIC, set to 'PROJECT "_BTN_%06X"' for unique topic including device MAC address
 #define MQTT_SWITCH_TOPIC "0"        // [SwitchTopic] MQTT button topic, "0" = same as MQTT_TOPIC, set to 'PROJECT "_SW_%06X"' for unique topic including device MAC address
-#define MQTT_CLIENT_ID "DVES_%06X"   // [MqttClient] Also fall back topic using last 6 characters of MAC address or use "DVES_%12X" for complete MAC address
+#define MQTT_CLIENT_ID "esp2"   // [MqttClient] Also fall back topic using last 6 characters of MAC address or use "DVES_%12X" for complete MAC address
 
 // -- MQTT - Telemetry ----------------------------
 #define TELE_PERIOD 300     // [TelePeriod] Telemetry (0 = disable, 10 - 3600 seconds)
