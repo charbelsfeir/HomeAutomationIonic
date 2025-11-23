@@ -1,0 +1,26 @@
+<form [formGroup]="formGrp" class="form" (ngSubmit)="signUp()">
+  <div class="form">
+    <div class="email">
+      <ion-item fill="solid" class="ion-margin-bottom">
+        <ion-input
+          type="email"
+          formControlName="email"
+          placeholder="Email"
+        ></ion-input>
+      </ion-item>
+    </div>
+    <div class="password">
+      <ion-item fill="solid" class="ion-margin-bottom">
+        <ion-input
+          type="password"
+          formControlName="password"
+          placeholder="Password"
+        ></ion-input>
+      </ion-item>
+    </div>
+    <button (click)="signUp()">Sign Up</button>
+    <small (click)="goToSignIn()" class="sign-in-message"
+      >Already has an account ?</small
+    >
+  </div>
+</form>

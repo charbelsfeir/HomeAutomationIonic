@@ -1,0 +1,14 @@
+:host {
+  .form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    row-gap: 20px;
+    width: 100%;
+    height: 100%;
+  }
+  .sign-up-message {
+    color: rgb(187, 187, 187);
+  }
+}

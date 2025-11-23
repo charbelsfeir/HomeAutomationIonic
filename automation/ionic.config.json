@@ -1,0 +1,7 @@
+{
+  "name": "automation",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

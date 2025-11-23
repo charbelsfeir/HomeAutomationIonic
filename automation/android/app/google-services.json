@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "56227429374",
+    "project_id": "automation-a3207",
+    "storage_bucket": "automation-a3207.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:56227429374:android:824a3b7314912d3f091eaf",
+        "android_client_info": {
+          "package_name": "io.ionic.starter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOdDHNr1CW4WVEysQdASNWmLT_zJ3_njE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

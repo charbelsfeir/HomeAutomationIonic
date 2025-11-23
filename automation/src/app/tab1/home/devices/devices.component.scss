@@ -1,0 +1,14 @@
+:host {
+  .page {
+    margin: 20px;
+    display: flex;
+    width: 100%;
+
+    > .devices {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 10px;
+      width: inherit;
+    }
+  }
+}
